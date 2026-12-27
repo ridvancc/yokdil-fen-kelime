@@ -57,13 +57,13 @@
    "k": "---- In such a material, electrical resistance drops to exactly zero below a critical temperature, so a current can circulate indefinitely without any loss of energy. Superconductors also expel magnetic fields from their interior, which allows a magnet to float above them. These properties are exploited in the powerful magnets of MRI scanners and particle accelerators. However, most known superconductors work only when cooled with liquid helium or liquid nitrogen, which makes them expensive to operate.",
    "s": [
     "Copper, by contrast, is the most widely used conductor in household wiring.",
-    "Superconductivity is one of the most striking phenomena in solid-state physics.",
+    "Certain materials, known as superconductors, display one of the most striking phenomena in solid-state physics.",
     "As a result, MRI scanners have become cheaper than ordinary X-ray machines.",
     "Liquid nitrogen boils at a much lower temperature than water does.",
     "Nevertheless, scientists have never managed to cool a material below room temperature."
    ],
    "c": 1,
-   "a": "İkinci cümledeki 'In such a material' ifadesi, ilk cümlede süperiletkenlik gibi bir malzeme türünün tanıtılmasını gerektirir. Bakır cümlesi bir malzeme adı verse de bakırın direnci sıfıra düşmez; 'As a result' ve 'Nevertheless' ile başlayan cümleler açılışta bağlanacak bir önceki fikir bulamaz.",
+   "a": "İkinci cümledeki 'In such a material' ifadesi, ilk cümlede bir malzeme türünün tanıtılmasını gerektirir; doğru seçenek süperiletken denen malzemeleri tanıtır. Bakır cümlesi bir malzeme adı verse de bakırın direnci sıfıra düşmez; 'As a result' ve 'Nevertheless' ile başlayan cümleler açılışta bağlanacak bir önceki fikir bulamaz.",
    "w": [
     "phenomenon_n",
     "exploit_v",

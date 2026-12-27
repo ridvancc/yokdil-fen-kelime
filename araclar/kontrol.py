@@ -159,10 +159,34 @@ def parse_roots():
         if re.search(r'[<>]', s): errs.append(f'kokler:{i} < veya > işareti')
         out.append(dict(a=f[0], t=f[1], m=f[2], ex=[x.strip() for x in f[3].split(';') if x.strip()]))
     return out, errs
+def add_distractors(words):
+    """celdirici.txt: cümleli testlerde şık olabilecek, o cümleye kesin uymayan kelimeler."""
+    errs, lists = [], {}
+    by_key = {(w['w'].lower(), w['pos']): w for w in words}
+    for i, line in enumerate((ROOT / 'celdirici.txt').read_text(encoding='utf-8').splitlines(), 1):
+        s = line.strip()
+        if not s or s.startswith('#'): continue
+        f = [x.strip() for x in s.split('|')]
+        if len(f) != 3: errs.append(f'celdirici:{i} biçim hatası: {s[:60]}'); continue
+        key = (f[0].lower(), f[1])
+        if key not in by_key: errs.append(f'celdirici:{i} listede yok: {f[0]}'); continue
+        if key in lists: errs.append(f'celdirici:{i} tekrar: {f[0]}')
+        others = [x.strip() for x in f[2].split(';') if x.strip()]
+        for x in others:
+            if (x.lower(), f[1]) not in by_key or x.lower() == f[0].lower():
+                errs.append(f'celdirici:{i} geçersiz şık: {x} ({f[0]})')
+        if len(set(others)) < 4: errs.append(f'celdirici:{i} en az 4 farklı şık gerekli ({f[0]})')
+        lists[key] = list(dict.fromkeys(others))
+    for key, w in by_key.items():
+        if 'gap' in w and w['cat'] != 'baglac':
+            if key in lists: w['yanlis'] = lists[key]
+            else: errs.append(f"celdirici: satır eksik: {w['w']}|{w['pos']}")
+    return errs
 if __name__ == '__main__':
     words, errs = parse()
     roots, rerrs = parse_roots()
     errs += rerrs
+    errs += add_distractors(words)
     print(len(roots), 'ek/kök')
     for e in errs: print('HATA', e)
     from collections import Counter

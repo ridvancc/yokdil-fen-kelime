@@ -1,0 +1,628 @@
+# Boşluk doldurma ve karıştırılanlar testlerinde şık olabilecek kelimeler.
+# Her satır: hedef kelime|tür|o kelimenin örnek cümlesine KESİNLİKLE uymayan kelimeler (;)
+# Cümleye de uyan bir kelime buraya yazılmaz; yoksa soruda iki doğru cevap çıkar.
+
+# zarf
+significantly|adv|approximately;roughly;previously;readily;precisely;abruptly;comparatively
+considerably|adv|nearly;virtually;precisely;potentially;scarcely;merely
+substantially|adv|rapidly;abruptly;readily;deliberately;nearly;entirely
+dramatically|adv|virtually;nearly;entirely;readily;hardly;scarcely
+markedly|adv|nearly;virtually;merely;readily;comparatively;scarcely
+slightly|adv|rapidly;abruptly;readily;steadily;continuously;seldom
+relatively|adv|abruptly;gradually;steadily;deliberately;inadvertently;approximately
+comparatively|adv|abruptly;steadily;deliberately;simultaneously;continuously;inadvertently
+approximately|adv|readily;abruptly;deliberately;inadvertently;steadily;largely;partly
+roughly|adv|abruptly;steadily;readily;rapidly;increasingly
+virtually|adv|steadily;readily;precisely;comparatively;significantly;markedly
+nearly|adv|abruptly;steadily;readily;deliberately;gradually;rapidly
+merely|adv|rapidly;abruptly;readily;steadily;continuously;considerably
+solely|adv|abruptly;rapidly;steadily;dramatically;readily;continuously
+exclusively|adv|abruptly;approximately;roughly;readily;presumably;originally;previously
+entirely|adv|abruptly;rapidly;markedly;readily;dramatically;approximately
+largely|adv|abruptly;rapidly;steadily;simultaneously;continuously;deliberately
+mainly|adv|abruptly;rapidly;deliberately;readily;slightly;considerably
+primarily|adv|abruptly;markedly;dramatically;steadily;slightly;virtually
+predominantly|adv|abruptly;readily;precisely;simultaneously;continuously;deliberately
+partly|adv|slightly;readily;steadily;approximately;comparatively;dramatically
+partially|adv|approximately;roughly;comparatively;constantly;increasingly
+gradually|adv|approximately;precisely;solely;readily;exclusively
+steadily|adv|merely;virtually;nearly;solely;readily;comparatively
+rapidly|adv|merely;approximately;comparatively;precisely;considerably;relatively
+abruptly|adv|increasingly;constantly;continuously;merely;virtually;steadily
+increasingly|adv|approximately;abruptly;roughly;comparatively;markedly;dramatically
+continuously|adv|approximately;merely;largely;comparatively;markedly;considerably
+constantly|adv|approximately;markedly;comparatively;slightly;considerably
+frequently|adv|considerably;substantially;comparatively;markedly;slightly
+occasionally|adv|approximately;comparatively;considerably;entirely;markedly;precisely
+rarely|adv|approximately;roughly;comparatively;abruptly;steadily;continuously
+seldom|adv|approximately;comparatively;substantially;markedly;precisely;readily
+hardly|adv|approximately;steadily;continuously;abruptly;markedly;substantially
+barely|adv|abruptly;rapidly;inadvertently;predominantly;gradually
+scarcely|adv|abruptly;steadily;rapidly;considerably;markedly;deliberately
+initially|adv|approximately;constantly;seldom;abruptly;comparatively
+originally|adv|approximately;constantly;abruptly;considerably;continuously
+subsequently|adv|approximately;previously;comparatively;markedly;considerably
+previously|adv|approximately;abruptly;steadily;rapidly;markedly
+eventually|adv|approximately;comparatively;continuously;considerably;slightly
+ultimately|adv|abruptly;rapidly;steadily;barely;nearly;markedly
+simultaneously|adv|merely;virtually;nearly;largely;scarcely
+potentially|adv|abruptly;steadily;approximately;gradually;precisely
+presumably|adv|abruptly;steadily;rapidly;continuously;readily;considerably
+apparently|adv|approximately;comparatively;considerably;constantly;markedly;precisely
+inevitably|adv|approximately;precisely;comparatively;markedly;slightly;considerably
+accordingly|adv|merely;virtually;nearly;solely;approximately;comparatively
+precisely|adv|abruptly;steadily;rapidly;continuously;considerably;markedly
+readily|adv|approximately;comparatively;previously;markedly;considerably
+deliberately|adv|approximately;comparatively;markedly;considerably;roughly
+inadvertently|adv|approximately;comparatively;markedly;considerably;precisely;abruptly
+
+# sıfat
+vulnerable|adj|abundant;identical;soluble;equivalent;renewable;consecutive;artificial
+susceptible|adj|abundant;transparent;synthetic;renewable;equivalent;consecutive;explicit
+prone|adj|soluble;transparent;equivalent;identical;renewable;consecutive;compatible
+resistant|adj|abundant;consecutive;evident;numerous;equivalent;sufficient;feasible
+immune|adj|abundant;comparable;consecutive;renewable;relevant;numerous;capable
+abundant|adj|reluctant;conducive;capable;dependent;explicit;consecutive;susceptible
+scarce|adj|reluctant;conducive;capable;identical;consecutive;simultaneous;compatible
+sufficient|adj|reluctant;consecutive;transparent;soluble;malignant;conducive;identical
+adequate|adj|reluctant;consecutive;porous;malignant;volatile;identical;transient
+insufficient|adj|porous;soluble;fertile;humid;malignant;renewable;transparent
+essential|adj|porous;transparent;consecutive;reluctant;simultaneous;negligible;ambiguous
+crucial|adj|porous;soluble;reluctant;renewable;negligible;synthetic;identical
+vital|adj|porous;soluble;reluctant;consecutive;identical;negligible;vague
+indispensable|adj|porous;soluble;consecutive;minuscule;negligible;transient;reluctant
+significant|adj|porous;soluble;reluctant;consecutive;compatible;transparent;identical
+considerable|adj|porous;reluctant;identical;opaque;consecutive;feasible;capable
+substantial|adj|porous;reluctant;transparent;identical;consecutive;feasible
+negligible|adj|fertile;capable;reluctant;conducive;consecutive;renewable;compatible
+marginal|adj|porous;fertile;humid;reluctant;soluble;identical;lethal
+severe|adj|porous;renewable;transparent;reluctant;soluble;identical;feasible
+mild|adj|porous;fertile;renewable;soluble;consecutive;vast;feasible
+acute|adj|porous;fertile;renewable;soluble;transparent;identical;feasible
+chronic|adj|porous;fertile;renewable;soluble;transparent;identical;feasible
+harmful|adj|reluctant;consecutive;vague;capable;conducive;explicit;identical
+detrimental|adj|reluctant;consecutive;porous;transparent;capable;explicit;identical
+adverse|adj|porous;reluctant;renewable;consecutive;transparent;capable;identical
+beneficial|adj|porous;reluctant;consecutive;identical;transparent;ambiguous;prior
+favourable|adj|porous;reluctant;soluble;consecutive;minuscule;renewable;explicit
+efficient|adj|reluctant;consecutive;fatal;malignant;identical;contrary;prior
+effective|adj|porous;reluctant;consecutive;malignant;contrary;soluble;identical
+feasible|adj|porous;fertile;humid;consecutive;malignant;identical;dense
+viable|adj|porous;humid;reluctant;consecutive;identical;malignant;contrary
+plausible|adj|porous;fertile;renewable;soluble;consecutive;humid;durable
+reliable|adj|porous;fertile;soluble;reluctant;arid;lethal;fragile
+accurate|adj|porous;fertile;humid;soluble;arid;reluctant;renewable
+precise|adj|porous;renewable;soluble;arid;fertile;reluctant;humid
+valid|adj|porous;fertile;humid;soluble;arid;dense;fragile
+consistent|adj|porous;fertile;capable;reluctant;soluble;susceptible;prone
+compatible|adj|porous;fertile;arid;reluctant;abundant;humid;lethal
+relevant|adj|porous;soluble;humid;arid;reluctant;fertile;volatile
+appropriate|adj|porous;reluctant;consecutive;malignant;simultaneous;negligible;evident
+suitable|adj|reluctant;consecutive;identical;simultaneous;explicit;evident;prior
+prevalent|adj|porous;reluctant;transparent;consecutive;identical;capable;sufficient
+widespread|adj|porous;reluctant;transparent;capable;identical;humid;soluble
+rare|adj|porous;soluble;humid;transparent;reluctant;dense;compatible
+unique|adj|reluctant;conducive;scarce;insufficient;feasible;prone;sufficient
+distinct|adj|porous;reluctant;conducive;insufficient;soluble;feasible;capable
+distinctive|adj|reluctant;conducive;insufficient;soluble;adequate;feasible;prior
+diverse|adj|reluctant;conducive;soluble;capable;consecutive;insufficient;identical
+numerous|adj|porous;soluble;transparent;reluctant;capable;compatible;conducive
+identical|adj|porous;soluble;arid;insufficient;feasible;fertile;conducive
+comparable|adj|porous;soluble;humid;arid;reluctant;prone;fertile
+equivalent|adj|porous;fertile;arid;reluctant;abundant;humid;prone
+analogous|adj|porous;fertile;arid;reluctant;abundant;humid;prone
+inevitable|adj|porous;fertile;reluctant;renewable;compatible;dependent;capable
+inherent|adj|porous;fertile;humid;transparent;renewable;reluctant;conducive
+intrinsic|adj|reluctant;consecutive;arid;humid;preliminary;simultaneous;conducive
+potential|adj|porous;reluctant;humid;soluble;consecutive;identical;transparent
+apparent|adj|porous;fertile;humid;soluble;renewable;arid;sustainable
+evident|adj|porous;fertile;humid;soluble;renewable;arid;conducive
+obvious|adj|porous;reluctant;consecutive;volatile;capable;prone;dependent
+complex|adj|arid;consecutive;renewable;reluctant;scarce;prone;sufficient
+sophisticated|adj|arid;humid;soluble;reluctant;fertile;scarce;prone
+primitive|adj|consecutive;feasible;adequate;reluctant;renewable;sufficient;compatible
+preliminary|adj|porous;fertile;humid;soluble;arid;reluctant;dense
+initial|adj|porous;fertile;humid;soluble;arid;reluctant;dense
+subsequent|adj|porous;fertile;humid;soluble;reluctant;dense;transparent
+prior|adj|porous;fertile;humid;soluble;arid;reluctant;volatile
+previous|adj|porous;fertile;humid;soluble;capable;reluctant;prone
+ultimate|adj|porous;fertile;humid;soluble;arid;dense;susceptible
+temporary|adj|porous;fertile;humid;soluble;arid;renewable;identical
+permanent|adj|porous;fertile;humid;soluble;renewable;identical;reluctant
+transient|adj|porous;fertile;renewable;soluble;arid;identical;capable
+constant|adj|porous;fertile;humid;reluctant;capable;prone;conducive
+stable|adj|reluctant;conducive;capable;consecutive;simultaneous;preliminary;prior
+volatile|adj|reluctant;consecutive;arid;preliminary;conducive;identical;prior
+dynamic|adj|porous;soluble;reluctant;consecutive;identical;negligible;prone
+rigid|adj|reluctant;consecutive;preliminary;abundant;simultaneous;conducive;prior
+flexible|adj|reluctant;consecutive;preliminary;arid;humid;prior;lethal
+durable|adj|reluctant;consecutive;preliminary;arid;prior;abundant;contrary
+fragile|adj|consecutive;preliminary;simultaneous;reluctant;prior;conducive;explicit
+robust|adj|porous;consecutive;reluctant;soluble;prior;humid;susceptible
+resilient|adj|consecutive;preliminary;soluble;simultaneous;prior;explicit;contrary
+toxic|adj|consecutive;preliminary;reluctant;simultaneous;prior;explicit;feasible
+hazardous|adj|consecutive;reluctant;prior;preliminary;conducive;simultaneous;capable
+lethal|adj|porous;consecutive;reluctant;renewable;arid;prior;transparent
+fatal|adj|porous;consecutive;reluctant;renewable;arid;prior;transparent
+benign|adj|arid;humid;consecutive;reluctant;renewable;conducive;sufficient
+malignant|adj|renewable;consecutive;arid;humid;preliminary;feasible;sufficient
+fertile|adj|reluctant;consecutive;simultaneous;explicit;prior;identical;lethal
+arid|adj|soluble;reluctant;consecutive;explicit;identical;prior;synthetic
+humid|adj|soluble;reluctant;consecutive;explicit;identical;prior;synthetic
+dense|adj|reluctant;consecutive;preliminary;explicit;conducive;prior;feasible
+porous|adj|reluctant;consecutive;preliminary;explicit;simultaneous;prior;fatal
+soluble|adj|reluctant;consecutive;preliminary;explicit;arid;prior;fertile
+transparent|adj|reluctant;consecutive;preliminary;arid;humid;prior;lethal
+opaque|adj|reluctant;consecutive;preliminary;arid;abundant;prior;feasible
+conventional|adj|soluble;reluctant;arid;humid;porous;consecutive;contrary
+novel|adj|arid;humid;soluble;reluctant;porous;consecutive;prone
+innovative|adj|arid;humid;soluble;reluctant;consecutive;insufficient;prone
+unprecedented|adj|porous;soluble;fertile;reluctant;capable;transparent;compatible
+remarkable|adj|porous;soluble;arid;humid;consecutive;renewable;prior
+profound|adj|porous;soluble;arid;humid;fertile;renewable;consecutive
+tremendous|adj|porous;reluctant;consecutive;identical;capable;explicit;prior
+immense|adj|soluble;reluctant;consecutive;explicit;capable;prior;identical
+vast|adj|porous;reluctant;soluble;capable;explicit;fertile;identical
+minute|adj|reluctant;consecutive;renewable;sustainable;conducive;capable;explicit
+minuscule|adj|reluctant;consecutive;arid;humid;conducive;capable;explicit
+extensive|adj|porous;reluctant;soluble;identical;capable;humid;compatible
+comprehensive|adj|porous;soluble;arid;humid;reluctant;malignant;fertile
+thorough|adj|porous;soluble;arid;humid;reluctant;malignant;fertile
+simultaneous|adj|porous;fertile;arid;humid;soluble;reluctant;dense
+gradual|adj|porous;fertile;soluble;reluctant;identical;transparent;capable
+abrupt|adj|porous;fertile;soluble;reluctant;identical;transparent;capable
+rapid|adj|porous;soluble;reluctant;identical;transparent;arid;compatible
+steady|adj|porous;soluble;reluctant;identical;opaque;explicit;contrary
+consecutive|adj|porous;soluble;arid;reluctant;fertile;capable;opaque
+renewable|adj|porous;reluctant;ambiguous;malignant;soluble;vague;contrary
+sustainable|adj|porous;soluble;malignant;humid;transparent;reluctant;identical
+artificial|adj|reluctant;arid;humid;consecutive;porous;feasible;prone
+synthetic|adj|reluctant;arid;humid;consecutive;porous;feasible;prone
+microscopic|adj|feasible;reluctant;consecutive;sufficient;explicit;conducive;compatible
+conducive|adj|porous;consecutive;fertile;arid;abundant;identical;transparent
+dependent|adj|porous;abundant;consecutive;transparent;identical;humid;fertile
+controversial|adj|porous;soluble;arid;humid;fertile;consecutive;dense
+capable|adj|porous;soluble;arid;abundant;fertile;identical;dense
+reluctant|adj|porous;soluble;arid;abundant;fertile;consecutive;transparent
+contrary|adj|porous;soluble;arid;abundant;fertile;humid;opaque
+explicit|adj|porous;soluble;arid;humid;fertile;renewable;malignant
+implicit|adj|arid;humid;soluble;renewable;consecutive;reluctant;fertile
+ambiguous|adj|porous;fertile;arid;humid;soluble;renewable;consecutive
+vague|adj|porous;fertile;arid;humid;soluble;renewable;consecutive
+crude|adj|reluctant;consecutive;simultaneous;feasible;explicit;capable;prone
+rudimentary|adj|reluctant;consecutive;feasible;sufficient;conducive;explicit;renewable
+fundamental|adj|porous;soluble;arid;humid;reluctant;fragile;opaque
+primary|adj|porous;soluble;arid;humid;reluctant;transparent;compatible
+principal|adj|porous;soluble;reluctant;transparent;capable;consecutive;prone
+predominant|adj|reluctant;conducive;insufficient;soluble;feasible;explicit;capable
+dominant|adj|porous;arid;humid;reluctant;feasible;consecutive;soluble
+excessive|adj|porous;reluctant;transparent;identical;capable;compatible;prior
+moderate|adj|porous;soluble;reluctant;transparent;arid;identical;opaque
+intense|adj|porous;soluble;reluctant;identical;capable;explicit;compatible
+intensive|adj|porous;soluble;reluctant;transparent;identical;explicit;ambiguous
+optimal|adj|porous;soluble;reluctant;transparent;arid;capable;prone
+ideal|adj|reluctant;consecutive;soluble;prior;explicit;capable;prone
+uniform|adj|reluctant;conducive;preliminary;capable;fertile;prone;prior
+homogeneous|adj|reluctant;consecutive;preliminary;capable;explicit;prior;conducive
+heterogeneous|adj|reluctant;consecutive;preliminary;capable;explicit;prior;conducive
+
+# isim
+implementation|n|recession;abundance;specimen;trait;scarcity;ratio
+deviation|n|abundance;equipment;specimen;pollution;diversity;apparatus
+exception|n|equipment;pollution;abundance;frequency;estimate;precaution
+suspension|n|criterion;scarcity;precaution;tendency;purpose;exception
+recession|n|criterion;precaution;hypothesis;equipment;ratio;purpose
+phenomenon|n|equipment;shortage;precaution;criterion;purpose;proportion
+hypothesis|n|shortage;equipment;abundance;scarcity;pollution;proportion
+assumption|n|equipment;apparatus;specimen;pollution;shortage;emission
+evidence|n|equipment;apparatus;ratio;shortage;specimen;precaution
+finding|n|equipment;shortage;scarcity;abundance;pollution;apparatus
+outcome|n|equipment;apparatus;pollution;specimen;shortage;abundance
+consequence|n|equipment;apparatus;specimen;ratio;criterion;dimension
+impact|n|equipment;apparatus;specimen;ratio;criterion;precaution
+effect|n|equipment;apparatus;specimen;ratio;criterion;shortage
+cause|n|equipment;ratio;criterion;dimension;precaution;scope
+factor|n|equipment;apparatus;specimen;shortage;scarcity;emission
+component|n|shortage;frequency;precaution;tendency;recession;outcome
+constituent|n|shortage;frequency;precaution;tendency;recession;outcome
+property|n|equipment;shortage;precaution;specimen;recession;emission
+feature|n|shortage;pollution;contamination;equipment;recession;emission
+trait|n|equipment;apparatus;shortage;pollution;recession;precaution
+mechanism|n|shortage;abundance;equipment;specimen;precaution;ratio
+process|n|equipment;shortage;specimen;ratio;scarcity;criterion
+procedure|n|abundance;scarcity;specimen;pollution;diversity;ratio
+method|n|abundance;scarcity;specimen;pollution;diversity;recession
+approach|n|abundance;scarcity;specimen;pollution;diversity;recession
+technique|n|abundance;scarcity;specimen;pollution;diversity;shortage
+device|n|abundance;scarcity;tendency;recession;pollution;diversity
+instrument|n|abundance;scarcity;tendency;recession;pollution;diversity
+equipment|n|tendency;recession;ratio;hypothesis;criterion;magnitude
+apparatus|n|tendency;recession;ratio;hypothesis;criterion;magnitude
+capacity|n|recession;shortage;pollution;specimen;precaution;phenomenon
+efficiency|n|shortage;specimen;precaution;exception;phenomenon;suspension
+accuracy|n|shortage;specimen;exception;phenomenon;equipment;suspension
+quantity|n|trait;tendency;purpose;criterion;hypothesis;origin
+amount|n|criterion;purpose;tendency;hypothesis;obstacle;solution
+proportion|n|criterion;tendency;purpose;precaution;hypothesis;obstacle
+ratio|n|equipment;precaution;specimen;obstacle;hypothesis;recession
+rate|n|equipment;precaution;specimen;obstacle;apparatus;criterion
+frequency|n|equipment;precaution;specimen;hypothesis;apparatus;criterion
+extent|n|equipment;precaution;specimen;criterion;apparatus;parameter
+scope|n|equipment;precaution;specimen;shortage;pollution;emission
+scale|n|equipment;precaution;specimen;shortage;pollution;emission
+magnitude|n|equipment;precaution;specimen;shortage;obstacle;purpose
+dimension|n|precaution;shortage;obstacle;purpose;hypothesis;threat
+aspect|n|equipment;apparatus;specimen;shortage;recession;ratio
+range|n|precaution;purpose;obstacle;hypothesis;specimen;equipment
+variety|n|precaution;purpose;obstacle;hypothesis;origin;tendency
+diversity|n|equipment;precaution;hypothesis;criterion;apparatus;purpose
+abundance|n|criterion;precaution;hypothesis;apparatus;purpose;instrument
+scarcity|n|criterion;precaution;hypothesis;apparatus;instrument;diversity
+shortage|n|criterion;precaution;hypothesis;apparatus;instrument;diversity
+deficiency|n|criterion;precaution;hypothesis;apparatus;instrument;purpose
+lack|n|criterion;precaution;hypothesis;apparatus;instrument;purpose
+absence|n|criterion;precaution;apparatus;instrument;purpose;hypothesis
+presence|n|criterion;precaution;apparatus;instrument;purpose;hypothesis
+source|n|equipment;precaution;ratio;dimension;criterion;recession
+origin|n|equipment;precaution;ratio;obstacle;advantage;sample
+emission|n|criterion;precaution;hypothesis;instrument;purpose;advantage
+pollution|n|criterion;precaution;hypothesis;instrument;purpose;advantage
+contamination|n|criterion;precaution;hypothesis;instrument;purpose;advantage
+threat|n|equipment;ratio;dimension;criterion;precaution;purpose
+risk|n|equipment;dimension;criterion;purpose;apparatus;specimen
+hazard|n|equipment;ratio;dimension;criterion;purpose;parameter
+advantage|n|equipment;specimen;emission;apparatus;recession;ratio
+drawback|n|equipment;specimen;emission;apparatus;recession;ratio
+limitation|n|equipment;specimen;emission;apparatus;recession;ratio
+obstacle|n|equipment;specimen;ratio;apparatus;abundance;diversity
+challenge|n|equipment;specimen;ratio;apparatus;abundance;recession
+solution|n|criterion;precaution;hypothesis;purpose;tendency;obstacle
+alternative|n|equipment;ratio;tendency;recession;shortage;dimension
+tendency|n|equipment;specimen;shortage;precaution;criterion;apparatus
+trend|n|equipment;specimen;precaution;apparatus;criterion;instrument
+pattern|n|equipment;precaution;apparatus;purpose;obstacle;instrument
+structure|n|precaution;shortage;ratio;obstacle;objective;exception
+function|n|equipment;specimen;shortage;recession;emission;ratio
+role|n|equipment;specimen;shortage;recession;emission;ratio
+purpose|n|equipment;specimen;shortage;recession;emission;abundance
+objective|n|equipment;specimen;recession;emission;abundance;apparatus
+criterion|n|equipment;recession;emission;abundance;pollution;shortage
+sample|n|tendency;recession;precaution;purpose;frequency;magnitude
+specimen|n|tendency;recession;precaution;purpose;frequency;magnitude
+variable|n|shortage;recession;equipment;apparatus;precaution;obstacle
+parameter|n|shortage;recession;pollution;contamination;obstacle;threat
+estimate|n|equipment;recession;apparatus;obstacle;shortage;pollution
+prediction|n|equipment;recession;apparatus;obstacle;shortage;pollution
+precaution|n|recession;ratio;magnitude;dimension;shortage;specimen
+measure|n|recession;ratio;specimen;abundance;origin;trait
+
+# fiil
+enhance|v|dissolve;refute;postpone;eradicate;discard;dispose;forecast
+reduce|v|synthesise;illustrate;assemble;devise;verify;adopt;classify
+increase|v|refute;devise;discard;interact;classify;distinguish;cease
+decline|v|devise;assemble;verify;adopt;classify;utilise;condense;refute
+mitigate|v|synthesise;verify;classify;assemble;consume;infer;adopt;quantify
+alleviate|v|illustrate;verify;classify;assemble;synthesise;infer;penetrate;discard
+deteriorate|v|devise;adopt;verify;classify;utilise;harness;infer;ascribe
+exacerbate|v|devise;assemble;verify;recycle;classify;synthesise;illustrate;adopt
+aggravate|v|assemble;recycle;verify;classify;devise;adopt;quantify;harness
+improve|v|refute;discard;dissolve;eradicate;contradict;postpone;evaporate
+facilitate|v|refute;discard;postpone;infer;contradict;quantify;recycle;classify
+hinder|v|synthesise;recycle;consume;dissolve;assemble;devise;classify;evaporate
+impede|v|synthesise;classify;assemble;devise;illustrate;adopt;recycle;quantify
+hamper|v|synthesise;dissolve;evaporate;recycle;illustrate;classify;penetrate;consume
+prevent|v|synthesise;illustrate;adopt;devise;classify;recycle;harness;quantify
+inhibit|v|illustrate;adopt;devise;classify;recycle;assemble;quantify;refute
+suppress|v|illustrate;devise;recycle;assemble;classify;harness;forecast;purify
+eliminate|v|imply;forecast;interact;infer;deduce;adapt;ascribe;contribute
+eradicate|v|imply;forecast;illustrate;infer;interact;deduce;ascribe;fluctuate
+remove|v|imply;infer;forecast;interact;deduce;ascribe;contribute;anticipate
+obtain|v|refute;erode;evaporate;aggravate;eradicate;contradict;hinder;postpone
+acquire|v|evaporate;postpone;refute;forecast;illustrate;contradict;erode;dispose
+attain|v|refute;dissolve;discard;contradict;erode;evaporate;purify;dispose
+achieve|v|refute;dissolve;discard;contradict;erode;evaporate;dispose;contaminate
+accomplish|v|dissolve;erode;evaporate;contaminate;recycle;purify;disperse
+determine|v|erode;recycle;evaporate;dispose;prolong;aggravate;hasten
+ascertain|v|erode;recycle;evaporate;dispose;prolong;aggravate;emit;contaminate
+identify|v|evaporate;prolong;postpone;consume;exhaust;hasten;alleviate;aggravate
+detect|v|postpone;prolong;exhaust;alleviate;hasten;adopt;dispose;necessitate
+reveal|v|postpone;consume;prolong;exhaust;recycle;tolerate;dispose;adopt
+indicate|v|postpone;consume;recycle;erode;dissolve;tolerate;dispose;exhaust
+demonstrate|v|postpone;consume;erode;dissolve;exhaust;dispose;tolerate;recycle
+illustrate|v|postpone;consume;erode;dissolve;exhaust;dispose;tolerate;inhibit
+confirm|v|consume;erode;dissolve;evaporate;recycle;exhaust;absorb;disperse
+verify|v|evaporate;dissolve;contaminate;exhaust;emit;erode;disperse
+validate|v|evaporate;dissolve;contaminate;exhaust;emit;erode;disperse;hasten
+support|v|evaporate;consume;postpone;dissolve;emit;erode;recycle;disperse
+refute|v|evaporate;consume;recycle;dissolve;emit;erode;disperse;harness
+contradict|v|evaporate;consume;recycle;dissolve;emit;erode;disperse;harness
+assume|v|evaporate;erode;dissolve;recycle;disperse;purify;prolong;hasten
+presume|v|evaporate;dissolve;erode;consume;emit;recycle;disperse;prolong
+infer|v|erode;recycle;evaporate;dissolve;contaminate;prolong;hasten;disperse
+deduce|v|erode;recycle;evaporate;dissolve;contaminate;prolong;hasten;disperse
+imply|v|erode;recycle;evaporate;dissolve;disperse;assemble;purify;harness
+estimate|v|erode;dissolve;recycle;disperse;harness;purify;prolong;tolerate
+evaluate|v|evaporate;dissolve;emit;erode;disperse;condense;penetrate;tolerate
+assess|v|evaporate;dissolve;emit;erode;disperse;condense;penetrate;consume
+measure|v|postpone;imply;refute;devise;adopt;discard;tolerate
+quantify|v|evaporate;thrive;erode;dissolve;condense;disperse;penetrate
+examine|v|evaporate;cease;imply;emit;erode;necessitate;postpone
+investigate|v|evaporate;emit;dissolve;condense;consume;dispose;tolerate;erode
+explore|v|imply;emit;cease;condense;dissolve;postpone;necessitate
+analyse|v|imply;cease;emit;necessitate;postpone;condense;evaporate;tolerate
+observe|v|dissolve;necessitate;synthesise;eradicate;emit;devise;refute;consume
+monitor|v|dissolve;comprise;eradicate;refute;devise;synthesise;discard;evaporate
+predict|v|evaporate;dissolve;consume;erode;purify;recycle;dispose;assemble
+anticipate|v|evaporate;dissolve;synthesise;recycle;assemble;purify;consume;emit
+forecast|v|dissolve;consume;erode;recycle;purify;assemble;dispose;tolerate
+generate|v|imply;refute;postpone;eradicate;contradict;tolerate;infer;dispose
+produce|v|refute;postpone;contradict;tolerate;infer;eradicate;penetrate;cease
+yield|v|refute;postpone;contradict;infer;eradicate;penetrate;cease;interact
+emit|v|refute;postpone;imply;contradict;verify;adopt;classify;infer
+release|v|refute;postpone;imply;contradict;verify;classify;infer;distinguish
+absorb|v|refute;postpone;imply;necessitate;verify;devise;classify;forecast
+convert|v|refute;postpone;imply;contradict;tolerate;endure;forecast;infer
+transform|v|refute;postpone;imply;contradict;tolerate;endure;forecast;infer
+alter|v|infer;tolerate;refute;cease;persist;verify;imply;encounter
+modify|v|infer;tolerate;cease;persist;evaporate;refute;thrive;condense
+adjust|v|refute;infer;cease;persist;eradicate;evaporate;contradict;discard
+adapt|v|devise;discard;refute;emit;consume;contaminate;illustrate;verify
+adopt|v|evaporate;erode;emerge;dissolve;emit;condense;contaminate;exceed
+implement|v|evaporate;erode;dissolve;condense;emit;fluctuate;penetrate
+apply|v|evaporate;collapse;erode;condense;exceed;emit;thrive;endure
+employ|v|evaporate;erode;eradicate;aggravate;condense;contaminate;tolerate;exceed
+utilise|v|evaporate;erode;eradicate;aggravate;collapse;refute;contradict;exceed
+exploit|v|evaporate;erode;refute;imply;contradict;condense;eradicate;persist
+harness|v|evaporate;refute;imply;contradict;discard;eradicate;postpone;persist
+consume|v|refute;imply;postpone;contradict;verify;illustrate;infer;classify
+deplete|v|refute;imply;postpone;verify;illustrate;infer;classify;forecast
+exhaust|v|refute;imply;postpone;verify;illustrate;infer;classify;forecast
+sustain|v|refute;cease;infer;eradicate;contradict;evaporate;illustrate;verify
+maintain|v|refute;postpone;evaporate;discard;contradict;eradicate;devise
+preserve|v|refute;postpone;evaporate;eradicate;contradict;devise;erode;discard
+conserve|v|refute;infer;emerge;eradicate;contradict;devise;exhaust;postpone
+protect|v|refute;consume;infer;eradicate;devise;postpone;deplete;imply
+expose|v|evaporate;thrive;recycle;devise;refute;infer;quantify;forecast
+undergo|v|evaporate;infer;postpone;refute;devise;emit;eradicate;quantify
+encounter|v|evaporate;dissolve;postpone;synthesise;refute;eradicate;devise;necessitate
+contribute|v|resemble;discard;devise;obtain;infer;verify;classify;refute
+attribute|v|evaporate;erode;recycle;condense;dissolve;purify;harness;consume
+ascribe|v|recycle;dissolve;evaporate;erode;assemble;purify;condense;harness
+cause|v|tolerate;resist;infer;verify;classify;refute;withstand;illustrate
+trigger|v|tolerate;resist;infer;classify;withstand;refute;recycle;illustrate
+induce|v|tolerate;refute;infer;classify;recycle;illustrate;verify;withstand
+provoke|v|tolerate;refute;infer;classify;recycle;illustrate;verify;quantify
+stimulate|v|refute;infer;comprise;discard;verify;quantify;forecast;classify
+activate|v|refute;infer;comprise;forecast;illustrate;discard;contradict;deduce
+accelerate|v|refute;infer;comprise;verify;classify;illustrate;contradict;deduce
+hasten|v|refute;infer;comprise;verify;classify;illustrate;contradict;deduce
+delay|v|refute;infer;comprise;verify;classify;deduce;contradict;recycle
+postpone|v|evaporate;dissolve;erode;consume;refute;infer;absorb;condense
+expand|v|devise;infer;ascertain;refute;verify;obtain;adopt;discard
+contract|v|devise;infer;ascertain;refute;verify;adopt;illustrate;discard
+shrink|v|devise;necessitate;obtain;verify;adopt;illustrate;infer;enable
+extend|v|infer;refute;discard;contradict;evaporate;verify;classify;deduce
+prolong|v|infer;refute;discard;contradict;evaporate;verify;classify;deduce
+diminish|v|devise;necessitate;obtain;infer;adopt;verify;illustrate;utilise
+fluctuate|v|devise;discard;necessitate;obtain;infer;adopt;verify;utilise
+vary|v|devise;discard;necessitate;obtain;infer;adopt;verify;utilise
+range|v|devise;discard;necessitate;obtain;infer;adopt;verify;cease
+exceed|v|evolve;dispose;devise;evaporate;recycle;infer;dissolve
+surpass|v|dispose;devise;evaporate;recycle;infer;dissolve;condense;erode
+emerge|v|devise;discard;necessitate;obtain;infer;adopt;utilise;verify
+arise|v|devise;discard;necessitate;obtain;infer;adopt;utilise;verify
+derive|v|evaporate;thrive;fluctuate;cease;collapse;persist;erode;condense
+stem|v|devise;discard;necessitate;obtain;infer;adopt;verify;utilise
+originate|v|devise;discard;necessitate;obtain;infer;adopt;verify;utilise
+consist|v|devise;discard;necessitate;obtain;infer;adopt;verify;utilise
+comprise|v|persist;evaporate;postpone;cease;refute;erode;thrive
+constitute|v|persist;evaporate;postpone;cease;refute;erode;thrive;dissolve
+compose|v|evaporate;thrive;postpone;cease;collapse;refute;forecast;tolerate
+involve|v|persist;thrive;erode;resist;evaporate;cease;refute;forecast
+entail|v|persist;thrive;erode;resist;evaporate;cease;refute;forecast
+require|v|refute;infer;devise;forecast;contradict;illustrate;eradicate;deduce
+necessitate|v|persist;thrive;erode;evaporate;cease;infer;tolerate;resist
+ensure|v|persist;thrive;evaporate;erode;consume;dissolve;emit;penetrate
+enable|v|persist;thrive;evaporate;erode;consume;dissolve;emit;discard
+allow|v|persist;thrive;erode;consume;discard;infer;refute;assemble
+permit|v|persist;thrive;evaporate;erode;consume;dissolve;emit;infer
+restrict|v|refute;infer;thrive;devise;verify;illustrate;recycle;synthesise
+limit|v|refute;infer;thrive;devise;verify;illustrate;recycle;forecast
+constrain|v|refute;infer;thrive;devise;verify;illustrate;recycle;forecast
+regulate|v|refute;infer;collapse;discard;contradict;devise;postpone;eradicate
+govern|v|evaporate;dissolve;discard;recycle;contaminate;erode;purify;consume
+distribute|v|refute;infer;collapse;postpone;contradict;verify;forecast;eradicate
+disperse|v|refute;infer;postpone;imply;necessitate;verify;devise;classify
+accumulate|v|devise;discard;necessitate;obtain;infer;adopt;verify;utilise
+concentrate|v|refute;infer;erode;evaporate;postpone;resemble;imply;devise
+isolate|v|evaporate;cease;resemble;tolerate;forecast;postpone;thrive;erode
+separate|v|postpone;cease;imply;forecast;tolerate;infer;resemble;devise
+extract|v|postpone;cease;imply;forecast;tolerate;contradict;resemble;thrive
+synthesise|v|postpone;cease;imply;forecast;tolerate;contradict;resemble;encounter
+combine|v|devise;discard;necessitate;obtain;infer;verify;forecast;adopt
+integrate|v|evaporate;cease;erode;eradicate;refute;tolerate;postpone;thrive
+incorporate|v|evaporate;cease;erode;eradicate;refute;forecast;postpone;thrive
+replace|v|evaporate;cease;imply;infer;forecast;contribute;fluctuate;arise
+substitute|v|evaporate;thrive;collapse;erode;infer;forecast;cease;arise
+resemble|v|postpone;cease;devise;synthesise;dispose;evaporate;recycle;verify
+distinguish|v|devise;discard;necessitate;obtain;erode;adopt;utilise;emit
+differentiate|v|devise;discard;necessitate;obtain;erode;adopt;verify;utilise
+classify|v|evaporate;erode;emit;dissolve;condense;consume;penetrate;hasten
+characterise|v|evaporate;dissolve;recycle;erode;consume;postpone;emit;condense
+define|v|evaporate;dissolve;recycle;erode;consume;postpone;emit;condense
+correlate|v|devise;discard;necessitate;obtain;erode;adopt;utilise;emit
+associate|v|evaporate;dissolve;recycle;erode;consume;postpone;emit;condense
+interact|v|devise;discard;necessitate;obtain;infer;adopt;verify;utilise
+react|v|devise;discard;necessitate;obtain;infer;adopt;verify;utilise
+respond|v|devise;discard;necessitate;obtain;infer;adopt;verify;utilise
+affect|v|persist;arise;dispose;postpone;devise;assemble;recycle;thrive
+influence|v|persist;arise;dispose;postpone;devise;assemble;recycle;thrive
+resist|v|devise;imply;postpone;illustrate;synthesise;assemble;forecast;emit
+withstand|v|devise;imply;comprise;illustrate;verify;forecast;deduce;emit
+tolerate|v|devise;imply;comprise;verify;illustrate;forecast;deduce;synthesise
+endure|v|devise;imply;comprise;verify;illustrate;forecast;deduce;synthesise
+survive|v|devise;discard;necessitate;ensure;infer;verify;utilise;adopt
+thrive|v|devise;discard;necessitate;obtain;infer;adopt;verify;utilise
+flourish|v|devise;discard;necessitate;obtain;infer;adopt;verify;utilise
+evolve|v|devise;discard;necessitate;obtain;infer;adopt;verify;utilise
+spread|v|devise;necessitate;obtain;infer;adopt;verify;utilise;ascertain
+transmit|v|postpone;refute;infer;devise;verify;illustrate;adopt;dissolve
+penetrate|v|postpone;infer;devise;verify;adopt;refute;forecast;synthesise
+retain|v|refute;postpone;infer;devise;verify;illustrate;forecast;classify
+store|v|refute;postpone;infer;thrive;contradict;verify;forecast;eradicate
+dispose|v|devise;necessitate;obtain;infer;resemble;verify;utilise;adopt
+discard|v|evaporate;thrive;cease;emerge;consist;fluctuate;arise;react
+decompose|v|devise;discard;necessitate;obtain;infer;adopt;verify;utilise
+degrade|v|devise;necessitate;obtain;infer;ensure;adopt;verify;utilise
+dissolve|v|devise;discard;necessitate;obtain;infer;adopt;verify;ensure
+evaporate|v|devise;discard;necessitate;obtain;infer;adopt;verify;utilise
+condense|v|devise;discard;necessitate;obtain;infer;adopt;verify;utilise
+persist|v|devise;discard;necessitate;obtain;infer;adopt;verify;utilise
+cease|v|devise;necessitate;ensure;infer;adopt;utilise;verify;acquire
+initiate|v|evaporate;resemble;tolerate;dissolve;erode;consume;absorb;withstand
+establish|v|evaporate;dissolve;tolerate;erode;consume;absorb;emit;evolve
+devise|v|evaporate;dissolve;resemble;erode;emit;tolerate;condense;endure
+assemble|v|evaporate;refute;imply;infer;tolerate;forecast;contradict;fluctuate
+restore|v|evaporate;refute;imply;infer;forecast;contradict;deplete;deduce
+recover|v|devise;discard;necessitate;obtain;infer;adopt;verify;utilise
+recycle|v|infer;refute;imply;contradict;forecast;deduce;thrive;fluctuate
+purify|v|refute;infer;postpone;imply;contradict;forecast;deduce;classify
+contaminate|v|refute;infer;postpone;verify;forecast;deduce;devise;classify
+erode|v|refute;infer;postpone;verify;forecast;deduce;classify;adopt
+collapse|v|devise;discard;necessitate;obtain;infer;adopt;verify;utilise
+
+# deyimsel fiil
+carry out|phr|die out;give off;cope with;run out of;stand for;take place
+bring about|phr|die out;take place;stand for;cope with;run out of;go through
+give rise to|phr|die out;take place;run out of;cut down on;cope with;phase out
+give off|phr|take into account;stand for;look into;refer to;figure out;rule out
+break down|phr|stand for;refer to;take place;rule out;point out;keep up with
+set up|phr|die out;stand for;take place;run out of;cope with;give off
+come up with|phr|die out;take place;stand for;cope with;run out of;turn into
+figure out|phr|give off;die out;take place;run out of;stand for;build up
+find out|phr|give off;die out;take place;stand for;build up;take up
+point out|phr|die out;give off;take place;run out of;build up;break down
+look into|phr|die out;give off;take place;run out of;stand for;build up
+deal with|phr|die out;give off;run out of;take place;build up;wipe out
+cope with|phr|give rise to;stand for;come up with;point out;set up;take place
+rule out|phr|die out;take place;stand for;give off;build up;keep up with
+take into account|phr|die out;take place;give off;turn into;run out of;break down
+take place|phr|stand for;rule out;carry out;point out;figure out;put forward
+take up|phr|die out;take place;stand for;look into;point out;find out
+make up|phr|die out;take place;give off;look into;cope with;figure out
+run out of|phr|die out;take place;stand for;point out;give rise to;put forward
+cut down on|phr|die out;take place;stand for;turn into;point out;give off
+phase out|phr|die out;take place;stand for;give off;point out;turn into
+wipe out|phr|die out;take place;stand for;refer to;point out;keep up with
+die out|phr|stand for;carry out;point out;rule out;figure out;bring about
+turn into|phr|take place;stand for;look into;carry out;point out;rule out
+lay out|phr|die out;take place;run out of;give off;break down;cope with
+build up|phr|carry out;stand for;rule out;point out;figure out;refer to
+keep up with|phr|stand for;give off;take place;die out;point out;rule out
+stand for|phr|die out;take place;run out of;cut down on;phase out;carry out
+refer to|phr|die out;take place;run out of;cut down on;phase out;build up
+put forward|phr|die out;take place;run out of;give off;cope with;break down
+bring down|phr|die out;take place;stand for;point out;look into;refer to
+go through|phr|die out;take place;stand for;give off;rule out;wipe out
+
+# edat
+depend on|prep|in terms of;with regard to;via;prior to;according to;apart from
+rely on|prep|in terms of;according to;via;in contrast to;throughout;prior to
+consist of|prep|in terms of;according to;via;prior to;throughout;on behalf of
+result in|prep|in terms of;according to;via;prior to;apart from;throughout
+result from|prep|in terms of;according to;via;prior to;on behalf of;along with
+lead to|prep|in terms of;according to;via;throughout;on behalf of;apart from
+contribute to|prep|in terms of;according to;via;throughout;on behalf of;apart from
+be responsible for|prep|compared to;in terms of;via;throughout;according to;prior to
+account for|prep|in terms of;according to;via;prior to;in response to;on behalf of
+be exposed to|prep|in terms of;according to;throughout;on behalf of;in favour of;apart from
+be subject to|prep|in terms of;according to;via;throughout;on behalf of;differ from
+be prone to|prep|in terms of;according to;via;throughout;on behalf of;depend on
+be susceptible to|prep|in terms of;according to;via;throughout;on behalf of;consist of
+be capable of|prep|in terms of;according to;via;throughout;on behalf of;differ from
+be composed of|prep|in terms of;according to;via;prior to;on behalf of;in response to
+be associated with|prep|in terms of;according to;via;throughout;on behalf of;consist of
+be related to|prep|in terms of;according to;via;on behalf of;consist of;by means of
+be similar to|prep|according to;via;throughout;on behalf of;rely on;by means of
+differ from|prep|according to;via;throughout;be prone to;by means of;in favour of
+in contrast to|prep|result in;consist of;via;on behalf of;by means of;in favour of
+compared to|prep|result in;consist of;via;on behalf of;by means of;throughout
+in terms of|prep|result in;consist of;via;on behalf of;by means of;lead to
+with regard to|prep|result in;consist of;via;by means of;be capable of;differ from
+in response to|prep|result in;consist of;be capable of;differ from;on behalf of;rely on
+in accordance with|prep|result in;consist of;be capable of;differ from;throughout;rely on
+according to|prep|result in;consist of;be capable of;differ from;via;rely on
+in favour of|prep|result in;consist of;via;throughout;prior to;differ from
+at the expense of|prep|consist of;be capable of;via;differ from;according to;in the vicinity of
+on behalf of|prep|result in;consist of;via;throughout;in terms of;be capable of
+by means of|prep|result in;consist of;be capable of;differ from;on behalf of;with regard to
+in the absence of|prep|result in;consist of;be capable of;differ from;on behalf of;rely on
+with the exception of|prep|result in;consist of;via;by means of;on behalf of;in accordance with
+apart from|prep|result in;consist of;via;by means of;on behalf of;in accordance with
+along with|prep|result in;consist of;be capable of;differ from;on behalf of;at the expense of
+in addition to|prep|result in;consist of;via;by means of;on behalf of;differ from
+prior to|prep|result in;consist of;via;on behalf of;differ from;in terms of
+in the vicinity of|prep|result in;consist of;be capable of;in terms of;with regard to;on behalf of
+throughout|prep|result in;consist of;on behalf of;in terms of;with regard to;be capable of
+via|prep|result in;consist of;in terms of;with regard to;on behalf of;differ from
+in the form of|prep|result in;differ from;prior to;on behalf of;with regard to;be capable of
+
+# bilim terimi
+species|term|gravity;voltage;friction;wavelength;velocity;circuit
+organism|term|gravity;voltage;friction;wavelength;velocity;circuit
+cell|term|gravity;voltage;friction;climate;drought;radiation
+tissue|term|gravity;voltage;friction;wavelength;velocity;climate
+molecule|term|gravity;habitat;drought;climate;glacier;orbit
+compound|term|gravity;habitat;drought;climate;symptom;orbit
+element|term|drought;voltage;orbit;symptom;habitat;friction
+enzyme|term|glacier;drought;orbit;voltage;habitat;climate
+protein|term|gravity;voltage;orbit;wavelength;velocity;circuit
+nutrient|term|gravity;voltage;orbit;wavelength;velocity;circuit
+membrane|term|gravity;drought;orbit;velocity;climate;symptom
+gene|term|drought;glacier;orbit;voltage;friction;solvent
+inherit|term|insulate;orbit;diagnose;drought;alloy;sediment
+mutation|term|gravity;atmosphere;glacier;voltage;wavelength;solvent
+bacterium|term|gravity;voltage;wavelength;orbit;pressure;climate
+virus|term|gravity;voltage;wavelength;orbit;glacier;alloy
+pathogen|term|gravity;voltage;wavelength;orbit;glacier;alloy
+infection|term|gravity;voltage;wavelength;orbit;alloy;glacier
+symptom|term|gravity;voltage;wavelength;orbit;alloy;glacier
+diagnose|term|inherit;insulate;orbit;erosion;alloy;sediment
+vaccine|term|gravity;orbit;glacier;voltage;wavelength;friction
+immune system|term|gravity;orbit;glacier;voltage;wavelength;friction
+photosynthesis|term|gravity;friction;glacier;voltage;habitat;fragment
+respiration|term|gravity;friction;glacier;voltage;habitat;fragment
+metabolism|term|glacier;orbit;sediment;alloy;wavelength;circuit
+habitat|term|voltage;wavelength;friction;catalyst;symptom;molecule
+ecosystem|term|voltage;wavelength;friction;symptom;solvent;orbit
+biodiversity|term|voltage;wavelength;friction;symptom;solvent;orbit
+extinct|term|insulate;diagnose;inherit;circuit;voltage;alloy
+predator|term|voltage;wavelength;friction;solvent;membrane;circuit
+climate|term|voltage;enzyme;gene;catalyst;symptom;circuit
+atmosphere|term|enzyme;gene;symptom;voltage;mutation;circuit
+greenhouse gas|term|predator;habitat;circuit;symptom;orbit;membrane
+fossil fuel|term|predator;habitat;symptom;membrane;orbit;immune system
+sediment|term|voltage;gravity;gene;symptom;wavelength;immune system
+erosion|term|voltage;gene;symptom;wavelength;immune system;vaccine
+drought|term|voltage;gene;wavelength;membrane;enzyme;immune system
+glacier|term|voltage;gene;enzyme;symptom;vaccine;wavelength
+orbit|term|inherit;diagnose;insulate;drought;alloy;symptom
+gravity|term|habitat;enzyme;symptom;vaccine;sediment;membrane
+friction|term|habitat;enzyme;symptom;vaccine;species;membrane
+density|term|habitat;predator;vaccine;symptom;circuit;orbit
+pressure|term|habitat;predator;vaccine;symptom;gene;species
+velocity|term|habitat;predator;vaccine;symptom;gene;species
+wavelength|term|habitat;predator;vaccine;symptom;gene;species
+radiation|term|habitat;predator;symptom;orbit;gene;species
+circuit|term|habitat;predator;vaccine;species;gene;drought
+voltage|term|habitat;predator;vaccine;species;gene;drought
+current|term|habitat;predator;vaccine;species;gene;drought
+conductor|term|habitat;predator;vaccine;symptom;drought;orbit
+insulate|term|inherit;diagnose;orbit;sediment;symptom;drought
+alloy|term|habitat;predator;vaccine;symptom;drought;orbit
+corrosion|term|habitat;predator;vaccine;gene;species;orbit
+catalyst|term|habitat;predator;drought;symptom;orbit;glacier
+acid|term|habitat;predator;drought;symptom;orbit;glacier
+solvent|term|habitat;predator;drought;symptom;orbit;glacier
+particle|term|habitat;climate;drought;ecosystem;metabolism;photosynthesis
+fragment|term|gravity;photosynthesis;respiration;metabolism;climate;friction

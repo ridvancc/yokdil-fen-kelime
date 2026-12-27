@@ -89,6 +89,7 @@
     var pg = aralik(x.pg); if (pg && pg[1] <= w.ex.length) w.pg = pg;
     if (x.pa) w.pa = strDizi(x.pa, 5);
     if (x.fn) w.fn = strDizi(x.fn, 5);
+    if (x.yanlis) w.yanlis = strDizi(x.yanlis, 20);
     return w;
   }
   function veriKur(kelimeler, kokler) {
@@ -740,12 +741,16 @@
   function ayniTur(w) {
     return WORDS.filter(function (x) { return x.pos === w.pos && x.id !== w.id; });
   }
+  // Cümleli sorularda şıklar rastgele seçilmez: yalnız o cümleye uymadığı elle belirlenen kelimeler (tek doğru cevap).
+  function cumleCeldiricileri(w) {
+    return karistir(ayniTur(w).filter(function (x) { return (w.yanlis || []).indexOf(x.w) >= 0 && celdiriciOlur(x, w); }))
+      .map(function (x) { return x.w; });
+  }
   var TESTLER = {
     bosluk: { ad: 'Boşluk doldurma', ac: 'Sınavın 1–6. soruları gibi: cümledeki boşluğa uyan kelime.',
       uygun: function (w) { return !!w.gap && w.cat !== 'baglac'; },
       kur: function (w) {
-        var c = karistir(ayniTur(w).filter(function (x) { return celdiriciOlur(x, w); })).map(function (x) { return x.w; });
-        var o = seceneklerKur(w.w, c); if (!o) return null;
+        var o = seceneklerKur(w.w, cumleCeldiricileri(w)); if (!o) return null;
         var yer = w.ex.slice(w.gap[0], w.gap[1]);
         return { soru: [bosluklu(w, w.gap), h('p', { class: 'cok-kucuk' }, 'Seçenekler sözlük biçiminde; cümlede çekimli hâli gerekebilir.')], o: o, w: w,
           not: kucuk(yer) !== kucuk(w.w) ? 'Cümlede “' + yer + '” biçiminde geçiyor.' : '' };
@@ -823,8 +828,7 @@
             return A.some(function (a) { return B.indexOf(a) >= 0; }) || y.syn.some(function (s) { return kucuk(synTaban(s)) === kucuk(w.w); });
           });
         });
-        var dolgu = karistir(ayniTur(w).filter(function (x) { return celdiriciOlur(x, w); })).map(function (x) { return x.w; });
-        var o = seceneklerKur(w.w, benzer.concat(dolgu)); if (!o) return null;
+        var o = seceneklerKur(w.w, benzer.concat(cumleCeldiricileri(w))); if (!o) return null;
         return { soru: [bosluklu(w, w.gap), h('p', { class: 'cok-kucuk' }, 'Seçenekler sözlük biçiminde.')], o: o, w: w,
           not: 'Karıştırılan: ' + w.conf.join('; ') + '.' };
       } }
@@ -1238,7 +1242,7 @@
     ekle(kutu, h('div', { class: 'adim-ust' }, h('h2', null, 'Bugünün adımları'), h('span', { class: 'rozet' }, p.faz.ad)));
     if (!p.maddeler.length) { ekle(kutu, h('p', null, 'Sınav bitti. Sonuçlar ' + tarihYaz(SONUC, true) + ' tarihinde açıklanacak.')); return kutu; }
     if (d.toplam) {
-      ekle(kutu, h('div', { class: 'cubuk', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': d.toplam, 'aria-valuenow': d.yapilan, 'aria-label': 'Bugünün ilerlemesi' },
+      ekle(kutu, h('div', { class: 'adim-cubuk', role: 'progressbar', 'aria-valuemin': 0, 'aria-valuemax': d.toplam, 'aria-valuenow': d.yapilan, 'aria-label': 'Bugünün ilerlemesi' },
         h('span', { class: 'dolu w' + Math.round(10 * d.yapilan / d.toplam) })));
       ekle(kutu, h('p', { class: 'kucuk ikincil' }, d.yapilan + '/' + d.toplam + ' adım tamam' + (d.yapilan === d.toplam ? '. Bugünlük bu kadar, aferin.' : '.')));
     }

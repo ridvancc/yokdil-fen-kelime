@@ -224,6 +224,13 @@ function oturumBitir(s, notSec) {
             if (!dws.length || dws.some(function (dw) { return Y.cakisir(dw, w); })) { sorun++; console.log('  yakın çeldirici', tur, w.w, x); }
           });
         }
+        if (tur === 'bosluk' || tur === 'karis') {
+          q.o.s.forEach(function (x, i) {
+            if (i === q.o.d) return;
+            var izinli = (w.yanlis || []).concat(tur === 'karis' ? w.conf.map(function (c) { return c.split(' (')[0].trim(); }) : []);
+            if (izinli.indexOf(x) < 0) { sorun++; console.log('  elle seçilmemiş çeldirici', tur, w.w, x); }
+          });
+        }
         if (tur === 'edat') {
           if (dogru !== w.ex.slice(w.pg[0], w.pg[1]).toLowerCase()) sorun++;
           (w.pa || []).forEach(function (p) { if (low.indexOf(p) >= 0) { sorun++; console.log('  geçerli alternatif çeldirici', w.w, p); } });

@@ -40,7 +40,7 @@ namely|conj|yani, şöyle ki|that is;specifically;to be specific|Only one gas, n
 in other words|conj|başka bir deyişle|that is;namely;to put it another way|The process is endothermic; in other words, it absorbs heat.|Süreç endotermiktir; başka bir deyişle ısı soğurur.|||işlev: açıklama|
 indeed|conj|gerçekten, hatta|in fact;actually;certainly|The drug is effective; indeed, it cured 90 percent of patients.|İlaç etkilidir; hatta hastaların yüzde 90'ını iyileştirdi.|||işlev: vurgu/pekiştirme|
 in fact|conj|aslında, gerçekte|actually;indeed;in reality|The planet looks small; in fact, it is larger than Earth.|Gezegen küçük görünür; aslında Dünya'dan büyüktür.|||işlev: vurgu/düzeltme|
-otherwise|conj|aksi takdirde, yoksa|or else;if not;failing that|The samples must be kept cold; otherwise, they will decay.|Örnekler soğuk tutulmalıdır; aksi takdirde bozulurlar.|||işlev: koşul/olumsuz sonuç|
+otherwise|conj|aksi takdirde, yoksa|or else;if not;failing that|The samples must be kept cold; otherwise, they will decay.|Örnekler soğuk tutulmalıdır; aksi takdirde bozulurlar.|||işlev: olumsuz koşul|
 unless|conj|-medikçe, -mezse|if not;except if;except when|The seeds will not grow unless they get enough water.|Tohumlar yeterli su almadıkça büyümez.|||işlev: olumsuz koşul; yapı: unless + olumlu cümle|
 provided that|conj|-mek şartıyla, -dığı takdirde|providing;as long as;on condition that|The bridge is safe provided that it is inspected every year.|Köprü her yıl denetlenmesi şartıyla güvenlidir.|||işlev: koşul|
 as long as|conj|-dığı sürece|provided that;so long as;on condition that|The battery works as long as it is kept dry.|Batarya kuru tutulduğu sürece çalışır.|||işlev: koşul/süre|

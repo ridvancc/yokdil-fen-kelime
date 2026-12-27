@@ -206,6 +206,7 @@ select.secim { width: 100%; }
 
 /* Alt görünüm düğmeleri (Kartlar | Kökler, Kelime testleri | Deneme) */
 .alt-sekme { display: flex; gap: 6px; margin-bottom: 12px; background: #fff; border: 1px solid var(--cizgi); border-radius: 999px; padding: 4px; }
+.alt-sekme[hidden] { display: none; }
 .alt-sekme button { flex: 1 1 0; border: 0; background: none; border-radius: 999px; padding: 8px 10px; font-weight: 600; color: var(--ikincil); font-size: 14.5px; }
 .alt-sekme button.aktif { background: var(--ana); color: #fff; }
 
@@ -213,11 +214,11 @@ select.secim { width: 100%; }
 .adim-ust { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 .adim-ust h2 { margin: 0; }
 .rozet { font-size: 12.5px; font-weight: 700; color: var(--ana-koyu); background: var(--ana-acik); border-radius: 99px; padding: 3px 10px; }
-.cubuk { height: 10px; background: var(--cizgi); border-radius: 99px; overflow: hidden; margin: 12px 0 4px; }
-.cubuk { display: flex; }
-.cubuk .dolu { display: block; flex: none; height: 100%; background: var(--iyi); width: 0; }
-.cubuk .w1 { width: 10%; } .cubuk .w2 { width: 20%; } .cubuk .w3 { width: 30%; } .cubuk .w4 { width: 40%; } .cubuk .w5 { width: 50%; }
-.cubuk .w6 { width: 60%; } .cubuk .w7 { width: 70%; } .cubuk .w8 { width: 80%; } .cubuk .w9 { width: 90%; } .cubuk .w10 { width: 100%; }
+.adim-cubuk { height: 10px; background: var(--cizgi); border-radius: 99px; overflow: hidden; margin: 12px 0 4px; }
+.adim-cubuk { display: flex; }
+.adim-cubuk .dolu { display: block; flex: none; height: 100%; background: var(--iyi); width: 0; }
+.adim-cubuk .w1 { width: 10%; } .adim-cubuk .w2 { width: 20%; } .adim-cubuk .w3 { width: 30%; } .adim-cubuk .w4 { width: 40%; } .adim-cubuk .w5 { width: 50%; }
+.adim-cubuk .w6 { width: 60%; } .adim-cubuk .w7 { width: 70%; } .adim-cubuk .w8 { width: 80%; } .adim-cubuk .w9 { width: 90%; } .adim-cubuk .w10 { width: 100%; }
 .adim-liste { list-style: none; margin: 8px 0 0; padding: 0; }
 .adim-liste li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid var(--cizgi); }
 .adim-liste li:first-child { border-top: 0; }

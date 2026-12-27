@@ -11,3 +11,5 @@ Son alan kelimenin Türkçede benzeri varsa yazılır (ör. `analiz`). `!` ile b
 Tür kodları: v fiil, adj sıfat, adv zarf, n isim, conj bağlaç/geçiş, prep edat kalıbı, phr deyimsel fiil, term bilim terimi.
 
 Örnek cümlelerin tamamı bu proje için yazılmıştır; sınav kitapçıklarından alınmamıştır.
+
+Kategori olmayan tek dosya `celdirici.txt`: boşluk doldurma ve karıştırılanlar testlerinde her örnek cümleye hangi kelimelerin yanlış şık olabileceğini tutar. Yeni örnek cümle eklerken ya da değiştirirken oradaki satırı da güncelle; cümleye uyan bir kelime yazılırsa soruda iki doğru cevap çıkar.
