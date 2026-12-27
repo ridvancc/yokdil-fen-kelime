@@ -228,6 +228,7 @@ select.secim { width: 100%; }
 .adim-liste .isaret { flex: 0 0 26px; height: 26px; border-radius: 50%; border: 2px solid var(--cizgi); display: flex; align-items: center; justify-content: center; font-weight: 800; color: var(--soluk); }
 .adim-liste li.tamam .isaret { background: var(--iyi); border-color: var(--iyi); color: #fff; }
 .adim-liste li.tamam > div > span:first-child { color: var(--ikincil); text-decoration: line-through; }
+.adim-liste li.ilk-gun > div > span:first-child { text-decoration: none; }
 .adim-liste li > div { flex: 1; min-width: 0; }
 .adim-btn { margin-top: 8px; }
 .gizli { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

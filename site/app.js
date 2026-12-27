@@ -1381,7 +1381,8 @@
         else if (md.tur === 'deneme') dugme = h('button', { type: 'button', class: 'btn ana', id: 'adim-deneme', onclick: function () { denemeAc(md.id); } }, 'Denemeye git');
         else if (md.tur === 'inceleme') dugme = h('button', { type: 'button', class: 'btn', id: 'adim-inceleme', onclick: function () { gunluk(g).i = 1; kaydet(); denemeSonucAc(md.id); } }, 'İncele');
       }
-      ekle(liste, h('li', { class: tamam ? 'tamam' : '' }, h('span', { class: 'isaret', 'aria-hidden': 'true' }, tamam ? '✓' : '○'),
+      var ilkGun = md.tur === 'tekrar' && !Object.keys(state.cards).length;
+      ekle(liste, h('li', { class: tamam ? (ilkGun ? 'tamam ilk-gun' : 'tamam') : '' }, h('span', { class: 'isaret', 'aria-hidden': 'true' }, tamam ? '✓' : '○'),
         h('div', null, h('span', null, md.tur === 'tekrar' && tamam && !vade.length && !(state.daily[g] && state.daily[g].r) ? (Object.keys(state.cards).length ? 'Bugün tekrar yok' : 'Tekrar: ilk kelimeleri öğrenince yarından başlar') : md.ad), tamam ? h('span', { class: 'gizli' }, ' (tamamlandı)') : null, alt, dugme ? h('div', { class: 'adim-btn' }, dugme) : null)));
     });
     ekle(kutu, liste);
