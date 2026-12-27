@@ -1,0 +1,36 @@
+# Her gönderimde ve çekme isteğinde içerik denetimlerini ve site testlerini çalıştırır.
+# Yayın yapmaz; yalnız hata varsa kırmızı görünür.
+name: Kontrol
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22.x'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Kelime verisi
+        run: python3 -I araclar/kontrol.py
+      - name: Denemeler
+        run: python3 -I araclar/deneme_kontrol.py
+      - name: Site testleri
+        run: |
+          mkdir -p /tmp/jsd && npm install --prefix /tmp/jsd --no-save jsdom@24.1.3
+          node testler/site.test.js /tmp/jsd/node_modules/jsdom
+      - name: Sürüm kontrolü
+        if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
+        run: python3 -I araclar/surum_kontrol.py ${{ github.event.before }}
