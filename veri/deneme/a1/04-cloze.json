@@ -1,0 +1,236 @@
+{
+ "parcalar": {
+  "c1": {
+   "tur": "cloze",
+   "metin": "Although surface currents are driven mainly by winds, the slow movement of water through the deep ocean is governed by differences in density, which (21) ---- on both temperature and salinity. In the North Atlantic, warm surface water carried northwards by the Gulf Stream gradually loses heat to the atmosphere. As sea ice forms in polar regions, salt is excluded from the growing ice, (22) ---- the surrounding water even saltier. This cold, dense water sinks to great depths and spreads slowly southwards, forming part of a global system often described as the ocean's conveyor belt. A single parcel of water may take (23) ---- a thousand years to complete the full circuit. Because the circulation transports enormous amounts of heat, it plays a crucial role in regulating regional climate and is thought to contribute to the relatively mild winters of northwestern Europe. Some climate models predict that the influx of fresh water from melting glaciers could weaken this circulation (24) ---- the lower density of fresh water, which makes it less likely to sink. (25) ---- such a slowdown would probably be gradual, its consequences for weather patterns and sea levels could be considerable."
+  },
+  "c2": {
+   "tur": "cloze",
+   "metin": "Vaccines work by exposing the immune system to a harmless version or component of a pathogen, (26) ---- the body to prepare its defences without having to suffer the disease itself. When a vaccine is administered, specialised cells known as antigen-presenting cells capture the foreign material and display fragments of it to T cells. This (27) ---- a cascade of responses, during which B cells multiply and begin to produce antibodies that bind specifically to the invading microbe. Most of these cells die once the threat has passed, but a small population survives as memory cells, some of (28) ---- may persist in the body for decades. If the same pathogen is encountered again, these memory cells respond far more (29) ---- than they did during the first exposure, often eliminating the infection before any symptoms appear. For certain diseases, however, immunity gradually wanes, and booster doses are needed (30) ---- protection remains adequate over time. In the case of rapidly changing viruses such as influenza, the vaccine itself must also be updated regularly to match the strains in circulation."
+  }
+ },
+ "sorular": [
+  {
+   "n": 21,
+   "b": "cloze",
+   "p": "c1",
+   "k": "",
+   "s": [
+    "consists",
+    "results",
+    "differs",
+    "depends",
+    "refers"
+   ],
+   "c": 3,
+   "a": "Yoğunluk sıcaklık ve tuzluluğa bağlıdır; 'on' edatıyla birlikte 'depends on' kalıbı oluşur ve tekil 'density' öznesine uyar. 'Consists of', 'results in/from', 'differs from' ve 'refers to' farklı edat ister ve anlamca da uymaz.",
+   "w": [
+    "depend-on_prep",
+    "density_term",
+    "consist-of_prep",
+    "result-from_prep",
+    "differ-from_prep",
+    "refer-to_phr"
+   ]
+  },
+  {
+   "n": 22,
+   "b": "cloze",
+   "p": "c1",
+   "k": "",
+   "s": [
+    "made",
+    "to make",
+    "having been made",
+    "makes",
+    "making"
+   ],
+   "c": 4,
+   "a": "Tuzun buzdan dışlanmasının sonucu suyun tuzlanmasıdır; virgülden sonra sonuç bildiren etken ortaç 'making' gerekir. 'To make' sürece bir amaç yükler, 'made' ve 'makes' bağlaçsız ikinci bir yüklem kurar; 'having been made' edilgendir.",
+   "w": []
+  },
+  {
+   "n": 23,
+   "b": "cloze",
+   "p": "c1",
+   "k": "",
+   "s": [
+    "steadily",
+    "readily",
+    "roughly",
+    "deliberately",
+    "abruptly"
+   ],
+   "c": 2,
+   "a": "'May take ... a thousand years' bir süre tahmini bildiriyor ve sayıyı niteleyen bir zarf ister; 'roughly' (yaklaşık) uyar. 'Steadily' (istikrarlı biçimde) ve 'readily' (kolayca) bir sayıyı nitelemez, 'deliberately' (kasten) bilinçli bir eylem gerektirir.",
+   "w": [
+    "roughly_adv",
+    "steadily_adv",
+    "readily_adv",
+    "deliberately_adv",
+    "abruptly_adv"
+   ]
+  },
+  {
+   "n": 24,
+   "b": "cloze",
+   "p": "c1",
+   "k": "",
+   "s": [
+    "owing to",
+    "in spite of",
+    "instead of",
+    "in favour of",
+    "apart from"
+   ],
+   "c": 0,
+   "a": "Tatlı suyun düşük yoğunluğu, dolaşımın zayıflamasının nedenidir ('which makes it less likely to sink'); 'owing to' (... nedeniyle) uyar. 'In spite of' karşıtlık kurarak nedeni tersine çevirir; 'instead of' ve 'in favour of' anlamca bağlama oturmaz.",
+   "w": [
+    "owing-to_conj",
+    "in-spite-of_conj",
+    "in-favour-of_prep",
+    "apart-from_prep",
+    "glacier_term",
+    "predict_v"
+   ]
+  },
+  {
+   "n": 25,
+   "b": "cloze",
+   "p": "c1",
+   "k": "",
+   "s": [
+    "Even though",
+    "Because",
+    "Unless",
+    "So that",
+    "Once"
+   ],
+   "c": 0,
+   "a": "Yavaşlamanın kademeli olması ile sonuçlarının büyük olabilmesi arasında karşıtlık var; 'Even though' (-e rağmen) uyar. 'Because' bu iki bilgiyi neden-sonuç gibi gösterir, 'Unless' ve 'So that' koşul ve amaç bildirir.",
+   "w": [
+    "even-though_conj",
+    "considerable_adj",
+    "consequence_n",
+    "gradual_adj"
+   ]
+  },
+  {
+   "n": 26,
+   "b": "cloze",
+   "p": "c2",
+   "k": "",
+   "s": [
+    "preventing",
+    "hindering",
+    "enabling",
+    "refuting",
+    "resembling"
+   ],
+   "c": 2,
+   "a": "Aşı, vücudun hastalığı geçirmeden savunma hazırlamasını sağlar; 'enable someone to do' kalıbıyla 'enabling the body to prepare' uyar. 'Preventing' ve 'hindering' aşının amacına ters anlam verir ve 'to' mastarıyla bu kalıbı kurmaz.",
+   "w": [
+    "enable_v",
+    "prevent_v",
+    "hinder_v",
+    "refute_v",
+    "resemble_v",
+    "expose_v",
+    "pathogen_term",
+    "immune-system_term",
+    "vaccine_term",
+    "component_n"
+   ]
+  },
+  {
+   "n": 27,
+   "b": "cloze",
+   "p": "c2",
+   "k": "",
+   "s": [
+    "triggers",
+    "refutes",
+    "postpones",
+    "discards",
+    "resembles"
+   ],
+   "c": 0,
+   "a": "Antijen sunumu bir dizi tepkiyi başlatır ('a cascade of responses'); 'triggers' (tetikler) uyar. 'Postpones' (erteler) ve 'discards' (atar) sürecin başlamasıyla çelişir; 'refutes' ve 'resembles' tepkiyi nesne olarak anlamlı biçimde alamaz.",
+   "w": [
+    "trigger_v",
+    "refute_v",
+    "postpone_v",
+    "discard_v",
+    "resemble_v",
+    "fragment_term"
+   ]
+  },
+  {
+   "n": 28,
+   "b": "cloze",
+   "p": "c2",
+   "k": "",
+   "s": [
+    "whom",
+    "them",
+    "that",
+    "whose",
+    "which"
+   ],
+   "c": 4,
+   "a": "'Some of' + ilgi zamiri yapısında cansız 'memory cells' için 'which' kullanılır. 'Whom' insanlar içindir; 'them' iki cümleyi bağlaçsız birleştirir, 'that' edattan sonra gelemez.",
+   "w": [
+    "persist_v",
+    "cell_term"
+   ]
+  },
+  {
+   "n": 29,
+   "b": "cloze",
+   "p": "c2",
+   "k": "",
+   "s": [
+    "rarely",
+    "barely",
+    "merely",
+    "partially",
+    "rapidly"
+   ],
+   "c": 4,
+   "a": "Bellek hücreleri enfeksiyonu belirtiler çıkmadan yok ettiğine göre ilk karşılaşmaya göre çok daha hızlı tepki verir; 'rapidly' uyar. 'Rarely' ve 'barely' tepkinin zayıfladığını ima ederek 'often eliminating the infection' ile çelişir.",
+   "w": [
+    "rapidly_adv",
+    "rarely_adv",
+    "barely_adv",
+    "merely_adv",
+    "partially_adv",
+    "eliminate_v",
+    "symptom_term",
+    "encounter_v"
+   ]
+  },
+  {
+   "n": 30,
+   "b": "cloze",
+   "p": "c2",
+   "k": "",
+   "s": [
+    "so that",
+    "even if",
+    "whereas",
+    "rather than",
+    "as though"
+   ],
+   "c": 0,
+   "a": "Rapel dozların amacı korumanın yeterli kalmasıdır; amaç bildiren 'so that' uyar. 'Even if' amaca ters bir koşul kurar, 'whereas' karşıtlık bildirir ve 'rather than' ardından tam cümle almaz.",
+   "w": [
+    "so-that_conj",
+    "even-if_conj",
+    "whereas_conj",
+    "rather-than_conj",
+    "adequate_adj",
+    "gradual_adj"
+   ]
+  }
+ ]
+}

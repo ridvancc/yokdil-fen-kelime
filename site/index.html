@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1D4ED8">
+<meta name="description" content="YÖKDİL Fen Bilimleri sınavı için aralıklı tekrar (FSRS) ile kelime, bağlaç ve edat çalışma sitesi.">
+<title>YÖKDİL Fen Kelime</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#ana">İçeriğe geç</a>
+<header class="ust">
+  <div class="logo"><img src="icon.svg" alt="" width="34" height="34"><div><strong>YÖKDİL Fen</strong><span>Kelime çalışma</span></div></div>
+  <div class="ust-dugmeler">
+    <button type="button" id="btn-sure" class="ust-btn" aria-label="25 dakikalık çalışma sayacını başlat">⏱ <span id="sure-yazi">25:00</span></button>
+    <button type="button" id="btn-kilavuz" class="ust-btn" aria-label="Kılavuz"><span aria-hidden="true">❔</span><span class="etk">Kılavuz</span></button>
+    <button type="button" id="btn-yedek" class="ust-btn" aria-label="Yedekle"><span aria-hidden="true">💾</span><span class="etk">Yedekle</span></button>
+  </div>
+</header>
+<nav class="sekmeler" aria-label="Bölümler">
+  <button type="button" data-sekme="bugun" aria-current="page"><span aria-hidden="true">📅</span>Bugün</button>
+  <button type="button" data-sekme="plan"><span aria-hidden="true">🗓</span>Plan</button>
+  <button type="button" data-sekme="kartlar"><span aria-hidden="true">🗂</span>Kartlar</button>
+  <button type="button" data-sekme="testler"><span aria-hidden="true">✍</span>Sorular</button>
+  <button type="button" data-sekme="ilerleme"><span aria-hidden="true">📈</span>İlerleme</button>
+</nav>
+<main id="ana" tabindex="-1">
+  <div id="uyari" class="uyari" hidden></div>
+  <div class="alt-sekme" data-ust="kartlar" role="group" aria-label="Kartlar görünümü" hidden><button type="button" data-sekme="kartlar">Kelimeler</button><button type="button" data-sekme="kokler">Kökler ve ekler</button></div>
+  <div class="alt-sekme" data-ust="testler" role="group" aria-label="Sorular görünümü" hidden><button type="button" data-sekme="testler">Kelime testleri</button><button type="button" data-sekme="deneme">Deneme ve bölüm alıştırması</button></div>
+  <section id="bugun" class="sekme" aria-label="Bugün"><p class="yukleniyor">Yükleniyor…</p></section>
+  <section id="plan" class="sekme" hidden aria-label="Çalışma planı"></section>
+  <section id="kartlar" class="sekme" hidden aria-label="Kartlar"></section>
+  <section id="kokler" class="sekme" hidden aria-label="Kökler"></section>
+  <section id="testler" class="sekme" hidden aria-label="Kelime testleri"></section>
+  <section id="deneme" class="sekme" hidden aria-label="Deneme ve bölüm alıştırması"></section>
+  <section id="ilerleme" class="sekme" hidden aria-label="İlerleme"></section>
+</main>
+<div id="modal" class="modal" hidden>
+  <div class="modal-kutu" role="dialog" aria-modal="true" aria-labelledby="modal-baslik">
+    <div class="modal-ust"><h2 id="modal-baslik"></h2><button type="button" class="kapat" id="modal-kapat" aria-label="Kapat">✕</button></div>
+    <div id="modal-icerik"></div>
+  </div>
+</div>
+<div id="bildirim" class="bildirim" role="status" aria-live="polite"></div>
+<noscript><p class="uyari">Bu site JavaScript ile çalışır.</p></noscript>
+<script src="fsrs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

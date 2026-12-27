@@ -1,0 +1,90 @@
+# Akademik isimler
+@oncelik 1
+implementation|n|uygulama, hayata geçirme|application;execution;enforcement|The implementation of the new rules reduced emissions by a third.|Yeni kuralların uygulanması emisyonları üçte bir oranında azalttı.|implement (v)|||
+deviation|n|sapma|departure;divergence;variation|Even a small deviation from the planned orbit can be dangerous.|Planlanan yörüngeden küçük bir sapma bile tehlikeli olabilir.|deviate (v)|de- + via (yol)|deviation from sth||deviasyon (sapma)
+exception|n|istisna|anomaly;exclusion;special case|With the exception of Mercury, all planets have a substantial atmosphere.|Merkür dışında tüm gezegenlerin kayda değer bir atmosferi vardır.|exceptional (adj);except (prep)||with the exception of|
+suspension|n|askıya alma; süspansiyon (sıvıda asılı tanecikler)|halt;interruption;deferment|The drug is given as a liquid suspension.|İlaç sıvı süspansiyon olarak verilir.|suspend (v)||||süspansiyon
+recession|n|durgunluk (ekonomi); geri çekilme|downturn;decline;retreat|The recession of the glacier exposed bare rock.|Buzulun geri çekilmesi çıplak kayayı ortaya çıkardı.|recede (v)|re- + cess (gitmek)|||resesyon
+phenomenon|n|olgu, fenomen (çoğ. phenomena)|occurrence;event;fact|Lightning is a natural electrical phenomenon.|Yıldırım doğal bir elektrik olgusudur.|phenomenal (adj)||||fenomen
+hypothesis|n|hipotez, varsayım (çoğ. hypotheses)|theory;assumption;proposition|The experiment was designed to test the hypothesis.|Deney hipotezi sınamak için tasarlandı.|hypothesise (v);hypothetical (adj)|hypo (alt) + thesis (koyma)|||hipotez
+assumption|n|varsayım|presumption;premise;supposition|The calculation is based on several assumptions.|Hesaplama birkaç varsayıma dayanıyor.|assume (v)||on the assumption that|
+evidence|n|kanıt|proof;data;indication|There is strong evidence that smoking causes cancer.|Sigaranın kansere yol açtığına dair güçlü kanıtlar var.|evident (adj)||evidence for/of sth (sayılamaz)|
+finding|n|bulgu|result;conclusion;discovery|The main finding of the study was surprising.|Çalışmanın temel bulgusu şaşırtıcıydı.|find (v)|||
+outcome|n|sonuç, netice|result;consequence;effect|The outcome of the surgery depends on the patient's age.|Ameliyatın sonucu hastanın yaşına bağlıdır.||||
+consequence|n|sonuç, netice (çoğu kez olumsuz)|result;effect;repercussion|Melting ice has serious consequences for polar bears.|Eriyen buzun kutup ayıları için ciddi sonuçları var.|consequent (adj);consequently (adv)||as a consequence of|
+impact|n|etki, çarpma|effect;influence;collision|Plastic waste has a huge impact on marine life.|Plastik atıkların deniz yaşamı üzerinde büyük bir etkisi vardır.|impact (v)||impact on sth|
+effect|n|etki, sonuç|impact;influence;result|Caffeine has a stimulating effect on the brain.|Kafeinin beyin üzerinde uyarıcı bir etkisi vardır.|effective (adj);effect (v: gerçekleştirmek)||have an effect on|affect
+cause|n|neden|source;origin;reason|Bacteria are the cause of many diseases.|Bakteriler birçok hastalığın nedenidir.|cause (v);causal (adj)||the cause of sth|
+factor|n|etken, faktör|element;component;determinant|Diet is an important factor in heart disease.|Beslenme kalp hastalığında önemli bir etkendir.|||||faktör
+component|n|bileşen, parça|part;element;constituent|Silicon is the main component of computer chips.|Silisyum bilgisayar çiplerinin ana bileşenidir.|||||komponent
+constituent|n|bileşen, öğe|component;element;ingredient|Nitrogen is the main constituent of air.|Azot havanın başlıca bileşenidir.|constitute (v)|||
+property|n|özellik (madde); mülk|characteristic;attribute;quality|Diamond has the property of being extremely hard.|Elmasın son derece sert olma özelliği vardır.||||
+feature|n|özellik, nitelik|characteristic;attribute;trait|A key feature of the design is its low weight.|Tasarımın temel özelliklerinden biri düşük ağırlığıdır.|feature (v)|||
+trait|n|özellik (kalıtsal), nitelik|characteristic;feature;attribute|Eye colour is an inherited trait.|Göz rengi kalıtsal bir özelliktir.||||
+mechanism|n|mekanizma, işleyiş|process;system;means|Scientists still do not understand the mechanism of the disease.|Bilim insanları hastalığın mekanizmasını hâlâ anlamıyor.|mechanical (adj)||||mekanizma
+process|n|süreç, işlem|procedure;operation;method|Digestion is a complex chemical process.|Sindirim karmaşık bir kimyasal süreçtir.|process (v)||||proses
+procedure|n|prosedür, işlem, yöntem|process;method;technique|The surgical procedure takes about two hours.|Cerrahi işlem yaklaşık iki saat sürer.|procedural (adj)||||prosedür
+method|n|yöntem|technique;approach;procedure|This method is cheaper than traditional testing.|Bu yöntem geleneksel testten daha ucuzdur.|methodology (n)||||metot
+approach|n|yaklaşım|method;strategy;technique|A new approach to cancer treatment uses the patient's own cells.|Kanser tedavisine yeni bir yaklaşım hastanın kendi hücrelerini kullanıyor.|approach (v: yaklaşmak)||approach to sth|
+technique|n|teknik, yöntem|method;procedure;skill|The technique allows doctors to see inside the body.|Teknik doktorların vücudun içini görmesini sağlıyor.|technical (adj)||||teknik
+device|n|cihaz, aygıt|instrument;apparatus;tool|The device measures blood sugar without a needle.|Cihaz kan şekerini iğne olmadan ölçer.|devise (v: tasarlamak)|||devise
+instrument|n|alet, araç; enstrüman|device;tool;apparatus|The spacecraft carries ten scientific instruments.|Uzay aracı on bilimsel alet taşıyor.|instrumental (adj)||||!enstrüman: Türkçede çoğu kez müzik aleti; burada ölçüm aleti, araç
+equipment|n|ekipman, donanım (sayılamaz)|apparatus;gear;tools|The laboratory bought new equipment for DNA analysis.|Laboratuvar DNA analizi için yeni ekipman satın aldı.|equip (v)||||ekipman
+apparatus|n|düzenek, aparat, aygıt|equipment;device;mechanism|The apparatus was used to measure gas pressure.|Düzenek gaz basıncını ölçmek için kullanıldı.|||||aparat
+capacity|n|kapasite, sığa; yetenek|capability;volume;ability|The battery has a capacity of 100 kilowatt-hours.|Bataryanın 100 kilovatsaatlik bir kapasitesi var.|capable (adj)||capacity for sth / to do||kapasite
+efficiency|n|verim, verimlilik|productivity;performance|The efficiency of the engine increased by 15 percent.|Motorun verimi yüzde 15 arttı.|efficient (adj)|||effectiveness (etkililik)
+accuracy|n|doğruluk, isabet|correctness;exactness|The accuracy of the measurement depends on the temperature.|Ölçümün doğruluğu sıcaklığa bağlıdır.|accurate (adj)|||precision (ölçümde: tekrarlanabilirlik, kesinlik)
+quantity|n|miktar, nicelik|amount;volume;number|A small quantity of acid was added to the solution.|Çözeltiye az miktarda asit eklendi.|quantitative (adj)|||quality
+amount|n|miktar|quantity;volume;sum|The amount of rain varies from year to year.|Yağmur miktarı yıldan yıla değişir.|amount to (v: -e varmak)||amount of + sayılamaz isim|number
+proportion|n|oran, pay|ratio;share;percentage|A large proportion of the patients recovered.|Hastaların büyük bir bölümü iyileşti.|proportional (adj)||in proportion to|
+ratio|n|oran|proportion;rate;relationship|The ratio of men to women in the study was two to one.|Çalışmada erkeklerin kadınlara oranı ikiye birdi.|||||rasyo (oran)
+rate|n|oran, hız|speed;pace;frequency|The rate of many reactions roughly doubles when the temperature rises by ten degrees.|Sıcaklık on derece arttığında birçok tepkimenin hızı yaklaşık iki katına çıkar.|rate (v)||at a rate of|
+frequency|n|sıklık; frekans|rate;incidence;regularity|The frequency of storms has increased in recent years.|Fırtınaların sıklığı son yıllarda artmıştır.|frequent (adj)||||frekans
+extent|n|ölçü, kapsam, derece|degree;scope;scale|The extent of the damage is still unknown.|Hasarın boyutu hâlâ bilinmiyor.|extend (v);extensive (adj)||to some extent; to a large extent|
+scope|n|kapsam, alan|range;extent;scale|The study's scope was limited to one region.|Çalışmanın kapsamı tek bir bölgeyle sınırlıydı.||||
+scale|n|ölçek, boyut; terazi|extent;size;magnitude|The project was carried out on a large scale.|Proje geniş ölçekte yürütüldü.|||on a large scale||skala
+magnitude|n|büyüklük, şiddet|size;extent;intensity|The earthquake had a magnitude of 7.2.|Depremin büyüklüğü 7,2 idi.||magn (büyük)||
+dimension|n|boyut|size;measurement;aspect|The chip's dimensions are only 2 × 2 millimetres.|Çipin boyutları yalnızca 2 × 2 milimetredir.|dimensional (adj)|||
+aspect|n|yön, boyut, görünüş|feature;facet;side|Water quality is an important aspect of public health.|Su kalitesi halk sağlığının önemli bir yönüdür.||||
+range|n|aralık, yelpaze; menzil|scope;variety;spectrum|The device works over a wide range of temperatures.|Cihaz geniş bir sıcaklık aralığında çalışır.|range (v)||a wide range of|
+variety|n|çeşitlilik; çeşit|diversity;range;assortment|A variety of methods were used to collect the data.|Verileri toplamak için çeşitli yöntemler kullanıldı.|vary (v);various (adj)||a variety of|
+diversity|n|çeşitlilik|variety;heterogeneity;range|Genetic diversity helps species survive changes in climate.|Genetik çeşitlilik türlerin iklimdeki değişikliklerden sağ çıkmasına yardımcı olur.|diverse (adj)|||
+abundance|n|bolluk|plenty;profusion;wealth|The abundance of fish attracts many seabirds.|Balıkların bolluğu pek çok deniz kuşunu çeker.|abundant (adj)||an abundance of|
+scarcity|n|kıtlık|shortage;lack;deficiency|The scarcity of water limits farming in the region.|Su kıtlığı bölgedeki tarımı sınırlar.|scarce (adj)|||
+shortage|n|eksiklik, kıtlık|scarcity;lack;deficit|There is a global shortage of computer chips.|Dünya genelinde bilgisayar çipi sıkıntısı var.|short (adj)||a shortage of|
+deficiency|n|eksiklik, yetersizlik|lack;shortage;insufficiency|Iron deficiency can cause tiredness.|Demir eksikliği yorgunluğa neden olabilir.|deficient (adj)||deficiency in/of sth|
+lack|n|eksiklik, yokluk|absence;shortage;deficiency|The plants died from a lack of water.|Bitkiler susuzluktan öldü.|lack (v)||a lack of|
+absence|n|yokluk, bulunmama|lack;nonexistence;want|In the absence of oxygen, some microbes produce methane.|Oksijen yokluğunda bazı mikroplar metan üretir.|absent (adj)||in the absence of|
+presence|n|varlık, bulunma|existence;occurrence;attendance|The presence of water suggests that life may exist there.|Suyun varlığı orada yaşam olabileceğini düşündürüyor.|present (adj)||in the presence of|
+source|n|kaynak|origin;root;supply|The Sun is the main source of energy on Earth.|Güneş Dünya'daki başlıca enerji kaynağıdır.||||
+origin|n|köken, kaynak|source;root;beginning|The origin of the universe is still debated.|Evrenin kökeni hâlâ tartışılıyor.|originate (v);original (adj)|||
+emission|n|salım, emisyon|discharge;release;output|Transport is a major source of carbon emissions.|Ulaşım karbon salımının başlıca kaynaklarından biridir.|emit (v)||||emisyon
+pollution|n|kirlilik|contamination;impurity;smog|Air pollution kills millions of people every year.|Hava kirliliği her yıl milyonlarca insanın ölümüne yol açıyor.|pollute (v);pollutant (n)|||
+contamination|n|kirlenme, bulaşma|pollution;infection;impurity|The contamination of the water supply caused an outbreak.|Su kaynağının kirlenmesi bir salgına neden oldu.|contaminate (v)||||kontaminasyon
+threat|n|tehdit|danger;risk;menace|Invasive species are a serious threat to native wildlife.|İstilacı türler yerli yaban hayatı için ciddi bir tehdittir.|threaten (v)||a threat to sth|
+risk|n|risk, tehlike|danger;hazard;threat|Smoking increases the risk of lung cancer.|Sigara akciğer kanseri riskini artırır.|risky (adj)||the risk of; at risk||risk
+hazard|n|tehlike, risk|danger;risk;threat|Falling rocks are a hazard on mountain roads.|Düşen kayalar dağ yollarında bir tehlikedir.|hazardous (adj)|||
+advantage|n|avantaj, üstünlük|benefit;merit;strength|The main advantage of the method is its speed.|Yöntemin başlıca avantajı hızıdır.|advantageous (adj)||take advantage of|
+drawback|n|dezavantaj, sakınca|disadvantage;limitation;downside|The main drawback of solar power is that it depends on sunlight.|Güneş enerjisinin başlıca sakıncası güneş ışığına bağlı olmasıdır.||||
+limitation|n|sınırlama, kısıt; eksiklik|restriction;constraint;drawback|One limitation of the study is its small sample size.|Çalışmanın bir eksikliği küçük örneklem büyüklüğüdür.|limit (v)|||
+obstacle|n|engel|barrier;hindrance;impediment|Cost remains the biggest obstacle to wider use.|Maliyet daha yaygın kullanımın önündeki en büyük engel olmaya devam ediyor.||||
+challenge|n|zorluk, güçlük; meydan okuma|difficulty;problem;test|Storing energy is one of the great challenges of our time.|Enerji depolamak çağımızın büyük güçlüklerinden biridir.|challenging (adj)|||
+solution|n|çözüm; çözelti|answer;remedy;mixture|Salt water is a solution of salt in water.|Tuzlu su, tuzun sudaki bir çözeltisidir.|solve (v);soluble (adj)||a solution to a problem|
+alternative|n|seçenek, alternatif|option;substitute;replacement|Electric buses are a clean alternative to diesel buses.|Elektrikli otobüsler dizel otobüslere temiz bir alternatiftir.|alternative (adj);alternatively (adv)||an alternative to sth||alternatif
+tendency|n|eğilim|inclination;trend;propensity|Hot air has a tendency to rise.|Sıcak havanın yükselme eğilimi vardır.|tend (v)||a tendency to do|
+trend|n|eğilim, gidiş|tendency;pattern;direction|There is a clear trend towards smaller devices.|Daha küçük cihazlara doğru açık bir eğilim var.|||||trend
+pattern|n|örüntü, desen, model|design;arrangement;trend|The data show a seasonal pattern of rainfall.|Veriler yağışın mevsimsel bir örüntüsünü gösteriyor.||||
+structure|n|yapı|construction;framework;arrangement|The structure of DNA was discovered in 1953.|DNA'nın yapısı 1953'te keşfedildi.|structural (adj)||||strüktür
+function|n|işlev, görev|role;purpose;task|The main function of red blood cells is to carry oxygen.|Alyuvarların başlıca işlevi oksijen taşımaktır.|function (v);functional (adj)||||fonksiyon
+role|n|rol, görev|function;part;position|Bacteria play an important role in digestion.|Bakteriler sindirimde önemli bir rol oynar.|||play a role in||rol
+purpose|n|amaç|aim;goal;objective|The purpose of the experiment was to measure heat loss.|Deneyin amacı ısı kaybını ölçmekti.|purposely (adv)||for the purpose of|
+objective|n|amaç, hedef|aim;goal;target|The main objective is to reduce the cost of the treatment.|Temel amaç tedavinin maliyetini azaltmaktır.|objective (adj: nesnel)||||!objektif: Türkçede tarafsız veya fotoğraf merceği; isim olarak amaç, hedef
+criterion|n|ölçüt (çoğ. criteria)|standard;measure;benchmark|Patients were selected according to strict criteria.|Hastalar katı ölçütlere göre seçildi.|||||kriter
+sample|n|örnek, numune; örneklem|specimen;example;subset|Blood samples were taken from 200 volunteers.|200 gönüllüden kan örnekleri alındı.|sample (v)|||
+specimen|n|numune, örnek (canlı/doku)|sample;example;individual|The museum holds a rare specimen of the extinct bird.|Müzede soyu tükenmiş kuşun nadir bir örneği bulunuyor.||||
+variable|n|değişken|factor;parameter;element|Temperature was the only variable that changed.|Değişen tek değişken sıcaklıktı.|vary (v);variable (adj)|||
+parameter|n|parametre, değişken, sınır|variable;factor;limit|The model uses ten parameters to describe the climate.|Model iklimi tanımlamak için on parametre kullanıyor.|||||parametre
+estimate|n|tahmin|approximation;calculation;assessment|According to one estimate, there are eight million species on Earth.|Bir tahmine göre Dünya'da sekiz milyon tür var.|estimate (v)|||
+prediction|n|öngörü, tahmin|forecast;projection;prognosis|The model's predictions matched the observations.|Modelin öngörüleri gözlemlerle örtüştü.|predict (v)|||
+precaution|n|önlem, tedbir|safeguard;preventive measure;provision|Wearing gloves is a simple precaution against infection.|Eldiven takmak enfeksiyona karşı basit bir önlemdir.|precautionary (adj)||take precautions against|
+measure|n|önlem; ölçü|step;action;precaution|The government took measures to reduce air pollution.|Hükümet hava kirliliğini azaltmak için önlemler aldı.|measure (v)||take measures|

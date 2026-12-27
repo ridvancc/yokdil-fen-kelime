@@ -1,0 +1,54 @@
+# Zarflar (kelime sorularında sık çıkan tür)
+@oncelik 1
+significantly|adv|önemli ölçüde, kayda değer biçimde|considerably;substantially;markedly|The new design significantly reduces fuel consumption.|Yeni tasarım yakıt tüketimini önemli ölçüde azaltıyor.|significant (adj);significance (n)|||
+considerably|adv|epeyce, önemli ölçüde|significantly;substantially;greatly|Prices of solar panels have fallen considerably.|Güneş paneli fiyatları epeyce düştü.|considerable (adj)|||
+substantially|adv|büyük ölçüde, esaslı biçimde|considerably;significantly;largely|The risk of infection was substantially lower in the second group.|İkinci grupta enfeksiyon riski büyük ölçüde daha düşüktü.|substantial (adj)|||
+dramatically|adv|çarpıcı biçimde, büyük ölçüde|sharply;radically;strikingly|The number of cases rose dramatically in winter.|Vaka sayısı kışın çarpıcı biçimde arttı.|dramatic (adj)|||
+markedly|adv|belirgin biçimde|noticeably;distinctly;significantly|Air quality improved markedly after the factory closed.|Fabrika kapandıktan sonra hava kalitesi belirgin biçimde iyileşti.|marked (adj)|||
+slightly|adv|biraz, hafifçe|marginally;a little;somewhat|The second sample was slightly heavier than the first.|İkinci örnek birinciden biraz daha ağırdı.|slight (adj)|||
+relatively|adv|görece, nispeten|comparatively;fairly;rather|The procedure is relatively safe and quick.|İşlem görece güvenli ve hızlıdır.|relative (adj)||||relatif olarak
+comparatively|adv|nispeten, görece|relatively;fairly;by comparison|Comparatively little is known about deep-sea fish.|Derin deniz balıkları hakkında nispeten az şey biliniyor.|comparative (adj)|||
+approximately|adv|yaklaşık olarak|roughly;about;nearly|The journey to Mars takes approximately seven months.|Mars yolculuğu yaklaşık yedi ay sürer.|approximate (adj/v);approximation (n)|||
+roughly|adv|kabaca, aşağı yukarı|approximately;about;around|Roughly half of the samples were contaminated.|Örneklerin aşağı yukarı yarısı kirlenmişti.|rough (adj)|||
+virtually|adv|neredeyse, hemen hemen|almost;nearly;practically|Virtually all of the ice in the lake melted.|Gölün buzunun neredeyse tamamı eridi.|virtual (adj)|||
+nearly|adv|neredeyse|almost;virtually;practically|Nearly three quarters of the Earth's surface is covered by water.|Dünya yüzeyinin neredeyse dörtte üçü suyla kaplıdır.||||
+merely|adv|sadece, yalnızca|only;simply;just|The difference was merely a matter of temperature.|Fark yalnızca bir sıcaklık meselesiydi.|mere (adj)|||
+solely|adv|yalnızca, sadece|only;exclusively;entirely|The decision was based solely on laboratory tests.|Karar yalnızca laboratuvar testlerine dayanıyordu.|sole (adj)|||
+exclusively|adv|yalnızca, sadece|only;solely;entirely|Koalas feed almost exclusively on eucalyptus leaves.|Koalalar neredeyse yalnızca okaliptüs yapraklarıyla beslenir.|exclusive (adj);exclude (v)|||
+entirely|adv|tamamen, bütünüyle|completely;wholly;totally|The building is powered entirely by solar energy.|Bina tamamen güneş enerjisiyle çalışıyor.|entire (adj)|||
+largely|adv|büyük ölçüde, çoğunlukla|mainly;mostly;chiefly|The disease is largely preventable.|Hastalık büyük ölçüde önlenebilir.||||
+mainly|adv|başlıca, çoğunlukla|chiefly;mostly;primarily|The atmosphere consists mainly of nitrogen and oxygen.|Atmosfer başlıca azot ve oksijenden oluşur.|main (adj)|||
+primarily|adv|başlıca, öncelikle|mainly;chiefly;principally|The drug is used primarily to treat high blood pressure.|İlaç öncelikle yüksek tansiyonu tedavi etmek için kullanılır.|primary (adj)|||
+predominantly|adv|ağırlıklı olarak, çoğunlukla|mainly;mostly;largely|The population is predominantly urban.|Nüfus ağırlıklı olarak kentlidir.|predominant (adj)|||
+partly|adv|kısmen|partially;in part;somewhat|The crack was partly caused by poor welding.|Çatlak kısmen kötü kaynaktan kaynaklandı.|part (n)|||
+partially|adv|kısmen, bir ölçüde|partly;incompletely;somewhat|The patient's sight was partially restored.|Hastanın görmesi kısmen geri geldi.|partial (adj)|||
+gradually|adv|giderek, yavaş yavaş|slowly;steadily;progressively|The ice sheet is gradually becoming thinner.|Buz örtüsü giderek inceliyor.|gradual (adj)|||
+steadily|adv|istikrarlı biçimde, düzenli olarak|constantly;gradually;continuously|Global temperatures have risen steadily since 1980.|Küresel sıcaklıklar 1980'den bu yana istikrarlı biçimde arttı.|steady (adj)|||
+rapidly|adv|hızla|quickly;swiftly;fast|The infection spread rapidly through the hospital.|Enfeksiyon hastanede hızla yayıldı.|rapid (adj)|||
+abruptly|adv|aniden, birdenbire|suddenly;sharply;unexpectedly|The signal stopped abruptly after ten seconds.|Sinyal on saniye sonra aniden kesildi.|abrupt (adj)|||
+increasingly|adv|giderek artan biçimde|progressively;more and more;ever more|Drones are increasingly used to monitor crops.|İnsansız hava araçları ürünleri izlemek için giderek daha çok kullanılıyor.|increase (v/n)|||
+continuously|adv|kesintisiz, sürekli|constantly;nonstop;without a break|The pump runs continuously day and night.|Pompa gece gündüz kesintisiz çalışır.|continuous (adj)|||continually (sık sık, tekrar tekrar)
+constantly|adv|sürekli, devamlı|continuously;always;perpetually|The cells of the skin are constantly replaced.|Deri hücreleri sürekli yenilenir.|constant (adj)|||
+frequently|adv|sık sık|often;regularly;repeatedly|Earthquakes occur frequently along the fault line.|Fay hattı boyunca depremler sık sık meydana gelir.|frequent (adj);frequency (n)|||
+occasionally|adv|ara sıra, zaman zaman|sometimes;periodically;now and then|The volcano occasionally releases small clouds of ash.|Yanardağ ara sıra küçük kül bulutları çıkarır.|occasional (adj)|||
+rarely|adv|nadiren|seldom;infrequently;hardly ever|The disease rarely affects children.|Hastalık çocukları nadiren etkiler.|rare (adj)|||
+seldom|adv|nadiren, seyrek olarak|rarely;infrequently;hardly ever|Snow seldom falls in this part of the country.|Ülkenin bu bölgesine nadiren kar yağar.||||
+hardly|adv|neredeyse hiç, güçlükle|barely;scarcely;only just|The two samples could hardly be distinguished.|İki örnek neredeyse hiç ayırt edilemiyordu.||||hard (zor, sıkı)
+barely|adv|ancak, güçbela, zar zor|hardly;scarcely;just|The signal was barely strong enough to be detected.|Sinyal ancak algılanabilecek kadar güçlüydü.|bare (adj)|||
+scarcely|adv|neredeyse hiç, ancak|hardly;barely;only just|Scarcely any light reaches the bottom of the ocean.|Okyanusun dibine neredeyse hiç ışık ulaşmaz.|scarce (adj)|||
+initially|adv|başlangıçta|at first;originally;in the beginning|The drug was initially developed to treat malaria.|İlaç başlangıçta sıtmayı tedavi etmek için geliştirildi.|initial (adj)|||
+originally|adv|aslen, başlangıçta|initially;at first;first|The potato originally came from South America.|Patates aslen Güney Amerika'dan gelmiştir.|original (adj);origin (n)|||
+subsequently|adv|daha sonra, ardından|later;afterwards;then|The samples were frozen and subsequently analysed.|Örnekler donduruldu ve ardından analiz edildi.|subsequent (adj)|||
+previously|adv|daha önce, önceden|earlier;formerly;before|The species was previously thought to be extinct.|Türün daha önce soyunun tükendiği düşünülüyordu.|previous (adj)|||
+eventually|adv|sonunda, eninde sonunda|finally;ultimately;in the end|The cracks eventually caused the dam to fail.|Çatlaklar sonunda barajın yıkılmasına neden oldu.|eventual (adj)||||!eventüel: Türkçede olası demektir; eventually sonunda demektir
+ultimately|adv|nihayetinde, sonuçta|eventually;finally;in the end|Ultimately, the success of the project depends on funding.|Nihayetinde projenin başarısı finansmana bağlıdır.|ultimate (adj)|||
+simultaneously|adv|aynı anda, eşzamanlı olarak|at the same time;concurrently;together|The device measures temperature and humidity simultaneously.|Cihaz sıcaklığı ve nemi aynı anda ölçer.|simultaneous (adj)||||simültane
+potentially|adv|potansiyel olarak, olası biçimde|possibly;conceivably;perhaps|The gas is potentially explosive.|Gaz potansiyel olarak patlayıcıdır.|potential (adj/n)||||potansiyel olarak
+presumably|adv|muhtemelen, tahminen|probably;likely;supposedly|The fossil is presumably from the same period.|Fosil muhtemelen aynı döneme aittir.|presume (v)|||
+apparently|adv|görünüşe göre, anlaşılan|seemingly;evidently;ostensibly|The animal apparently died of hunger.|Hayvan görünüşe göre açlıktan öldü.|apparent (adj)|||
+inevitably|adv|kaçınılmaz olarak|unavoidably;necessarily;certainly|Some data are inevitably lost during transmission.|İletim sırasında bazı veriler kaçınılmaz olarak kaybolur.|inevitable (adj)|||
+accordingly|adv|buna göre, buna uygun olarak; bu nedenle|correspondingly;therefore;thus|The temperature rose, and the pressure increased accordingly.|Sıcaklık yükseldi ve basınç buna uygun olarak arttı.|accord (n)|||
+precisely|adv|tam olarak, kesin olarak|exactly;accurately;just|Nobody knows precisely how old the universe is.|Kimse evrenin tam olarak kaç yaşında olduğunu bilmiyor.|precise (adj);precision (n)|||
+readily|adv|kolayca; seve seve|easily;quickly;willingly|The metal readily reacts with oxygen.|Metal oksijenle kolayca tepkimeye girer.|ready (adj)|||
+deliberately|adv|kasıtlı olarak, bilerek|intentionally;on purpose;purposely|The samples were deliberately exposed to high temperatures.|Örnekler kasıtlı olarak yüksek sıcaklıklara maruz bırakıldı.|deliberate (adj)|||
+inadvertently|adv|istemeden, farkında olmadan|accidentally;unintentionally;by mistake|Ships inadvertently carry species to new habitats.|Gemiler istemeden türleri yeni yaşam alanlarına taşır.|inadvertent (adj)|||

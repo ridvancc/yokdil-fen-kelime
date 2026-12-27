@@ -1,0 +1,352 @@
+{
+ "parcalar": {
+  "o1": {
+   "tur": "okuma",
+   "metin": "Tardigrades, often called water bears, are microscopic animals that are rarely longer than about a millimetre. They live in a wide variety of habitats, from mosses and lichens to ocean sediments, and they have earned a reputation as some of the hardiest animals on Earth. In laboratory experiments, various species have survived temperatures close to absolute zero, brief heating to well above the boiling point of water, doses of radiation hundreds of times greater than those lethal to humans, and even exposure to the vacuum of space.\n\nThe key to this resilience is a state called anhydrobiosis. When their surroundings dry out, many tardigrades lose almost all of the water in their bodies, retract their legs and curl into a compact, barrel-shaped form known as a tun. In this state their metabolism slows to a level that is barely detectable, and they can remain dormant for years. When water returns, they rehydrate and resume normal activity, often within hours.\n\nResearchers have identified several molecular mechanisms that appear to protect tardigrade cells during such stress. Some species produce unusual proteins that form a glass-like matrix as the cells dry, holding other molecules in place and preventing them from unfolding. Another protein, found in one particular species, associates with DNA and seems to reduce the damage caused by radiation.\n\nIt is important, however, not to exaggerate these abilities. Tardigrades are not indestructible: most of their survival records were achieved only in the dormant tun state and only for limited periods, and active tardigrades are far more vulnerable. Their extraordinary tolerance is best understood as an adaptation to habitats that repeatedly dry out, rather than to the extreme conditions tested in laboratories."
+  },
+  "o2": {
+   "tur": "okuma",
+   "metin": "The theory of plate tectonics, developed in the 1960s, transformed our understanding of earthquakes. The Earth's outer shell is divided into a number of rigid plates that move slowly relative to one another, typically by a few centimetres per year. Where plates meet, their edges do not slide past each other smoothly. Instead, friction locks the fault in place while stress gradually accumulates in the surrounding rock. When that stress finally exceeds the strength of the fault, the rock ruptures and the stored energy is released as seismic waves.\n\nThis model explains where large earthquakes are likely to occur, and seismologists can produce hazard maps that estimate the probability of strong shaking in a given region over several decades. What the model does not provide is a way of predicting the precise time, location and magnitude of an individual earthquake. Such a prediction would require detailed knowledge of the stress and strength along the fault at depth, conditions that cannot be measured directly.\n\nOver the past century, many possible warning signs have been investigated, including small foreshocks, changes in groundwater levels, releases of radon gas and unusual animal behaviour. Some of these phenomena have been reported before particular earthquakes, but none has proved reliable: they often occur without being followed by a large event, and most large earthquakes occur without any of them. Faults also appear to be highly sensitive to small differences in conditions, so that a rupture which begins as a minor event may either stop quickly or grow into a major one.\n\nFor these reasons, most researchers now focus on forecasting long-term probabilities and on early-warning systems, which detect an earthquake once it has begun and send alerts seconds before the strongest shaking arrives."
+  },
+  "o3": {
+   "tur": "okuma",
+   "metin": "Most organisms inherit their genes from their parents, a process known as vertical gene transfer. Bacteria, however, can also acquire genetic material directly from other bacteria, including members of entirely different species. This horizontal gene transfer occurs through three main routes. In transformation, a bacterium takes up fragments of DNA released into its environment when other cells die and break apart. In transduction, viruses that infect bacteria accidentally package a piece of their host's DNA and deliver it to the next cell they infect. In conjugation, two cells come into direct contact, and one passes a copy of a small circular DNA molecule, called a plasmid, to the other through a thin bridge.\n\nHorizontal gene transfer has profound consequences for medicine. Genes that make bacteria resistant to antibiotics are frequently carried on plasmids, and a single plasmid may contain several such genes at once. As a result, a bacterium that receives one plasmid can become resistant to multiple drugs in a single step, rather than having to accumulate the necessary mutations one by one over many generations.\n\nThe widespread use of antibiotics intensifies this problem. When a population of bacteria is exposed to a drug, susceptible cells are killed, while those carrying resistance genes survive and multiply. Because resistance genes can spread between species, a gene that first arises in a harmless bacterium in the soil or the gut may eventually appear in a dangerous pathogen. Hospitals, farms and wastewater treatment plants, where large numbers of bacteria and antibiotics come together, are considered particularly important sites for such exchange. Reducing unnecessary antibiotic use is therefore seen not only as a way of protecting individual patients but also as a means of slowing the spread of resistance across the microbial world as a whole."
+  },
+  "o4": {
+   "tur": "okuma",
+   "metin": "In the solar system, planets far from the Sun orbit more slowly than those close to it. Neptune, for example, moves along its orbit at less than a fifth of the Earth's speed. This pattern follows directly from Newton's law of gravitation: because almost all of the solar system's mass is concentrated in the Sun, the gravitational pull, and hence the speed needed to remain in orbit, decreases with distance.\n\nAstronomers expected spiral galaxies to behave in a similar way. Most of the visible light of a galaxy comes from its central regions, where stars are densest, so the outer stars and gas clouds should orbit more slowly than those near the centre. In the 1970s, however, measurements by Vera Rubin, Kent Ford and others revealed a different picture. By measuring the Doppler shift of light from different parts of galaxies, they plotted rotation curves, which show orbital speed against distance from the centre. Far from declining, the curves remained roughly flat well beyond the visible edge of the stellar disc.\n\nThe most widely accepted explanation is that galaxies are embedded in large halos of matter that emits no detectable light, known as dark matter. If such a halo contains several times more mass than all the visible stars and gas, its gravity can account for the high speeds of the outer material. Independent evidence, including the way clusters of galaxies bend the light of more distant objects, points in the same direction.\n\nNevertheless, the nature of dark matter remains unknown. Despite decades of increasingly sensitive experiments, no particle responsible for it has been detected directly. A minority of physicists therefore argue that the laws of gravity themselves may need to be modified at very low accelerations, although such theories have struggled to explain all the observations."
+  },
+  "o5": {
+   "tur": "okuma",
+   "metin": "Since the late 2000s, perovskite solar cells have become one of the most closely watched technologies in renewable energy. The name refers to a crystal structure first identified in a naturally occurring mineral; in solar cells it is usually formed by a compound containing lead, a halide such as iodide, and an organic or inorganic cation. These materials absorb sunlight strongly, so a layer far thinner than a human hair is sufficient, and they can be deposited from solution at relatively low temperatures. In laboratory devices, power conversion efficiencies have risen from under 4 percent in 2009 to values that now rival those of conventional silicon cells.\n\nDespite this remarkable progress, perovskite cells are not yet widely used, mainly because of their limited stability. Many perovskite compounds degrade when exposed to moisture, oxygen, heat or even prolonged illumination. Water molecules, for instance, can penetrate the crystal and break it down into its components, while ions within the material tend to migrate under an electric field, gradually altering the internal structure of the cell. Whereas commercial silicon panels are typically guaranteed to retain most of their output for twenty-five years, many perovskite devices lose a substantial part of their performance within months under outdoor conditions.\n\nResearchers are attacking the problem on several fronts. Modifying the chemical composition, for example by replacing some organic cations with inorganic ones, can make the crystal more robust. Protective layers and improved encapsulation can keep moisture out. Another promising approach is to stack a perovskite layer on top of a silicon cell, creating a tandem device that captures a broader range of the solar spectrum. The toxicity of lead also raises concerns about disposal, so the long-term success of the technology will depend not only on efficiency but also on durability and safe recycling."
+  }
+ },
+ "sorular": [
+  {
+   "n": 66,
+   "b": "okuma",
+   "p": "o1",
+   "k": "Which of the following best expresses the main idea of the passage?",
+   "s": [
+    "Tardigrades can survive remarkable extremes, largely through a dormant state and protective molecules, although their resistance has clear limits.",
+    "Tardigrades are indestructible animals that are able to live normally in outer space.",
+    "Tardigrade dormancy proves that metabolism is not necessary for any form of life.",
+    "Laboratory experiments on tardigrades are unreliable because they do not reflect natural conditions.",
+    "Tardigrades are the only animals that can survive without water for several years."
+   ],
+   "c": 0,
+   "a": "Parça önce tardigradların aşırı koşullara dayanıklılığını, sonra bunu sağlayan 'tun' durumunu ve koruyucu proteinleri, son paragrafta da bu yeteneklerin abartılmaması gerektiğini anlatıyor. 'Tardigrades are not indestructible' cümlesi 'indestructible' seçeneğini doğrudan çürütür; deneylerin güvenilmez olduğu da söylenmez.",
+   "w": [
+    "survive_v",
+    "resilient_adj",
+    "mechanism_n",
+    "protein_term",
+    "vulnerable_adj",
+    "tolerate_v"
+   ]
+  },
+  {
+   "n": 67,
+   "b": "okuma",
+   "p": "o1",
+   "k": "According to the passage, when tardigrades enter the tun state, they ----.",
+   "s": [
+    "extend their legs in order to anchor themselves to mosses and lichens",
+    "become fully active again within seconds of drying out",
+    "lose most of their body water and reduce their metabolism to a barely detectable level",
+    "produce a protein that repairs DNA in other organisms",
+    "become more vulnerable to radiation than they are in their active state"
+   ],
+   "c": 2,
+   "a": "İkinci paragraf: 'many tardigrades lose almost all of the water in their bodies ... their metabolism slows to a level that is barely detectable'. Bacaklarını uzatmaz, içeri çekerler ('retract their legs'); son paragraf ise etkin tardigradların daha savunmasız olduğunu söyler, tun durumundakilerin değil.",
+   "w": [
+    "metabolism_term",
+    "barely_adv",
+    "detect_v",
+    "vulnerable_adj",
+    "radiation_term"
+   ]
+  },
+  {
+   "n": 68,
+   "b": "okuma",
+   "p": "o1",
+   "k": "It can be inferred from the last paragraph that ----.",
+   "s": [
+    "active tardigrades are more resistant to extreme conditions than dormant ones",
+    "tardigrades evolved their tolerance specifically in order to survive in outer space",
+    "the survival records reported for tardigrades do not mean that they could live and remain active under such extreme conditions",
+    "laboratory tests have failed to confirm any of the abilities attributed to tardigrades",
+    "most tardigrade species live in habitats that never dry out"
+   ],
+   "c": 2,
+   "a": "Son paragraf rekorların yalnızca 'tun' durumunda ve kısa süreler için elde edildiğini, dayanıklılığın kuruyan yaşam alanlarına bir uyum olduğunu söyler; buradan aşırı koşullarda etkin yaşam süremeyecekleri çıkarılır. Etkin tardigradların 'far more vulnerable' olduğu belirtildiği için ikinci seçenek ters; uzaya uyum fikri 'rather than' ile açıkça reddedilir.",
+   "w": [
+    "infer_v",
+    "evolve_v",
+    "attribute_v",
+    "confirm_v",
+    "habitat_term"
+   ]
+  },
+  {
+   "n": 69,
+   "b": "okuma",
+   "p": "o2",
+   "k": "According to the passage, stress builds up along a fault because ----.",
+   "s": [
+    "tectonic plates move much faster than was believed before the 1960s",
+    "friction prevents the edges of the plates from sliding past each other freely",
+    "seismic waves become trapped in the surrounding rock",
+    "groundwater levels rise in the period before a large earthquake",
+    "the strength of the rock increases steadily as the plates move apart"
+   ],
+   "c": 1,
+   "a": "Birinci paragraf: 'friction locks the fault in place while stress gradually accumulates in the surrounding rock'. Sismik dalgalar gerilimin nedeni değil, kırılmayla açığa çıkan enerjidir; yeraltı suyu değişimi ise güvenilmez öncü belirtiler arasında sayılır.",
+   "w": [
+    "friction_term",
+    "accumulate_v",
+    "prevent_v",
+    "gradual_adj"
+   ]
+  },
+  {
+   "n": 70,
+   "b": "okuma",
+   "p": "o2",
+   "k": "The word \"precise\" in paragraph 2 is closest in meaning to ----.",
+   "s": [
+    "approximate",
+    "exact",
+    "likely",
+    "previous",
+    "potential"
+   ],
+   "c": 1,
+   "a": "'The precise time, location and magnitude' ifadesi, uzun vadeli olasılık haritalarıyla karşıtlık içinde 'kesin, tam' anlamındadır; 'exact' uyar. 'Approximate' (yaklaşık) tam tersidir, 'likely' (olası) ise olasılık haritalarının verdiği şeydir.",
+   "w": [
+    "precise_adj",
+    "accurate_adj",
+    "previous_adj",
+    "potential_adj",
+    "magnitude_n"
+   ]
+  },
+  {
+   "n": 71,
+   "b": "okuma",
+   "p": "o2",
+   "k": "The author mentions foreshocks, radon gas and unusual animal behaviour in paragraph 3 in order to ----.",
+   "s": [
+    "show that earthquakes can now be predicted with a high degree of accuracy",
+    "explain how the theory of plate tectonics was first developed",
+    "give examples of signals that have been studied as possible warnings but have not proved dependable",
+    "argue that early-warning systems are no longer necessary",
+    "describe the data used to produce long-term hazard maps"
+   ],
+   "c": 2,
+   "a": "Üçüncü paragraf bu olguları 'possible warning signs' olarak sayar ve 'none has proved reliable' der; amaç, araştırılmış ama güvenilmez çıkmış belirtileri örneklemektir. Parça depremlerin öngörülebildiğini değil, tersini söyler; erken uyarı sistemleri ise son paragrafta önerilen yaklaşımdır.",
+   "w": [
+    "investigate_v",
+    "reliable_adj",
+    "phenomenon_n",
+    "accuracy_n",
+    "illustrate_v"
+   ]
+  },
+  {
+   "n": 72,
+   "b": "okuma",
+   "p": "o3",
+   "k": "According to the passage, conjugation differs from transformation in that ----.",
+   "s": [
+    "it requires direct contact between two bacterial cells",
+    "it depends on viruses that carry bacterial DNA from one cell to another",
+    "it allows bacteria to take up fragments of DNA released by dead cells",
+    "it occurs only between members of the same species",
+    "it transfers genes from parent cells to their offspring"
+   ],
+   "c": 0,
+   "a": "Birinci paragraf: 'In conjugation, two cells come into direct contact'; dönüşümde (transformation) ise bakteri ortama salınmış DNA parçalarını alır. Virüs aracılığı transdüksiyona, ölü hücrelerden DNA alımı dönüşüme aittir; ebeveynden yavruya aktarım dikey gen aktarımıdır.",
+   "w": [
+    "differ-from_prep",
+    "fragment_term",
+    "release_v",
+    "transmit_v"
+   ]
+  },
+  {
+   "n": 73,
+   "b": "okuma",
+   "p": "o3",
+   "k": "It can be inferred from the passage that ----.",
+   "s": [
+    "bacteria can become resistant to antibiotics only through the gradual accumulation of mutations",
+    "horizontal gene transfer rarely occurs in places where antibiotics are present",
+    "a resistance gene that first appears in a harmless bacterium may still pose a threat to human health",
+    "vertical gene transfer is the main way in which bacteria acquire resistance to several drugs at once",
+    "viruses are responsible for most cases of antibiotic resistance found in hospitals"
+   ],
+   "c": 2,
+   "a": "Üçüncü paragraf, zararsız bir bakteride ortaya çıkan direnç geninin türler arası yayılıp tehlikeli bir patojene geçebileceğini söyler; buradan bu genin insan sağlığı için tehdit olabileceği çıkarılır. Parça direncin plazmitlerle tek adımda kazanılabildiğini vurguladığı için 'only through mutations' yanlıştır; hastaneler değiş tokuşun yoğun olduğu yerler olarak anılır.",
+   "w": [
+    "infer_v",
+    "pathogen_term",
+    "harmful_adj",
+    "accumulate_v",
+    "mutation_term",
+    "acquire_v",
+    "threat_n"
+   ]
+  },
+  {
+   "n": 74,
+   "b": "okuma",
+   "p": "o3",
+   "k": "Which of the following would be the most appropriate title for the passage?",
+   "s": [
+    "The Discovery of the First Antibiotics",
+    "How Bacteria Share Genes and Why It Matters for Antibiotic Resistance",
+    "Viruses as the Main Cause of Bacterial Infections",
+    "Why Most Organisms Inherit Genes Only from Their Parents",
+    "Wastewater Treatment as a Solution to Water Scarcity"
+   ],
+   "c": 1,
+   "a": "Parça önce yatay gen aktarımının üç yolunu, sonra bunun antibiyotik direncinin yayılmasındaki rolünü anlatır; bu iki konuyu birlikte kapsayan başlık uygundur. Virüsler yalnızca transdüksiyonda anılır, dikey aktarım ise yalnızca giriş cümlesindedir; diğer başlıklar parçada hiç işlenmez.",
+   "w": [
+    "appropriate_adj",
+    "inherit_term",
+    "gene_term",
+    "resistant_adj"
+   ]
+  },
+  {
+   "n": 75,
+   "b": "okuma",
+   "p": "o4",
+   "k": "According to the passage, astronomers expected the outer parts of spiral galaxies to orbit slowly because ----.",
+   "s": [
+    "the Doppler shift of light from these regions had already been measured",
+    "dark matter was known to be concentrated in large halos around galaxies",
+    "stars in the outer regions are much larger than those near the centre",
+    "gas clouds absorb much of the light emitted by the stellar disc",
+    "most of a galaxy's visible matter appears to be concentrated near its centre"
+   ],
+   "c": 4,
+   "a": "İkinci paragraf: 'Most of the visible light of a galaxy comes from its central regions, where stars are densest, so the outer stars ... should orbit more slowly'. Karanlık madde açıklaması beklentiden sonra, gözlemleri açıklamak için ortaya çıkar; Doppler ölçümleri de beklentinin nedeni değil, onu sınayan yöntemdir.",
+   "w": [
+    "concentrate_v",
+    "dense_adj",
+    "apparent_adj"
+   ]
+  },
+  {
+   "n": 76,
+   "b": "okuma",
+   "p": "o4",
+   "k": "The phrase \"account for\" in paragraph 3 is closest in meaning to ----.",
+   "s": [
+    "replace",
+    "explain",
+    "reduce",
+    "observe",
+    "exceed"
+   ],
+   "c": 1,
+   "a": "'Its gravity can account for the high speeds of the outer material' cümlesinde 'account for' bir olguyu 'açıklamak' anlamındadır; 'explain' uyar. 'Reduce' ve 'exceed' hız üzerinde bir etki bildirir, 'observe' ölçme eylemidir; hiçbiri bu anlamı vermez.",
+   "w": [
+    "account-for_prep",
+    "replace_v",
+    "reduce_v",
+    "observe_v",
+    "exceed_v"
+   ]
+  },
+  {
+   "n": 77,
+   "b": "okuma",
+   "p": "o4",
+   "k": "Which of the following can be concluded from the last paragraph?",
+   "s": [
+    "Dark matter particles were first detected directly in the 1970s.",
+    "Although dark matter is the favoured explanation, its exact nature has yet to be established.",
+    "Modified theories of gravity have successfully explained all of the observations.",
+    "Most physicists now reject the idea that dark matter exists.",
+    "Experiments searching for dark matter have been abandoned for lack of results."
+   ],
+   "c": 1,
+   "a": "Son paragraf: 'the nature of dark matter remains unknown' ve 'no particle ... has been detected directly'; üçüncü paragraf ise karanlık maddeyi 'most widely accepted explanation' olarak sunar. Değiştirilmiş kütleçekim kuramları 'struggled to explain all the observations' denildiği için başarılı sayılamaz ve bunları yalnızca bir azınlık savunur.",
+   "w": [
+    "nevertheless_conj",
+    "detect_v",
+    "modify_v",
+    "increasingly_adv"
+   ]
+  },
+  {
+   "n": 78,
+   "b": "okuma",
+   "p": "o5",
+   "k": "The primary purpose of the passage is to ----.",
+   "s": [
+    "argue that silicon solar cells should be replaced immediately by perovskite cells",
+    "describe the history of the mineral after which perovskite cells are named",
+    "compare the costs of different methods of recycling solar panels",
+    "explain why a promising solar technology has not yet been widely adopted and how researchers are trying to overcome this",
+    "show that the toxicity of lead makes perovskite cells impossible to use"
+   ],
+   "c": 3,
+   "a": "Parça perovskit hücrelerin üstünlüklerini tanıtır, ikinci paragrafta kararlılık sorununu, üçüncü paragrafta çözüm yollarını anlatır. Silisyumun hemen değiştirilmesi savunulmaz; kurşun zehirliliği bir 'concern' olarak anılır ama kullanımı imkânsız kıldığı söylenmez.",
+   "w": [
+    "adopt_v",
+    "toxic_adj",
+    "replace_v",
+    "approach_n"
+   ]
+  },
+  {
+   "n": 79,
+   "b": "okuma",
+   "p": "o5",
+   "k": "Which of the following is NOT mentioned in the passage as a factor that can cause perovskite cells to degrade?",
+   "s": [
+    "moisture",
+    "exposure to low temperatures",
+    "heat",
+    "prolonged exposure to light",
+    "the movement of ions within the material"
+   ],
+   "c": 1,
+   "a": "İkinci paragraf nem, oksijen, ısı, uzun süreli aydınlanma ve iyonların elektrik alanı altında göç etmesini sayar ('degrade when exposed to moisture, oxygen, heat or even prolonged illumination'; 'ions ... tend to migrate'). Düşük sıcaklıktan söz edilmez.",
+   "w": [
+    "degrade_v",
+    "factor_n",
+    "prolong_v",
+    "penetrate_v",
+    "alter_v"
+   ]
+  },
+  {
+   "n": 80,
+   "b": "okuma",
+   "p": "o5",
+   "k": "It can be inferred from the passage that tandem devices ----.",
+   "s": [
+    "eliminate the need for protective layers and encapsulation",
+    "may be able to convert more of the incoming sunlight into electricity than a silicon cell alone",
+    "contain no lead and therefore raise no concerns about disposal",
+    "were the first type of perovskite device produced in 2009",
+    "are less efficient than single perovskite cells because of their complexity"
+   ],
+   "c": 1,
+   "a": "Üçüncü paragraf, perovskit katmanın silisyum hücrenin üstüne yerleştirilmesiyle 'a broader range of the solar spectrum' yakalandığını söyler; buradan tandem aygıtların güneş ışığının daha büyük bir kısmını elektriğe çevirebileceği çıkarılır. Koruyucu katmanlara gerek kalmadığı ya da kurşun içermedikleri söylenmez.",
+   "w": [
+    "infer_v",
+    "range_n",
+    "eliminate_v",
+    "dispose_v",
+    "efficiency_n"
+   ]
+  }
+ ]
+}

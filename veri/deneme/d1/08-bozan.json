@@ -1,0 +1,140 @@
+{
+ "parcalar": {},
+ "sorular": [
+  {
+   "n": 60,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) Honeybees inform their nestmates about the location of rich food sources through a behaviour known as the waggle dance. (II) The angle of the dance relative to the vertical indicates the direction of the food in relation to the position of the sun. (III) Honey resists spoilage for long periods because of its low water content and high acidity. (IV) Meanwhile, the duration of the waggling portion of the dance conveys how far away the food is. (V) By following these cues, other foragers can fly directly to flowers that may be several kilometres from the hive.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 2,
+   "a": "Paragraf arıların sallanma dansıyla yiyecek yerinin yönünü ve uzaklığını nasıl ilettiğini anlatıyor. (III) balın bozulmaya direncinden söz ederek akışı koparıyor; (IV) 'Meanwhile' ile (II)'deki yön bilgisine uzaklık bilgisini ekliyor.",
+   "w": [
+    "indicate_v",
+    "resist_v",
+    "source_n"
+   ]
+  },
+  {
+   "n": 61,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) Radiocarbon dating is a method used to estimate the age of materials that were once part of living organisms. (II) While alive, organisms continually take in carbon, including a small proportion of the radioactive isotope carbon-14. (III) After death, no new carbon is absorbed, and the carbon-14 already present decays at a known and constant rate. (IV) Carbon is also the element that forms the backbone of plastics and many synthetic fibres. (V) By measuring how much carbon-14 remains in a sample, scientists can therefore calculate how long ago the organism died.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 3,
+   "a": "Paragraf radyokarbon tarihlemesinin işleyişini adım adım anlatıyor. (IV) karbonun plastiklerdeki rolüne geçerek yöntemden kopuyor; (V) 'therefore' ile doğrudan (III)'teki bozunma bilgisine bağlanıyor.",
+   "w": [
+    "estimate_v",
+    "proportion_n",
+    "absorb_v",
+    "constant_adj",
+    "synthetic_adj",
+    "element_term",
+    "sample_n",
+    "organism_term"
+   ]
+  },
+  {
+   "n": 62,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) Cities are often several degrees warmer than the surrounding countryside, a phenomenon known as the urban heat island effect. (II) Many cities were originally founded near rivers because water was essential for trade and transport. (III) Dark surfaces such as asphalt and roofing materials absorb solar radiation during the day and release it slowly at night. (IV) In addition, the scarcity of vegetation reduces the cooling that plants provide through the evaporation of water from their leaves. (V) Planting trees and using reflective roofing materials are therefore among the strategies proposed to lower urban temperatures.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 1,
+   "a": "Paragraf kentsel ısı adası etkisinin nedenlerini ve çözümlerini anlatıyor. (II) kentlerin neden nehir kenarında kurulduğundan söz ederek konudan sapıyor; (III) ve (IV) ısınmanın nedenlerini, (V) çözümleri veriyor.",
+   "w": [
+    "phenomenon_n",
+    "essential_adj",
+    "absorb_v",
+    "radiation_term",
+    "release_v",
+    "scarcity_n",
+    "evaporate_v",
+    "originally_adv"
+   ]
+  },
+  {
+   "n": 63,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) Ocean tides are caused mainly by the gravitational pull of the Moon on the Earth's oceans. (II) Because this pull is strongest on the side of the Earth facing the Moon, the water there bulges towards it. (III) A second bulge forms on the opposite side of the planet, where the Moon's pull is weakest. (IV) As the Earth rotates through these two bulges, most coastal areas experience two high tides and two low tides each day. (V) The Moon's surface is covered with craters formed by the impact of meteorites over billions of years.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 4,
+   "a": "Paragraf gelgitlerin Ay'ın çekimiyle nasıl oluştuğunu anlatıyor. (V) Ay yüzeyindeki kraterlerden söz ediyor; 'Moon' sözcüğünü paylaşsa da gelgitlerle ilgisi yoktur.",
+   "w": [
+    "gravity_term",
+    "impact_n",
+    "cause_v"
+   ]
+  },
+  {
+   "n": 64,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) Additive manufacturing, commonly known as 3D printing, builds objects layer by layer from a digital design. (II) Unlike conventional machining, which removes material from a solid block, it uses only the material needed for the final part. (III) This allows engineers to produce complex internal structures, such as lightweight lattices, that would be impossible to machine. (IV) As a result, the technology has been adopted in fields ranging from aerospace engineering to the production of custom medical implants. (V) Conventional office printers, by contrast, have become less common as more documents are shared electronically.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 4,
+   "a": "Paragraf eklemeli üretimin (3B baskı) işleyişini ve kullanım alanlarını anlatıyor. (V) 'printer' sözcüğü yüzünden ilgili görünse de ofis yazıcılarından söz ederek konudan sapıyor.",
+   "w": [
+    "conventional_adj",
+    "remove_v",
+    "complex_adj",
+    "structure_n",
+    "adopt_v",
+    "range_v"
+   ]
+  },
+  {
+   "n": 65,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) Lichens are composite organisms formed by a partnership between a fungus and a photosynthetic partner, usually an alga or a cyanobacterium. (II) The fungus provides structure and protection, while its partner supplies sugars produced through photosynthesis. (III) This partnership allows lichens to colonise bare rock and other harsh surfaces where few other organisms can survive. (IV) Mushrooms, which are the reproductive structures of certain fungi, are widely collected for food in many countries. (V) Over time, lichens help to break down rock and contribute to the formation of the first thin soils.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 3,
+   "a": "Paragraf likenlerdeki mantar-alg ortaklığını ve bunun ekolojik sonuçlarını anlatıyor. (IV) mantarların yiyecek olarak toplanmasından söz ederek konudan sapıyor; (V) likenlerin kayaları parçalamasıyla (III)'teki fikri sürdürüyor.",
+   "w": [
+    "organism_term",
+    "photosynthesis_term",
+    "survive_v",
+    "break-down_phr",
+    "contribute-to_prep"
+   ]
+  }
+ ]
+}

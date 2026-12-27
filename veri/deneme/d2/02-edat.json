@@ -1,0 +1,144 @@
+{
+ "parcalar": {},
+ "sorular": [
+  {
+   "n": 7,
+   "b": "edat",
+   "p": null,
+   "k": "The high thermal conductivity of copper ---- its widespread use in heat exchangers and electrical wiring.",
+   "s": [
+    "results from",
+    "consists of",
+    "accounts for",
+    "depends on",
+    "differs from"
+   ],
+   "c": 2,
+   "a": "Bakırın yüksek iletkenliği yaygın kullanımının nedenidir; 'account for' (-in nedeni olmak, açıklamak) uyar. 'Results from' neden-sonucu tersine çevirir (iletkenlik kullanımdan kaynaklanmaz); 'depends on' ve 'consists of' anlamsızdır.",
+   "w": [
+    "account-for_prep",
+    "result-from_prep",
+    "consist-of_prep",
+    "depend-on_prep",
+    "differ-from_prep",
+    "conductor_term",
+    "widespread_adj"
+   ]
+  },
+  {
+   "n": 8,
+   "b": "edat",
+   "p": null,
+   "k": "---- very high pressure, carbon atoms can be arranged ---- a rigid crystal lattice, forming diamond rather than graphite.",
+   "s": [
+    "On / for",
+    "By / with",
+    "At / from",
+    "Beyond / of",
+    "Under / into"
+   ],
+   "c": 4,
+   "a": "Basınç için 'under high pressure' kalıbı, bir yapıya dönüştürülerek düzenlenme için 'arrange into' kullanılır. 'At' ilk boşluğa uyabilse de 'arranged from a lattice' anlamsızdır; diğer çiftlerin hiçbiri iki boşluğu birden karşılamaz.",
+   "w": [
+    "pressure_term",
+    "rigid_adj",
+    "rather-than_conj",
+    "element_term"
+   ]
+  },
+  {
+   "n": 9,
+   "b": "edat",
+   "p": null,
+   "k": "---- conventional silicon cells, which require energy-intensive processing at very high temperatures, perovskite solar cells can be manufactured at low temperatures using inexpensive solution-based techniques.",
+   "s": [
+    "Along with",
+    "In contrast to",
+    "In addition to",
+    "Prior to",
+    "On behalf of"
+   ],
+   "c": 1,
+   "a": "Silisyum hücrelerin yüksek sıcaklık gerektirmesi ile perovskitin düşük sıcaklıkta üretilmesi karşıtlanıyor; 'in contrast to' uyar. 'Along with' ve 'in addition to' ekleme bildirir, karşıtlığı vermez; 'prior to' zaman bildirir.",
+   "w": [
+    "in-contrast-to_prep",
+    "along-with_prep",
+    "in-addition-to_prep",
+    "prior-to_prep",
+    "on-behalf-of_prep",
+    "conventional_adj",
+    "intensive_adj"
+   ]
+  },
+  {
+   "n": 10,
+   "b": "edat",
+   "p": null,
+   "k": "The new malaria vaccine was tested ---- a large sample of volunteers, and its efficacy was assessed ---- the number of infections recorded over six months.",
+   "s": [
+    "at / prior to",
+    "with / on behalf of",
+    "for / at the expense of",
+    "on / in terms of",
+    "by / in the vicinity of"
+   ],
+   "c": 3,
+   "a": "Bir şey bir grup üzerinde denenir: 'tested on'; etkinlik enfeksiyon sayısı 'bakımından' değerlendirilir: 'in terms of'. 'At the expense of' (pahasına) ve 'on behalf of' (adına) ikinci boşlukta anlam vermez.",
+   "w": [
+    "in-terms-of_prep",
+    "prior-to_prep",
+    "on-behalf-of_prep",
+    "at-the-expense-of_prep",
+    "in-the-vicinity-of_prep",
+    "sample_n",
+    "vaccine_term",
+    "assess_v"
+   ]
+  },
+  {
+   "n": 11,
+   "b": "edat",
+   "p": null,
+   "k": "Data are transmitted between the satellite and the ground station ---- radio waves in the microwave band.",
+   "s": [
+    "throughout",
+    "apart from",
+    "prior to",
+    "in favour of",
+    "via"
+   ],
+   "c": 4,
+   "a": "Verinin hangi araçla iletildiği soruluyor; 'via' (aracılığıyla) uyar. 'Throughout' (boyunca) ve 'apart from' (dışında) iletim aracını bildirmez; 'in favour of' (lehine) anlamsızdır.",
+   "w": [
+    "via_prep",
+    "throughout_prep",
+    "apart-from_prep",
+    "prior-to_prep",
+    "in-favour-of_prep",
+    "transmit_v",
+    "wavelength_term"
+   ]
+  },
+  {
+   "n": 12,
+   "b": "edat",
+   "p": null,
+   "k": "Children are generally more susceptible ---- lead poisoning than adults, partly because their developing bodies absorb the metal ---- a higher rate.",
+   "s": [
+    "for / in",
+    "to / at",
+    "of / by",
+    "with / on",
+    "from / with"
+   ],
+   "c": 1,
+   "a": "'Susceptible to' (-e yatkın) kalıbı ve hız için 'at a higher rate' kullanılır. Diğer çiftlerde ilk edat 'susceptible' ile kullanılmaz; 'by a higher rate' ya da 'in a higher rate' da yanlıştır.",
+   "w": [
+    "be-susceptible-to_prep",
+    "susceptible_adj",
+    "absorb_v",
+    "rate_n"
+   ]
+  }
+ ]
+}

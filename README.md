@@ -1,0 +1,75 @@
+# YÖKDİL Fen Kelime
+
+YÖKDİL Fen Bilimleri sınavı için kelime, bağlaç ve edat çalışma sitesi. Tek sayfa, çevrimdışı çalışır, hesap istemez.
+İlerleme tarayıcıda (localStorage) tutulur; cihaz değiştirirken "Yedekle" ile alınan kod başka cihazda yüklenince iki cihazın ilerlemesi birleşir.
+
+## Ne var
+
+- **673 kelime**: 193 fiil, 148 sıfat, 88 isim, 52 zarf, 62 bağlaç, 40 edat kalıbı, 32 deyimsel fiil, 58 bilim terimi. Her birinde Türkçe anlam, eş anlamlılar, Fen alanından örnek cümle ve çevirisi, kelime ailesi, kök, kalıp ve karıştırılan kelimeler var.
+- **77 kök ve ek**, örnek kelimeleriyle; eklerle 10 soruluk test.
+- **Aralıklı tekrar**: FSRS-6 (ts-fsrs 5.4.2 ile birebir aynı sonuç verdiği 144.000 adımda doğrulandı). Günde 15 yeni kelime önerilir; sınavdan önceki son iki hafta yalnız tekrar.
+- **Kendini sınama**: kart önce yalnız kelimeyi gösterir, anlam cevabı görmeden hatırlanır. Yeni kelime önce bir kez tanıtılır, birkaç kart sonra hatırlanması istenir.
+- **Testler** (5 seçenekli, cevap sonrası açıklamalı): boşluk doldurma, İngilizce→Türkçe, Türkçe→İngilizce, eş anlamlı, bağlaç işlevi, edat, karıştırılanlar, karışık.
+- **Hafıza eklemeleri**: yeni kelimenin ilk tekrarı ertesi gün (arada uyku); kök veya Türkçe benzeri olan kelimelerde önce tahmin; yanlış dost uyarısı (ör. fragment ≠ fragman); 4 kez unutulan kelimeye kendi hafıza notu; oturmuş kelimelerde (kararlılık 21 gün ve üstü) arada bir kendi cümleni yazma.
+- **Bugün ekranı ve çalışma planı**: Bugün ekranında sınava kalan gün, başvuru tarihleri ve "Bugünün adımları" (tekrar, yeni kelime, kısa test, günün bölüm alıştırması) ilerleme çubuğuyla gösterilir. Plan sekmesi 27 Aralık'tan 28 Şubat 2027'ye kadar her günü listeler: Temel dönem, 24 Ocak Deneme 1, Pekiştirme, son iki hafta yalnız tekrar ve 21 Şubat Deneme 2. Geçmiş günler çalışıldı ya da çalışılmadı olarak işaretlenir.
+- **Deneme sınavları**: gerçek YÖKDİL Fen sırasıyla iki özgün tam deneme (80 soru, 180 dakika sayaç, soru haritası, sonuçta puan = doğru × 1,25, bölüm bölüm döküm ve her sorunun Türkçe açıklaması). Süren deneme sayfa yenilense de kaldığı yerden sürer; süre gerçek saate göre işler.
+- **Bölüm alıştırması**: ayrı 80 soruluk alıştırma bankasından tek bölüm (kelime, edat, dilbilgisi, boşluk doldurma metni, cümle tamamlama, iki yönlü çeviri, paragraf tamamlama, anlamı bozan cümle, okuma) ve yanlış yapılan soruların tekrarı. Çözülmemiş denemelerin soruları alıştırmaya karışmaz.
+- **Çıkmış sorular**: yalnız ÖSYM'nin soru kitapçığı sayfalarına bağlantı. Sitedeki bütün sorular ve metinler bu proje için yazıldı; ÖSYM sorusu kopyalanmadı.
+- **Resim denemesi**: 20 kelimenin kart arkasında açıklayıcı çizim var, onlara denk 20 kelimede yok. İki grup aynı günlerde öğretilir; İlerleme sekmesi ilk tekrardaki hatırlama oranlarını karşılaştırır. Her grupta 15 ilk tekrar birikmeden yorum yapılmaz; 10 puandan küçük fark "belirgin değil" sayılır.
+
+## Güvenlik ve sağlamlık
+
+- Veriden ya da kullanıcıdan gelen hiçbir metin `innerHTML` ile basılmaz; bütün arayüz `createElement` ve `textContent` ile kurulur. İçerik Güvenlik Politikası (CSP) yalnız sitenin kendi dosyalarına izin verir.
+- Yedek kodu (`YFK1-<sağlama>-<base64>`) yüklenmeden önce baştan sona doğrulanır. Tek bir bozuk parça varsa hiçbir şey yazılmaz ve "Geçersiz yedek kodu." denir.
+- Açılışta kayıt bozuksa site çökmez: bozuk parçalar atlanır, kayıt tamamen okunamıyorsa ham hâli `yfk-v1-bozuk-<zaman>` anahtarında saklanır.
+- Çevrimdışı çalışma (service worker) yalnız `yfk-` ile başlayan kendi önbelleklerine dokunur.
+
+## Klasörler
+
+- `site/`: yayınlanacak site (index.html, app.js, fsrs.js, style.css, sw.js, data/, resimler/).
+- `veri/`: düzenlenebilir kelime listeleri (`*.txt`) ve `kokler.txt`.
+- `araclar/kontrol.py`: listeleri denetleyip `site/data/*.json` üretir.
+- `veri/deneme/<id>/`: deneme ve alıştırma soruları (parça parça JSON). `araclar/deneme_kontrol.py --yaz` denetleyip `site/data/denemeler/` altına yazar (bölüm aralıkları, 5 farklı seçenek, şık dağılımı, boşluk ve metin kontrolleri).
+- `testler/`: FSRS doğrulaması ve sitenin uçtan uca denemesi.
+
+## Kelime listesini düzenleme
+
+Her satır `|` ile ayrılmış alanlardan oluşur (ayrıntı `veri/README.md`):
+`kelime|tür|Türkçe anlam|eş anlamlılar (;)|örnek|çeviri|aile (;)|kök notu|kalıp|karıştırılan (;)|Türkçe benzeri`
+
+Son alan isteğe bağlıdır. Başına `!` konursa yanlış dost olarak işaretlenir (ör. `!fragman: Türkçede film tanıtımı; burada parça`).
+Kimlikler kelimeden üretilir (`enhance_v`), satır sırası değişse de ilerleme kaybolmaz.
+
+```
+python3 -I araclar/kontrol.py --yaz site/data/kelimeler.json   # kokler.json da aynı klasöre yazılır
+```
+
+Liste değişince `site/sw.js` içindeki `SURUM` değerini de değiştirin ki telefonlar yeni dosyaları alsın.
+
+## Testleri çalıştırma
+
+```
+npm install ts-fsrs@5.4.2 jsdom@24   # ayrı bir klasöre
+node testler/fsrs.test.js <ts-fsrs klasörü>/dist/index.cjs
+node testler/site.test.js <jsdom klasörü>
+```
+
+Site denemesi 142 kontrol yapar: temiz açılış, yeni kelime ve tekrar oturumları, unutma ve zor kelime, geri alma, bozuk kayıt, zararlı ve bozuk yedek kodu, iki cihazın birleşmesi, bütün test türlerinde her kelime için üretilen soruların taranması (5 farklı seçenek, tek doğru), ayarlar, silme, resim denemesi, sınav takvimi, depolamanın kapalı olduğu durum, gün gün plan ve Bugünün adımları, bölüm alıştırması, tam deneme (cevaplama, klavye, soru haritası, sayfa yenilenince devam, süre dolunca kendiliğinden bitme, sonuç ve puan, yedeğe dahil olma), bozuk deneme kaydı ve soru metnindeki HTML'in metin olarak kalması.
+
+```
+python3 -I araclar/deneme_kontrol.py          # deneme verisini denetler
+```
+
+## Kaynaklar ve lisans
+
+- Aralık hesabı: [FSRS](https://github.com/open-spaced-repetition/ts-fsrs) algoritmasının JavaScript'e aktarımı (MIT lisansı, `site/LISANS-FSRS.txt`).
+- Sınav tarihleri ÖSYM 2027 sınav takvimine göredir (YÖKDİL/1: 28 Şubat 2027). Başvurudan önce ÖSYM'nin sitesinden kontrol edin.
+- Kelime listesi, örnek cümleler ve çizimler bu proje için hazırlandı.
+
+## Yayın (GitHub Pages)
+
+1. Depoyu herkese açık yapın: Settings > General > Danger Zone > Change visibility.
+2. Settings > Pages > Build and deployment > Source: **GitHub Actions**.
+3. Actions sekmesinde **Pages** iş akışını bir kez çalıştırın (Run workflow). Sonraki her gönderim siteyi kendisi günceller.
+
+İş akışı yalnız `site/` klasörünü yayınlar; depo özelken çalışmaz.

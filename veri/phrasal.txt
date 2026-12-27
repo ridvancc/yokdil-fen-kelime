@@ -1,0 +1,34 @@
+# Deyimsel fiiller (phrasal verbs)
+@oncelik 1
+carry out|phr|yürütmek, gerçekleştirmek|conduct;perform;execute|The experiment was carried out in a sealed room.|Deney kapalı bir odada gerçekleştirildi.|||carry out research / a study|
+bring about|phr|neden olmak, yol açmak|cause;produce;lead to|Climate change could bring about large changes in farming.|İklim değişikliği tarımda büyük değişikliklere yol açabilir.||||
+give rise to|phr|-e yol açmak, -e neden olmak|cause;produce;result in|The discovery gave rise to a new field of research.|Buluş yeni bir araştırma alanının doğmasına yol açtı.|||give rise to + isim|
+give off|phr|yaymak, çıkarmak (ısı, koku, gaz)|emit;release;discharge|Rotting fruit gives off a sweet smell.|Çürüyen meyve tatlı bir koku yayar.||||
+break down|phr|ayrışmak, parçalanmak; bozulmak|decompose;degrade;fail|Enzymes break down food in the stomach.|Enzimler midede besinleri parçalar.|breakdown (n)|||
+set up|phr|kurmak|establish;found;install|The university set up a new climate research centre.|Üniversite yeni bir iklim araştırma merkezi kurdu.||||
+come up with|phr|(fikir, çözüm) bulmak, ortaya atmak|devise;think up;propose|The team came up with a cheap way to remove salt from water.|Ekip sudan tuzu gidermenin ucuz bir yolunu buldu.||||
+figure out|phr|anlamak, çözmek, bulmak|work out;determine;understand|Scientists are trying to figure out how birds navigate.|Bilim insanları kuşların nasıl yön bulduğunu anlamaya çalışıyor.||||
+find out|phr|öğrenmek, ortaya çıkarmak|discover;learn;determine|The study aimed to find out why the fish were dying.|Çalışma balıkların neden öldüğünü ortaya çıkarmayı amaçladı.||||
+point out|phr|belirtmek, dikkat çekmek|indicate;note;mention|The authors point out that the sample was small.|Yazarlar örneklemin küçük olduğunu belirtiyor.|||point out that|
+look into|phr|araştırmak, incelemek|investigate;examine;explore|Engineers are looking into the cause of the crash.|Mühendisler kazanın nedenini araştırıyor.||||
+deal with|phr|ele almak, uğraşmak, başa çıkmak|handle;cope with;tackle|This chapter deals with the chemistry of the oceans.|Bu bölüm okyanusların kimyasını ele alıyor.||||
+cope with|phr|başa çıkmak|deal with;handle;manage|Some trees cope with drought by dropping their leaves.|Bazı ağaçlar yapraklarını dökerek kuraklıkla başa çıkar.||||
+rule out|phr|olasılık dışı bırakmak, dışlamak|exclude;eliminate;dismiss|Doctors ruled out an infection.|Doktorlar enfeksiyon olasılığını dışladı.||||
+take into account|phr|hesaba katmak, göz önünde bulundurmak|consider;allow for;bear in mind|The model takes into account changes in wind speed.|Model rüzgâr hızındaki değişiklikleri hesaba katar.|||take sth into account|
+take place|phr|gerçekleşmek, meydana gelmek|occur;happen;come about|Photosynthesis takes place in the leaves.|Fotosentez yapraklarda gerçekleşir.||||
+take up|phr|(yer, zaman) kaplamak; (su, besin) almak, emmek; başlamak|occupy;fill;absorb|Batteries take up most of the space under the car's floor.|Bataryalar arabanın tabanının altındaki alanın çoğunu kaplar.|uptake (n: alım)|||
+make up|phr|oluşturmak|constitute;compose;form|Women make up 40 percent of the research team.|Kadınlar araştırma ekibinin yüzde 40'ını oluşturuyor.|||be made up of|
+run out of|phr|tükenmek, -i bitmek|exhaust;use up;deplete|The probe ran out of fuel after ten years.|Sondanın yakıtı on yıl sonra tükendi.||||
+cut down on|phr|azaltmak (tüketim)|reduce;decrease;lessen|Cutting down on salt lowers blood pressure.|Tuzu azaltmak tansiyonu düşürür.||||
+phase out|phr|aşamalı olarak kaldırmak|eliminate gradually;discontinue|Many countries plan to phase out coal by 2040.|Pek çok ülke kömürü 2040'a kadar aşamalı olarak kaldırmayı planlıyor.||||
+wipe out|phr|yok etmek, silip süpürmek|destroy;eradicate;exterminate|A disease wiped out most of the frogs in the area.|Bir hastalık bölgedeki kurbağaların çoğunu yok etti.||||
+die out|phr|soyu tükenmek, yok olmak|become extinct;disappear;vanish|Many large mammals died out at the end of the ice age.|Birçok büyük memelinin soyu buzul çağının sonunda tükendi.||||
+turn into|phr|-e dönüşmek|become;change into;transform into|Water turns into ice at zero degrees.|Su sıfır derecede buza dönüşür.||||
+lay out|phr|düzenlemek, ortaya koymak|arrange;present;set out|The report lays out a plan to cut emissions.|Rapor emisyonları azaltmak için bir plan ortaya koyuyor.|layout (n)|||
+build up|phr|birikmek; artırmak|accumulate;increase;develop|Dust builds up on the solar panels.|Güneş panellerinin üzerinde toz birikir.|build-up (n)|||
+keep up with|phr|ayak uydurmak, yetişmek|keep pace with;match;follow|Food production must keep up with population growth.|Gıda üretimi nüfus artışına ayak uydurmalıdır.||||
+stand for|phr|-in kısaltması olmak, temsil etmek|represent;mean;signify|DNA stands for deoxyribonucleic acid.|DNA deoksiribonükleik asidin kısaltmasıdır.||||
+refer to|phr|-e atıfta bulunmak, -i ifade etmek|mention;denote;describe|The term "biomass" refers to organic material used as fuel.|"Biyokütle" terimi yakıt olarak kullanılan organik maddeyi ifade eder.|reference (n)|||
+put forward|phr|ileri sürmek, önermek|propose;suggest;advance|Darwin put forward the theory of natural selection.|Darwin doğal seçilim kuramını ortaya attı.||||
+bring down|phr|düşürmek, azaltmak|reduce;lower;cut|Mass production brought down the price of solar panels.|Seri üretim güneş paneli fiyatlarını düşürdü.||||
+go through|phr|geçirmek, yaşamak; incelemek|undergo;experience;examine|The patients went through three weeks of treatment.|Hastalar üç haftalık bir tedavi süreci geçirdi.||||

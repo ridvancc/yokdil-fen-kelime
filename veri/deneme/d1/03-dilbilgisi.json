@@ -1,0 +1,168 @@
+{
+ "parcalar": {},
+ "sorular": [
+  {
+   "n": 13,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "By the time the Hubble Space Telescope was launched in 1990, astronomers ---- for decades to place a large observatory above the blurring effects of the atmosphere.",
+   "s": [
+    "have tried",
+    "are trying",
+    "will have tried",
+    "try",
+    "had been trying"
+   ],
+   "c": 4,
+   "a": "'By the time' + geçmiş zaman (was launched) ve 'for decades' süresi, o andan önce süregelen bir eylemi gösterir; 'had been trying' (past perfect continuous) gerekir. 'Have tried' şimdiye bağlanır, 'will have tried' gelecek bildirir.",
+   "w": [
+    "by-the-time_conj",
+    "atmosphere_term"
+   ]
+  },
+  {
+   "n": 14,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "The double-helix structure of DNA ---- in 1953, largely on the basis of X-ray diffraction images that ---- earlier in Rosalind Franklin's laboratory.",
+   "s": [
+    "has been proposed / were obtaining",
+    "was proposed / had been obtained",
+    "proposed / have obtained",
+    "is proposed / would obtain",
+    "had proposed / are obtained"
+   ],
+   "c": 1,
+   "a": "1953 belirli bir geçmiş zaman olduğundan ve yapıyı biri önerdiğinden edilgen 'was proposed' gerekir; görüntüler bundan önce elde edildiği için ('earlier') 'had been obtained' uyar. 'Has been proposed' belirli geçmiş tarihle kullanılmaz, etken 'proposed' ise cümlenin öznesi olan yapıyı öneren kişi gibi gösterir; yapı bir şey öneremez.",
+   "w": [
+    "structure_n"
+   ]
+  },
+  {
+   "n": 15,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "If the Earth's axis ---- not tilted relative to the plane of its orbit, most regions of the planet ---- distinct seasons as they do today.",
+   "s": [
+    "had been / will not experience",
+    "is / would not have experienced",
+    "was being / does not experience",
+    "has been / would not be experienced",
+    "were / would not experience"
+   ],
+   "c": 4,
+   "a": "Bugünkü gerçeğe aykırı bir durum (eksen eğik) anlatıldığı için ikinci tip koşul gerekir: 'were / would not experience'. 'Had been / will not' tip karışımıdır; 'would not be experienced' edilgen olup 'seasons' nesnesiyle uyuşmaz.",
+   "w": [
+    "orbit_term"
+   ]
+  },
+  {
+   "n": 16,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "---- glass appears solid and rigid at room temperature, it lacks the ordered, repeating internal structure that characterises crystalline materials such as quartz.",
+   "s": [
+    "Because",
+    "Unless",
+    "Although",
+    "So that",
+    "Once"
+   ],
+   "c": 2,
+   "a": "Camın katı görünmesi ile kristal düzenden yoksun olması arasında karşıtlık vardır; 'Although' uyar. 'Because' neden-sonuç kurar, 'Unless' ve 'So that' anlamı bozar, 'Once' zaman bildirir.",
+   "w": [
+    "although_conj",
+    "rigid_adj",
+    "structure_n",
+    "characterise_v",
+    "lack_n"
+   ]
+  },
+  {
+   "n": 17,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "Enzymes are proteins ---- three-dimensional shape allows them to bind to specific molecules and to accelerate particular chemical reactions without being consumed.",
+   "s": [
+    "which",
+    "that",
+    "whose",
+    "whom",
+    "where"
+   ],
+   "c": 2,
+   "a": "Boşluktan sonra gelen 'three-dimensional shape' isminin sahibi enzimlerdir; iyelik bildiren 'whose' gerekir. 'Which' ve 'that' isimden önce iyelik bildiremez, 'whom' kişi içindir, 'where' yer bildirir.",
+   "w": [
+    "enzyme_term",
+    "protein_term",
+    "molecule_term",
+    "accelerate_v",
+    "consume_v"
+   ]
+  },
+  {
+   "n": 18,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "Engineers are now seriously considering ---- carbon dioxide deep underground in depleted oil and gas fields rather than ---- it into the atmosphere.",
+   "s": [
+    "storing / releasing",
+    "to store / to release",
+    "store / release",
+    "to storing / released",
+    "stored / to release"
+   ],
+   "c": 0,
+   "a": "'Consider' fiilinden sonra isim-fiil (-ing) gelir ve 'rather than' paralel yapı istediği için ikinci boşluk da '-ing' olur: 'storing / releasing'. 'To store' 'consider' ile kullanılmaz; diğerleri yapı bakımından bozuktur.",
+   "w": [
+    "store_v",
+    "release_v",
+    "deplete_v",
+    "rather-than_conj"
+   ]
+  },
+  {
+   "n": 19,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "Some volcanoes erupt explosively, throwing ash high into the atmosphere, ---- others release fluid lava slowly and steadily over long periods.",
+   "s": [
+    "so that",
+    "provided that",
+    "in case",
+    "whereas",
+    "as long as"
+   ],
+   "c": 3,
+   "a": "İki tür volkan karşılaştırılıyor; karşıtlık bağlacı 'whereas' uyar. 'So that' amaç, 'provided that' ve 'as long as' koşul, 'in case' önlem bildirir; hiçbiri iki durumu karşılaştırmaz.",
+   "w": [
+    "whereas_conj",
+    "release_v",
+    "steadily_adv",
+    "atmosphere_term"
+   ]
+  },
+  {
+   "n": 20,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "Blood samples must be kept at a very low temperature ---- the proteins they contain ---- before the analysis is carried out.",
+   "s": [
+    "unless / had degraded",
+    "even though / will degrade",
+    "provided that / would degrade",
+    "as if / were degrading",
+    "so that / do not degrade"
+   ],
+   "c": 4,
+   "a": "Örneklerin soğuk tutulmasının amacı proteinlerin bozulmasını önlemektir; amaç bağlacı 'so that' ve şimdiki zaman 'do not degrade' uyar. 'Unless', 'even though' ve 'provided that' amaç bildirmez ve zaman uyumu da bozuktur.",
+   "w": [
+    "so-that_conj",
+    "protein_term",
+    "degrade_v",
+    "carry-out_phr",
+    "sample_n"
+   ]
+  }
+ ]
+}

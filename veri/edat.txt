@@ -1,0 +1,42 @@
+# Edatlı kalıplar (YÖKDİL edat soruları: çoğu kez iki boşluk, "in / for" gibi)
+@oncelik 1
+depend on|prep|-e bağlı olmak|rely on;be determined by;hinge on|The boiling point of water depends on air pressure.|Suyun kaynama noktası hava basıncına bağlıdır.|dependent on (adj);dependence on (n)||depend on / upon|
+rely on|prep|-e güvenmek, -e dayanmak|depend on;count on;be based on|Bats rely on echoes to find their prey.|Yarasalar avlarını bulmak için yankılara dayanır.|reliance on (n);reliable (adj)||rely on / upon|
+consist of|prep|-den oluşmak|be made up of;comprise;be composed of|The test consisted of three parts.|Test üç bölümden oluşuyordu.|||consist of (oluşmak) / consist in (yatmak)|
+result in|prep|-e yol açmak, ile sonuçlanmak|lead to;cause;bring about|Heavy rain resulted in severe flooding.|Şiddetli yağmur ciddi sellere yol açtı.|||result in (sonuç) ≠ result from (neden)|result from
+result from|prep|-den kaynaklanmak|stem from;arise from;be caused by|The damage resulted from a fault in the cooling system.|Hasar soğutma sistemindeki bir arızadan kaynaklandı.|||neden + result in + sonuç; sonuç + result from + neden|result in
+lead to|prep|-e yol açmak|result in;cause;give rise to|Poor diet can lead to heart disease.|Kötü beslenme kalp hastalığına yol açabilir.|||lead to + isim/-ing|
+contribute to|prep|-e katkıda bulunmak|add to;be a factor in;lead to|Cars contribute to air pollution in cities.|Arabalar şehirlerdeki hava kirliliğine katkıda bulunur.|contribution to (n)|||
+be responsible for|prep|-den sorumlu olmak, -e neden olmak|cause;account for;be to blame for|A single gene is responsible for the disease.|Hastalıktan tek bir gen sorumludur.|responsibility for (n)|||
+account for|prep|açıklamak; (oranı) oluşturmak|explain;make up;represent|Oceans account for about 70 percent of the Earth's surface.|Okyanuslar Dünya yüzeyinin yaklaşık yüzde 70'ini oluşturur.|||account for (oluşturmak/açıklamak)|
+be exposed to|prep|-e maruz kalmak|be subjected to;come into contact with|The workers were exposed to toxic gases.|İşçiler zehirli gazlara maruz kaldı.|exposure to (n)|||
+be subject to|prep|-e tabi olmak, -e maruz kalmak|be liable to;be exposed to;be affected by|All new drugs are subject to strict testing.|Tüm yeni ilaçlar sıkı testlere tabidir.||||
+be prone to|prep|-e yatkın olmak|be liable to;be susceptible to|Old bridges are prone to cracking.|Eski köprüler çatlamaya yatkındır.||||
+be susceptible to|prep|-e yatkın/duyarlı olmak|be vulnerable to;be prone to|Young children are more susceptible to infection.|Küçük çocuklar enfeksiyona daha yatkındır.||||
+be capable of|prep|-ebilmek, -ebilecek güçte/kapasitede olmak|be able to;have the capacity to|The engine is capable of running on hydrogen.|Motor hidrojenle çalışabilecek durumdadır.|||be capable of + -ing|
+be composed of|prep|-den oluşmak|consist of;be made up of;comprise|The atmosphere is composed of several gases.|Atmosfer birkaç gazdan oluşur.||||
+be associated with|prep|ile ilişkili olmak|be linked to;be connected with;be related to|High salt intake is associated with high blood pressure.|Yüksek tuz tüketimi yüksek tansiyonla ilişkilidir.|association with (n)|||
+be related to|prep|ile ilgili/ilişkili olmak|be connected to;be associated with;be linked to|The disease is closely related to diet.|Hastalık beslenmeyle yakından ilişkilidir.|relation to (n)|||
+be similar to|prep|-e benzer olmak|resemble;be like;be comparable to|The new virus is similar to the flu virus.|Yeni virüs grip virüsüne benzer.|similarity to/between (n)|||
+differ from|prep|-den farklı olmak|be different from;be distinct from;contrast with|Arctic foxes differ from red foxes in colour.|Kutup tilkileri renk bakımından kızıl tilkilerden farklıdır.|difference between/in (n)|||
+in contrast to|prep|-in aksine, -e karşın|unlike;as opposed to;contrary to|In contrast to the Moon, Mars has seasons.|Ay'ın aksine Mars'ın mevsimleri vardır.|||in contrast to / with|
+compared to|prep|-e kıyasla, -e oranla|in comparison with;relative to;as against|Compared to oil, natural gas produces less carbon dioxide.|Doğal gaz petrole kıyasla daha az karbondioksit üretir.|||compared to / with|
+in terms of|prep|bakımından, açısından|with regard to;regarding;as regards|In terms of size, the whale shark is the largest fish.|Büyüklük bakımından balina köpekbalığı en büyük balıktır.||||
+with regard to|prep|ile ilgili olarak, bakımından|regarding;concerning;in terms of|There is little data with regard to long-term effects.|Uzun vadeli etkilerle ilgili çok az veri var.|||with/in regard to|
+in response to|prep|-e yanıt olarak, -e tepki olarak|as a reaction to;in answer to|Plants close their pores in response to drought.|Bitkiler kuraklığa tepki olarak gözeneklerini kapatır.||||
+in accordance with|prep|-e uygun olarak, uyarınca|according to;in line with;in compliance with|The waste was stored in accordance with safety rules.|Atık güvenlik kurallarına uygun olarak depolandı.||||
+according to|prep|-e göre|as stated by;in line with;as reported by|According to the report, sea levels will rise by one metre.|Rapora göre deniz seviyeleri bir metre yükselecek.||||
+in favour of|prep|-in lehine, -den yana|in support of;for;in preference to|Most experts are in favour of a ban on the chemical.|Uzmanların çoğu kimyasalın yasaklanmasından yana.||||
+at the expense of|prep|-in pahasına|at the cost of;to the detriment of|Speed was increased at the expense of accuracy.|Hız doğruluk pahasına artırıldı.||||
+on behalf of|prep|adına|for;in the name of;representing|The researcher spoke on behalf of the team.|Araştırmacı ekip adına konuştu.||||
+by means of|prep|aracılığıyla, yoluyla|through;via;by way of|The data are sent by means of radio signals.|Veriler radyo sinyalleri aracılığıyla gönderilir.||||
+in the absence of|prep|-in yokluğunda|without;lacking;for lack of|In the absence of light, the plant cannot make food.|Işık yokluğunda bitki besin üretemez.||||
+with the exception of|prep|dışında, hariç|except for;apart from;excluding|With the exception of one patient, everyone recovered.|Bir hasta dışında herkes iyileşti.||||
+apart from|prep|-in dışında; -in yanı sıra|except for;besides;aside from|Apart from ice, the probe found traces of organic molecules.|Sonda buzun yanı sıra organik molekül izleri de buldu.||||
+along with|prep|ile birlikte|together with;as well as;in addition to|Vitamin C, along with zinc, supports the immune system.|C vitamini çinkoyla birlikte bağışıklık sistemini destekler.||||
+in addition to|prep|-e ek olarak|besides;as well as;apart from|In addition to heat, the fire produced toxic smoke.|Yangın ısıya ek olarak zehirli duman da üretti.|||in addition to + isim/-ing|
+prior to|prep|-den önce|before;ahead of;preceding|Patients must not eat prior to the operation.|Hastalar ameliyattan önce yemek yememelidir.||||
+in the vicinity of|prep|-in yakınında, civarında|near;close to;around|Several species live in the vicinity of the volcano.|Yanardağın yakınında birkaç tür yaşar.||||
+throughout|prep|boyunca, her yerinde|during;all over;across|The disease spread throughout the country.|Hastalık ülkenin her yerine yayıldı.||||
+via|prep|yoluyla, üzerinden|through;by way of;by means of|The virus spreads via droplets in the air.|Virüs havadaki damlacıklar yoluyla yayılır.||||
+in the form of|prep|biçiminde|as;in the shape of|Energy is stored in the form of fat.|Enerji yağ biçiminde depolanır.||||

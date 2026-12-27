@@ -1,0 +1,239 @@
+{
+ "parcalar": {},
+ "sorular": [
+  {
+   "n": 31,
+   "b": "tamamlama",
+   "p": null,
+   "k": "Unless greenhouse gas emissions are reduced substantially in the coming decades, ----.",
+   "s": [
+    "the Industrial Revolution would not have begun in the eighteenth century",
+    "scientists had already measured the concentration of carbon dioxide in ancient ice cores",
+    "global average temperatures are likely to continue rising well into the next century",
+    "the atmosphere was considerably warmer during the age of the dinosaurs",
+    "renewable energy had become cheaper than coal in several countries"
+   ],
+   "c": 2,
+   "a": "'Unless' + şimdiki zaman gelecekteki bir koşulu bildirir; sonuç cümlesi de geleceğe dönük olmalıdır: 'are likely to continue rising'. Diğer seçenekler geçmişe dönük (had measured, was warmer, would not have begun) ve salımların azaltılmasıyla koşul ilişkisi kurmaz.",
+   "w": [
+    "unless_conj",
+    "substantially_adv",
+    "greenhouse-gas_term",
+    "emission_n",
+    "reduce_v"
+   ]
+  },
+  {
+   "n": 32,
+   "b": "tamamlama",
+   "p": null,
+   "k": "----, whereas ordinary window glass shatters when it is struck sharply.",
+   "s": [
+    "Glass is made mainly from silica, soda and lime heated to high temperatures",
+    "Both metals and ceramics tend to break easily under sudden stress",
+    "Because toughened glass is now widely used in car windows",
+    "Some polymers can absorb the energy of an impact by deforming without breaking",
+    "If a transparent material is cooled too quickly after it is formed"
+   ],
+   "c": 3,
+   "a": "'Whereas' iki durumu karşılaştırır: camın kırılmasının karşıtı, bazı polimerlerin kırılmadan enerji soğurmasıdır. 'Both metals and ceramics break' karşıtlık kurmaz; 'Because ...' ve 'If ...' seçenekleri ana cümlesi olmayan yarım yapılardır.",
+   "w": [
+    "whereas_conj",
+    "absorb_v",
+    "impact_n"
+   ]
+  },
+  {
+   "n": 33,
+   "b": "tamamlama",
+   "p": null,
+   "k": "Although the Moon has no atmosphere to shield it from the Sun's heat, ----.",
+   "s": [
+    "water ice appears to have survived for very long periods in permanently shadowed craters near its poles",
+    "its sunlit surface is therefore exposed to extremely high daytime temperatures",
+    "meteorites strike its surface without being slowed down by friction",
+    "it would have been visited by more astronauts in the twentieth century",
+    "it has no liquid water on its surface"
+   ],
+   "c": 0,
+   "a": "'Although' beklenmedik bir karşıt sonuç ister: koruyucu atmosfer olmamasına rağmen buzun gölgeli kraterlerde korunması bu karşıtlığı verir. Yüzeyin aşırı ısınması, meteorların yavaşlamadan çarpması ve sıvı su olmaması atmosfer yokluğunun beklenen sonuçlarıdır; zıtlık kurmaz.",
+   "w": [
+    "although_conj",
+    "atmosphere_term",
+    "survive_v",
+    "be-exposed-to_prep"
+   ]
+  },
+  {
+   "n": 34,
+   "b": "tamamlama",
+   "p": null,
+   "k": "The researchers repeated the experiment at three independent laboratories ----.",
+   "s": [
+    "until the instruments are replaced with newer models",
+    "unless they had published the findings the previous year",
+    "whereas their colleagues will analyse the data next year",
+    "so that any errors arising from local conditions could be identified",
+    "even if the samples had never been collected"
+   ],
+   "c": 3,
+   "a": "Deneyi farklı laboratuvarlarda tekrarlamanın amacı yerel koşullardan doğan hataları belirlemektir; 'so that ... could be identified' anlam ve zaman bakımından uyar. 'Until ... are replaced' ve 'will analyse' zaman uyumunu bozar; 'even if the samples had never been collected' mantıksızdır.",
+   "w": [
+    "so-that_conj",
+    "arise_v",
+    "identify_v",
+    "finding_n",
+    "analyse_v"
+   ]
+  },
+  {
+   "n": 35,
+   "b": "tamamlama",
+   "p": null,
+   "k": "Once a species' population falls below a certain critical size, ----.",
+   "s": [
+    "conservation biologists had first described it in the nineteenth century",
+    "its genetic diversity was greater than that of its closest relatives",
+    "habitat loss is not the only reason why species become extinct",
+    "it may be unable to recover even if the original threat is removed",
+    "predators would have been introduced to the island by early settlers"
+   ],
+   "c": 3,
+   "a": "'Once' (-dığında, -ar -maz) + şimdiki zaman genel bir sonuç ister; nüfus kritik eşiğin altına düşünce türün toparlanamaması bu ilişkiyi kurar. Diğerleri ya geçmiş zamanla uyumsuzdur ya da eşiğin altına düşmenin sonucu değildir.",
+   "w": [
+    "once_conj",
+    "species_term",
+    "recover_v",
+    "threat_n",
+    "remove_v",
+    "diversity_n"
+   ]
+  },
+  {
+   "n": 36,
+   "b": "tamamlama",
+   "p": null,
+   "k": "----, the bridge was closed to heavy vehicles until repairs could be completed.",
+   "s": [
+    "As inspectors had discovered extensive corrosion in its steel cables",
+    "Even though the structure had been found to be in excellent condition",
+    "Unless engineers detect cracks in the supporting columns",
+    "Whereas most modern bridges are designed to last for at least a century",
+    "So that traffic could flow more freely across the river"
+   ],
+   "c": 0,
+   "a": "Köprünün kapatılmasının nedeni gerekir; 'As' (çünkü) ile verilen geniş çaplı korozyon bulgusu uyar. 'Even though ... excellent condition' kapatmayla çelişir, 'So that traffic could flow more freely' kapatmanın amacı olamaz, 'Unless engineers detect' zaman bakımından uyumsuzdur.",
+   "w": [
+    "as_conj",
+    "corrosion_term",
+    "extensive_adj",
+    "detect_v"
+   ]
+  },
+  {
+   "n": 37,
+   "b": "tamamlama",
+   "p": null,
+   "k": "Light travels more slowly in water than in air, ----.",
+   "s": [
+    "so that fish are able to see insects flying above the water",
+    "unless the water is perfectly clear and completely still",
+    "while sound had travelled faster through solids than through gases",
+    "which is why a straight stick partly submerged in water appears to bend at the surface",
+    "as long as the Sun is directly overhead"
+   ],
+   "c": 3,
+   "a": "Işığın sudaki hızının değişmesi kırılmaya yol açar ve suya batırılmış çubuğun kırık görünmesini açıklar; 'which is why' bu sonucu bağlar. 'Unless' ve 'as long as' ışığın yavaşlamasını yanlış bir koşula bağlar; 'so that fish ...' bir fizik olayına amaç yükler.",
+   "w": [
+    "apparent_adj"
+   ]
+  },
+  {
+   "n": 38,
+   "b": "tamamlama",
+   "p": null,
+   "k": "The more efficiently a power plant converts heat into electricity, ----.",
+   "s": [
+    "the greater amount of fuel was being consumed by its boilers",
+    "the less fuel it needs to burn to produce the same amount of energy",
+    "it requires more coal to generate a given output",
+    "since its turbines are cooled by water taken from a nearby river",
+    "the less pollution had been emitted by older plants"
+   ],
+   "c": 1,
+   "a": "'The more ..., the less ...' karşılaştırmalı yapısı ikinci yarıda da 'the + karşılaştırma' ister ve verimlilik arttıkça yakıt ihtiyacı azalır. 'It requires more coal' yapıyı tamamlamaz ve anlamca terstir; 'the greater amount ... was being consumed' zaman ve anlam bakımından bozuktur.",
+   "w": [
+    "efficiency_n",
+    "convert_v",
+    "consume_v",
+    "emit_v",
+    "pollution_n"
+   ]
+  },
+  {
+   "n": 39,
+   "b": "tamamlama",
+   "p": null,
+   "k": "In many deserts, plants have developed exceptionally deep root systems ----.",
+   "s": [
+    "although rainfall in these regions is extremely rare",
+    "so that animals can find shade during the hottest hours of the day",
+    "which had been destroyed by grazing animals before the rains came",
+    "as if water were readily available near the surface",
+    "that enable them to reach water stored far below the surface"
+   ],
+   "c": 4,
+   "a": "Derin kökler, yerin derinliklerindeki suya ulaşmayı sağlar; 'that enable them to reach water' uyar. 'Although rainfall is rare' yanlıştır çünkü yağışın azlığı derin köklerin nedenidir, karşıtı değil; 'as if water were readily available near the surface' de mantığı tersine çevirir.",
+   "w": [
+    "enable_v",
+    "store_v",
+    "rare_adj",
+    "readily_adv"
+   ]
+  },
+  {
+   "n": 40,
+   "b": "tamamlama",
+   "p": null,
+   "k": "No sooner had the first antibiotics come into widespread use ----.",
+   "s": [
+    "when doctors realised that they were ineffective against viruses",
+    "before penicillin was discovered by Alexander Fleming",
+    "that infection rates fell dramatically in many countries",
+    "so bacteria will have developed resistance to all of them",
+    "than strains of bacteria resistant to them began to appear in hospitals"
+   ],
+   "c": 4,
+   "a": "'No sooner ... than' kalıbı gerekir: antibiyotikler yaygınlaşır yaygınlaşmaz dirençli suşlar ortaya çıktı. 'When' 'hardly/scarcely' ile kullanılır, 'no sooner' ile değil; 'that' ve 'before' kalıbı bozar, 'before penicillin was discovered' tarihsel olarak da yanlıştır.",
+   "w": [
+    "widespread_adj",
+    "resistant_adj",
+    "bacterium_term",
+    "infection_term",
+    "dramatically_adv"
+   ]
+  },
+  {
+   "n": 41,
+   "b": "tamamlama",
+   "p": null,
+   "k": "Even if a heat engine could be built entirely free of friction and other losses, ----.",
+   "s": [
+    "it still could not convert all of the heat it absorbs into useful work",
+    "it would have been invented during the Industrial Revolution",
+    "engineers have considerably improved the efficiency of car engines",
+    "because the second law of thermodynamics forbids such a device",
+    "unless its operating temperature were raised indefinitely"
+   ],
+   "c": 0,
+   "a": "'Even if' (-se bile) beklenen sonucun yine de gerçekleşmeyeceğini bildirir; termodinamiğin ikinci yasasına göre kayıpsız bir makine bile ısının tamamını işe çeviremez. 'Because ...' ana cümle kurmaz, 'would have been invented' zaman uyumunu bozar, 'engineers have improved' koşulla ilgisizdir.",
+   "w": [
+    "even-if_conj",
+    "friction_term",
+    "convert_v",
+    "absorb_v",
+    "efficiency_n"
+   ]
+  }
+ ]
+}

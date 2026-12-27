@@ -1,0 +1,168 @@
+{
+ "parcalar": {},
+ "sorular": [
+  {
+   "n": 13,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "By the time the first photographs of the far side of the Moon ---- by a Soviet probe in 1959, astronomers ---- about its appearance for centuries.",
+   "s": [
+    "have been taken / speculated",
+    "are taken / will have speculated",
+    "were taken / had speculated",
+    "had been taken / have speculated",
+    "would be taken / were speculating"
+   ],
+   "c": 2,
+   "a": "'In 1959' geçmişte belli bir zamanı, 'by the time' ise ondan önce tamamlanmış bir süreci gösterir: yan cümlede edilgen geçmiş zaman (were taken), ana cümlede past perfect (had speculated). 'Have been taken' belirli geçmiş zaman ifadesiyle kullanılmaz; 'had been taken / have speculated' zaman sırasını bozar.",
+   "w": [
+    "by-the-time_conj"
+   ]
+  },
+  {
+   "n": 14,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "If the Earth's axis ---- not tilted relative to its orbit, the planet ---- distinct seasons as we know them.",
+   "s": [
+    "had been / will not experience",
+    "were / would not experience",
+    "is / would not have experienced",
+    "was being / does not experience",
+    "has been / had not experienced"
+   ],
+   "c": 1,
+   "a": "Bugün için gerçek dışı bir durum anlatılıyor (eksen aslında eğik); ikinci tip koşul 'were / would not experience' ister. 'Had been / will' ve 'is / would not have experienced' koşul kalıplarını karıştırır.",
+   "w": [
+    "distinct_adj",
+    "orbit_term"
+   ]
+  },
+  {
+   "n": 15,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "---- sound waves require a medium such as air or water to travel through, electromagnetic waves can propagate through a vacuum.",
+   "s": [
+    "Because",
+    "Provided that",
+    "So that",
+    "Once",
+    "Whereas"
+   ],
+   "c": 4,
+   "a": "Ses dalgaları ile elektromanyetik dalgalar arasında karşıtlık var; 'Whereas' (-ken, oysa) uyar. 'Because' neden-sonuç kurar ama bir dalganın ortama ihtiyacı diğerinin boşlukta yayılmasının nedeni değildir; 'Provided that' ve 'So that' koşul ve amaç bildirir.",
+   "w": [
+    "whereas_conj",
+    "require_v",
+    "because_conj",
+    "provided-that_conj",
+    "so-that_conj",
+    "once_conj"
+   ]
+  },
+  {
+   "n": 16,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "The seeds of many plant species can remain viable for decades ---- they are stored in cool, dry conditions.",
+   "s": [
+    "unless",
+    "provided that",
+    "even though",
+    "so that",
+    "whereas"
+   ],
+   "c": 1,
+   "a": "Serin ve kuru koşullar tohumların canlı kalmasının şartıdır; 'provided that' (şartıyla) uyar. 'Unless' (-medikçe) koşulu tersine çevirir, 'even though' (-e rağmen) uygun koşulu engellemiş gibi gösterir.",
+   "w": [
+    "provided-that_conj",
+    "unless_conj",
+    "even-though_conj",
+    "so-that_conj",
+    "whereas_conj",
+    "viable_adj",
+    "species_term"
+   ]
+  },
+  {
+   "n": 17,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "Helium, ---- first detected in the spectrum of the Sun before it was found on Earth, takes its name from the Greek word for the Sun.",
+   "s": [
+    "that was",
+    "who was",
+    "which had",
+    "what was",
+    "which was"
+   ],
+   "c": 4,
+   "a": "Virgüllerle ayrılmış tanımlamayan ilgi cümlesinde cansız özne için 'which' kullanılır ve helyum tespit edilen şey olduğu için edilgen 'was detected' gerekir. 'That' virgüllü ilgi cümlesinde kullanılmaz, 'which had first detected' etken yapı kurar.",
+   "w": [
+    "element_term",
+    "detect_v"
+   ]
+  },
+  {
+   "n": 18,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "Since the gas emissions became too hazardous, volcanologists have avoided ---- the crater and now rely on drones ---- samples of the gases.",
+   "s": [
+    "to enter / collecting",
+    "enter / collected",
+    "to entering / collect",
+    "entering / to collect",
+    "having entered / to be collected"
+   ],
+   "c": 3,
+   "a": "'Avoid' fiilinden sonra isim-fiil (-ing) gelir: 'avoided entering'. 'Rely on someone to do something' kalıbı ise mastar ister: 'rely on drones to collect'. 'Avoid to enter' ve 'to entering' dilbilgisi yönünden yanlıştır.",
+   "w": [
+    "hazardous_adj",
+    "rely-on_prep",
+    "emission_n",
+    "sample_n"
+   ]
+  },
+  {
+   "n": 19,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "Astronauts aboard the International Space Station exercise for about two hours every day ---- the loss of bone and muscle mass caused by weightlessness is kept to a minimum.",
+   "s": [
+    "even if",
+    "whereas",
+    "as if",
+    "unless",
+    "so that"
+   ],
+   "c": 4,
+   "a": "Egzersizin amacı kemik ve kas kaybını en aza indirmektir; amaç bildiren ve ardından tam cümle alan 'so that' uyar. 'Unless' (-medikçe) ve 'even if' (-se bile) amaç değil koşul bildirir; 'whereas' karşıtlık kurar.",
+   "w": [
+    "so-that_conj",
+    "even-if_conj",
+    "whereas_conj",
+    "unless_conj"
+   ]
+  },
+  {
+   "n": 20,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "The fossilised remains of forests found in Antarctica provide clear evidence that the continent ---- far warmer in the distant past than it is today.",
+   "s": [
+    "should have been",
+    "cannot have been",
+    "must have been",
+    "will be",
+    "ought to be"
+   ],
+   "c": 2,
+   "a": "Fosil ormanlar geçmişe dair güçlü bir çıkarım sağlar; 'must have been' (-mış olmalı) uyar. 'Cannot have been' kanıtla çelişir, 'should have been' gerçekleşmemiş bir beklentiyi ya da eleştiriyi anlatır; 'will be' ve 'ought to be' geçmişe dönük değildir.",
+   "w": [
+    "evidence_n"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,271 @@
+{
+ "parcalar": {},
+ "sorular": [
+  {
+   "n": 42,
+   "b": "ceviri_it",
+   "p": null,
+   "k": "Unless the rate of deforestation is significantly reduced, many species that are endemic to tropical rainforests may become extinct before they have even been described by scientists.",
+   "s": [
+    "Ormansızlaşma hızı önemli ölçüde azaltılsa bile, tropikal yağmur ormanlarına özgü birçok türün nesli, bilim insanları tarafından tanımlanmadan önce tükenebilir.",
+    "Ormansızlaşma hızı önemli ölçüde azaltıldığı için, tropikal yağmur ormanlarına özgü birçok tür, bilim insanları tarafından tanımlanmadan neslinin tükenmesinden kurtulabilir.",
+    "Ormansızlaşma hızı önemli ölçüde azaltılmadıkça, tropikal yağmur ormanlarında yaşayan bütün türlerin nesli, bilim insanları onları tanımlamadan önce kesinlikle tükenecektir.",
+    "Ormansızlaşma hızı azaltılmadığı için, bilim insanlarının tanımladığı tropikal türlerin birçoğunun nesli tükenmiştir.",
+    "Ormansızlaşma hızı önemli ölçüde azaltılmadıkça, tropikal yağmur ormanlarına özgü birçok türün nesli, bilim insanları tarafından henüz tanımlanmadan tükenebilir."
+   ],
+   "c": 4,
+   "a": "'Unless' (-medikçe), 'many species' (birçok tür), 'may' (-ebilir) ve 'before they have even been described' (henüz tanımlanmadan) doğru seçenekte eksiksiz karşılanmıştır. 'Azaltılsa bile' koşulu değiştirir; 'bütün türler... kesinlikle tükenecektir' niceleyici ve kipi bozar.",
+   "w": [
+    "unless_conj",
+    "significantly_adv",
+    "reduce_v",
+    "species_term",
+    "extinct_term"
+   ]
+  },
+  {
+   "n": 43,
+   "b": "ceviri_it",
+   "p": null,
+   "k": "Although the Moon has no significant atmosphere, its surface is not entirely free of water, as ice has been detected in permanently shadowed craters near its poles.",
+   "s": [
+    "Ay'ın kayda değer bir atmosferi olmadığından yüzeyi tamamen sudan yoksundur; ancak kutuplarına yakın kraterlerde buz bulunması beklenmektedir.",
+    "Ay'ın kayda değer bir atmosferi olmamasına rağmen, kutuplarına yakın, sürekli gölgede kalan kraterlerde buz tespit edilmesi yüzeyinde hiç su bulunmadığını göstermektedir.",
+    "Ay'ın atmosferi önemsiz olsa da yüzeyinin büyük bölümü sudan oluşur, çünkü kutuplarındaki kraterlerde buz bulunmuştur.",
+    "Ay'ın kayda değer bir atmosferi olmamasına rağmen yüzeyi tamamen sudan yoksun değildir, çünkü kutuplarına yakın, sürekli gölgede kalan kraterlerde buz tespit edilmiştir.",
+    "Ay'ın kayda değer bir atmosferi olduğu için yüzeyi tamamen kuru değildir ve kutuplarına yakın kraterlerdeki buz zaman zaman güneş ışığına maruz kalır."
+   ],
+   "c": 3,
+   "a": "'Although' (-e rağmen), 'not entirely free of water' (tamamen sudan yoksun değildir) ve 'as' (çünkü) ilişkisi doğru seçenekte korunmuştur. 'Olmadığından ... yoksundur' olumsuzluğu tersine çevirir; 'büyük bölümü sudan oluşur' abartılı bir niceleme getirir.",
+   "w": [
+    "although_conj",
+    "significant_adj",
+    "entirely_adv",
+    "detect_v",
+    "permanent_adj",
+    "atmosphere_term"
+   ]
+  },
+  {
+   "n": 44,
+   "b": "ceviri_it",
+   "p": null,
+   "k": "It was only after the samples had been heated to 900 °C that the researchers observed any noticeable change in the crystal structure of the alloy.",
+   "s": [
+    "Araştırmacılar numuneleri 900 °C'ye kadar ısıtmadan önce alaşımın kristal yapısında fark edilir bir değişiklik gözlemlediler.",
+    "Numuneler 900 °C'ye kadar ısıtıldıktan sonra bile araştırmacılar alaşımın kristal yapısında fark edilir hiçbir değişiklik gözlemlemediler.",
+    "Araştırmacılar alaşımın kristal yapısında fark edilir bir değişikliği ancak numuneler 900 °C'ye kadar ısıtıldıktan sonra gözlemlediler.",
+    "Araştırmacılar, numuneleri 900 °C'ye kadar ısıttıkları için alaşımın kristal yapısının tamamen değiştiğini gözlemlediler.",
+    "Araştırmacılar alaşımın kristal yapısındaki değişikliği gözlemleyebilmek için numuneleri 900 °C'nin üzerinde ısıtmaları gerektiğini öngördüler."
+   ],
+   "c": 2,
+   "a": "'It was only after ... that' vurgulu yapısı 'ancak ... -dıktan sonra' ile karşılanır. 'Isıtmadan önce' zaman ilişkisini tersine çevirir; 'sonra bile hiçbir değişiklik' olumsuzluk ekler; 'öngördüler' gözlemi tahmine dönüştürür.",
+   "w": [
+    "sample_n",
+    "observe_v",
+    "structure_n",
+    "alloy_term"
+   ]
+  },
+  {
+   "n": 45,
+   "b": "ceviri_it",
+   "p": null,
+   "k": "Most of the energy released by a nuclear reactor is converted into heat, which is then used to produce steam that drives turbines connected to electrical generators.",
+   "s": [
+    "Bir nükleer reaktörün açığa çıkardığı enerjinin tamamı, elektrik jeneratörlerine bağlı türbinler tarafından doğrudan ısıya dönüştürülür.",
+    "Bir nükleer reaktörün açığa çıkardığı enerjinin çoğu ısıya dönüştürülür; bu ısı daha sonra elektrik jeneratörlerine bağlı türbinleri çalıştıran buharı üretmek için kullanılır.",
+    "Bir nükleer reaktörde üretilen buhar türbinleri döndürerek ısı açığa çıkarır ve bu ısının bir kısmı elektrik enerjisine dönüştürülür.",
+    "Bir nükleer reaktörün açığa çıkardığı enerjinin küçük bir bölümü ısıya dönüşür; geri kalanı ise buhar kullanılmadan doğrudan elektrik jeneratörlerine aktarılır.",
+    "Bir nükleer reaktörün açığa çıkardığı enerjinin çoğu ısıya dönüştürüldüğü için türbinleri çalıştırmak üzere buhar üretmeye gerek kalmaz."
+   ],
+   "c": 1,
+   "a": "'Most of the energy' (enerjinin çoğu), ısı → buhar → türbin → jeneratör sırası doğru seçenekte korunmuştur. 'Tamamı' ve 'küçük bir bölümü' niceleyiciyi bozar; buharın ısı açığa çıkardığını söyleyen seçenek süreci tersine çevirir.",
+   "w": [
+    "release_v",
+    "convert_v",
+    "produce_v"
+   ]
+  },
+  {
+   "n": 46,
+   "b": "ceviri_it",
+   "p": null,
+   "k": "Neither the composition of the meteorite nor its age could be determined precisely, since the sample had been heavily contaminated after it fell to Earth.",
+   "s": [
+    "Numune Dünya'ya düşmeden önce büyük ölçüde kirlendiği için göktaşının bileşimi ve yaşı kesin olarak belirlenemedi.",
+    "Numune Dünya'ya düştükten sonra büyük ölçüde kirlenmesine rağmen göktaşının hem bileşimi hem de yaşı kesin olarak belirlenebildi.",
+    "Göktaşının bileşimi kesin olarak belirlenebildi, ancak numune Dünya'ya düştükten sonra kirlendiği için yaşı belirlenemedi.",
+    "Numune Dünya'ya düştükten sonra kirlenmeseydi bile göktaşının bileşimi ve yaşı kesin olarak belirlenemezdi.",
+    "Numune Dünya'ya düştükten sonra büyük ölçüde kirlendiği için göktaşının ne bileşimi ne de yaşı kesin olarak belirlenebildi."
+   ],
+   "c": 4,
+   "a": "'Neither ... nor' (ne ... ne de) ile her iki özelliğin belirlenemediği ve 'since' (-dığı için) nedeni doğru seçenekte verilmiştir. 'Düşmeden önce' zamanı değiştirir; 'hem ... hem de belirlenebildi' olumsuzluğu kaldırır; 'kirlenmeseydi bile' diyen seçenek kirlenmeyi neden olmaktan çıkarır; bileşimi belirlendi diyen seçenek 'neither' olumsuzluğunu yarıya indirir.",
+   "w": [
+    "neither-x-nor_conj",
+    "since_conj",
+    "determine_v",
+    "precisely_adv",
+    "sample_n",
+    "contaminate_v"
+   ]
+  },
+  {
+   "n": 47,
+   "b": "ceviri_it",
+   "p": null,
+   "k": "Compared with other renewable sources, geothermal energy has the advantage of being available around the clock, regardless of weather conditions.",
+   "s": [
+    "Diğer yenilenebilir kaynaklarla karşılaştırıldığında jeotermal enerji, hava koşullarından bağımsız olarak günün her saatinde kullanılabilir olma avantajına sahiptir.",
+    "Jeotermal enerji, diğer yenilenebilir kaynaklar gibi, yalnızca hava koşulları uygun olduğunda günün her saatinde kullanılabilir.",
+    "Diğer yenilenebilir kaynaklarla karşılaştırıldığında jeotermal enerjinin en büyük dezavantajı, hava koşullarına bağlı olarak günün yalnızca belirli saatlerinde kullanılabilmesidir.",
+    "Hava koşulları ne olursa olsun, diğer yenilenebilir kaynaklar jeotermal enerjiye göre günün her saatinde daha kolay kullanılabilir.",
+    "Diğer yenilenebilir kaynaklarla karşılaştırıldığında jeotermal enerji, hava koşullarına bağlı olsa da günün çoğu saatinde kullanılabilir olma avantajına sahiptir."
+   ],
+   "c": 0,
+   "a": "'Regardless of weather conditions' (hava koşullarından bağımsız olarak) ve 'around the clock' (günün her saatinde) doğru seçenekte tam karşılanmıştır. Son seçenek 'hava koşullarına bağlı olsa da' ve 'çoğu saatinde' diyerek anlamı değiştirir; 'dezavantaj' seçeneği anlamı tersine çevirir.",
+   "w": [
+    "compared-to_prep",
+    "renewable_adj",
+    "advantage_n",
+    "regardless-of_conj",
+    "drawback_n"
+   ]
+  },
+  {
+   "n": 48,
+   "b": "ceviri_ti",
+   "p": null,
+   "k": "Antibiyotiklerin gereksiz yere kullanılması, bakterilerin bu ilaçlara karşı direnç geliştirme sürecini hızlandırmaktadır.",
+   "s": [
+    "Bacteria develop resistance to antibiotics only when these drugs are used unnecessarily.",
+    "The unnecessary use of antibiotics has slowed down the process by which bacteria become resistant to these drugs.",
+    "Because bacteria develop resistance to antibiotics rapidly, these drugs are often used unnecessarily.",
+    "The unnecessary use of antibiotics accelerates the process by which bacteria develop resistance to these drugs.",
+    "The unnecessary use of antibiotics could accelerate the process by which these drugs develop resistance to bacteria."
+   ],
+   "c": 3,
+   "a": "Özne 'gereksiz kullanım', fiil 'hızlandırmaktadır' (accelerates), direnci geliştiren bakterilerdir; doğru seçenek hepsini korur. 'Only when' kısıtlama ekler; 'slowed down' anlamı tersine çevirir; son seçenekte direnci ilaçlar geliştirir ve 'could' kesinliği kaldırır.",
+   "w": [
+    "accelerate_v",
+    "process_n",
+    "bacterium_term",
+    "resistant_adj",
+    "rapidly_adv"
+   ]
+  },
+  {
+   "n": 49,
+   "b": "ceviri_ti",
+   "p": null,
+   "k": "Kuyruklu yıldızlar Güneş'e yaklaştıkça buzlu çekirdeklerinin bir kısmı buharlaşır ve böylece karakteristik kuyruklarını oluşturan gaz ve toz salınır.",
+   "s": [
+    "When comets move away from the Sun, their icy nuclei evaporate completely and release the gas and dust that form their tails.",
+    "As comets approach the Sun, part of their icy nucleus evaporates, thus releasing the gas and dust that form their characteristic tails.",
+    "As comets approach the Sun, the gas and dust in their tails freeze and form an icy nucleus.",
+    "Although comets approach the Sun, their icy nuclei do not evaporate, and their tails consist only of dust.",
+    "Comets have characteristic tails because their icy nuclei are made entirely of gas and dust released by the Sun."
+   ],
+   "c": 1,
+   "a": "'Yaklaştıkça' (as ... approach), 'bir kısmı' (part of) ve 'böylece ... salınır' (thus releasing) doğru seçenekte karşılanmıştır. 'Move away' yönü, 'completely' niceleyiciyi bozar; donma ve buharlaşmama seçenekleri süreci tersine çevirir.",
+   "w": [
+    "evaporate_v",
+    "release_v",
+    "thus_conj",
+    "consist-of_prep",
+    "entirely_adv"
+   ]
+  },
+  {
+   "n": 50,
+   "b": "ceviri_ti",
+   "p": null,
+   "k": "Yeni geliştirilen sensör, sudaki kurşun miktarını geleneksel yöntemlerden çok daha düşük derişimlerde bile tespit edebilmektedir.",
+   "s": [
+    "Conventional methods can detect lead in water at much lower concentrations than the newly developed sensor.",
+    "The newly developed sensor can only detect lead in water when its concentration is higher than that measured by conventional methods.",
+    "The newly developed sensor can detect the amount of lead in water even at concentrations far lower than conventional methods can.",
+    "Unlike conventional methods, the newly developed sensor was designed to remove lead from water at low concentrations.",
+    "The newly developed sensor and conventional methods detect lead in water at roughly the same concentrations."
+   ],
+   "c": 2,
+   "a": "Türkçede üstün olan yeni sensördür ve 'bile' (even) vurgusu vardır; doğru seçenek ikisini de verir. İlk çeldirici karşılaştırmayı tersine çevirir; 'remove' tespit etmeyi arındırmaya dönüştürür; 'roughly the same' farkı ortadan kaldırır.",
+   "w": [
+    "detect_v",
+    "amount_n",
+    "conventional_adj",
+    "method_n",
+    "remove_v",
+    "roughly_adv",
+    "concentrate_v"
+   ]
+  },
+  {
+   "n": 51,
+   "b": "ceviri_ti",
+   "p": null,
+   "k": "Tektonik plakalar yılda yalnızca birkaç santimetre hareket etse de milyonlarca yıl boyunca bu hareket kıtaların yerini büyük ölçüde değiştirmiştir.",
+   "s": [
+    "Because tectonic plates move a few centimetres every year, the positions of the continents will change considerably in the next million years.",
+    "Tectonic plates move several metres a year, so the continents have changed their positions considerably over millions of years.",
+    "Although tectonic plates have moved considerably over millions of years, the positions of the continents have remained almost the same.",
+    "Although tectonic plates move only a few centimetres a year, over millions of years this movement has considerably changed the positions of the continents.",
+    "Tectonic plates moved only a few centimetres a year until millions of years ago, when the continents began to change position."
+   ],
+   "c": 3,
+   "a": "'-se de' (although), 'yalnızca birkaç santimetre' ve geçmişten bugüne süren 'değiştirmiştir' (has changed) doğru seçenekte korunmuştur. 'Because ... will change' bağlacı ve zamanı değiştirir; 'several metres' niceliği bozar; üçüncü seçenek sonucu tersine çevirir.",
+   "w": [
+    "although_conj",
+    "considerably_adv",
+    "alter_v"
+   ]
+  },
+  {
+   "n": 52,
+   "b": "ceviri_ti",
+   "p": null,
+   "k": "Bitkiler fotosentez sırasında karbondioksit alıp oksijen verdikleri için ormanlar atmosferin bileşiminin düzenlenmesinde önemli bir rol oynar.",
+   "s": [
+    "Although plants take in oxygen and give off carbon dioxide during photosynthesis, forests play a minor role in regulating the atmosphere.",
+    "Since plants take in carbon dioxide and give off oxygen during photosynthesis, forests play an important role in regulating the composition of the atmosphere.",
+    "Forests play an important role in regulating the atmosphere only if the plants in them take in oxygen during photosynthesis.",
+    "Since forests regulate the composition of the atmosphere, plants take in carbon dioxide and give off oxygen during photosynthesis.",
+    "Plants that take in carbon dioxide during photosynthesis give off oxygen, whereas forests play no role in regulating the atmosphere."
+   ],
+   "c": 1,
+   "a": "Neden (fotosentezde gaz alışverişi) ve sonuç (ormanların düzenleyici rolü) doğru seçenekte 'since' ile doğru yönde kurulmuştur. Üçüncü çeldirici neden-sonucu tersine çevirir; 'only if' ve 'whereas ... no role' anlamı bozar.",
+   "w": [
+    "since_conj",
+    "give-off_phr",
+    "photosynthesis_term",
+    "role_n",
+    "regulate_v",
+    "atmosphere_term"
+   ]
+  },
+  {
+   "n": 53,
+   "b": "ceviri_ti",
+   "p": null,
+   "k": "Bu malzemenin yüksek sıcaklıklara dayanıklı olduğu bilinmekle birlikte, uzun süreli nem karşısında nasıl davranacağı henüz araştırılmamıştır.",
+   "s": [
+    "Since this material is known to be resistant to high temperatures, it has been shown to behave well under prolonged exposure to humidity.",
+    "This material has been investigated for its resistance to humidity, but it is not yet known whether it can withstand high temperatures.",
+    "Although it is not known whether this material is resistant to high temperatures, its behaviour under humidity has been thoroughly investigated.",
+    "This material is known to be resistant to both high temperatures and prolonged humidity, which have recently been investigated.",
+    "Although this material is known to be resistant to high temperatures, how it will behave under prolonged exposure to humidity has not yet been investigated."
+   ],
+   "c": 4,
+   "a": "'Bilinmekle birlikte' (although ... is known), 'uzun süreli nem' (prolonged exposure to humidity) ve 'henüz araştırılmamıştır' (has not yet been investigated) doğru seçenekte karşılanmıştır. İkinci ve üçüncü çeldiriciler bilinen ile bilinmeyeni yer değiştirir; ilki karşıtlığı nedene çevirir.",
+   "w": [
+    "although_conj",
+    "resistant_adj",
+    "prolong_v",
+    "investigate_v",
+    "humid_adj",
+    "withstand_v",
+    "thorough_adj"
+   ]
+  }
+ ]
+}

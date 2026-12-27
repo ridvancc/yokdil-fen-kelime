@@ -1,0 +1,151 @@
+{
+ "parcalar": {},
+ "sorular": [
+  {
+   "n": 54,
+   "b": "paragraf",
+   "p": null,
+   "k": "Glaciers are often described as rivers of ice, and the comparison is more accurate than it may at first appear. Although ice seems rigid, under the enormous pressure of its own weight it deforms slowly and flows downhill. ---- Near the surface, by contrast, where the pressure is low, the ice remains brittle and cracks open to form deep crevasses. These contrasting behaviours explain why a glacier can move steadily even though its surface appears broken and chaotic.",
+   "s": [
+    "Most of the world's fresh water is locked up in glaciers and ice sheets.",
+    "As a result, the surface of a glacier rarely shows any sign of fracture.",
+    "This slow plastic flow is most pronounced deep within the glacier, where the weight of the overlying ice is greatest.",
+    "Rivers, on the other hand, carry sediment to the sea far more quickly than glaciers do.",
+    "Climbers therefore prefer to cross glaciers in the late afternoon, when the ice is softest."
+   ],
+   "c": 2,
+   "a": "Boşluktan sonraki cümle 'Near the surface, by contrast' ile başlıyor; öncesinde derindeki durumdan söz edilmesi gerekir. Derinde, basıncın en yüksek olduğu yerde akışın belirginleştiğini anlatan cümle bu karşıtlığı hazırlar. 'Rarely shows any sign of fracture' çatlakları anlatan devamla çelişir; tatlı su ve nehir cümleleri konudan sapar.",
+   "w": [
+    "rigid_adj",
+    "pressure_term",
+    "glacier_term",
+    "steadily_adv",
+    "in-contrast_conj"
+   ]
+  },
+  {
+   "n": 55,
+   "b": "paragraf",
+   "p": null,
+   "k": "Many medicines are derived from compounds first found in plants. Aspirin, for example, is closely related to salicylic acid, a substance obtained from willow bark that was used for centuries to relieve pain and fever. Similarly, the anticancer drug paclitaxel was originally isolated from the bark of the Pacific yew tree. Because only a fraction of the world's plant species has ever been examined for useful compounds, many potential drugs may still await discovery. ----",
+   "s": [
+    "Willow trees grow best in damp soil close to rivers and lakes.",
+    "Nevertheless, almost all medicinal plants have now been catalogued and tested.",
+    "Paclitaxel, in contrast, was first synthesised in the laboratory and only later found in plants.",
+    "For this reason, pharmaceutical companies have stopped investigating natural compounds altogether.",
+    "The loss of plant biodiversity through deforestation may therefore deprive medicine of valuable resources before they are even identified."
+   ],
+   "c": 4,
+   "a": "Son cümle, henüz incelenmemiş bitkilerde ilaç adayları olabileceği fikrinden mantıklı bir sonuç çıkarmalıdır; ormansızlaşmayla biyoçeşitlilik kaybının bu kaynakları yok edebileceği uyar. 'Almost all ... catalogued' önceki cümleyle çelişir, paclitaxel cümlesi 'originally isolated from the bark' bilgisine ters düşer, söğüt cümlesi konudan sapar.",
+   "w": [
+    "derive_v",
+    "compound_term",
+    "obtain_v",
+    "similarly_conj",
+    "originally_adv",
+    "isolate_v",
+    "potential_adj",
+    "biodiversity_term",
+    "identify_v",
+    "examine_v"
+   ]
+  },
+  {
+   "n": 56,
+   "b": "paragraf",
+   "p": null,
+   "k": "---- In such a material, electrical resistance drops to exactly zero below a critical temperature, so a current can circulate indefinitely without any loss of energy. Superconductors also expel magnetic fields from their interior, which allows a magnet to float above them. These properties are exploited in the powerful magnets of MRI scanners and particle accelerators. However, most known superconductors work only when cooled with liquid helium or liquid nitrogen, which makes them expensive to operate.",
+   "s": [
+    "Copper, by contrast, is the most widely used conductor in household wiring.",
+    "Superconductivity is one of the most striking phenomena in solid-state physics.",
+    "As a result, MRI scanners have become cheaper than ordinary X-ray machines.",
+    "Liquid nitrogen boils at a much lower temperature than water does.",
+    "Nevertheless, scientists have never managed to cool a material below room temperature."
+   ],
+   "c": 1,
+   "a": "İkinci cümledeki 'In such a material' ifadesi, ilk cümlede süperiletkenlik gibi bir malzeme türünün tanıtılmasını gerektirir. Bakır cümlesi bir malzeme adı verse de bakırın direnci sıfıra düşmez; 'As a result' ve 'Nevertheless' ile başlayan cümleler açılışta bağlanacak bir önceki fikir bulamaz.",
+   "w": [
+    "phenomenon_n",
+    "exploit_v",
+    "property_n",
+    "conductor_term",
+    "particle_term"
+   ]
+  },
+  {
+   "n": 57,
+   "b": "paragraf",
+   "p": null,
+   "k": "Bats can navigate and hunt in complete darkness by using echolocation. They emit high-frequency calls and listen for the echoes that bounce back from objects around them. ---- By analysing the time delay and the changes in these echoes, a bat can determine not only the distance to an insect but also its size and direction of movement. Some moths, in turn, have evolved ears that detect bat calls, allowing them to take evasive action.",
+   "s": [
+    "Bats are the only mammals capable of true powered flight.",
+    "Consequently, bats find it almost impossible to locate prey that is moving.",
+    "These echoes return at slightly different times and frequencies depending on the position and motion of the target.",
+    "Moths, however, have no means of defending themselves against bats.",
+    "Many bat species also feed on fruit and nectar rather than on insects."
+   ],
+   "c": 2,
+   "a": "Sonraki cümle 'these echoes' içindeki zaman gecikmesi ve değişimlerin çözümlenmesinden söz eder; boşluğa yankıların hedefin konumuna ve hareketine göre farklı zaman ve frekansta döndüğünü anlatan cümle gelir. 'Bats find it almost impossible to locate prey that is moving' devamla, 'Moths have no means of defending' son cümleyle çelişir.",
+   "w": [
+    "emit_v",
+    "analyse_v",
+    "determine_v",
+    "not-only-x-but-also_conj",
+    "evolve_v",
+    "detect_v",
+    "frequency_n",
+    "be-capable-of_prep"
+   ]
+  },
+  {
+   "n": 58,
+   "b": "paragraf",
+   "p": null,
+   "k": "Concrete is the most widely used construction material in the world, but its production carries a significant environmental cost. The manufacture of cement, its key ingredient, involves heating limestone to very high temperatures in large kilns. ---- In addition, the fuel burned to reach these temperatures produces further emissions. For this reason, researchers are developing alternative binders as well as methods to capture carbon dioxide at cement plants.",
+   "s": [
+    "This process releases large quantities of carbon dioxide as the limestone breaks down chemically.",
+    "Concrete becomes stronger as it cures over a period of several weeks.",
+    "As a result, cement production generates almost no greenhouse gases.",
+    "Steel, on the other hand, is mainly used to reinforce concrete in tension.",
+    "However, the fuel used in cement kilns is now entirely renewable."
+   ],
+   "c": 0,
+   "a": "Boşluktan sonra gelen 'In addition, ... further emissions' ifadesi, öncesinde bir salım kaynağı anılmasını gerektirir; kireçtaşının ayrışırken karbondioksit salması bunu sağlar. 'Generates almost no greenhouse gases' ve 'entirely renewable' 'further emissions' ile çelişir; betonun kürlenmesi ve çelik cümleleri akışı koparır.",
+   "w": [
+    "significant_adj",
+    "involve_v",
+    "release_v",
+    "break-down_phr",
+    "in-addition_conj",
+    "emission_n",
+    "alternative_n",
+    "quantity_n"
+   ]
+  },
+  {
+   "n": 59,
+   "b": "paragraf",
+   "p": null,
+   "k": "Computer scientists distinguish between problems that are easy to solve and problems whose solutions are merely easy to check. For some tasks, such as finding the prime factors of a very large number, verifying a proposed answer takes only a moment, whereas finding the answer in the first place may take an impractically long time. Much of modern cryptography relies on exactly this asymmetry. ----",
+   "s": [
+    "If an efficient method of factoring large numbers were discovered, many of the encryption systems that protect online communication could be broken.",
+    "Checking an answer, therefore, is always more difficult than finding it.",
+    "Puzzles have been popular as a form of entertainment for thousands of years.",
+    "Most computers today use binary code to represent numbers.",
+    "As a result, cryptography no longer depends on mathematics."
+   ],
+   "c": 0,
+   "a": "Son cümle, şifrelemenin bu asimetriye dayanmasının sonucunu göstermelidir: büyük sayıları çarpanlarına ayırmanın kolay bir yolu bulunursa şifreleme sistemleri kırılabilir. 'Checking an answer is always more difficult' paragrafın söylediğinin tersidir; 'no longer depends on mathematics' ile bulmaca ve ikili kod cümleleri akışı koparır.",
+   "w": [
+    "distinguish_v",
+    "merely_adv",
+    "such-as_conj",
+    "verify_v",
+    "whereas_conj",
+    "rely-on_prep",
+    "efficient_adj",
+    "depend-on_prep"
+   ]
+  }
+ ]
+}

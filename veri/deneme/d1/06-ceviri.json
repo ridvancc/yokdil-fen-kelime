@@ -1,0 +1,251 @@
+{
+ "parcalar": {},
+ "sorular": [
+  {
+   "n": 42,
+   "b": "ceviri_it",
+   "p": null,
+   "k": "Although volcanic eruptions release large amounts of carbon dioxide, human activities currently emit far more of this gas each year than all the world's volcanoes combined.",
+   "s": [
+    "Volkanik patlamalar büyük miktarda karbondioksit saldığı için insan faaliyetleri şu anda her yıl bu gazdan tüm volkanların toplamından çok daha fazlasını salmaktadır.",
+    "İnsan faaliyetleri her yıl dünyadaki tüm volkanlardan daha az karbondioksit salsa da volkanik patlamalar bu gazdan büyük miktarda salmaktadır.",
+    "Volkanik patlamalar büyük miktarda karbondioksit salmasına rağmen insan faaliyetleri geçmişte her yıl bu gazdan dünyadaki volkanların çoğundan daha fazlasını salmıştır.",
+    "Volkanik patlamalar az miktarda karbondioksit salsa da insan faaliyetleri şu anda her yıl bu gazdan tek bir volkanın saldığından çok daha fazlasını salmaktadır.",
+    "Volkanik patlamalar büyük miktarda karbondioksit salsa da insan faaliyetleri şu anda her yıl bu gazdan dünyadaki tüm volkanların toplamından çok daha fazlasını salmaktadır."
+   ],
+   "c": 4,
+   "a": "'Although' karşıtlığı '-sa da' ile, 'currently' 'şu anda' ile, 'all the world's volcanoes combined' 'tüm volkanların toplamı' ile tam karşılanıyor. Bir çeldirici 'although'u 'için' (neden) yapıyor; bir başkası zamanı geçmişe çekip 'all' yerine 'çoğu' diyor.",
+   "w": [
+    "although_conj",
+    "release_v",
+    "emit_v",
+    "combine_v"
+   ]
+  },
+  {
+   "n": 43,
+   "b": "ceviri_it",
+   "p": null,
+   "k": "Only a small fraction of the human genome, less than two percent, codes for proteins, and the role of much of the remaining DNA is still being debated.",
+   "s": [
+    "İnsan genomunun yüzde ikiden fazlası protein kodlar ve geri kalan DNA'nın rolü artık tartışılmamaktadır.",
+    "İnsan genomunun yalnızca küçük bir kısmı protein kodlamadığı için geri kalan DNA'nın büyük bölümünün rolü hâlâ tartışılmaktadır.",
+    "İnsan genomunun büyük bölümü protein kodlar, ancak yüzde ikiden az olan bir kısmının rolü hâlâ tartışılmaktadır.",
+    "İnsan genomunun yalnızca küçük bir kısmı, yani yüzde ikiden azı, protein kodlar ve geri kalan DNA'nın büyük bölümünün rolü hâlâ tartışılmaktadır.",
+    "İnsan genomunun küçük bir kısmı, yani yüzde ikiden azı, protein kodlamıştır ve geri kalan DNA'nın tamamının rolü hâlâ tartışılacaktır."
+   ],
+   "c": 3,
+   "a": "Doğru çeviri 'only a small fraction' (yalnızca küçük bir kısmı), 'less than two percent' (yüzde ikiden az) ve 'is still being debated' (hâlâ tartışılmaktadır) öğelerini eksiksiz verir. Çeldiriciler 'less than' ifadesini 'fazlası' yapıyor, 'and' bağlacını neden ilişkisine çeviriyor ya da 'much of' yerine 'tamamı' diyor.",
+   "w": [
+    "gene_term",
+    "protein_term"
+   ]
+  },
+  {
+   "n": 44,
+   "b": "ceviri_it",
+   "p": null,
+   "k": "Had the probe's heat shield failed during atmospheric entry, the spacecraft would have been destroyed long before it reached the surface.",
+   "s": [
+    "Sondanın ısı kalkanı atmosfere giriş sırasında başarısız olduğu için uzay aracı yüzeye ulaşmadan çok önce yok oldu.",
+    "Sondanın ısı kalkanı atmosfere giriş sırasında başarısız olsaydı, uzay aracı yüzeye ulaşmadan çok önce yok olmuş olurdu.",
+    "Sondanın ısı kalkanı atmosfere giriş sırasında başarısız olursa uzay aracı yüzeye ulaştıktan kısa süre sonra yok olur.",
+    "Uzay aracı yüzeye ulaşmadan çok önce yok olsaydı, sondanın ısı kalkanı atmosfere giriş sırasında başarısız olurdu.",
+    "Sondanın ısı kalkanı atmosfere giriş sırasında başarısız olmasaydı, uzay aracı yüzeye ulaşmadan çok önce yok olmazdı."
+   ],
+   "c": 1,
+   "a": "'Had ... failed' devrik yapısı geçmişe ait gerçek dışı koşuldur (if the shield had failed): '-saydı ... yok olmuş olurdu'. 'Başarısız olduğu için ... yok oldu' bunu gerçekleşmiş bir olay yapar; olumsuz koşullu seçenek ise kalkanın gerçekten bozulduğunu ima ederek anlamı tersine çevirir.",
+   "w": [
+    "atmosphere_term"
+   ]
+  },
+  {
+   "n": 45,
+   "b": "ceviri_it",
+   "p": null,
+   "k": "Not all metals conduct heat equally well; copper, for instance, transfers heat considerably faster than stainless steel does.",
+   "s": [
+    "Hiçbir metal ısıyı iyi iletmez; örneğin bakır, ısıyı paslanmaz çelikten biraz daha hızlı aktarır.",
+    "Tüm metaller ısıyı eşit derecede iyi iletir; bu nedenle bakır, ısıyı paslanmaz çelik kadar hızlı aktarır.",
+    "Tüm metaller ısıyı eşit derecede iyi iletmez; örneğin paslanmaz çelik, ısıyı bakırdan çok daha hızlı aktarır.",
+    "Metallerin çoğu ısıyı eşit derecede iyi iletmiştir; örneğin bakır, ısıyı paslanmaz çelikten çok daha hızlı aktarmıştır.",
+    "Tüm metaller ısıyı eşit derecede iyi iletmez; örneğin bakır, ısıyı paslanmaz çelikten çok daha hızlı aktarır."
+   ],
+   "c": 4,
+   "a": "'Not all' (hepsi değil), 'for instance' (örneğin) ve 'considerably faster' (çok daha hızlı) doğru seçenekte eksiksizdir. 'Hiçbir metal' niceleyiciyi, 'biraz daha' zarfı bozar; bir çeldirici bakır ile çeliğin yerini değiştirir.",
+   "w": [
+    "for-instance_conj",
+    "considerably_adv",
+    "conductor_term"
+   ]
+  },
+  {
+   "n": 46,
+   "b": "ceviri_it",
+   "p": null,
+   "k": "The faster a star rotates, the more markedly its shape is flattened at the poles and bulges at the equator.",
+   "s": [
+    "Bir yıldız hızlı döndüğü sürece şekli kutuplarda basıklaşır ve ekvatorda şişer.",
+    "Bir yıldız ne kadar yavaş dönerse, şekli kutuplarda o kadar belirgin biçimde basıklaşır ve ekvatorda şişer.",
+    "Bir yıldız ne kadar hızlı dönerse, şekli kutuplarda o kadar belirgin biçimde basıklaşır ve ekvatorda şişer.",
+    "Bir yıldızın şekli kutuplarda ne kadar basıklaşırsa, yıldız o kadar hızlı döner ve ekvatorda şişer.",
+    "Bir yıldız ne kadar hızlı dönerse, şekli ekvatorda o kadar belirgin biçimde basıklaşır ve kutuplarda şişer."
+   ],
+   "c": 2,
+   "a": "'The faster ..., the more markedly ...' orantı yapısı 'ne kadar ... o kadar ...' ile karşılanır ve neden dönme hızıdır. 'Döndüğü sürece' orantıyı kaybeder; bir çeldirici neden-sonucu tersine çevirir, bir başkası kutup ile ekvatoru yer değiştirir.",
+   "w": [
+    "markedly_adv"
+   ]
+  },
+  {
+   "n": 47,
+   "b": "ceviri_it",
+   "p": null,
+   "k": "It was not until the invention of the electron microscope that scientists were able to observe the internal structure of viruses.",
+   "s": [
+    "Bilim insanları elektron mikroskobunun icadından önce virüslerin iç yapısını gözlemleyebiliyordu.",
+    "Elektron mikroskobu icat edildiğinde bilim insanları virüslerin iç yapısını gözlemleyemedi.",
+    "Bilim insanları virüslerin iç yapısını gözlemleyebilmek için elektron mikroskobunu icat etti.",
+    "Bilim insanları virüslerin iç yapısını ancak elektron mikroskobunun icadından sonra gözlemleyebildi.",
+    "Virüslerin iç yapısı, elektron mikroskobunun icadına kadar bilim insanları tarafından gözlemlenmiştir."
+   ],
+   "c": 3,
+   "a": "'It was not until X that ...' yapısı 'ancak X'ten sonra' anlamındadır. 'İcadından önce gözlemleyebiliyordu' ve 'icadına kadar gözlemlenmiştir' anlamı tersine çevirir; 'gözlemleyebilmek için icat etti' kaynak cümlede olmayan bir amaç ilişkisi ekler.",
+   "w": [
+    "observe_v",
+    "structure_n",
+    "virus_term",
+    "until_conj"
+   ]
+  },
+  {
+   "n": 48,
+   "b": "ceviri_ti",
+   "p": null,
+   "k": "Bazı bakteriler, oksijenin bulunmadığı ortamlarda bile hayatta kalabilir, çünkü enerjiyi farklı kimyasal tepkimelerle elde edebilirler.",
+   "s": [
+    "Some bacteria cannot survive in environments where oxygen is absent, although they are able to obtain energy through different chemical reactions.",
+    "Since some bacteria survive in environments lacking oxygen, they have to obtain energy through the same chemical reactions.",
+    "Some bacteria can survive even in environments where oxygen is absent, because they are able to obtain energy through different chemical reactions.",
+    "Most bacteria can survive only in environments where oxygen is present, as they obtain energy through different chemical reactions.",
+    "Some bacteria could have survived in environments without oxygen if they had obtained energy through different chemical reactions."
+   ],
+   "c": 2,
+   "a": "'Bazı' (some), 'bile' (even), 'çünkü' (because) ve '-ebilir' (can / are able to) doğru seçenekte eksiksizdir. Çeldiriciler olumsuzluk (cannot), niceleyici (most), bağlacın yönü (since) ya da geçmişe ait koşul (could have) bakımından ayrılır.",
+   "w": [
+    "survive_v",
+    "obtain_v",
+    "bacterium_term",
+    "absence_n",
+    "because_conj"
+   ]
+  },
+  {
+   "n": 49,
+   "b": "ceviri_ti",
+   "p": null,
+   "k": "Buzulların erimesi, yalnızca deniz seviyesinin yükselmesine katkıda bulunmakla kalmaz, aynı zamanda okyanus akıntılarını da etkileyebilir.",
+   "s": [
+    "The melting of glaciers contributes to rising sea levels rather than affecting ocean currents.",
+    "Although the melting of glaciers may affect ocean currents, it does not contribute to rising sea levels.",
+    "Rising sea levels not only contribute to the melting of glaciers but may also affect ocean currents.",
+    "The melting of glaciers not only contributes to rising sea levels but may also affect ocean currents.",
+    "The melting of glaciers neither contributes to rising sea levels nor affects ocean currents."
+   ],
+   "c": 3,
+   "a": "'Yalnızca ... -makla kalmaz, aynı zamanda ... da' yapısı 'not only ... but also' ile, '-ebilir' 'may' ile karşılanır. 'Rather than' ikinci etkiyi dışlar, 'neither ... nor' iki etkiyi de reddeder, bir çeldirici de neden ile sonucun yerini değiştirir.",
+   "w": [
+    "not-only-x-but-also_conj",
+    "contribute-to_prep",
+    "affect_v",
+    "glacier_term"
+   ]
+  },
+  {
+   "n": 50,
+   "b": "ceviri_ti",
+   "p": null,
+   "k": "Bu yöntem, daha önce kullanılanlardan çok daha az enerji gerektirdiğinden, sanayide hızla benimsenmiştir.",
+   "s": [
+    "Although this method requires much less energy than those used previously, it has been slowly adopted in industry.",
+    "This method has been rapidly adopted in industry so that it would require much less energy than the previous ones.",
+    "Because this method requires slightly more energy than those used previously, it has not been adopted in industry.",
+    "Since this method required as much energy as those used previously, it was rapidly abandoned in industry.",
+    "Since this method requires much less energy than those used previously, it has been rapidly adopted in industry."
+   ],
+   "c": 4,
+   "a": "'-diğinden' neden bildirir (since), 'çok daha az' 'much less' ile, 'hızla benimsenmiştir' 'has been rapidly adopted' ile karşılanır. Çeldiriciler bağlacı karşıtlık ya da amaç yapıyor, karşılaştırmayı tersine çeviriyor ya da fiili 'abandoned' ile değiştiriyor.",
+   "w": [
+    "since_conj",
+    "require_v",
+    "previously_adv",
+    "rapidly_adv",
+    "adopt_v",
+    "method_n"
+   ]
+  },
+  {
+   "n": 51,
+   "b": "ceviri_ti",
+   "p": null,
+   "k": "Bilim insanları, Mars'ta bir zamanlar sıvı suyun bulunduğuna dair güçlü kanıtlar elde etmiş olsa da gezegende yaşamın var olup olmadığı henüz belirlenememiştir.",
+   "s": [
+    "Since scientists have obtained strong evidence that liquid water once existed on Mars, it has been determined that life existed on the planet.",
+    "Although scientists have found weak evidence that liquid water still exists on Mars, they have already determined whether life existed on the planet.",
+    "Scientists have obtained strong evidence that life once existed on Mars, but it has not yet been determined whether the planet had liquid water.",
+    "Unless scientists obtain strong evidence that liquid water once existed on Mars, they will not determine whether life exists on the planet.",
+    "Although scientists have obtained strong evidence that liquid water once existed on Mars, it has not yet been determined whether life existed on the planet."
+   ],
+   "c": 4,
+   "a": "'-miş olsa da' karşıtlığı 'although' ile, 'var olup olmadığı' 'whether' ile, 'henüz belirlenememiştir' 'has not yet been determined' ile karşılanır. Çeldiriciler bağlacı neden ya da koşul yapıyor, 'güçlü' kanıtı 'zayıf' yapıyor ya da su ile yaşamın yerini değiştiriyor.",
+   "w": [
+    "evidence_n",
+    "obtain_v",
+    "determine_v",
+    "whether_conj",
+    "although_conj"
+   ]
+  },
+  {
+   "n": 52,
+   "b": "ceviri_ti",
+   "p": null,
+   "k": "Yeni geliştirilen alaşım, geleneksel çeliğe kıyasla hem daha hafif hem de korozyona karşı daha dayanıklıdır.",
+   "s": [
+    "The newly developed alloy is both lighter and more resistant to corrosion than conventional steel.",
+    "The newly developed alloy is neither lighter nor more resistant to corrosion than conventional steel.",
+    "Conventional steel is both lighter and more resistant to corrosion than the newly developed alloy.",
+    "The newly developed alloy is lighter than conventional steel, but it is less resistant to corrosion.",
+    "The alloy that will be developed will be as light and as resistant to corrosion as conventional steel."
+   ],
+   "c": 0,
+   "a": "'Hem ... hem de' yapısı 'both ... and' ile, 'kıyasla daha' karşılaştırması 'than' ile karşılanır. 'Neither ... nor' olumsuzlar, bir çeldirici çelik ile alaşımın yerini değiştirir, bir başkası 'as ... as' ile eşitlik bildirir ve zamanı geleceğe taşır.",
+   "w": [
+    "alloy_term",
+    "corrosion_term",
+    "resistant_adj",
+    "conventional_adj"
+   ]
+  },
+  {
+   "n": 53,
+   "b": "ceviri_ti",
+   "p": null,
+   "k": "Kuantum bilgisayarların belirli problemleri klasik bilgisayarlardan çok daha hızlı çözebileceği öngörülmektedir; ancak bu makinelerin hatalara karşı son derece duyarlı olduğu bilinmektedir.",
+   "s": [
+    "It is predicted that quantum computers will be able to solve all problems much faster than classical computers, since these machines are known to be immune to errors.",
+    "Quantum computers have already solved certain problems much faster than classical computers; therefore, these machines are no longer sensitive to errors.",
+    "It is predicted that classical computers will be able to solve certain problems much faster than quantum computers; however, the latter are known to be extremely sensitive to errors.",
+    "It is predicted that quantum computers will be able to solve certain problems much faster than classical computers; however, these machines are known to be extremely sensitive to errors.",
+    "Although quantum computers are known to be slightly sensitive to errors, it is predicted that they will solve certain problems as fast as classical computers."
+   ],
+   "c": 3,
+   "a": "'Öngörülmektedir' 'it is predicted', 'belirli' 'certain', 'ancak' 'however', 'son derece duyarlı' 'extremely sensitive' ile karşılanır. Çeldiriciler 'belirli'yi 'all' yapıyor, öngörüyü gerçekleşmiş olay (have already solved) gibi veriyor ya da bilgisayar türlerinin yerini değiştiriyor.",
+   "w": [
+    "predict_v",
+    "however_conj",
+    "immune_adj"
+   ]
+  }
+ ]
+}

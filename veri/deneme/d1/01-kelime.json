@@ -1,0 +1,148 @@
+{
+ "parcalar": {},
+ "sorular": [
+  {
+   "n": 1,
+   "b": "kelime",
+   "p": null,
+   "k": "Catalytic converters ---- harmful exhaust gases such as carbon monoxide and nitrogen oxides into less toxic substances before they leave a vehicle's exhaust pipe.",
+   "s": [
+    "emit",
+    "deplete",
+    "resemble",
+    "convert",
+    "exceed"
+   ],
+   "c": 3,
+   "a": "Cümlede 'X into Y' yapısı ve zararlı gazların daha az zehirli maddelere dönüşmesi anlatılıyor; 'convert ... into' (dönüştürmek) uyar. 'Emit' (salmak) 'into less toxic substances' ile anlam vermez, 'deplete' (tüketmek) ve 'exceed' (aşmak) bu yapıyla kullanılmaz.",
+   "w": [
+    "convert_v",
+    "emit_v",
+    "deplete_v",
+    "resemble_v",
+    "exceed_v",
+    "harmful_adj",
+    "toxic_adj"
+   ]
+  },
+  {
+   "n": 2,
+   "b": "kelime",
+   "p": null,
+   "k": "Since the new nickel-based alloy remains ---- at temperatures well above 1,000 °C, engineers regard it as a promising material for turbine blades in jet engines.",
+   "s": [
+    "volatile",
+    "stable",
+    "fragile",
+    "soluble",
+    "arid"
+   ],
+   "c": 1,
+   "a": "Türbin kanadı için umut verici olması, malzemenin yüksek sıcaklıkta bozulmadan kalmasını gerektirir; 'stable' (kararlı) uyar. 'Volatile' (uçucu, kararsız) ve 'fragile' (kırılgan) tam tersi bir gerekçe olur; 'soluble' ve 'arid' bağlamla ilgisizdir.",
+   "w": [
+    "stable_adj",
+    "volatile_adj",
+    "fragile_adj",
+    "soluble_adj",
+    "arid_adj",
+    "alloy_term"
+   ]
+  },
+  {
+   "n": 3,
+   "b": "kelime",
+   "p": null,
+   "k": "The two populations of finches were once classified as separate species, but genetic analysis has shown that they are ---- identical, differing in only a tiny fraction of the sequences examined.",
+   "s": [
+    "virtually",
+    "hardly",
+    "abruptly",
+    "deliberately",
+    "inadvertently"
+   ],
+   "c": 0,
+   "a": "'Differing in only a tiny fraction' ifadesi iki topluluğun neredeyse aynı olduğunu gösterir; 'virtually identical' (neredeyse aynı) uyar. 'Hardly' (pek değil) cümlenin devamıyla çelişir; 'abruptly', 'deliberately', 'inadvertently' benzerlik derecesi bildirmez.",
+   "w": [
+    "virtually_adv",
+    "hardly_adv",
+    "abruptly_adv",
+    "deliberately_adv",
+    "inadvertently_adv",
+    "identical_adj",
+    "species_term"
+   ]
+  },
+  {
+   "n": 4,
+   "b": "kelime",
+   "p": null,
+   "k": "Although wind turbines release no emissions during operation, their main ---- is that their output fluctuates with the weather, which makes large-scale energy storage necessary.",
+   "s": [
+    "drawback",
+    "advantage",
+    "solution",
+    "origin",
+    "specimen"
+   ],
+   "c": 0,
+   "a": "'Although' ile önce olumlu bir özellik verilip ardından olumsuz bir yön anlatılıyor; 'drawback' (sakınca) uyar. 'Advantage' (üstünlük) zıtlığı bozar, 'solution' ve 'origin' dalgalanan üretimi niteleyemez.",
+   "w": [
+    "drawback_n",
+    "advantage_n",
+    "solution_n",
+    "origin_n",
+    "specimen_n",
+    "emission_n",
+    "fluctuate_v"
+   ]
+  },
+  {
+   "n": 5,
+   "b": "kelime",
+   "p": null,
+   "k": "Biologists had long ---- that the deep ocean floor could support only very sparse life, until hydrothermal vents were found to host dense communities of organisms that depend on chemical energy rather than sunlight.",
+   "s": [
+    "refuted",
+    "postponed",
+    "assumed",
+    "emitted",
+    "withstood"
+   ],
+   "c": 2,
+   "a": "'Until ... were found' ifadesi, sonradan yanlış çıkan eski bir varsayımı gösterir; 'assumed' (varsaymak) uyar. 'Refuted' (çürütmek) ile cümle kendi içinde çelişir; 'postponed', 'emitted', 'withstood' bir 'that' yan cümlesi almaz.",
+   "w": [
+    "assume_v",
+    "refute_v",
+    "postpone_v",
+    "emit_v",
+    "withstand_v",
+    "organism_term",
+    "depend-on_prep"
+   ]
+  },
+  {
+   "n": 6,
+   "b": "kelime",
+   "p": null,
+   "k": "Many deep-sea fish are highly ---- to sudden changes in water pressure, so they often die when they are brought rapidly to the surface in fishing nets.",
+   "s": [
+    "immune",
+    "reluctant",
+    "vulnerable",
+    "abundant",
+    "transparent"
+   ],
+   "c": 2,
+   "a": "Basınç değişimi yüzünden ölmeleri, bu değişime karşı savunmasız olduklarını gösterir; 'vulnerable to' uyar. 'Immune to' (bağışık) sonuç cümlesiyle çelişir; 'reluctant', 'abundant', 'transparent' 'to changes' ile bu anlamı vermez.",
+   "w": [
+    "vulnerable_adj",
+    "immune_adj",
+    "reluctant_adj",
+    "abundant_adj",
+    "transparent_adj",
+    "pressure_term",
+    "rapidly_adv"
+   ]
+  }
+ ]
+}

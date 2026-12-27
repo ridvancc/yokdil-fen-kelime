@@ -1,0 +1,492 @@
+/* Sitenin jsdom ile uçtan uca denemesi.
+ * Çalıştırma: node testler/site.test.js <jsdom klasörü>   (ör. npm install jsdom sonrası ./node_modules/jsdom)
+ * Tarayıcı yok; sayfa jsdom içinde açılır, düğmelere basılır, kayıt ve yedek işlemleri denenir. */
+'use strict';
+var fs = require('fs'), path = require('path');
+var JSDOM = require(process.argv[2] || 'jsdom').JSDOM;
+var SITE = path.join(__dirname, '..', 'site');
+var HTML = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8').replace(/<script[^>]*><\/script>/g, '');
+var FSRS_JS = fs.readFileSync(path.join(SITE, 'fsrs.js'), 'utf8');
+var APP_JS = fs.readFileSync(path.join(SITE, 'app.js'), 'utf8');
+var KELIMELER = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'kelimeler.json'), 'utf8'));
+var KOKLER = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'kokler.json'), 'utf8'));
+var DENEME_LISTE = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'denemeler.json'), 'utf8'));
+var DENEMELER = DENEME_LISTE.map(function (x) { return JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'denemeler', x.id + '.json'), 'utf8')); });
+
+var gecen = 0, kalan = 0, hatalar = [];
+function dogrula(kosul, ad) { if (kosul) gecen++; else { kalan++; hatalar.push(ad); console.log('  HATA: ' + ad); } }
+function bolum(ad) { console.log('• ' + ad); }
+
+/* Sayfayı aç. saat: yerel tarih 'YYYY-MM-DDTHH:MM'. depo: önceden localStorage'a yazılacaklar. */
+function ac(opt) {
+  opt = opt || {};
+  var dom = new JSDOM(HTML, { url: 'https://ornek.test/', runScripts: 'outside-only', pretendToBeVisual: true });
+  var w = dom.window, hataListe = [];
+  w.addEventListener('error', function (e) { hataListe.push(String(e.message || e.error)); });
+  w.console.error = function () { hataListe.push(Array.prototype.join.call(arguments, ' ')); };
+  w.__saat = new Date(opt.saat || '2026-12-27T20:00').getTime();
+  w.eval('(function(){var R=Date;class D extends R{constructor(...a){if(a.length)super(...a);else super(window.__saat);}static now(){return window.__saat;}}window.Date=D;})();');
+  w.scrollTo = function () {};
+  w.TextEncoder = TextEncoder; w.TextDecoder = TextDecoder; // tarayıcılarda var, jsdom'da yok
+  Object.keys(opt.depo || {}).forEach(function (k) { w.localStorage.setItem(k, opt.depo[k]); });
+  w.YFK_VERI = { kelimeler: opt.kelimeler || KELIMELER, kokler: KOKLER, denemeler: opt.denemeler || DENEMELER };
+  w.eval(FSRS_JS); w.eval(APP_JS);
+  return { dom: dom, w: w, d: w.document, hata: hataListe, Y: w.YFK,
+    bas: function (sec) { var el = w.document.querySelector(sec); if (!el) throw new Error('yok: ' + sec); el.click(); return el; },
+    var_: function (sec) { return !!w.document.querySelector(sec); },
+    metin: function (sec) { var el = w.document.querySelector(sec || 'body'); return el ? el.textContent : ''; },
+    saatAyarla: function (s) { w.__saat = new Date(s).getTime(); } };
+}
+function bekle() { return new Promise(function (r) { setTimeout(r, 0); }); }
+
+/* Bir oturumu sonuna kadar götür. notSec(id, kart) -> 1..4 */
+function oturumBitir(s, notSec) {
+  var adim = 0;
+  while (s.Y.oturum() && s.Y.oturum().kuyruk.length && adim++ < 2000) {
+    var o = s.Y.oturum().kuyruk[0];
+    if (o.asama === 'tanis') { if (s.var_('#goster')) s.bas('#goster'); s.bas('#tamam'); continue; }
+    if (s.var_('#goster')) s.bas('#goster');
+    var g = notSec(o.id, s.Y.durum().cards[o.id]);
+    s.bas('.not-btn.g' + g);
+  }
+  return adim;
+}
+
+(async function () {
+  // 1. Temiz açılış
+  bolum('Temiz açılış ve yeni kelime grubu');
+  var s = ac(); await bekle();
+  dogrula(s.hata.length === 0, 'açılışta hata yok: ' + s.hata.join(' | '));
+  dogrula(s.Y.kelimeler().length === 673, '673 kelime yüklendi');
+  dogrula(/Sınava 63 gün/.test(s.metin('#bugun')), 'sınava kalan gün (27 Aralık → 28 Şubat = 63)');
+  var grup = s.Y.yeniGrupSec(15, s.Y.bugun());
+  dogrula(grup.length === 15, '15 yeni kelime seçildi');
+  var cakisan = 0; grup.forEach(function (a, i) { grup.forEach(function (b, j) { if (i < j && s.Y.yakin(a, b)) cakisan++; }); });
+  dogrula(cakisan === 0, 'aynı grupta birbirine yakın kelime yok');
+  dogrula(grup.filter(function (x) { return s.Y.PILOT.indexOf(x.id) >= 0; }).length >= 5 && grup.filter(function (x) { return s.Y.KONTROL.indexOf(x.id) >= 0; }).length >= 5, 'resim denemesi kelimeleri iki gruptan dengeli geldi');
+  dogrula(s.var_('#yeni-basla') && !s.var_('#tekrar-basla'), 'ilk gün yalnız yeni kelime düğmesi var');
+
+  // 2. Yeni kelime oturumu
+  bolum('Yeni kelime oturumu (tanıtım → hatırlama, ilk tekrar ertesi gün)');
+  s.bas('#yeni-basla');
+  var ilkKart = s.Y.oturum().kuyruk[0];
+  var w0 = s.Y.kelimeler().find(function (x) { return x.id === ilkKart.id; });
+  var tahminVar = s.var_('.ipucu');
+  dogrula(tahminVar === (!!(w0.tk && !w0.ff) || /-|\+/.test(w0.root)), '“önce tahmin et” yalnız ipucu olan kelimede: ' + w0.w);
+  var tekrarSayisi = 0, ilkTekrarlandi = {};
+  oturumBitir(s, function (id) { if (!ilkTekrarlandi[id]) { ilkTekrarlandi[id] = 1; if (tekrarSayisi < 3) { tekrarSayisi++; return 1; } } return 3; });
+  var kartlar = s.Y.durum().cards, bugunG = s.Y.bugun();
+  dogrula(Object.keys(kartlar).length === 15, '15 kart oluştu');
+  dogrula(Object.keys(kartlar).every(function (id) { return kartlar[id].st === 2 && kartlar[id].due === bugunG + 1; }), 'hepsinin ilk tekrarı yarın');
+  dogrula(s.Y.durum().log.filter(function (e) { return e[4] === 'n'; }).length === 15, 'her kart için bir “yeni” kaydı');
+  dogrula(s.Y.durum().log.filter(function (e) { return e[4] === 'l'; }).length === 3, '“Tekrar” denen 3 kart aynı gün yeniden soruldu');
+  dogrula(Object.keys(kartlar).every(function (id) { return kartlar[id].lapses === 0; }), 'ilk gün unutmak “unutma” sayılmaz');
+  dogrula(/Bu oturum bitti/.test(s.metin('#bugun')), 'oturum sonu ekranı');
+  dogrula(JSON.parse(s.w.localStorage.getItem('yfk-v1')).cards[ilkKart.id], 'kayıt tarayıcıya yazıldı');
+  s.bas('#ozet-don');
+  dogrula(/Bugünkü yeni kelime hakkını kullandın/.test(s.metin('#bugun')), 'günlük hak bitti mesajı');
+  var kayit1 = s.w.localStorage.getItem('yfk-v1');
+
+  // 3. Ertesi gün tekrar, unutma, zor kelime
+  bolum('Ertesi gün: tekrarlar, unutma ve zor kelime');
+  var s2 = ac({ saat: '2026-12-28T08:00', depo: { 'yfk-v1': kayit1 } }); await bekle();
+  dogrula(s2.Y.vadesiGelenler(s2.Y.bugun()).length === 15, '15 tekrar bugün');
+  dogrula(/Öneri: tekrarları sabah/.test(s2.metin('#bugun')), 'sabah tekrar, akşam yeni kelime önerisi');
+  s2.bas('#tekrar-basla');
+  var unutulan = null;
+  oturumBitir(s2, function (id, k) { if (!unutulan) { unutulan = id; return 1; } return 3; });
+  var k = s2.Y.durum().cards[unutulan];
+  dogrula(k.lapses === 1 && k.st === 2, 'unutulan kart bir unutma aldı ve aynı gün yeniden öğrenildi');
+  var digerleri = Object.keys(s2.Y.durum().cards).filter(function (id) { return id !== unutulan; });
+  dogrula(digerleri.every(function (id) { var c = s2.Y.durum().cards[id]; return c.due - s2.Y.bugun() >= 2; }), '“İyi” denen kartların aralığı uzadı');
+  // 4 unutma → zor kelime
+  var gun = s2.Y.bugun(), zor = unutulan;
+  for (var i = 0; i < 3; i++) {
+    gun = s2.Y.durum().cards[zor].due;
+    s2.Y.notla(zor, 1, gun); s2.Y.notla(zor, 3, gun);
+  }
+  dogrula(s2.Y.durum().cards[zor].lapses === 4 && s2.Y.durum().cards[zor].lz === 1, '4. unutmada zor kelime işareti');
+
+  // 4. Geri al
+  bolum('Geri al');
+  var s3 = ac({ saat: '2026-12-28T09:00', depo: { 'yfk-v1': kayit1 } }); await bekle();
+  s3.bas('#tekrar-basla'); s3.bas('#goster');
+  var id3 = s3.Y.oturum().kuyruk[0].id, once3 = JSON.stringify(s3.Y.durum().cards[id3]), logOnce = s3.Y.durum().log.length;
+  s3.bas('.not-btn.g4');
+  dogrula(JSON.stringify(s3.Y.durum().cards[id3]) !== once3, 'not verildi');
+  s3.bas('#geri-al');
+  dogrula(JSON.stringify(s3.Y.durum().cards[id3]) === once3 && s3.Y.durum().log.length === logOnce && s3.Y.oturum().kuyruk[0].id === id3, 'geri al kartı, kaydı ve sırayı eski hâline getirdi');
+  // klavye
+  var ev = new s3.w.KeyboardEvent('keydown', { key: '3', bubbles: true }); s3.d.body.dispatchEvent(ev);
+  dogrula(s3.Y.durum().cards[id3].due > s3.Y.bugun(), 'klavyeden 3 ile not verildi');
+
+  // 5. Bozuk kayıt
+  bolum('Bozuk ve yarı bozuk kayıt');
+  var s4 = ac({ depo: { 'yfk-v1': '{bozuk json' } }); await bekle();
+  dogrula(s4.hata.length === 0, 'bozuk kayıtta çökme yok');
+  dogrula(!s4.d.querySelector('#uyari').hidden && /bozuk/.test(s4.metin('#uyari')), 'kullanıcıya uyarı gösterildi');
+  var bozukAnahtar = Object.keys(s4.w.localStorage).filter(function (x) { return /^yfk-v1-bozuk-\d+$/.test(x); });
+  dogrula(bozukAnahtar.length === 1 && s4.w.localStorage.getItem(bozukAnahtar[0]) === '{bozuk json', 'ham kopya ayrı anahtarda saklandı');
+  dogrula(s4.var_('#yeni-basla'), 'site boş ilerlemeyle çalışıyor');
+  var yarim = JSON.parse(kayit1);
+  var birId = Object.keys(yarim.cards)[0];
+  yarim.cards['zarar_v'] = { st: 9, d: 'x' };
+  yarim.cards[birId + '<x>'] = yarim.cards[birId];
+  yarim.log.push(['a', 'b']); yarim.settings.newPerDay = 9999;
+  var s5 = ac({ depo: { 'yfk-v1': JSON.stringify(yarim) } }); await bekle();
+  dogrula(Object.keys(s5.Y.durum().cards).length === 15, 'sağlam 15 kart korundu, bozuklar atlandı');
+  dogrula(/3 bozuk parça atlandı/.test(s5.metin('#uyari')), 'atlanan parça sayısı bildirildi');
+  dogrula(s5.Y.durum().settings.newPerDay === 15, 'geçersiz ayar varsayılana döndü');
+  var s6 = ac({ depo: { 'yfk-v1': 'null' } }); await bekle();
+  dogrula(s6.hata.length === 0 && s6.var_('#yeni-basla'), '"null" kayıtta çökme yok');
+
+  // 6. Yedek: gidiş-dönüş, zararlı ve bozuk kodlar
+  bolum('Yedek kodu');
+  var kod = s.Y.yedekKodu(), coz = s.Y.yedekCoz(kod);
+  function sirali(o) { return JSON.stringify(o, function (k, v) { return v && typeof v === 'object' && !Array.isArray(v) ? Object.keys(v).sort().reduce(function (a, x) { a[x] = v[x]; return a; }, {}) : v; }); }
+  dogrula(coz && sirali(coz.cards) === sirali(s.Y.durum().cards) && sirali(coz.log) === sirali(s.Y.durum().log), 'kod geri çözülünce aynı kartlar ve kayıt');
+  dogrula(s.Y.yedekCoz(kod.replace(/-(.)/, function (m, c) { return '-' + (c === 'a' ? 'b' : 'a'); })) === null, 'sağlama tutmayan kod reddedildi');
+  dogrula(s.Y.yedekCoz('YFK1-00000000-!!!') === null && s.Y.yedekCoz('') === null && s.Y.yedekCoz('<script>alert(1)</script>') === null, 'biçimi bozuk kod reddedildi');
+  function kodYap(obj) { // sitenin kendi biçimiyle kod üretir (sağlaması doğru)
+    var t = JSON.stringify(obj), x = 0x811c9dc5;
+    for (var i = 0; i < t.length; i++) { x ^= t.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; }
+    return 'YFK1-' + ('0000000' + x.toString(16)).slice(-8) + '-' + Buffer.from(t, 'utf8').toString('base64');
+  }
+  var temiz = JSON.parse(JSON.stringify({ app: 'yfk', v: 1, at: 1, cards: s.Y.durum().cards, log: s.Y.durum().log, tests: [], daily: s.Y.durum().daily }));
+  var zararli = JSON.parse(JSON.stringify(temiz));
+  zararli.cards[birId].n = '<img src=x onerror="window.__xss=1">';
+  zararli.cards[birId].ss = ['<script>window.__xss=2</script>'];
+  var yarimBozuk = JSON.parse(JSON.stringify(temiz)); yarimBozuk.cards['__proto___v'] = { st: 1 };
+  var protoKod = kodYap(JSON.parse('{"app":"yfk","v":1,"cards":{"__proto__":{"st":1}},"log":[],"tests":[],"daily":{}}'));
+  var s7 = ac(); await bekle();
+  var onceKart = Object.keys(s7.Y.durum().cards).length;
+  s7.bas('#btn-yedek');
+  var giris = s7.d.querySelector('textarea[aria-label="Yüklenecek yedek kodu"]');
+  giris.value = kodYap(yarimBozuk); s7.bas('#yedek-yukle');
+  dogrula(/Geçersiz yedek kodu/.test(s7.metin('#modal')) && Object.keys(s7.Y.durum().cards).length === onceKart, 'yarı bozuk yedek hiç yazılmadan reddedildi');
+  giris = s7.d.querySelector('textarea[aria-label="Yüklenecek yedek kodu"]');
+  giris.value = protoKod; s7.bas('#yedek-yukle');
+  dogrula(/Geçersiz yedek kodu/.test(s7.metin('#modal')) && ({}).st === undefined, '__proto__ içeren yedek reddedildi');
+  giris.value = kodYap(zararli); s7.bas('#yedek-yukle');
+  dogrula(/15 yeni kart/.test(s7.metin('#modal')), 'zararlı metin içeren ama biçimi doğru yedek yüklendi');
+  s7.bas('#modal-kapat');
+  s7.Y.sekmeAc('kartlar');
+  var bul = s7.Y.kelimeler().find(function (x) { return x.id === birId; });
+  var arama = s7.d.querySelector('#kartlar input[type="search"]'); arama.value = bul.w; arama.dispatchEvent(new s7.w.Event('input'));
+  await new Promise(function (r) { setTimeout(r, 200); });
+  s7.d.querySelector('#kart-liste button').click();
+  var ta = s7.d.querySelector('#modal textarea');
+  dogrula(ta && ta.value.indexOf('<img') === 0, 'not metin olarak gösterildi');
+  dogrula(!s7.d.querySelector('img[src="x"]') && !s7.d.querySelector('#modal script') && s7.w.__xss === undefined, 'XSS çalışmadı');
+  dogrula(/<script>window.__xss=2<\/script>/.test(s7.metin('#modal')), 'kendi cümlesi düz yazı olarak göründü');
+  var esc = new s7.w.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }); s7.d.dispatchEvent(esc);
+  dogrula(s7.d.querySelector('#modal').hidden, 'Escape ile pencere kapandı');
+
+  // 7. Birleştirme
+  bolum('İki cihazın birleşmesi');
+  var s8 = ac({ saat: '2026-12-28T09:00', depo: { 'yfk-v1': kayit1 } }); await bekle();
+  var idA = Object.keys(s8.Y.durum().cards)[0], repsA = s8.Y.durum().cards[idA].reps;
+  s8.Y.notla(idA, 3, s8.Y.bugun());
+  s8.Y.durum().cards[idA].n = 'telefondaki not';
+  var telefonKodu = s8.Y.yedekKodu();
+  var s9 = ac({ saat: '2026-12-28T10:00', depo: { 'yfk-v1': kayit1 } }); await bekle();
+  var r = s9.Y.birlestir(s9.Y.yedekCoz(telefonKodu));
+  dogrula(r.guncellenen === 1 && r.eklenen === 0, 'yalnız daha yeni çalışılan kart güncellendi');
+  dogrula(s9.Y.durum().cards[idA].n === 'telefondaki not' && s9.Y.durum().cards[idA].reps === repsA + 1, 'yeni kayıt ve not birleşti');
+  var logUz = s9.Y.durum().log.length; s9.Y.birlestir(s9.Y.yedekCoz(telefonKodu));
+  dogrula(s9.Y.durum().log.length === logUz, 'aynı yedeği iki kez yüklemek kaydı çoğaltmadı');
+
+  // 8. Soru taraması
+  bolum('Bütün test türleri, bütün uygun kelimeler (her biri 4 kez)');
+  var Y = s.Y, T = Y.TESTLER, W = Y.kelimeler(), sorun = 0, uretilen = 0, uretilemeyen = {};
+  Object.keys(T).forEach(function (tur) {
+    W.forEach(function (w) {
+      if (!T[tur].uygun(w)) return;
+      for (var n = 0; n < 4; n++) {
+        var q = T[tur].kur(w);
+        if (!q) { uretilemeyen[tur] = (uretilemeyen[tur] || 0) + 1; continue; }
+        uretilen++;
+        var low = q.o.s.map(function (x) { return x.toLowerCase(); });
+        var benzersiz = low.filter(function (x, i) { return low.indexOf(x) === i; }).length === 5;
+        if (q.o.s.length !== 5 || !benzersiz || q.o.d < 0 || q.o.d > 4) { sorun++; console.log('  sorunlu soru', tur, w.w, q.o.s); continue; }
+        var dogru = q.o.s[q.o.d];
+        var bekl = { bosluk: w.w, karis: w.w, anlam: w.tr, kelime: w.w }[tur];
+        if (bekl && dogru !== bekl) { sorun++; console.log('  yanlış cevap', tur, w.w, dogru); }
+        if (tur === 'es') {
+          var syn = w.syn.map(function (x) { return x.split(' (')[0].toLowerCase(); });
+          if (syn.indexOf(dogru.toLowerCase()) < 0) sorun++;
+          q.o.s.forEach(function (x, i) { if (i !== q.o.d && syn.indexOf(x.toLowerCase()) >= 0) { sorun++; console.log('  eş anlamlı çeldirici', w.w, x); } });
+        }
+        if (tur === 'bosluk' || tur === 'kelime') {
+          q.o.s.forEach(function (x, i) {
+            if (i === q.o.d) return;
+            var dws = W.filter(function (z) { return z.w === x; });
+            if (!dws.length || dws.some(function (dw) { return Y.cakisir(dw, w); })) { sorun++; console.log('  yakın çeldirici', tur, w.w, x); }
+          });
+        }
+        if (tur === 'edat') {
+          if (dogru !== w.ex.slice(w.pg[0], w.pg[1]).toLowerCase()) sorun++;
+          (w.pa || []).forEach(function (p) { if (low.indexOf(p) >= 0) { sorun++; console.log('  geçerli alternatif çeldirici', w.w, p); } });
+        }
+      }
+    });
+  });
+  dogrula(sorun === 0, 'soruların hepsinde 5 farklı seçenek ve tek doğru (' + uretilen + ' soru)');
+  console.log('  üretilemeyen (tür: deneme):', JSON.stringify(uretilemeyen));
+  dogrula(Object.keys(uretilemeyen).every(function (t) { return uretilemeyen[t] <= 8; }), 'üretilemeyen soru çok az');
+  var kokS = Y.kokSorulari(77);
+  dogrula(kokS.length >= 70 && kokS.every(function (q) { return q.o.s.length === 5 && q.o.s[q.o.d] === q.r.m; }), 'ek soruları (' + kokS.length + ')');
+
+  // 9. Test ekranı uçtan uca
+  bolum('Test ekranı');
+  var s10 = ac({ saat: '2026-12-27T22:00', depo: { 'yfk-v1': kayit1 } }); await bekle();
+  s10.Y.sekmeAc('testler');
+  s10.bas('[data-tur="bosluk"]');
+  s10.bas('#test-basla');
+  var n10 = s10.Y.test().sorular.length;
+  dogrula(n10 === 10, '10 soru (yalnız çalışılan 15 kelimeden)');
+  for (var q = 0; q < n10; q++) {
+    var t = s10.Y.test(), dogruI = t.sorular[t.i].o.d;
+    s10.d.querySelectorAll('.secenek')[q % 2 ? dogruI : (dogruI + 1) % 5].click();
+    dogrula(s10.var_('.aciklama') && s10.d.querySelectorAll('.secenek:disabled').length === 5, 'açıklama geldi, seçenekler kilitlendi');
+    s10.bas('#sonraki');
+  }
+  dogrula(/Sonuç: 5\/10/.test(s10.metin('#testler')), 'sonuç 5/10');
+  dogrula(s10.Y.durum().tests.length === 1 && s10.Y.durum().tests[0].ok === 5, 'sonuç kaydedildi');
+  s10.bas('#yanlis-tekrar');
+  var yanlisIds = s10.Y.test().yanlislar;
+  dogrula(yanlisIds.length === 5 && yanlisIds.every(function (id) { return s10.Y.durum().cards[id].due <= s10.Y.bugun(); }), 'yanlışlar bugünkü tekrara eklendi');
+  s10.bas('#yeni-test'); s10.bas('[data-tur="karma"]');
+  var kaynak = s10.d.querySelector('#testler select'); kaynak.value = 'hepsi'; kaynak.dispatchEvent(new s10.w.Event('change'));
+  s10.bas('#test-basla');
+  var tipler = {}; s10.Y.test().sorular.forEach(function (x) { tipler[x.ty] = 1; });
+  dogrula(Object.keys(tipler).length >= 3, 'karışık test birden çok türden soru verdi: ' + Object.keys(tipler).join(','));
+  var tus = new s10.w.KeyboardEvent('keydown', { key: 'c', bubbles: true }); s10.d.body.dispatchEvent(tus);
+  dogrula(s10.Y.test().cevap === 2, 'klavyeden C ile cevap');
+
+  // 10. Diğer sekmeler, resim, ayarlar, silme
+  bolum('Kökler, İlerleme, ayarlar, silme, resim denemesi');
+  s10.Y.sekmeAc('kokler');
+  dogrula(s10.d.querySelectorAll('#kokler .kok').length === KOKLER.length, 'bütün ekler listelendi');
+  var cip = s10.d.querySelector('#kokler button.cip'); cip.click();
+  dogrula(!s10.d.querySelector('#modal').hidden, 'listede olan örnek kelimeye dokununca kart açıldı');
+  s10.bas('#modal-kapat');
+  s10.bas('#kok-test'); s10.d.querySelector('#kokler .secenek').click();
+  dogrula(s10.var_('#kok-sonraki'), 'ek testi çalışıyor');
+  s10.Y.sekmeAc('ilerleme');
+  dogrula(/Resim denemesi/.test(s10.metin('#ilerleme')) && /Önümüzdeki 7 günün/.test(s10.metin('#ilerleme')), 'ilerleme sekmesi çizildi');
+  var sayiInput = s10.d.querySelector('#ilerleme input[type="number"]'); sayiInput.value = '20'; sayiInput.dispatchEvent(new s10.w.Event('change'));
+  dogrula(s10.Y.durum().settings.newPerDay === 20 && JSON.parse(s10.w.localStorage.getItem('yfk-v1')).settings.newPerDay === 20, 'ayar kaydedildi');
+  sayiInput = s10.d.querySelector('#ilerleme input[type="number"]'); sayiInput.value = '-3'; sayiInput.dispatchEvent(new s10.w.Event('change'));
+  dogrula(s10.Y.durum().settings.newPerDay === 20, 'geçersiz ayar alınmadı');
+  s10.bas('#sil-1');
+  dogrula(Object.keys(s10.Y.durum().cards).length === 15, 'ilk basışta hiçbir şey silinmedi');
+  s10.bas('#sil-2');
+  dogrula(Object.keys(s10.Y.durum().cards).length === 0 && s10.Y.durum().settings.newPerDay === 20, 'ikinci onayla silindi, ayarlar kaldı');
+  // resim: deneme kelimesinin arkasında var, kontrol kelimesinde yok
+  var s11 = ac(); await bekle();
+  s11.Y.sekmeAc('kartlar');
+  function kartAc(ss, id) { var ww = ss.Y.kelimeler().find(function (x) { return x.id === id; }); var a = ss.d.querySelector('#kartlar input[type="search"]'); a.value = ww.w; return ww; }
+  s11.Y.notla('expand_v', 3, s11.Y.bugun()); s11.Y.notla('contract_v', 3, s11.Y.bugun());
+  s11.Y.sekmeAc('bugun');
+  s11.bas('#btn-yedek'); s11.bas('#modal-kapat');
+  // doğrudan kart arkası: oturum ile
+  var s12 = ac(); await bekle();
+  s12.bas('#yeni-basla');
+  var gorulenResim = {}, adim = 0;
+  while (s12.Y.oturum() && s12.Y.oturum().kuyruk.length && adim++ < 300) {
+    var o12 = s12.Y.oturum().kuyruk[0];
+    if (s12.var_('#goster')) s12.bas('#goster');
+    gorulenResim[o12.id] = s12.var_('.resim img');
+    if (o12.asama === 'tanis') s12.bas('#tamam'); else s12.bas('.not-btn.g3');
+  }
+  var pilotlar = Object.keys(gorulenResim).filter(function (id) { return s12.Y.PILOT.indexOf(id) >= 0; });
+  var kontroller = Object.keys(gorulenResim).filter(function (id) { return s12.Y.KONTROL.indexOf(id) >= 0; });
+  dogrula(pilotlar.length > 0 && pilotlar.every(function (id) { return gorulenResim[id]; }), 'resimli kelimelerde çizim göründü');
+  dogrula(kontroller.length > 0 && kontroller.every(function (id) { return !gorulenResim[id]; }), 'resimsiz kelimelerde çizim yok');
+  var resimYollari = Array.prototype.map.call(s12.d.querySelectorAll('img'), function (x) { return x.getAttribute('src'); });
+  dogrula(s12.Y.PILOT.every(function (id) { var ww = s12.Y.kelimeler().find(function (x) { return x.id === id; }); return fs.existsSync(path.join(SITE, 'resimler', ww.w + '.svg')); }), '20 resim dosyasının hepsi yerinde');
+
+  // 11. Olgun kartta kendi cümlen
+  bolum('Oturmuş kartta kendi cümleni yaz');
+  var olgunDurum = JSON.parse(kayit1);
+  Object.keys(olgunDurum.cards).forEach(function (id) { var c = olgunDurum.cards[id]; c.s = 40; c.due = c.last + 1; });
+  var s13 = ac({ saat: '2026-12-28T09:00', depo: { 'yfk-v1': JSON.stringify(olgunDurum) } }); await bekle();
+  s13.bas('#tekrar-basla'); s13.bas('#goster');
+  dogrula(s13.var_('.cumle-kutu'), 'ilk oturmuş kartta cümle kutusu çıktı');
+  var cta = s13.d.querySelector('.cumle-kutu textarea'); cta.value = 'Heat makes metals expand.';
+  s13.d.querySelector('.cumle-kutu button').click();
+  var cid = s13.Y.oturum().kuyruk[0].id;
+  dogrula(s13.Y.durum().cards[cid].ss[0] === 'Heat makes metals expand.', 'cümle kaydedildi');
+  s13.bas('.not-btn.g3'); s13.bas('#goster');
+  dogrula(!s13.var_('.cumle-kutu'), 'sonraki kartta sorulmadı (dörtte bir)');
+
+  // 12. Son iki hafta yalnız tekrar, tarih uyarısı
+  bolum('Sınav takvimi');
+  var s14 = ac({ saat: '2027-02-15T10:00' }); await bekle();
+  dogrula(!s14.var_('#yeni-basla') && /yeni kelime eklenmiyor/.test(s14.metin('#bugun')), '14 Şubattan sonra yeni kelime verilmiyor');
+  var s15 = ac({ saat: '2027-01-15T10:00' }); await bekle();
+  dogrula(/Başvurular açık, son gün 20 Ocak 2027/.test(s15.metin('#bugun')), 'başvuru dönemi gösterildi');
+  var s16 = ac({ saat: '2027-01-30T10:00' }); await bekle();
+  dogrula(/Son iki haftayı yalnız tekrara ayırmak için günde \d+ yeni kelime gerekir/.test(s16.metin('#bugun')), 'geç başlayınca plan uyarısı');
+
+  // 13. Veride zararlı metin
+  bolum('Veride HTML olsa bile metin olarak basılır');
+  var kirli = JSON.parse(JSON.stringify(KELIMELER));
+  kirli[0].tr = '<img src=y onerror="window.__xss=3">'; kirli[0].ex = '<b>kalın</b> ' + kirli[0].ex; delete kirli[0].gap;
+  var s17 = ac({ kelimeler: kirli }); await bekle();
+  s17.Y.sekmeAc('kartlar');
+  s17.d.querySelector('#kart-liste button').click();
+  dogrula(!s17.d.querySelector('img[src="y"]') && !s17.d.querySelector('#modal b.x') && s17.w.__xss === undefined && /<img src=y/.test(s17.metin('#modal')), 'veriden gelen HTML çalışmadı, düz yazı göründü');
+
+  // 14. Depolama kapalı
+  bolum('Depolama kapalı (gizli sekme benzeri)');
+  var dom = new JSDOM(HTML, { url: 'https://ornek.test/', runScripts: 'outside-only' });
+  var hw = []; dom.window.addEventListener('error', function (e) { hw.push(e.message); });
+  Object.defineProperty(dom.window, 'localStorage', { get: function () { throw new Error('SecurityError'); } });
+  dom.window.YFK_VERI = { kelimeler: KELIMELER, kokler: KOKLER };
+  dom.window.scrollTo = function () {}; dom.window.TextEncoder = TextEncoder; dom.window.TextDecoder = TextDecoder;
+  dom.window.eval(FSRS_JS); dom.window.eval(APP_JS); await bekle();
+  dogrula(hw.length === 0 && /ilerleme kaydedilmez/.test(dom.window.document.querySelector('#uyari').textContent), 'depolama yokken çökmedi ve uyardı');
+  dom.window.document.querySelector('#yeni-basla').click();
+  dogrula(!!dom.window.YFK.oturum(), 'depolama yokken de çalışılabiliyor');
+
+  // 15. Çalışma planı ve Bugünün adımları
+  bolum('Çalışma planı ve Bugünün adımları');
+  var s18 = ac({ saat: '2026-12-27T20:00' }); await bekle(); await bekle();
+  var Y = s18.Y, gn = Y.gunNo;
+  dogrula(Object.keys(Y.denemeler()).sort().join(',') === 'a1,d1,d2', 'üç soru seti yüklendi (a1, d1, d2)');
+  dogrula(Y.denemeler().d1.sorular.length === 80 && Y.denemeler().d2.sorular.length === 80, 'iki tam deneme 80 soru');
+  var tur = function (g) { return Y.gunPlani(g).maddeler.map(function (m) { return m.tur; }).join(','); };
+  dogrula(Y.gunPlani(gn(2027, 1, 24)).maddeler.some(function (m) { return m.tur === 'deneme' && m.id === 'd1'; }), '24 Ocak Deneme 1 günü');
+  dogrula(Y.gunPlani(gn(2027, 2, 21)).maddeler.some(function (m) { return m.tur === 'deneme' && m.id === 'd2'; }), '21 Şubat Deneme 2 günü');
+  dogrula(/inceleme/.test(tur(gn(2027, 1, 25))), '25 Ocak deneme incelemesi');
+  dogrula(!/yeni/.test(tur(gn(2027, 2, 14))) && /yeni/.test(tur(gn(2027, 2, 13))), 'son iki hafta yeni kelime yok, öncesinde var');
+  dogrula(tur(gn(2027, 2, 28)) === 'sinav' && /hafif/.test(tur(gn(2027, 2, 27))), 'sınav günü ve önceki gün hafif');
+  dogrula(tur(gn(2027, 3, 1)) === '', 'sınavdan sonra plan boş');
+  var adimlar = s18.d.querySelectorAll('#bugun .adim-liste li');
+  dogrula(adimlar.length === 4 && /Haftalık karışık/.test(s18.metin('#bugun .adim-liste')), 'Pazar günü 4 adım, haftalık test dahil');
+  dogrula(/1\/4 adım/.test(s18.metin('#bugun')) && /Bugün tekrar yok/.test(s18.metin('#bugun li.tamam')), 'ilerleme 1/4 (henüz tekrar yok, o adım tamam sayılır)');
+  dogrula(s18.var_('#yeni-basla') && s18.var_('#adim-test') && s18.var_('#adim-bolum'), 'adımların düğmeleri var');
+  s18.bas('#adim-bolum');
+  var al = Y.alistirma();
+  dogrula(al && al.sorular.length >= 5 && al.sorular.every(function (x) { return x.q.b === 'kelime'; }) && !s18.d.querySelector('#deneme').hidden, 'bugünün bölüm alıştırması açıldı (kelime)');
+  dogrula(al.sorular.every(function (x) { return x.set.id === 'a1'; }), 'çözülmemiş denemelerin soruları alıştırmaya karışmıyor');
+  var dg = 0;
+  for (var q = 0; q < al.sorular.length; q++) {
+    var dogruI = al.sorular[q].q.c, sec_ = q % 2 ? (dogruI + 1) % 5 : dogruI; if (sec_ === dogruI) dg++;
+    s18.d.querySelector('#deneme .secenek[data-i="' + sec_ + '"]').click();
+    if (q === 0) dogrula(/Cevap: /.test(s18.metin('#deneme .aciklama')) && s18.var_('#deneme .secenek.dogru'), 'cevaptan sonra açıklama geldi');
+    s18.bas('#alistirma-sonraki');
+  }
+  dogrula(new RegExp('Sonuç: ' + dg + '/' + al.sorular.length).test(s18.metin('#deneme')), 'alıştırma sonucu doğru sayıldı');
+  dogrula(Y.durum().tests.some(function (t) { return t.ty === 'bolum' && t.ok === dg; }), 'alıştırma kaydedildi');
+  dogrula(Y.durum().qw.length === al.sorular.length - dg, 'yanlış sorular listeye eklendi');
+  s18.bas('#bugune-don2');
+  dogrula(/2\/4 adım/.test(s18.metin('#bugun')) && s18.d.querySelectorAll('#bugun .adim-liste li.tamam').length === 2, 'bölüm adımı tamamlandı olarak işaretlendi');
+  s18.bas('#adim-test');
+  dogrula(Y.test() && Y.test().sorular.length === 20 && !s18.d.querySelector('#testler').hidden, 'adımdan 20 soruluk test açıldı');
+  s18.Y.sekmeAc('plan');
+  var gunler = s18.d.querySelectorAll('#plan .plan-gun');
+  dogrula(gunler.length === 64, '27 Aralık–28 Şubat arası 64 gün listelendi (' + gunler.length + ')');
+  dogrula(s18.d.querySelectorAll('#plan .plan-gun.bugun').length === 1 && s18.d.querySelector('#plan details[open]'), 'bugün işaretli ve bu hafta açık');
+  dogrula(/Başvurunun son günü/.test(s18.metin('#plan')) && /Deneme 1: 80 soru/.test(s18.metin('#plan')), 'planda başvuru ve deneme günleri');
+  s18.Y.sekmeAc('kokler');
+  var navAktif = s18.d.querySelector('nav.sekmeler button[aria-current="page"]');
+  dogrula(navAktif && navAktif.getAttribute('data-sekme') === 'kartlar' && !s18.d.querySelector('.alt-sekme[data-ust="kartlar"]').hidden, 'Kökler, Kartlar altında açılıyor');
+  s18.d.querySelector('.alt-sekme[data-ust="kartlar"] button[data-sekme="kartlar"]').click();
+  dogrula(!s18.d.querySelector('#kartlar').hidden && s18.d.querySelector('#kokler').hidden, 'alt düğmeyle Kelimeler görünümüne geçildi');
+
+  // 16. Tam deneme
+  bolum('Tam deneme: 80 soru, süre, kayıt, sonuç');
+  var s19 = ac({ saat: '2026-12-27T10:00' }); await bekle(); await bekle();
+  s19.Y.sekmeAc('deneme');
+  dogrula(/Çıkmış sorular/.test(s19.metin('#deneme')) && s19.d.querySelectorAll('#deneme .baglantilar a[href^="https://www.osym.gov.tr/"]').length >= 5, 'ÖSYM bağlantıları var');
+  dogrula(Array.prototype.every.call(s19.d.querySelectorAll('#deneme .baglantilar a'), function (a) { return a.getAttribute('rel') === 'noopener noreferrer'; }), 'dış bağlantılar noopener');
+  s19.bas('#deneme-d1');
+  dogrula(!s19.Y.sinav() && s19.var_('#sinav-baslat-d1'), 'başlamadan önce onay soruluyor');
+  s19.bas('#sinav-baslat-d1');
+  var d1 = s19.Y.denemeler().d1;
+  dogrula(s19.Y.sinav() && /3:00:00|2:59:5/.test(s19.metin('#sinav-sure')), 'deneme başladı, 180 dakika');
+  for (var i = 0; i < 60; i++) {
+    var c = d1.sorular[i].c, secim = i < 40 ? c : (c + 1) % 5;
+    s19.d.querySelector('#deneme .secenek[data-i="' + secim + '"]').click();
+    if (i < 59) s19.bas('#sinav-sonraki');
+  }
+  dogrula(s19.Y.sinav().cv.filter(function (x) { return x >= 0; }).length === 60, '60 soru cevaplandı');
+  s19.d.querySelector('#deneme .secenek[data-i="0"]').click(); s19.d.querySelector('#deneme .secenek[data-i="0"]').click();
+  dogrula(s19.Y.sinav().cv[59] === -1, 'seçili şıkka yeniden basınca cevap silindi');
+  s19.d.querySelector('#deneme .secenek[data-i="' + ((d1.sorular[59].c + 1) % 5) + '"]').click();
+  s19.d.dispatchEvent(new s19.w.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+  s19.d.dispatchEvent(new s19.w.KeyboardEvent('keydown', { key: 'c', bubbles: true }));
+  dogrula(s19.Y.sinav().i === 60 && s19.Y.sinav().cv[60] === 2, 'klavyeyle soru değişti ve C seçildi');
+  s19.d.dispatchEvent(new s19.w.KeyboardEvent('keydown', { key: 'c', bubbles: true }));
+  s19.bas('#harita-ac');
+  dogrula(s19.d.querySelectorAll('#deneme .harita-btn').length === 80 && s19.d.querySelectorAll('#deneme .harita-btn.cevapli').length === 60, 'soru haritası 80 kutu, 60 cevaplı');
+  s19.d.querySelectorAll('#deneme .harita-btn')[69].click();
+  dogrula(s19.Y.sinav().i === 69 && /Soru 70\/80/.test(s19.metin('#deneme')), 'haritadan 70. soruya gidildi');
+  dogrula(s19.var_('#deneme .parca') && /Okuma/.test(s19.metin('#deneme .soru-kutu')), 'okuma sorusunda parça gösteriliyor');
+  var kayitli = s19.w.localStorage.getItem('yfk-v1-sinav');
+  dogrula(kayitli && JSON.parse(kayitli).cv.replace(/-/g, '').length === 60, 'süren deneme kaydedildi');
+  // sayfa yenilendi: aynı yerden devam
+  var depo19 = {}; for (var k = 0; k < s19.w.localStorage.length; k++) { var ad = s19.w.localStorage.key(k); depo19[ad] = s19.w.localStorage.getItem(ad); }
+  s19.Y.zamanlayiciDurdur();
+  var s20 = ac({ saat: '2026-12-27T11:00', depo: depo19 }); await bekle(); await bekle();
+  dogrula(s20.Y.sinav() && s20.Y.sinav().cv.filter(function (x) { return x >= 0; }).length === 60 && s20.Y.sinav().i === 69, 'yenileyince deneme kaldığı yerden sürdü');
+  s20.Y.sekmeAc('deneme');
+  dogrula(/^2:00:00$/.test(s20.metin('#sinav-sure')), 'süre gerçek saatle işliyor (1 saat sonra 2:00:00 kaldı)');
+  s20.bas('#sinav-bitir');
+  dogrula(/20 soru boş/.test(s20.metin('#deneme')), 'bitirirken boş soru uyarısı');
+  s20.bas('#sinav-bitir-onay');
+  var ex = s20.Y.durum().exams;
+  dogrula(ex.length === 1 && ex[0].id === 'd1' && s20.Y.denemeDogru(ex[0]) === 40 && ex[0].sn === 3600, 'deneme kaydedildi: 40 doğru, 60 dakika');
+  dogrula(!s20.w.localStorage.getItem('yfk-v1-sinav') && !s20.Y.sinav(), 'süren deneme kaydı silindi');
+  var kutucuk = Array.prototype.map.call(s20.d.querySelectorAll('#deneme .sayilar .sayi b'), function (x) { return x.textContent; }).join(' ');
+  dogrula(kutucuk === '40 20 20 50', 'sonuç: 40 doğru, 20 yanlış, 20 boş, puan 50 (' + kutucuk + ')');
+  dogrula(s20.d.querySelectorAll('#deneme .bolum-tablo tbody tr').length === 10, 'bölümlere göre 10 satır');
+  dogrula(s20.d.querySelectorAll('#deneme .inceleme-soru').length === 40, 'incelemede 40 yanlış ve boş soru');
+  s20.bas('#inceleme-filtre');
+  dogrula(s20.d.querySelectorAll('#deneme .inceleme-soru').length === 80, 'bütün sorular incelenebiliyor');
+  dogrula(s20.d.querySelectorAll('#deneme .inceleme-soru .aciklama').length === 80, 'her sorunun açıklaması var');
+  dogrula(s20.Y.durum().qw.filter(function (x) { return /^d1:/.test(x); }).length === 40, 'yanlış ve boşlar tekrar listesine girdi');
+  dogrula(s20.Y.durum().tests.some(function (t) { return t.ty === 'deneme' && t.ok === 40 && t.n === 80; }), 'deneme test geçmişine yazıldı');
+  s20.bas('#denemelere-don');
+  dogrula(/Son çözüm/.test(s20.metin('#deneme')) && s20.var_('#sonuc-d1'), 'listede son çözüm görünüyor');
+  dogrula(/kelime|Kelime \(1–6\) · 12 soru/.test(s20.d.querySelector('#bolum-sec option[value="kelime"]').textContent) && /12 soru/.test(s20.d.querySelector('#bolum-sec option[value="kelime"]').textContent), 'çözülen denemenin soruları alıştırmaya eklendi');
+  s20.Y.sekmeAc('bugun');
+  dogrula(/50/.test(s20.metin('#bugun .sayilar')), 'Bugün ekranında deneme ortalaması');
+  s20.Y.sekmeAc('ilerleme');
+  dogrula(/Deneme 1, 40\/80 doğru, puan 50/.test(s20.metin('#ilerleme')), 'İlerleme sekmesinde deneme sonucu');
+  var kod = s20.Y.yedekKodu(), geri = s20.Y.yedekCoz(kod);
+  dogrula(geri && geri.exams.length === 1 && geri.exams[0].cv === ex[0].cv && geri.qw.length === s20.Y.durum().qw.length, 'yedek kodu deneme sonuçlarını taşıyor');
+
+  bolum('Deneme kaydında sorunlar');
+  var gecmis = { id: 'd2', bas: new Date('2026-12-27T06:00').getTime(), i: 3, cv: 'ABCD' + new Array(77).join('-') };
+  var s21 = ac({ saat: '2026-12-27T10:00', depo: { 'yfk-v1-sinav': JSON.stringify(gecmis) } }); await bekle(); await bekle();
+  s21.Y.sekmeAc('deneme');
+  dogrula(!s21.Y.sinav() && s21.Y.durum().exams.length === 1 && s21.Y.durum().exams[0].sn === 10800, 'süresi dolmuş deneme açılışta kendiliğinden bitti');
+  var s22 = ac({ depo: { 'yfk-v1-sinav': '{"id":"d1","cv":"x"}' } }); await bekle(); await bekle();
+  var bozukVar = false; for (var b = 0; b < s22.w.localStorage.length; b++) if (/^yfk-v1-sinav-bozuk-/.test(s22.w.localStorage.key(b))) bozukVar = true;
+  dogrula(!s22.Y.sinav() && bozukVar && /Yarım kalan deneme/.test(s22.metin('#uyari')), 'bozuk deneme kaydı atlandı, kopyası saklandı, uyarıldı');
+  var eksik = JSON.parse(JSON.stringify(DENEMELER[1])); eksik.sorular.pop();
+  dogrula(s22.Y.setTemizle(eksik) === null, '79 soruluk deneme reddedildi');
+  var zararli = JSON.parse(JSON.stringify(DENEMELER[0])); zararli.sorular[0].k = '<img src=x onerror="window.__kotu=1"> ----';
+  zararli.sorular[1].b = 'okuma';
+  var t = s22.Y.setTemizle(zararli);
+  dogrula(t && t.sorular.length === 79 && !t.sorular.some(function (q) { return q.n === 2; }), 'bölüm aralığına uymayan soru atıldı');
+  var s23 = ac({ denemeler: [zararli].concat(DENEMELER.slice(1)) }); await bekle(); await bekle();
+  s23.Y.sekmeAc('deneme');
+  s23.bas('#bolum-basla');
+  var htmlli = s23.Y.alistirma().sorular.some(function (x) { return /<img/.test(x.q.k); });
+  var imgYok = true, n23 = s23.Y.alistirma().sorular.length;
+  for (var j = 0; j < n23; j++) { if (s23.d.querySelector('#deneme img')) imgYok = false; s23.d.querySelector('#deneme .secenek[data-i="0"]').click(); s23.bas('#alistirma-sonraki'); }
+  dogrula(htmlli && imgYok && !s23.w.__kotu && /<img src=x/.test(s23.metin('body')) === false, 'soru metnindeki HTML metin olarak kaldı');
+  [s19, s20, s21, s22, s23].forEach(function (x) { x.Y.zamanlayiciDurdur(); });
+
+  // 15. Çağrı hataları
+  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23].reduce(function (a, x) { return a.concat(x.hata); }, []);
+  dogrula(toplamHata.length === 0, 'hiçbir sayfada JavaScript hatası yok: ' + toplamHata.slice(0, 3).join(' | '));
+
+  console.log('\n' + gecen + ' kontrol geçti, ' + kalan + ' kontrol kaldı.');
+  process.exit(kalan ? 1 : 0);
+})().catch(function (e) { console.log('BEKLENMEYEN HATA:', e && e.stack || e); process.exit(2); });

@@ -1,0 +1,65 @@
+# Bağlaçlar ve geçiş ifadeleri (YÖKDİL 13-20, cloze, paragraf soruları)
+# kalıp alanı: işlev + yapı
+@oncelik 1
+however|conj|ancak, bununla birlikte|nevertheless;nonetheless;yet|The method is cheap; however, it is not very accurate.|Yöntem ucuzdur; ancak çok doğru değildir.|||işlev: zıtlık; yapı: ; however, + cümle|
+nevertheless|conj|yine de, buna rağmen|nonetheless;however;even so|The test was difficult; nevertheless, most students passed.|Test zordu; yine de öğrencilerin çoğu geçti.|||işlev: zıtlık; yapı: ; nevertheless, + cümle|
+nonetheless|conj|yine de, buna karşın|nevertheless;however;still|The risks are small; nonetheless, safety rules must be followed.|Riskler küçüktür; buna karşın güvenlik kurallarına uyulmalıdır.|||işlev: zıtlık; yapı: ; nonetheless, + cümle|
+although|conj|-e rağmen, -dığı hâlde|though;even though;while|Although the planet is far away, it is very bright.|Gezegen çok uzakta olmasına rağmen çok parlaktır.|||işlev: zıtlık; yapı: although + cümle|despite
+even though|conj|-dığı hâlde, -e rağmen (vurgulu)|although;though;despite the fact that|Even though the sample was small, the results were clear.|Örnek küçük olduğu hâlde sonuçlar açıktı.|||işlev: zıtlık; yapı: even though + cümle|even if
+despite|conj|-e rağmen (+ isim)|in spite of;notwithstanding|Despite the cold, the plants continued to grow.|Soğuğa rağmen bitkiler büyümeye devam etti.|||işlev: zıtlık; yapı: despite + isim/-ing|although
+in spite of|conj|-e rağmen (+ isim)|despite;notwithstanding|In spite of years of research, the cause remains unknown.|Yıllarca süren araştırmaya rağmen neden bilinmiyor.|||işlev: zıtlık; yapı: in spite of + isim/-ing|
+whereas|conj|oysa, -iken (karşılaştırma)|while;by contrast;on the other hand|Mammals are warm-blooded, whereas reptiles are cold-blooded.|Memeliler sıcakkanlıdır, oysa sürüngenler soğukkanlıdır.|||işlev: karşıtlık; yapı: cümle, whereas + cümle|
+while|conj|-iken; oysa|whereas;although;during the time that|While some birds migrate, others stay all year.|Bazı kuşlar göç ederken diğerleri bütün yıl kalır.|||işlev: karşıtlık/zaman; yapı: while + cümle|
+on the other hand|conj|öte yandan, diğer taraftan|in contrast;however;conversely|Coal is cheap; on the other hand, it pollutes the air.|Kömür ucuzdur; öte yandan havayı kirletir.|||işlev: karşıtlık; yapı: ; on the other hand, + cümle|
+in contrast|conj|buna karşın, aksine|by contrast;conversely;on the other hand|Venus is very hot. In contrast, Mars is cold.|Venüs çok sıcaktır. Buna karşın Mars soğuktur.|||işlev: karşıtlık; yapı: In contrast, + cümle / in contrast to + isim|
+conversely|conj|tersine, buna karşılık|in reverse;by contrast;the other way round|Heat makes the metal expand; conversely, cold makes it shrink.|Isı metali genleştirir; tersine soğuk onu büzer.|||işlev: tersi; yapı: ; conversely, + cümle|
+on the contrary|conj|tam tersine, aksine|quite the opposite;rather;far from it|The drug did not weaken the virus; on the contrary, it made it stronger.|İlaç virüsü zayıflatmadı; tam tersine onu güçlendirdi.|||işlev: önceki olumsuz ifadeyi düzeltme|
+yet|conj|ama, yine de; henüz|but;however;still|The device is small, yet it is very powerful.|Cihaz küçüktür ama çok güçlüdür.|||işlev: zıtlık; yapı: cümle, yet + cümle|
+therefore|conj|bu nedenle, dolayısıyla|thus;hence;consequently|The road was icy; therefore, it was closed.|Yol buzluydu; bu nedenle kapatıldı.|||işlev: sonuç; yapı: ; therefore, + cümle|
+thus|conj|böylece, bu yüzden; bu şekilde|therefore;hence;consequently|The trees absorb carbon, thus reducing greenhouse gases.|Ağaçlar karbonu emer ve böylece sera gazlarını azaltır.|||işlev: sonuç; yapı: thus + cümle / thus + -ing|
+hence|conj|bu nedenle, bundan dolayı|therefore;thus;consequently|The metal is light and strong; hence its use in aircraft.|Metal hafif ve güçlüdür; bu nedenle uçaklarda kullanılır.|||işlev: sonuç; yapı: hence + isim veya cümle|
+consequently|conj|sonuç olarak|as a result;therefore;thus|The river dried up; consequently, many fish died.|Nehir kurudu; sonuç olarak birçok balık öldü.|||işlev: sonuç; yapı: ; consequently, + cümle|
+as a result|conj|sonuç olarak, bunun sonucunda|consequently;therefore;thus|The ice melted. As a result, sea levels rose.|Buz eridi. Bunun sonucunda deniz seviyeleri yükseldi.|||işlev: sonuç; yapı: As a result, + cümle / as a result of + isim|
+because|conj|çünkü, -dığı için|since;as;due to the fact that|The test failed because the battery was empty.|Test, batarya boş olduğu için başarısız oldu.|||işlev: neden; yapı: because + cümle|because of
+because of|conj|-den dolayı, yüzünden (+ isim)|due to;owing to;on account of|The flight was delayed because of fog.|Uçuş sis yüzünden gecikti.|||işlev: neden; yapı: because of + isim|
+due to|conj|-den dolayı, nedeniyle (+ isim)|owing to;because of;as a result of|The decline in bees is partly due to pesticides.|Arılardaki azalma kısmen tarım ilaçlarından kaynaklanmaktadır.|||işlev: neden; yapı: due to + isim|
+owing to|conj|nedeniyle, yüzünden (+ isim)|due to;because of;on account of|Owing to the heavy rain, the experiment was cancelled.|Şiddetli yağmur nedeniyle deney iptal edildi.|||işlev: neden; yapı: owing to + isim|
+since|conj|-dığı için; -den beri|because;as;given that|Since water expands when it freezes, pipes can burst in winter.|Su donunca genleştiği için borular kışın patlayabilir.|||işlev: neden/zaman; yapı: since + cümle|
+as|conj|-dığı için; -iken; -dıkça; -dığı gibi|because;since;while|As the air cools, it can hold less water.|Hava soğudukça daha az su tutabilir.|||işlev: neden/zaman/benzerlik|
+given that|conj|-dığı düşünülürse, -dığına göre|considering that;since;as|Given that the sample was small, the results should be treated with caution.|Örneğin küçük olduğu düşünülürse sonuçlar dikkatle değerlendirilmelidir.|||işlev: neden/gerekçe; yapı: given that + cümle|
+moreover|conj|üstelik, ayrıca|furthermore;in addition;besides|The material is light. Moreover, it does not rust.|Malzeme hafiftir. Üstelik paslanmaz.|||işlev: ekleme; yapı: Moreover, + cümle|
+furthermore|conj|ayrıca, bunun yanı sıra|moreover;in addition;additionally|Furthermore, the new method requires less energy.|Ayrıca yeni yöntem daha az enerji gerektirir.|||işlev: ekleme|
+in addition|conj|buna ek olarak, ayrıca|moreover;furthermore;besides|In addition, the patients slept better.|Buna ek olarak hastalar daha iyi uyudu.|||işlev: ekleme; yapı: In addition, + cümle / in addition to + isim|
+besides|conj|ayrıca; -in yanı sıra|moreover;in addition to;apart from|Besides oxygen, the plant releases water vapour.|Bitki oksijenin yanı sıra su buharı da salar.|||işlev: ekleme; yapı: besides + isim / Besides, + cümle|
+likewise|conj|aynı şekilde, benzer biçimde|similarly;in the same way;equally|Heat damages the protein; likewise, strong acids destroy it.|Isı proteine zarar verir; aynı şekilde güçlü asitler de onu bozar.|||işlev: benzerlik|
+similarly|conj|benzer şekilde|likewise;in the same way;correspondingly|Similarly, birds use the Earth's magnetic field to navigate.|Benzer şekilde kuşlar da yön bulmak için Dünya'nın manyetik alanını kullanır.|||işlev: benzerlik|
+for example|conj|örneğin|for instance;e.g.|Some animals, for example bats, use sound to find food.|Bazı hayvanlar, örneğin yarasalar, besin bulmak için ses kullanır.|||işlev: örnekleme|
+for instance|conj|örneğin|for example;as an illustration|For instance, the Sahara was once green.|Örneğin Sahra bir zamanlar yeşildi.|||işlev: örnekleme|
+such as|conj|gibi (örnek sayarken)|like;including;for example|Metals such as copper conduct electricity well.|Bakır gibi metaller elektriği iyi iletir.|||işlev: örnekleme; yapı: such as + isim|
+namely|conj|yani, şöyle ki|that is;specifically;to be specific|Only one gas, namely helium, remained in the tank.|Tankta yalnızca bir gaz, yani helyum kaldı.|||işlev: açıklama|
+in other words|conj|başka bir deyişle|that is;namely;to put it another way|The process is endothermic; in other words, it absorbs heat.|Süreç endotermiktir; başka bir deyişle ısı soğurur.|||işlev: açıklama|
+indeed|conj|gerçekten, hatta|in fact;actually;certainly|The drug is effective; indeed, it cured 90 percent of patients.|İlaç etkilidir; hatta hastaların yüzde 90'ını iyileştirdi.|||işlev: vurgu/pekiştirme|
+in fact|conj|aslında, gerçekte|actually;indeed;in reality|The planet looks small; in fact, it is larger than Earth.|Gezegen küçük görünür; aslında Dünya'dan büyüktür.|||işlev: vurgu/düzeltme|
+otherwise|conj|aksi takdirde, yoksa|or else;if not;failing that|The samples must be kept cold; otherwise, they will decay.|Örnekler soğuk tutulmalıdır; aksi takdirde bozulurlar.|||işlev: koşul/olumsuz sonuç|
+unless|conj|-medikçe, -mezse|if not;except if;except when|The seeds will not grow unless they get enough water.|Tohumlar yeterli su almadıkça büyümez.|||işlev: olumsuz koşul; yapı: unless + olumlu cümle|
+provided that|conj|-mek şartıyla, -dığı takdirde|providing;as long as;on condition that|The bridge is safe provided that it is inspected every year.|Köprü her yıl denetlenmesi şartıyla güvenlidir.|||işlev: koşul|
+as long as|conj|-dığı sürece|provided that;so long as;on condition that|The battery works as long as it is kept dry.|Batarya kuru tutulduğu sürece çalışır.|||işlev: koşul/süre|
+in case|conj|-e karşı, ihtimaline karşı|lest;for fear that;as a precaution against|Engineers added a second pump in case the first one failed.|Mühendisler birincisi arızalanır diye ikinci bir pompa ekledi.|||işlev: önlem; yapı: in case + cümle / in case of + isim|if
+whether|conj|-ip -mediği|if;whether or not|Scientists do not know whether the virus can survive in water.|Bilim insanları virüsün suda hayatta kalıp kalamayacağını bilmiyor.|||işlev: belirsizlik; yapı: whether + cümle (or not)|
+so that|conj|-sın diye, -mesi için|in order that;so|The cells are frozen so that they can be stored for years.|Hücreler yıllarca saklanabilsin diye dondurulur.|||işlev: amaç; yapı: so that + cümle (can/could)|
+in order to|conj|-mek için|so as to;to|In order to save water, the farm uses drip irrigation.|Çiftlik su tasarrufu yapmak için damla sulama kullanıyor.|||işlev: amaç; yapı: in order to + yalın fiil|
+so as to|conj|-mek amacıyla, -mek için|in order to;to|The probe was cooled so as to protect its instruments.|Sonda aletlerini korumak amacıyla soğutuldu.|||işlev: amaç; yapı: so as (not) to + yalın fiil|
+once|conj|-ince, -ir -mez|as soon as;when;after|Once the ice melts, the water flows into the river.|Buz erir erimez su nehre akar.|||işlev: zaman/koşul|
+as soon as|conj|-ir -mez|once;immediately after;the moment|The alarm sounds as soon as the temperature rises.|Sıcaklık yükselir yükselmez alarm çalar.|||işlev: zaman|
+until|conj|-e kadar, -ene dek|till;up to the time that|Heat the mixture until it turns blue.|Karışımı mavi olana kadar ısıtın.|||işlev: zaman|
+by the time|conj|-dığında (zaten), -e kadar|when;before|By the time the doctors arrived, the fever had gone.|Doktorlar geldiğinde ateş zaten düşmüştü.|||işlev: zaman (çoğu kez past perfect ile)|
+whereby|conj|ki onunla, -dığı (yöntem/süreç)|by which;through which;in which|Photosynthesis is the process whereby plants make food.|Fotosentez bitkilerin besin ürettiği süreçtir.|||işlev: ilgi; yapı: isim + whereby + cümle|
+regardless of|conj|-e bakılmaksızın|irrespective of;no matter|The test gives the same result regardless of the temperature.|Test sıcaklığa bakılmaksızın aynı sonucu verir.|||işlev: koşulsuzluk; yapı: + isim|
+rather than|conj|-mektense, yerine|instead of;as opposed to;in place of|The bacteria use sulphur rather than oxygen.|Bakteriler oksijen yerine kükürt kullanır.|||işlev: tercih/yerine geçme|
+instead|conj|onun yerine, bunun yerine|rather;alternatively;in place of that|The rover did not stop; instead, it turned left.|Gezgin araç durmadı; bunun yerine sola döndü.|||işlev: yerine geçme; yapı: ; instead, + cümle / instead of + isim|
+not only ... but also|conj|yalnızca ... değil, aynı zamanda ...|both ... and;as well as|The material is not only light but also very strong.|Malzeme yalnızca hafif değil, aynı zamanda çok güçlüdür.|||işlev: ekleme (eşleşen yapı)|
+either ... or|conj|ya ... ya da ...||The sample is either frozen or dried.|Örnek ya dondurulur ya da kurutulur.|||işlev: seçenek (eşleşen yapı)|neither ... nor
+neither ... nor|conj|ne ... ne ...|not ... or|Neither the first test nor the second showed any change.|Ne birinci test ne de ikincisi bir değişiklik gösterdi.|||işlev: çifte olumsuz (fiil olumlu)|either ... or
+as well as|conj|-in yanı sıra, ve de|in addition to;along with;besides|The virus affects the lungs as well as the heart.|Virüs kalbin yanı sıra akciğerleri de etkiler.|||işlev: ekleme|
+even if|conj|-se bile|whether or not;regardless of whether|Even if the dam breaks, the town will be safe.|Baraj yıkılsa bile kasaba güvende olacak.|||işlev: varsayımsal zıtlık|even though
+so ... that|conj|o kadar ... ki|such ... that|The star is so distant that its light takes years to reach us.|Yıldız o kadar uzaktır ki ışığının bize ulaşması yıllar sürer.|||işlev: derece-sonuç; yapı: so + sıfat/zarf + that|

@@ -1,0 +1,149 @@
+{
+ "parcalar": {},
+ "sorular": [
+  {
+   "n": 1,
+   "b": "kelime",
+   "p": null,
+   "k": "Researchers have long sought catalysts that can ---- the conversion of carbon dioxide into useful fuels at room temperature, since the reaction proceeds extremely slowly without assistance.",
+   "s": [
+    "accelerate",
+    "postpone",
+    "deplete",
+    "refute",
+    "resemble"
+   ],
+   "c": 0,
+   "a": "Cümlenin sonundaki 'since the reaction proceeds extremely slowly' ifadesi, katalizörün tepkimeyi hızlandırması gerektiğini gösteriyor; 'accelerate' (hızlandırmak) uyar. 'Postpone' (ertelemek) amaca ters düşer, 'refute' (çürütmek) ve 'resemble' (benzemek) bir dönüşüm sürecini nesne olarak alamaz.",
+   "w": [
+    "accelerate_v",
+    "catalyst_term",
+    "convert_v",
+    "postpone_v",
+    "deplete_v",
+    "refute_v",
+    "resemble_v"
+   ]
+  },
+  {
+   "n": 2,
+   "b": "kelime",
+   "p": null,
+   "k": "Although early models suggested that the nucleus of the comet was a solid block of ice, measurements taken by the spacecraft revealed that it is highly ----, with empty space making up most of its volume.",
+   "s": [
+    "dense",
+    "opaque",
+    "soluble",
+    "porous",
+    "rigid"
+   ],
+   "c": 3,
+   "a": "'With empty space making up most of its volume' (hacminin çoğunu boşluk oluşturuyor) ifadesi 'porous' (gözenekli) anlamını verir; 'Although' ile katı buz beklentisine karşıtlık kurulur. 'Dense' (yoğun) bu açıklamayla çelişir, 'opaque' (ışık geçirmez) ve 'soluble' (çözünür) boşluk oranıyla ilgili değildir.",
+   "w": [
+    "porous_adj",
+    "dense_adj",
+    "opaque_adj",
+    "soluble_adj",
+    "rigid_adj",
+    "reveal_v"
+   ]
+  },
+  {
+   "n": 3,
+   "b": "kelime",
+   "p": null,
+   "k": "Although the two telescopes were built several decades apart by different teams, their main mirrors are ---- identical in diameter, differing by less than a millimetre.",
+   "s": [
+    "virtually",
+    "occasionally",
+    "abruptly",
+    "scarcely",
+    "steadily"
+   ],
+   "c": 0,
+   "a": "'Differing by less than a millimetre' çaplarının neredeyse aynı olduğunu gösteriyor; 'virtually identical' (neredeyse aynı) uyar. 'Scarcely identical' (hemen hiç aynı değil) bu ayrıntıyla çelişir; 'occasionally' ve 'abruptly' sabit bir ölçüyü nitelemez.",
+   "w": [
+    "virtually_adv",
+    "identical_adj",
+    "occasionally_adv",
+    "abruptly_adv",
+    "scarcely_adv",
+    "steadily_adv"
+   ]
+  },
+  {
+   "n": 4,
+   "b": "kelime",
+   "p": null,
+   "k": "Since the ---- of the earthquake was estimated at 7.8, engineers were surprised that most of the reinforced buildings in the city had remained standing.",
+   "s": [
+    "scarcity",
+    "precaution",
+    "deficiency",
+    "frequency",
+    "magnitude"
+   ],
+   "c": 4,
+   "a": "Depremin 7,8 olarak tahmin edilen niceliği büyüklüğüdür; 'magnitude' (büyüklük, şiddet) uyar. 'Frequency' (sıklık) tek bir depreme 7,8 değeri veremez; 'scarcity', 'precaution' ve 'deficiency' anlamca bağlama oturmaz.",
+   "w": [
+    "magnitude_n",
+    "scarcity_n",
+    "precaution_n",
+    "deficiency_n",
+    "frequency_n",
+    "estimate_v"
+   ]
+  },
+  {
+   "n": 5,
+   "b": "kelime",
+   "p": null,
+   "k": "Prolonged exposure to ultraviolet radiation can ---- the polymer chains in plastic garden furniture, causing the material to become brittle and crack within a few seasons.",
+   "s": [
+    "synthesise",
+    "degrade",
+    "purify",
+    "restore",
+    "verify"
+   ],
+   "c": 1,
+   "a": "Sonuçta malzemenin kırılganlaşıp çatlaması, UV ışınımının polimer zincirlerini bozduğunu gösterir; 'degrade' (bozmak, parçalamak) uyar. 'Restore' (eski hâline getirmek) ve 'purify' (saflaştırmak) olumlu anlam taşır ve sonuçla çelişir; 'synthesise' zinciri sentezlemek demektir.",
+   "w": [
+    "degrade_v",
+    "synthesise_v",
+    "purify_v",
+    "restore_v",
+    "verify_v",
+    "radiation_term",
+    "expose_v"
+   ]
+  },
+  {
+   "n": 6,
+   "b": "kelime",
+   "p": null,
+   "k": "Bioluminescence, the production of light by living organisms, is rare on land. In the deep ocean, by contrast, it is so ---- that a large proportion of the animals observed there are capable of emitting light.",
+   "s": [
+    "negligible",
+    "transient",
+    "ambiguous",
+    "widespread",
+    "rudimentary"
+   ],
+   "c": 3,
+   "a": "'By contrast' karada nadir olan durumun derin denizde tersine olduğunu söylüyor ve 'a large proportion' ile destekleniyor; 'widespread' (yaygın) uyar. 'Negligible' (önemsiz derecede az) tam tersi anlam verir; 'transient' (geçici) ve 'ambiguous' (belirsiz) yaygınlık bildirmez.",
+   "w": [
+    "widespread_adj",
+    "negligible_adj",
+    "transient_adj",
+    "ambiguous_adj",
+    "rudimentary_adj",
+    "rare_adj",
+    "emit_v",
+    "organism_term",
+    "be-capable-of_prep",
+    "proportion_n"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+# Akademik sıfatlar
+@oncelik 1
+vulnerable|adj|savunmasız, (zarara) açık, hassas|susceptible;exposed;defenceless|Coastal cities are especially vulnerable to rising sea levels.|Kıyı şehirleri yükselen deniz seviyelerine karşı özellikle savunmasızdır.|vulnerability (n)||vulnerable to sth|
+susceptible|adj|yatkın, duyarlı, kolay etkilenen|vulnerable;prone;sensitive|Older trees are more susceptible to fungal infections.|Yaşlı ağaçlar mantar enfeksiyonlarına daha yatkındır.|susceptibility (n)||susceptible to sth|
+prone|adj|eğilimli, yatkın (kötü bir şeye)|liable;susceptible;inclined|This region is prone to earthquakes.|Bu bölge depremlere yatkındır.|||prone to sth / to do|
+resistant|adj|dirençli, dayanıklı|immune;impervious;tolerant|Some weeds have become resistant to common herbicides.|Bazı yabani otlar yaygın ot ilaçlarına karşı dirençli hâle gelmiştir.|resistance (n);resist (v)||resistant to sth|
+immune|adj|bağışık; etkilenmeyen|resistant;protected;unaffected|People who recover from the disease are usually immune to it.|Hastalığı atlatan insanlar genellikle ona karşı bağışık olur.|immunity (n);immunise (v)||immune to sth|
+abundant|adj|bol, çok miktarda|plentiful;ample;copious|Iron is one of the most abundant elements on Earth.|Demir Dünya'daki en bol elementlerden biridir.|abundance (n)||abundant in sth|
+scarce|adj|kıt, az bulunan|rare;scant;insufficient|Fresh water is becoming scarce in many parts of Africa.|Afrika'nın birçok yerinde tatlı su kıtlaşıyor.|scarcity (n);scarcely (adv)|||
+sufficient|adj|yeterli|adequate;enough;ample|The plant did not receive sufficient light to grow.|Bitki büyümek için yeterli ışık almadı.|sufficiency (n);insufficient (adj)||sufficient for sth / to do|
+adequate|adj|yeterli, uygun|sufficient;satisfactory;enough|Many villages still lack adequate sanitation.|Pek çok köyde hâlâ yeterli sanitasyon (atık su ve temizlik) altyapısı yoktur.|adequacy (n);inadequate (adj)|||
+insufficient|adj|yetersiz|inadequate;deficient;scant|Insufficient data made it impossible to draw a conclusion.|Yetersiz veri bir sonuca varmayı imkânsız kıldı.|insufficiency (n)|in- (değil) + sufficient||
+essential|adj|temel, zorunlu, çok önemli|vital;crucial;indispensable|Vitamin D is essential for healthy bones.|D vitamini sağlıklı kemikler için gereklidir.|essence (n)||essential for/to sth||esansiyel (tıpta zorunlu)
+crucial|adj|çok önemli, kritik, belirleyici|vital;critical;key|The first hours after a stroke are crucial for treatment.|İnmeden sonraki ilk saatler tedavi için kritiktir.|crucially (adv)|||
+vital|adj|hayati, çok önemli|essential;crucial;indispensable|Bees play a vital role in pollinating crops.|Arılar ürünlerin tozlaşmasında hayati bir rol oynar.|vitality (n)|vit (yaşam)|||vital
+indispensable|adj|vazgeçilmez|essential;vital;necessary|Computers have become indispensable in modern research.|Bilgisayarlar modern araştırmada vazgeçilmez olmuştur.||in- + dispens + -able||
+significant|adj|önemli, kayda değer; anlamlı (istatistik)|considerable;substantial;notable|The new drug produced a significant drop in blood pressure.|Yeni ilaç kan basıncında önemli bir düşüş sağladı.|significance (n);significantly (adv)|||
+considerable|adj|hatırı sayılır, epey büyük, önemli|substantial;significant;sizeable|The project required a considerable amount of energy.|Proje hatırı sayılır miktarda enerji gerektirdi.|considerably (adv)|||considerate (düşünceli)
+substantial|adj|önemli, büyük, kayda değer|considerable;significant;large|Solar power now provides a substantial share of the country's electricity.|Güneş enerjisi artık ülkenin elektriğinin önemli bir bölümünü sağlıyor.|substantially (adv)|||
+negligible|adj|göz ardı edilebilir, önemsiz|insignificant;trivial;minimal|At this speed, air resistance is negligible.|Bu hızda hava direnci göz ardı edilebilir.|neglect (v)|neglig + -ible||negligent (ihmalkâr)
+marginal|adj|marjinal, çok küçük, sınırda|slight;minor;negligible|The new design offers only a marginal improvement in efficiency.|Yeni tasarım verimde yalnızca çok küçük bir iyileşme sunuyor.|margin (n);marginally (adv)||||!marjinal: Türkçede aykırı kişi; burada küçük, önemsiz
+severe|adj|şiddetli, ciddi, ağır|serious;acute;intense|The region suffered a severe drought last summer.|Bölge geçen yaz şiddetli bir kuraklık yaşadı.|severity (n);severely (adv)|||
+mild|adj|hafif, ılımlı, ılık|slight;moderate;gentle|Most patients had only mild symptoms.|Hastaların çoğunda yalnızca hafif belirtiler vardı.|mildly (adv)|||
+acute|adj|akut, ani ve şiddetli; keskin|severe;sudden;sharp|Acute pain usually lasts for a short time.|Akut ağrı genellikle kısa sürer.||||chronic (zıt)|akut
+chronic|adj|kronik, süreğen|persistent;long-term;lasting|Chronic exposure to noise can damage hearing.|Gürültüye kronik maruz kalma işitmeye zarar verebilir.|chronically (adv)|chron (zaman)||acute (zıt)|kronik
+harmful|adj|zararlı|damaging;detrimental;injurious|Some cleaning products release harmful gases.|Bazı temizlik ürünleri zararlı gazlar salar.|harm (n/v);harmless (adj)||harmful to sth|
+detrimental|adj|zararlı, olumsuz etkili|harmful;damaging;adverse|Too much fertiliser is detrimental to river ecosystems.|Fazla gübre nehir ekosistemlerine zararlıdır.|detriment (n)||detrimental to sth|
+adverse|adj|olumsuz, ters, zararlı|harmful;negative;unfavourable|The vaccine has very few adverse effects.|Aşının çok az olumsuz etkisi vardır.|adversely (adv);adversity (n)||adverse effects / conditions|averse (isteksiz)
+beneficial|adj|yararlı, faydalı|advantageous;helpful;favourable|Regular exercise is beneficial to mental health.|Düzenli egzersiz ruh sağlığına yararlıdır.|benefit (n/v)|bene (iyi)|beneficial to/for sth|
+favourable|adj|uygun, elverişli, olumlu|advantageous;beneficial;positive|Warm and wet weather creates favourable conditions for mould.|Sıcak ve nemli hava küf için elverişli koşullar oluşturur.|favour (n)||favourable for sth|
+efficient|adj|verimli, etkin (az kaynakla çok iş)|productive;economical;cost-effective|LED lamps are far more efficient than old bulbs.|LED lambalar eski ampullerden çok daha verimlidir.|efficiency (n);efficiently (adv)|||effective
+effective|adj|etkili, işe yarayan|successful;potent;efficacious|Handwashing is an effective way to prevent infection.|El yıkamak enfeksiyonu önlemenin etkili bir yoludur.|effectiveness (n);effect (n)|||efficient
+feasible|adj|uygulanabilir, yapılabilir|practicable;viable;possible|It is not yet feasible to store hydrogen cheaply.|Hidrojeni ucuz biçimde depolamak henüz uygulanabilir değil.|feasibility (n)|||
+viable|adj|uygulanabilir; yaşayabilir|feasible;workable;practicable|Wave energy may become a viable source of power.|Dalga enerjisi uygulanabilir bir güç kaynağı hâline gelebilir.|viability (n)|vi (yaşam) + -able||
+plausible|adj|akla yatkın, makul|credible;reasonable;likely|The most plausible explanation is that the sample was contaminated.|En akla yatkın açıklama örneğin kirlenmiş olmasıdır.|plausibility (n)|||
+reliable|adj|güvenilir|dependable;trustworthy;consistent|Satellite data give reliable estimates of ice loss.|Uydu verileri buz kaybı hakkında güvenilir tahminler verir.|reliability (n);rely (v)|||
+accurate|adj|doğru, kesin, isabetli|correct;exact;true|Atomic clocks are extremely accurate.|Atom saatleri son derece kesindir.|accuracy (n);inaccurate (adj)|||precise (ölçümde: tekrarlanabilir)
+precise|adj|kesin, tam, hassas|exact;specific;particular|The precise cause of the disease is unknown.|Hastalığın kesin nedeni bilinmiyor.|precision (n);precisely (adv)|||accurate (ölçümde: doğru)
+valid|adj|geçerli|sound;legitimate;well-founded|The results are valid only for adults.|Sonuçlar yalnızca yetişkinler için geçerlidir.|validity (n);invalid (adj)|||
+consistent|adj|tutarlı, uyumlu; istikrarlı|compatible;coherent;steady|The findings are consistent with earlier research.|Bulgular önceki araştırmalarla tutarlıdır.|consistency (n);inconsistent (adj)||consistent with sth|
+compatible|adj|uyumlu, bağdaşır|consistent;harmonious;suitable|The new software is not compatible with older computers.|Yeni yazılım eski bilgisayarlarla uyumlu değil.|compatibility (n)||compatible with sth|comparable
+relevant|adj|ilgili, konuyla bağlantılı|pertinent;applicable;related|The report ignores several relevant studies.|Rapor konuyla ilgili birkaç çalışmayı göz ardı ediyor.|relevance (n);irrelevant (adj)||relevant to sth|
+appropriate|adj|uygun, yerinde|suitable;proper;fitting|Choosing an appropriate material is the first step in design.|Uygun bir malzeme seçmek tasarımın ilk adımıdır.|appropriately (adv)||appropriate for sth|
+suitable|adj|uygun, elverişli|appropriate;fit;proper|The soil here is not suitable for growing rice.|Buradaki toprak pirinç yetiştirmeye uygun değildir.|suitability (n)||suitable for sth|
+prevalent|adj|yaygın|widespread;common;prevailing|Malaria is still prevalent in tropical regions.|Sıtma tropikal bölgelerde hâlâ yaygındır.|prevalence (n)|||
+widespread|adj|yaygın, geniş alana yayılmış|prevalent;extensive;pervasive|The use of antibiotics in farming is widespread.|Tarımda antibiyotik kullanımı yaygındır.||wide + spread||
+rare|adj|nadir, seyrek|scarce;uncommon;infrequent|The disease is so rare that few doctors have seen it.|Hastalık o kadar nadirdir ki çok az doktor onu görmüştür.|rarity (n);rarely (adv)|||
+unique|adj|benzersiz, eşsiz; -e özgü|distinctive;singular;exclusive|Each person's fingerprints are unique.|Her insanın parmak izi benzersizdir.|uniqueness (n)||unique to sth|
+distinct|adj|belirgin, ayrı, farklı|separate;different;clear|Scientists identified two distinct groups of whales.|Bilim insanları iki ayrı balina grubu belirledi.|distinction (n);distinctly (adv)||distinct from sth|distinctive
+distinctive|adj|ayırt edici, kendine özgü|characteristic;unique;particular|The bird has a distinctive red patch on its head.|Kuşun başında ayırt edici kırmızı bir leke vardır.||||distinct
+diverse|adj|çeşitli, farklı farklı|varied;various;heterogeneous|Rainforests contain diverse forms of life.|Yağmur ormanları çeşitli yaşam biçimleri barındırır.|diversity (n);diversify (v)|||
+numerous|adj|çok sayıda|many;countless;multiple|Numerous studies have linked sugar to tooth decay.|Çok sayıda çalışma şekeri diş çürümesiyle ilişkilendirmiştir.||||
+identical|adj|aynı, özdeş|same;equivalent;indistinguishable|Identical twins share the same genes.|Tek yumurta ikizleri aynı genlere sahiptir.|identity (n)||identical to/with sth|
+comparable|adj|karşılaştırılabilir, benzer|similar;equivalent;analogous|The two methods give comparable results.|İki yöntem benzer sonuçlar verir.|compare (v);comparison (n)||comparable to/with sth|compatible
+equivalent|adj|eşdeğer, denk|equal;identical;comparable|One calorie is equivalent to about 4.2 joules.|Bir kalori yaklaşık 4,2 joule'e denktir.|equivalence (n)|equi (eşit) + val (değer)|equivalent to sth|
+analogous|adj|benzer, karşılık gelen, analog|similar;comparable;parallel|The heart is analogous to a pump.|Kalp bir pompaya benzer.|analogy (n)||analogous to sth|
+inevitable|adj|kaçınılmaz|unavoidable;inescapable;certain|Some loss of heat is inevitable in any engine.|Her motorda bir miktar ısı kaybı kaçınılmazdır.|inevitably (adv)|in- (değil) + evit (kaçınmak) + -able||
+inherent|adj|doğasında olan, yapısal, içkin|intrinsic;innate;built-in|There are risks inherent in any surgery.|Her ameliyatın doğasında riskler vardır.|inherently (adv)||inherent in sth|
+intrinsic|adj|içsel, özünde olan|inherent;innate;essential|Density is an intrinsic property of a material; it does not depend on the size of the sample.|Yoğunluk bir malzemenin içsel bir özelliğidir; örneğin büyüklüğüne bağlı değildir.|intrinsically (adv)|||extrinsic (zıt)
+potential|adj|olası, potansiyel|possible;prospective;likely|Researchers are studying potential treatments for the disease.|Araştırmacılar hastalık için olası tedavileri inceliyor.|potential (n);potentially (adv)||||potansiyel
+apparent|adj|belirgin, açık; görünürdeki|evident;obvious;seeming|For no apparent reason, the bees left the hive.|Görünür bir neden olmadan arılar kovanı terk etti.|apparently (adv)|||
+evident|adj|açık, belli, apaçık|obvious;clear;apparent|It was evident that the instrument had been damaged.|Aletin hasar gördüğü açıktı.|evidence (n);evidently (adv)|||
+obvious|adj|apaçık, belli|evident;clear;apparent|The benefits of clean water are obvious.|Temiz suyun yararları apaçıktır.|obviously (adv)|||
+complex|adj|karmaşık|complicated;intricate;elaborate|The brain is the most complex organ in the body.|Beyin vücuttaki en karmaşık organdır.|complexity (n)||||kompleks
+sophisticated|adj|gelişmiş, karmaşık, ileri düzey|advanced;complex;refined|Modern cars contain sophisticated computer systems.|Modern arabalar gelişmiş bilgisayar sistemleri içerir.|sophistication (n)||||sofistike
+primitive|adj|ilkel|basic;crude;rudimentary|Primitive bacteria were among the first forms of life.|İlkel bakteriler ilk yaşam biçimleri arasındaydı.|||||primitif
+preliminary|adj|ön, hazırlık niteliğinde|initial;early;introductory|Preliminary results suggest that the vaccine works.|Ön sonuçlar aşının işe yaradığını gösteriyor.||||
+initial|adj|ilk, başlangıçtaki|first;early;primary|The initial tests showed no signs of infection.|İlk testler enfeksiyon belirtisi göstermedi.|initially (adv)|||
+subsequent|adj|sonraki, ardından gelen|following;later;succeeding|Subsequent studies confirmed the original findings.|Sonraki çalışmalar ilk bulguları doğruladı.|subsequently (adv)|sub- + sequ (izlemek)||
+prior|adj|önceki|previous;earlier;preceding|No prior knowledge of chemistry is needed for the course.|Ders için önceden kimya bilgisi gerekmiyor.|priority (n)||prior to sth (= before)|
+previous|adj|önceki|prior;former;earlier|The new model is lighter than the previous one.|Yeni model öncekinden daha hafif.|previously (adv)|||
+ultimate|adj|nihai, en son; temel|final;eventual;fundamental|The ultimate goal is to replace fossil fuels entirely.|Nihai amaç fosil yakıtların yerini tamamen almaktır.|ultimately (adv)|||
+temporary|adj|geçici|transient;short-lived;provisional|The loss of hearing was only temporary.|İşitme kaybı yalnızca geçiciydi.|temporarily (adv)|tempor (zaman)||temporal (zamansal)
+permanent|adj|kalıcı, sürekli|lasting;enduring;perpetual|The accident caused permanent damage to the reactor.|Kaza reaktörde kalıcı hasara neden oldu.|permanently (adv);permanence (n)|||
+transient|adj|geçici, kısa süreli|temporary;brief;fleeting|The drug caused transient headaches in some patients.|İlaç bazı hastalarda geçici baş ağrılarına neden oldu.|transience (n)|||
+constant|adj|sabit, değişmeyen; sürekli|steady;stable;continuous|The speed of light in a vacuum is constant.|Işığın boşluktaki hızı sabittir.|constant (n);constantly (adv)|||
+stable|adj|kararlı, dengeli, istikrarlı|steady;constant;balanced|Helium is a very stable element.|Helyum çok kararlı bir elementtir.|stability (n);stabilise (v);unstable (adj)||||stabil
+volatile|adj|uçucu; değişken, istikrarsız|evaporating readily;unstable;changeable|Petrol is a volatile liquid that evaporates easily.|Benzin kolayca buharlaşan uçucu bir sıvıdır.|volatility (n)|||
+dynamic|adj|dinamik, sürekli değişen|changing;active;vigorous|Ecosystems are dynamic and change over time.|Ekosistemler dinamiktir ve zamanla değişir.|dynamics (n)|||static (zıt)|dinamik
+rigid|adj|katı, sert, esnemez|stiff;inflexible;firm|Bone is rigid, while cartilage is flexible.|Kemik serttir, kıkırdak ise esnektir.|rigidity (n)||||rijit
+flexible|adj|esnek|pliable;elastic;adaptable|Flexible solar panels can be fixed to curved roofs.|Esnek güneş panelleri kavisli çatılara sabitlenebilir.|flexibility (n)|flex (bükmek) + -ible||
+durable|adj|dayanıklı, uzun ömürlü|robust;resilient;long-lasting|Ceramic coatings make the blades more durable.|Seramik kaplamalar kanatları daha dayanıklı kılar.|durability (n)|dur (sürmek) + -able||
+fragile|adj|kırılgan, narin|delicate;brittle;breakable|Arctic ecosystems are extremely fragile.|Arktik ekosistemleri son derece kırılgandır.|fragility (n)|frag (kırmak)||
+robust|adj|sağlam, güçlü, dayanıklı|sturdy;durable;strong|The software is robust enough to handle missing data.|Yazılım eksik verileri işleyebilecek kadar sağlamdır.|robustness (n)|||
+resilient|adj|esnek ve dayanıklı, çabuk toparlanan|robust;tough;adaptable|Some coral species are more resilient to heat than others.|Bazı mercan türleri sıcağa diğerlerinden daha dayanıklıdır.|resilience (n)|||
+toxic|adj|zehirli, toksik|poisonous;harmful;noxious|Lead is toxic even in small amounts.|Kurşun küçük miktarlarda bile zehirlidir.|toxicity (n);toxin (n)||||toksik
+hazardous|adj|tehlikeli, riskli|dangerous;risky;harmful|Hazardous waste must be stored in sealed containers.|Tehlikeli atıklar kapalı kaplarda saklanmalıdır.|hazard (n)|||
+lethal|adj|öldürücü|deadly;fatal;mortal|Even a small dose of the poison can be lethal.|Zehrin küçük bir dozu bile öldürücü olabilir.|lethality (n)||||letal
+fatal|adj|ölümcül; çok vahim|deadly;lethal;mortal|The disease is fatal if it is not treated.|Hastalık tedavi edilmezse ölümcüldür.|fatality (n)|||
+benign|adj|iyi huylu, zararsız|harmless;mild;non-malignant|The tumour was found to be benign.|Tümörün iyi huylu olduğu anlaşıldı.||||malignant (zıt)|benign (tıpta iyi huylu)
+@oncelik 2
+malignant|adj|kötü huylu (tümör)|cancerous;invasive|Malignant cells can spread to other parts of the body.|Kötü huylu hücreler vücudun başka bölgelerine yayılabilir.|malignancy (n)|mal (kötü)||benign (zıt)|malign (tıpta kötü huylu)
+fertile|adj|verimli (toprak); doğurgan|productive;rich;fruitful|The river deposits fertile soil on the plain.|Nehir ovaya verimli toprak bırakır.|fertility (n);fertilise (v);fertiliser (n)|||
+arid|adj|kurak, çorak|dry;barren;parched|Few trees grow in arid regions.|Kurak bölgelerde az ağaç yetişir.|aridity (n)|||
+humid|adj|nemli|moist;damp;muggy|Fungi grow best in warm, humid places.|Mantarlar en iyi sıcak ve nemli yerlerde yetişir.|humidity (n)|||
+dense|adj|yoğun, sık|thick;compact;concentrated|Lead is much denser than aluminium.|Kurşun alüminyumdan çok daha yoğundur.|density (n);densely (adv)|||
+porous|adj|gözenekli|spongy;cellular|Porous rocks such as sandstone can store large amounts of groundwater.|Kumtaşı gibi gözenekli kayalar büyük miktarda yeraltı suyu depolayabilir.|porosity (n);pore (n)|||permeable (geçirgen)
+soluble|adj|çözünür|dissolvable;dissoluble|Sugar is soluble in water.|Şeker suda çözünür.|solubility (n);insoluble (adj)|solu (çözmek) + -ble|soluble in sth|
+transparent|adj|saydam; şeffaf|clear;see-through|Glass is transparent to visible light.|Cam görünür ışığa karşı saydamdır.|transparency (n)|trans- + par (görünmek)||opaque (zıt);translucent (yarı saydam)|transparan
+opaque|adj|ışık geçirmez, opak; anlaşılması güç|non-transparent;cloudy;obscure|The container is opaque to protect the medicine from light.|Kap, ilacı ışıktan korumak için ışık geçirmezdir.|opacity (n)||||opak
+conventional|adj|geleneksel, alışılagelmiş|traditional;standard;customary|Electric cars are quieter than conventional cars.|Elektrikli arabalar geleneksel arabalardan daha sessizdir.|convention (n)||||konvansiyonel
+novel|adj|yeni, özgün, alışılmamış|new;original;innovative|The team proposed a novel method to recycle batteries.|Ekip bataryaları geri dönüştürmek için yeni bir yöntem önerdi.|novelty (n)|nov (yeni)||novel (n: roman)
+innovative|adj|yenilikçi|novel;inventive;pioneering|Innovative designs have made wind turbines cheaper.|Yenilikçi tasarımlar rüzgâr türbinlerini ucuzlatmıştır.|innovation (n);innovate (v)|in- + nov (yeni)||
+unprecedented|adj|benzeri görülmemiş, emsalsiz|unparalleled;unheard-of;exceptional|The Arctic is warming at an unprecedented rate.|Kuzey Kutbu benzeri görülmemiş bir hızla ısınıyor.||un- + precedent (emsal)||
+remarkable|adj|dikkate değer, olağanüstü|striking;notable;extraordinary|Octopuses have a remarkable ability to change colour.|Ahtapotların renk değiştirme konusunda olağanüstü bir yeteneği vardır.|remarkably (adv)|||
+profound|adj|derin, köklü, büyük (etki)|deep;far-reaching;intense|The discovery had a profound effect on modern physics.|Buluşun modern fizik üzerinde derin bir etkisi oldu.|profoundly (adv)|||
+tremendous|adj|muazzam, çok büyük|enormous;immense;huge|Stars produce a tremendous amount of energy.|Yıldızlar muazzam miktarda enerji üretir.|tremendously (adv)|||
+immense|adj|engin, muazzam|vast;enormous;huge|The ocean floor covers an immense area.|Okyanus tabanı engin bir alanı kaplar.|immensely (adv)|||
+vast|adj|geniş, uçsuz bucaksız, çok büyük|immense;enormous;extensive|A vast amount of data is collected every second.|Her saniye çok büyük miktarda veri toplanıyor.|vastly (adv)|||
+minute|adj|çok küçük, ufacık; ayrıntılı|tiny;minuscule;microscopic|The sensor detects minute traces of gas.|Sensör gazın çok küçük izlerini algılar.|minutely (adv)|min (küçük)||minute (n: dakika)
+minuscule|adj|minicik, son derece küçük|tiny;minute;microscopic|The chip contains billions of minuscule transistors.|Çip milyarlarca minicik transistör içerir.||||
+extensive|adj|kapsamlı, geniş|comprehensive;broad;widespread|The flood caused extensive damage to farmland.|Sel tarım arazilerinde geniş çaplı hasara yol açtı.|extent (n);extensively (adv)|||
+comprehensive|adj|kapsamlı, ayrıntılı|thorough;extensive;complete|The report gives a comprehensive review of the evidence.|Rapor kanıtların kapsamlı bir değerlendirmesini sunuyor.|comprehensiveness (n)|||comprehensible (anlaşılır)
+thorough|adj|titiz, ayrıntılı, eksiksiz|comprehensive;meticulous;exhaustive|A thorough inspection found no cracks in the wing.|Titiz bir inceleme kanatta çatlak bulmadı.|thoroughly (adv)|||through; though
+simultaneous|adj|eşzamanlı|concurrent;coinciding;synchronous|The two signals were simultaneous.|İki sinyal eşzamanlıydı.|simultaneously (adv)|simul (aynı anda)||
+gradual|adj|kademeli, aşamalı, yavaş yavaş|steady;progressive;slow|The gradual rise in temperature went unnoticed for years.|Sıcaklıktaki kademeli artış yıllarca fark edilmedi.|gradually (adv)|grad (adım)||
+abrupt|adj|ani, birdenbire|sudden;sharp;unexpected|An abrupt change in pressure can damage the pipe.|Basınçtaki ani bir değişiklik boruya zarar verebilir.|abruptly (adv)|ab- + rupt (kırmak)||
+rapid|adj|hızlı, çabuk|fast;swift;quick|The rapid growth of cities increases water demand.|Şehirlerin hızlı büyümesi su talebini artırır.|rapidly (adv)|||
+steady|adj|istikrarlı, düzenli, sabit|stable;constant;consistent|Plants need a steady supply of water.|Bitkilerin düzenli su teminine ihtiyacı vardır.|steadily (adv)|||
+consecutive|adj|art arda, ardışık|successive;sequential;in a row|It rained for ten consecutive days.|On gün art arda yağmur yağdı.|consecutively (adv)|con- + secu (izlemek)||
+renewable|adj|yenilenebilir|sustainable;inexhaustible;replaceable|Wind and solar power are renewable sources of energy.|Rüzgâr ve güneş yenilenebilir enerji kaynaklarıdır.|renew (v)|re- + new + -able||
+sustainable|adj|sürdürülebilir|renewable;viable;maintainable|Sustainable fishing protects fish stocks for the future.|Sürdürülebilir balıkçılık balık stoklarını gelecek için korur.|sustainability (n);sustain (v)|||
+artificial|adj|yapay|synthetic;man-made;manufactured|Artificial sweeteners contain very few calories.|Yapay tatlandırıcılar çok az kalori içerir.|artificially (adv)|||
+synthetic|adj|sentetik, yapay|artificial;man-made;manufactured|Nylon was one of the first synthetic fibres.|Naylon ilk sentetik liflerden biriydi.|synthesis (n);synthesise (v)||||sentetik
+microscopic|adj|mikroskobik, gözle görülmeyecek kadar küçük|minute;tiny;minuscule|Microscopic organisms live in every drop of seawater.|Her deniz suyu damlasında mikroskobik canlılar yaşar.|microscope (n)|micro (küçük) + scop (bakmak)|||mikroskobik
+conducive|adj|elverişli, yol açan|favourable;helpful;beneficial|A quiet room is conducive to concentration.|Sessiz bir oda dikkatin toplanmasına elverişlidir.|||conducive to sth|
+dependent|adj|bağımlı, bağlı|reliant;contingent;conditional|Plants are dependent on sunlight for energy.|Bitkiler enerji için güneş ışığına bağımlıdır.|dependence (n);depend (v);independent (adj)||dependent on/upon|
+controversial|adj|tartışmalı|disputed;contentious;debatable|The use of animals in research remains controversial.|Araştırmada hayvan kullanımı tartışmalı olmaya devam ediyor.|controversy (n)|contro (karşı) + vers (çevirmek)||
+capable|adj|yetenekli, -ebilecek güçte|able;competent;qualified|The rocket is capable of carrying ten tonnes into orbit.|Roket yörüngeye on ton taşıyabilecek güçtedir.|capability (n);capacity (n)||capable of doing|
+reluctant|adj|isteksiz, gönülsüz|unwilling;hesitant;disinclined|Many patients are reluctant to take daily medicine.|Pek çok hasta her gün ilaç almaya isteksizdir.|reluctance (n);reluctantly (adv)||reluctant to do|
+contrary|adj|aksi, zıt|opposite;opposing;contradictory|Contrary to popular belief, bats are not blind.|Yaygın inanışın aksine yarasalar kör değildir.|||contrary to sth; on the contrary|
+explicit|adj|açık, net, açıkça ifade edilmiş|clear;direct;specific|The instructions give explicit warnings about high voltage.|Talimatlar yüksek gerilimle ilgili açık uyarılar içeriyor.|explicitly (adv)|||implicit (zıt)
+implicit|adj|örtük, üstü kapalı, dolaylı|implied;indirect;unspoken|The model contains an implicit assumption about temperature.|Model sıcaklıkla ilgili örtük bir varsayım içeriyor.|implicitly (adv)|||explicit (zıt)
+ambiguous|adj|belirsiz, iki anlamlı|unclear;vague;equivocal|The results of the first trial were ambiguous.|İlk denemenin sonuçları belirsizdi.|ambiguity (n)|ambi (iki)||
+vague|adj|belirsiz, bulanık, muğlak|unclear;imprecise;ambiguous|Early descriptions of the disease were vague.|Hastalığın ilk tanımları muğlaktı.|vaguely (adv)|||
+crude|adj|ham, işlenmemiş; kaba|raw;unrefined;rough|Crude oil is refined into petrol and diesel.|Ham petrol rafine edilerek benzin ve dizele dönüştürülür.||||
+rudimentary|adj|temel, ilkel, gelişmemiş|basic;primitive;elementary|Some fish have only rudimentary eyes.|Bazı balıkların yalnızca gelişmemiş gözleri vardır.|rudiment (n)|||
+fundamental|adj|temel, esaslı|basic;essential;primary|Gravity is one of the four fundamental forces of nature.|Kütleçekimi doğanın dört temel kuvvetinden biridir.|fundamentally (adv);fundamentals (n)||||fundamental
+primary|adj|birincil, temel, asıl|main;principal;chief|The primary cause of the fire was an electrical fault.|Yangının asıl nedeni bir elektrik arızasıydı.|primarily (adv)|prim (ilk)|||primer
+principal|adj|başlıca, temel, asıl|main;primary;chief|Rice is the principal food for half of the world.|Pirinç dünyanın yarısı için başlıca besindir.|principally (adv)|||principle (n: ilke)
+predominant|adj|baskın, ağır basan|dominant;main;prevailing|Pine is the predominant tree in this forest.|Çam bu ormanda baskın ağaçtır.|predominantly (adv);predominance (n)|||
+dominant|adj|baskın, egemen|predominant;leading;prevailing|The dominant allele determines the colour of the flower.|Baskın alel çiçeğin rengini belirler.|dominance (n);dominate (v)||||dominant
+excessive|adj|aşırı, fazla|extreme;undue;immoderate|Excessive use of fertilisers pollutes groundwater.|Gübrelerin aşırı kullanımı yeraltı suyunu kirletir.|excess (n);exceed (v)|||
+moderate|adj|ılımlı, orta (düzey)|medium;modest;reasonable|Moderate exercise improves heart health.|Orta düzey egzersiz kalp sağlığını iyileştirir.|moderately (adv);moderate (v)|||
+intense|adj|yoğun, şiddetli|strong;extreme;acute|The heat near the volcano was intense.|Yanardağın yakınındaki sıcak çok şiddetliydi.|intensity (n);intensify (v)|||intensive (yoğun, çok çaba isteyen)
+intensive|adj|yoğun (emek/kaynak), kapsamlı|concentrated;thorough;rigorous|Intensive farming uses large amounts of water.|Yoğun tarım büyük miktarda su kullanır.|intensively (adv)|||intense
+optimal|adj|en uygun, en iyi|best;ideal;optimum|The optimal temperature for this enzyme is 37 degrees.|Bu enzim için en uygun sıcaklık 37 derecedir.|optimise (v);optimum (n)||||optimal
+ideal|adj|ideal, mükemmel; kuramsal|perfect;optimal;model|The cave provides ideal conditions for bats.|Mağara yarasalar için ideal koşullar sunar.|ideally (adv)||||ideal
+uniform|adj|tekdüze, her yerde aynı, düzgün|consistent;even;homogeneous|The coating must be uniform across the whole surface.|Kaplama tüm yüzeyde düzgün olmalıdır.|uniformity (n)|uni (bir) + form|||!üniforma: Türkçede giysi; burada tekdüze, eşit
+homogeneous|adj|türdeş, homojen|uniform;consistent;even|Mix the solution until it is homogeneous.|Çözeltiyi homojen olana kadar karıştırın.|homogeneity (n)|homo (aynı) + gen (tür)||heterogeneous (zıt)|homojen
+heterogeneous|adj|heterojen, ayrışık, karışık|diverse;mixed;varied|Soil is a heterogeneous mixture of minerals and organic matter.|Toprak, mineraller ve organik maddenin heterojen bir karışımıdır.|heterogeneity (n)|hetero (farklı) + gen|||heterojen

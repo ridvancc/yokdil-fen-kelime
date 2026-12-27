@@ -1,0 +1,129 @@
+{
+ "parcalar": {},
+ "sorular": [
+  {
+   "n": 7,
+   "b": "edat",
+   "p": null,
+   "k": "The amount of electricity a solar panel produces depends largely ---- the angle at which sunlight strikes its surface and on the temperature of the cells.",
+   "s": [
+    "on",
+    "in",
+    "with",
+    "from",
+    "at"
+   ],
+   "c": 0,
+   "a": "'Depend' fiili 'on' edatıyla kullanılır; cümlenin devamındaki 'and on the temperature' de bunu doğrular. Diğer edatlar 'depend' ile kalıp oluşturmaz.",
+   "w": [
+    "depend-on_prep",
+    "largely_adv"
+   ]
+  },
+  {
+   "n": 8,
+   "b": "edat",
+   "p": null,
+   "k": "Fossil fuels account ---- the largest share of global greenhouse gas emissions, most of which result ---- the burning of coal, oil and natural gas for electricity, heat and transport.",
+   "s": [
+    "for / in",
+    "to / from",
+    "of / with",
+    "on / to",
+    "for / from"
+   ],
+   "c": 4,
+   "a": "'Account for' (oluşturmak, payını teşkil etmek) ve 'result from' (kaynaklanmak) kalıpları gerekir: salımlar yanmadan kaynaklanır. 'For / in' çekici bir çeldiricidir ama 'result in' (yol açmak) yönü tersine çevirir; salımlar yanmaya yol açmaz.",
+   "w": [
+    "account-for_prep",
+    "result-from_prep",
+    "result-in_prep",
+    "fossil-fuel_term",
+    "greenhouse-gas_term",
+    "emission_n"
+   ]
+  },
+  {
+   "n": 9,
+   "b": "edat",
+   "p": null,
+   "k": "---- the absence of oxygen, some bacteria and yeasts can still generate energy through fermentation, although far less efficiently than through aerobic respiration.",
+   "s": [
+    "In",
+    "Over",
+    "By",
+    "At",
+    "Through"
+   ],
+   "c": 0,
+   "a": "'In the absence of' (yokluğunda) kalıbı gerekir. 'Over', 'By', 'At', 'Through' 'the absence of' ile kalıp oluşturmaz.",
+   "w": [
+    "in-the-absence-of_prep",
+    "generate_v",
+    "respiration_term",
+    "bacterium_term"
+   ]
+  },
+  {
+   "n": 10,
+   "b": "edat",
+   "p": null,
+   "k": "The vaccine was tested ---- several thousand volunteers ---- a period of eighteen months before regulators approved it for general use.",
+   "s": [
+    "on / over",
+    "in / at",
+    "by / since",
+    "with / until",
+    "from / among"
+   ],
+   "c": 0,
+   "a": "Aşı gönüllüler üzerinde denenir ('tested on volunteers') ve bir süre boyunca anlamı 'over a period of' ile verilir. 'In / at' seçeneğinde ilk boşluk kabul edilebilse de 'at a period of' yanlıştır; 'since' ve 'until' süre bildiren 'a period of' ile uyuşmaz.",
+   "w": [
+    "vaccine_term"
+   ]
+  },
+  {
+   "n": 11,
+   "b": "edat",
+   "p": null,
+   "k": "Many migratory birds appear to navigate ---- the Earth's magnetic field, which they are thought to sense through specialised proteins in their eyes.",
+   "s": [
+    "in terms of",
+    "with regard to",
+    "on behalf of",
+    "by means of",
+    "at the expense of"
+   ],
+   "c": 3,
+   "a": "Kuşların yön bulmak için kullandığı araç anlatılıyor; 'by means of' (aracılığıyla) uyar. 'In terms of' ve 'with regard to' (bakımından, ilgili olarak) araç bildirmez; 'on behalf of' ve 'at the expense of' anlamca uyuşmaz.",
+   "w": [
+    "by-means-of_prep",
+    "in-terms-of_prep",
+    "with-regard-to_prep",
+    "on-behalf-of_prep",
+    "at-the-expense-of_prep",
+    "protein_term"
+   ]
+  },
+  {
+   "n": 12,
+   "b": "edat",
+   "p": null,
+   "k": "Steel structures corrode much faster when they are exposed ---- salt water, which is why bridges in coastal areas require more frequent inspection ---- those built far inland.",
+   "s": [
+    "to / from",
+    "with / as",
+    "to / than",
+    "for / than",
+    "of / to"
+   ],
+   "c": 2,
+   "a": "'Be exposed to' (maruz kalmak) kalıbı ve 'more frequent' karşılaştırmasının gerektirdiği 'than' birlikte gelir. 'To / from' ilk boşluğu doğru doldurur ama 'more ... from' karşılaştırma yapısı kurmaz.",
+   "w": [
+    "be-exposed-to_prep",
+    "corrosion_term",
+    "frequency_n"
+   ]
+  }
+ ]
+}

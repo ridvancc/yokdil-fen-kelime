@@ -1,0 +1,263 @@
+{
+ "parcalar": {},
+ "sorular": [
+  {
+   "n": 31,
+   "b": "tamamlama",
+   "p": null,
+   "k": "Although the human genome contains only about 20,000 protein-coding genes, ----.",
+   "s": [
+    "so each of these genes is responsible for producing a single protein in every type of cell",
+    "the number of distinct proteins produced by human cells is considerably larger, owing to processes such as alternative splicing",
+    "it is therefore one of the smallest and simplest genomes found among vertebrates",
+    "because most of the DNA in human cells does not code for proteins at all",
+    "unless it is compared with the genomes of much simpler organisms"
+   ],
+   "c": 1,
+   "a": "'Although' ve 'only' gen sayısının az olduğunu vurgulayıp karşıt bir bilgi bekletir: alternatif uçbirleştirme (alternative splicing) gibi süreçler sayesinde üretilen protein çeşidinin çok daha fazla olması bu karşıtlığı verir. 'Although' ile başlayan yan cümle 'so' ile bağlanamaz, her genin tek protein ürettiği bilgisi de yanlıştır; 'therefore' içeren seçenek 'Although' ile çelişir; 'because' ve 'unless' ile başlayanlar ana cümle kurmaz.",
+   "w": [
+    "although_conj",
+    "considerably_adv",
+    "distinct_adj",
+    "gene_term",
+    "protein_term",
+    "owing-to_conj",
+    "be-responsible-for_prep"
+   ]
+  },
+  {
+   "n": 32,
+   "b": "tamamlama",
+   "p": null,
+   "k": "Rather than carrying enough fuel for the entire journey, ----.",
+   "s": [
+    "many interplanetary probes gain speed by passing close to planets and exploiting their gravity",
+    "a much larger rocket would be needed to lift the extra fuel at launch",
+    "fuel accounts for a significant proportion of a rocket's total mass at launch",
+    "engineers would have needed several more years to design the mission",
+    "the orbit of Jupiter takes roughly twelve Earth years to complete"
+   ],
+   "c": 0,
+   "a": "'Rather than carrying fuel' yakıtı taşıyan bir özne ve yakıta seçenek olacak bir yöntem ister: sondalar gezegenlerin yakınından geçip kütleçekiminden yararlanarak hızlanır. 'Fuel accounts for...' ve 'a much larger rocket would be needed...' seçeneklerinin öznesi yakıt taşıyan araç değildir; üstelik daha büyük roket gereksinimi yakıt taşımanın sonucudur, ona seçenek olmaz. 'Engineers would have needed' gerçekleşmemiş bir geçmiş durum anlatır, Jüpiter'in yörünge süresi ise konu dışıdır.",
+   "w": [
+    "rather-than_conj",
+    "exploit_v",
+    "gravity_term",
+    "orbit_term",
+    "account-for_prep",
+    "significant_adj",
+    "proportion_n"
+   ]
+  },
+  {
+   "n": 33,
+   "b": "tamamlama",
+   "p": null,
+   "k": "Unless the sensors are recalibrated at regular intervals, ----.",
+   "s": [
+    "the readings they provide will gradually drift away from the true values",
+    "they had been installed on the outer wall of the reactor building",
+    "engineers would have detected the fault several months earlier",
+    "the accuracy of modern instruments has improved dramatically",
+    "which is why the manufacturer offers a two-year warranty"
+   ],
+   "c": 0,
+   "a": "'Unless' + geniş zaman gelecekteki bir koşulu kurar; sonuç cümlesi de 'will' ile geleceğe dönük olmalıdır: ayar yapılmazsa ölçümler kayar. 'Would have detected' geçmişe dönük koşul ister, 'had been installed' koşulla ilgisizdir, 'which is why' ana cümle kurmaz.",
+   "w": [
+    "unless_conj",
+    "gradually_adv",
+    "accuracy_n",
+    "dramatically_adv",
+    "detect_v",
+    "instrument_n"
+   ]
+  },
+  {
+   "n": 34,
+   "b": "tamamlama",
+   "p": null,
+   "k": "----, the researchers were able to determine the age of the cave paintings with remarkable accuracy.",
+   "s": [
+    "If the cave had not been sealed by a rockfall thousands of years ago",
+    "Whereas most prehistoric art was created on portable objects such as bones",
+    "By measuring the decay of radioactive isotopes in thin mineral crusts that had formed over the pigments",
+    "Unless the minerals covering the paintings are removed beforehand",
+    "So that the paintings could be preserved for future generations"
+   ],
+   "c": 2,
+   "a": "Ana cümle bir başarının nasıl elde edildiğini anlatıyor; yöntem bildiren 'By measuring...' uyar. 'If ... had not been sealed' ana cümlede 'would have' gerektirir; 'Unless ... are removed' zaman uyumunu bozar, 'So that' amaç bildirir ve yaşı belirlemeyle ilgisizdir.",
+   "w": [
+    "determine_v",
+    "remarkable_adj",
+    "accuracy_n",
+    "measure_v",
+    "preserve_v",
+    "whereas_conj",
+    "unless_conj",
+    "so-that_conj"
+   ]
+  },
+  {
+   "n": 35,
+   "b": "tamamlama",
+   "p": null,
+   "k": "The more carbon dioxide that dissolves in seawater, ----.",
+   "s": [
+    "the ocean becomes more acidic and shellfish find it harder to build their shells",
+    "the more acidic the ocean becomes, which makes it harder for shellfish to build their shells",
+    "it was less likely that marine organisms had survived",
+    "so much of the heat is absorbed by the surface of the ocean",
+    "the most acidic the water of the deep ocean will become"
+   ],
+   "c": 1,
+   "a": "'The more ..., the more ...' karşılaştırmalı yapısı ikinci yarının da 'the + karşılaştırma' ile başlamasını ister: 'the more acidic the ocean becomes'. 'The ocean becomes more acidic' ve 'it was less likely' 'the' ile başlamadığı için yapıyı tamamlamaz (ikincisi zaman uyumunu da bozar); 'the most acidic' üstünlük biçimidir, 'so much of the heat' ise karşılaştırma kurmaz.",
+   "w": [
+    "dissolve_v",
+    "acid_term",
+    "organism_term",
+    "absorb_v"
+   ]
+  },
+  {
+   "n": 36,
+   "b": "tamamlama",
+   "p": null,
+   "k": "Not only does titanium resist corrosion extremely well, ----.",
+   "s": [
+    "whereas aluminium is considerably lighter than steel",
+    "so that it can withstand temperatures above its own melting point",
+    "but it is also strong enough to be used in aircraft frames despite its low density",
+    "although it was not isolated in pure form until the twentieth century",
+    "which is why it reacts readily with seawater and dissolves within a few days"
+   ],
+   "c": 2,
+   "a": "Devrik 'Not only does...' yapısı ikinci yarıda 'but ... also' ister; titanyumun hem korozyona çok dirençli hem de düşük yoğunluğuna rağmen uçak gövdelerinde kullanılacak kadar sağlam olması bu yapıyı tamamlar. 'Whereas', 'so that', 'although' ve 'which is why' 'but also' karşılığını vermez; deniz suyunda birkaç günde çözünme ayrıca korozyon direnciyle çelişir.",
+   "w": [
+    "not-only-x-but-also_conj",
+    "resist_v",
+    "corrosion_term",
+    "density_term",
+    "withstand_v",
+    "considerably_adv",
+    "readily_adv",
+    "isolate_v"
+   ]
+  },
+  {
+   "n": 37,
+   "b": "tamamlama",
+   "p": null,
+   "k": "Earthquakes still cannot be predicted with any reliability, ----.",
+   "s": [
+    "which is why seismologists focus instead on estimating the long-term probability of strong shaking in a given region",
+    "as long as the magnitude of each event is measured accurately",
+    "since they rarely cause any damage to modern buildings",
+    "so that engineers would have designed buildings to resist them",
+    "unless the faults that produce them had been mapped in advance"
+   ],
+   "c": 0,
+   "a": "Depremler tahmin edilemediği için sismologlar uzun vadeli olasılık hesabına yönelir; 'which is why' önceki cümlenin sonucunu doğru verir. 'Since they rarely cause damage' tahmin edilememenin nedeni olamaz, 'so that ... would have designed' ve 'unless ... had been mapped' zaman ve anlam uyumunu bozar.",
+   "w": [
+    "predict_v",
+    "estimate_v",
+    "magnitude_n",
+    "rarely_adv",
+    "resist_v",
+    "as-long-as_conj",
+    "unless_conj"
+   ]
+  },
+  {
+   "n": 38,
+   "b": "tamamlama",
+   "p": null,
+   "k": "Once a star like the Sun has exhausted the hydrogen in its core, ----.",
+   "s": [
+    "it had been burning hydrogen steadily for billions of years",
+    "it would never have formed any planets around it",
+    "while its outer layers are much cooler than its core",
+    "its core contracts while its outer layers expand, and the star swells into a red giant",
+    "unless its mass is considerably greater than that of the Sun"
+   ],
+   "c": 3,
+   "a": "'Once' + present perfect bir aşama tamamlandıktan sonra olacak olayı bekletir: çekirdek büzülür, dış katmanlar genişler ve yıldız kırmızı deve dönüşür. 'While...' ve 'unless...' ana cümle kurmaz; 'had been burning' ve 'would never have formed' zaman uyumunu bozar.",
+   "w": [
+    "once_conj",
+    "exhaust_v",
+    "contract_v",
+    "expand_v",
+    "steadily_adv",
+    "considerably_adv"
+   ]
+  },
+  {
+   "n": 39,
+   "b": "tamamlama",
+   "p": null,
+   "k": "Whereas viruses can replicate only inside the cells of a host, ----.",
+   "s": [
+    "they are considerably smaller than the cells they infect",
+    "so they must first attach to the surface of a suitable cell",
+    "which explains why some of them can survive outside the body for hours",
+    "most bacteria are able to grow and divide on their own in a suitable environment",
+    "the host cell had already been destroyed by the time new viruses were released"
+   ],
+   "c": 3,
+   "a": "'Whereas' iki varlık arasında karşıtlık ister: virüsler yalnız konak hücrede çoğalırken bakterilerin çoğu kendi başına çoğalabilir. Virüslerin küçüklüğü ya da hücreye tutunması karşıtlık değil ek bilgi verir; 'which explains why' ana cümle kurmaz.",
+   "w": [
+    "whereas_conj",
+    "virus_term",
+    "bacterium_term",
+    "cell_term",
+    "suitable_adj",
+    "considerably_adv",
+    "survive_v"
+   ]
+  },
+  {
+   "n": 40,
+   "b": "tamamlama",
+   "p": null,
+   "k": "Had the engineers tested the turbine blades under realistic operating conditions, ----.",
+   "s": [
+    "they will discover the true cause of the failure next year",
+    "the blades are made of a nickel-based alloy that resists heat",
+    "the cracks had been too small to be seen with the naked eye",
+    "they would notice the cracks before the turbine is assembled",
+    "they would have noticed the microscopic cracks that eventually caused the failure"
+   ],
+   "c": 4,
+   "a": "'Had the engineers tested' devrik üçüncü tip koşuldur (If they had tested) ve 'would have + V3' ister: 'would have noticed'. 'Will discover' ve 'would notice ... is assembled' koşul tipine uymaz; diğer ikisi koşulun sonucu değildir.",
+   "w": [
+    "microscopic_adj",
+    "eventually_adv",
+    "alloy_term",
+    "resist_v"
+   ]
+  },
+  {
+   "n": 41,
+   "b": "tamamlama",
+   "p": null,
+   "k": "----, so it is widely used to date organic remains up to about 50,000 years old.",
+   "s": [
+    "Even though carbon-14 is produced continuously in the upper atmosphere",
+    "Carbon-14 decays at a known and constant rate",
+    "Because radiocarbon dating was first developed in the 1940s",
+    "Whereas older objects contain too little carbon-14 to be measured",
+    "Although carbon-14 is far less abundant than carbon-12"
+   ],
+   "c": 1,
+   "a": "'So' ile sonuç bildirilen cümlenin başı bağımsız ve nedeni veren bir cümle olmalıdır: karbon-14'ün bilinen ve sabit bir hızla bozunması tarihlemeyi mümkün kılar. 'Even though', 'Because', 'Whereas' ve 'Although' ile başlayan yan cümleler 'so' ile birleşemez; ayrıca karbon-14'ün karbon-12'den çok daha az bulunması tek başına tarihlemede kullanılmasının nedeni olamaz.",
+   "w": [
+    "constant_adj",
+    "rate_n",
+    "abundant_adj",
+    "even-though_conj",
+    "because_conj",
+    "whereas_conj",
+    "although_conj"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,174 @@
+{
+ "parcalar": {},
+ "sorular": [
+  {
+   "n": 13,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "By the time the Hubble Space Telescope was launched in 1990, astronomers ---- for several decades about the benefits of observing the universe from above the atmosphere.",
+   "s": [
+    "had been arguing",
+    "have been arguing",
+    "were arguing",
+    "argue",
+    "will have argued"
+   ],
+   "c": 0,
+   "a": "'By the time' + geçmiş zaman (was launched) ve 'for several decades' süresi, o andan önce süregelen eylemi gösterir: past perfect continuous 'had been arguing'. 'Have been arguing' şimdiye bağlanır, geçmişteki bir ana uymaz; 'will have argued' geleceğe aittir.",
+   "w": [
+    "by-the-time_conj",
+    "atmosphere_term"
+   ]
+  },
+  {
+   "n": 14,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "If the ozone layer ---- by the Montreal Protocol in 1987, the amount of ultraviolet radiation reaching the Earth's surface ---- considerably higher today.",
+   "s": [
+    "was not protected / will be",
+    "has not been protected / had been",
+    "were not protected / will have been",
+    "had not been protected / would be",
+    "is not protected / would have been"
+   ],
+   "c": 3,
+   "a": "Geçmişteki bir koşulun (1987) bugüne etkisi anlatılıyor: karma koşul cümlesi 'had not been protected / would be'. 'Today' sonuç cümlesinin şimdiki zamanda olmasını gerektirir; 'will be' ve 'is not protected' gerçek koşul kurar, olgularla çelişir.",
+   "w": [
+    "radiation_term",
+    "considerably_adv",
+    "protect_v"
+   ]
+  },
+  {
+   "n": 15,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "---- graphene is only one atom thick, it is about two hundred times stronger than steel of the same weight.",
+   "s": [
+    "Because",
+    "Provided that",
+    "Although",
+    "So that",
+    "Unless"
+   ],
+   "c": 2,
+   "a": "Tek atom kalınlığı ile çok yüksek dayanım beklenmedik bir karşıtlık oluşturuyor; 'although' uyar. 'Because' inceliği dayanımın nedeni yapar; 'provided that' ve 'unless' koşul, 'so that' amaç bildirir.",
+   "w": [
+    "although_conj",
+    "because_conj",
+    "provided-that_conj",
+    "so-that_conj",
+    "unless_conj"
+   ]
+  },
+  {
+   "n": 16,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "Since the first planet orbiting a Sun-like star ---- in 1995, more than five thousand planets beyond the Solar System ---- by astronomers.",
+   "s": [
+    "was discovered / have been confirmed",
+    "has been discovered / were confirmed",
+    "discovered / have confirmed",
+    "had been discovered / are confirming",
+    "is discovered / had confirmed"
+   ],
+   "c": 0,
+   "a": "'Since' + belirli geçmiş tarih (in 1995) geçmiş zaman edilgeni ister: 'was discovered'; ana cümle o tarihten bugüne süreni anlatır ve 'by astronomers' edilgen gerektirir: 'have been confirmed'. 'Discovered / have confirmed' etken yapıdır, 'by' ile uyuşmaz.",
+   "w": [
+    "since_conj",
+    "orbit_term"
+   ]
+  },
+  {
+   "n": 17,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "Tardigrades, ---- can survive extreme dehydration, intense radiation and even the vacuum of space, are microscopic animals commonly found in moss and lichen.",
+   "s": [
+    "whose",
+    "where",
+    "that",
+    "what",
+    "which"
+   ],
+   "c": 4,
+   "a": "Virgüllerle ayrılmış, canlıları niteleyen ve özne görevindeki ilgi zamiri 'which' olur. 'That' virgüllü (tanımlamayan) ilgi cümlesinde kullanılmaz; 'whose' arkasından isim ister, 'where' yer bildirir.",
+   "w": [
+    "survive_v",
+    "microscopic_adj",
+    "radiation_term",
+    "organism_term"
+   ]
+  },
+  {
+   "n": 18,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "Wind turbines produce no emissions during operation, ---- coal-fired power plants release large quantities of carbon dioxide and sulphur dioxide.",
+   "s": [
+    "so that",
+    "unless",
+    "whereas",
+    "provided that",
+    "as if"
+   ],
+   "c": 2,
+   "a": "Rüzgâr türbinleri ile kömür santralleri karşılaştırılıyor; karşıtlık bağlacı 'whereas' uyar. 'So that' amaç, 'unless' ve 'provided that' koşul bildirir; iki olgu arasında böyle bir ilişki yoktur.",
+   "w": [
+    "whereas_conj",
+    "so-that_conj",
+    "unless_conj",
+    "provided-that_conj",
+    "emission_n",
+    "release_v",
+    "quantity_n"
+   ]
+  },
+  {
+   "n": 19,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "The tiny feathered tail preserved in a piece of 99-million-year-old amber ---- to a small dinosaur rather than to a bird, since it contains a series of separate, flexible vertebrae instead of the short, fused bones found in the tails of modern birds.",
+   "s": [
+    "should have belonged",
+    "must have belonged",
+    "need not have belonged",
+    "would rather belong",
+    "cannot have belonged"
+   ],
+   "c": 1,
+   "a": "'Since' ile verilen kanıta dayanarak geçmişe ilişkin güçlü bir çıkarım yapılıyor: 'must have belonged'. 'Cannot have belonged' ve 'need not have belonged' kanıtla çelişir; 'should have belonged' gerçekleşmemiş bir beklenti bildirir.",
+   "w": [
+    "rather-than_conj",
+    "since_conj",
+    "flexible_adj",
+    "instead_conj"
+   ]
+  },
+  {
+   "n": 20,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "The spacecraft's solar panels were angled ---- they would receive the maximum possible amount of sunlight throughout the mission.",
+   "s": [
+    "even though",
+    "unless",
+    "whereas",
+    "so that",
+    "as if"
+   ],
+   "c": 3,
+   "a": "Panellerin açılandırılmasının amacı en çok güneş ışığını almaktır; 'so that ... would' amaç yapısı uyar. 'Even though' ve 'whereas' karşıtlık, 'unless' koşul bildirir; cümlede böyle bir ilişki yoktur.",
+   "w": [
+    "so-that_conj",
+    "even-though_conj",
+    "unless_conj",
+    "whereas_conj",
+    "throughout_prep",
+    "amount_n"
+   ]
+  }
+ ]
+}

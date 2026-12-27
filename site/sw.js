@@ -1,0 +1,44 @@
+/* YÖKDİL Fen Kelime: çevrimdışı çalışma.
+ * Yalnız kendi önbelleklerine (yfk- ile başlayan) dokunur; aynı alan adındaki başka sitelere ait önbellekleri silmez.
+ * Kelime verisi ve sayfa: önce ağ, olmazsa önbellek (liste güncellenince hemen gelsin).
+ * Diğer dosyalar: önce önbellek. Yalnız GET, aynı köken ve başarılı yanıtlar önbelleğe girer. */
+'use strict';
+var SURUM = 'yfk-v1-2026-12-27b';
+var RESIMLER = ['expand', 'shrink', 'accumulate', 'fluctuate', 'decline', 'absorb', 'emit', 'penetrate', 'dissolve', 'evaporate',
+  'erosion', 'photosynthesis', 'catalyst', 'wavelength', 'velocity', 'insulate', 'orbit', 'however', 'therefore', 'whereas']
+  .map(function (w) { return 'resimler/' + w + '.svg'; });
+var ONCEDEN = ['./', 'index.html', 'style.css', 'app.js', 'fsrs.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
+  'data/kelimeler.json', 'data/kokler.json', 'data/denemeler.json', 'data/denemeler/a1.json', 'data/denemeler/d1.json',
+  'data/denemeler/d2.json'].concat(RESIMLER);
+
+self.addEventListener('install', function (e) {
+  e.waitUntil(caches.open(SURUM).then(function (c) { return c.addAll(ONCEDEN); }).then(function () { return self.skipWaiting(); }));
+});
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (adlar) {
+    return Promise.all(adlar.filter(function (a) { return a.indexOf('yfk-') === 0 && a !== SURUM; }).map(function (a) { return caches.delete(a); }));
+  }).then(function () { return self.clients.claim(); }));
+});
+function sakla(istek, yanit) {
+  if (yanit && yanit.ok && yanit.type === 'basic') {
+    var kopya = yanit.clone();
+    caches.open(SURUM).then(function (c) { c.put(istek, kopya); });
+  }
+  return yanit;
+}
+self.addEventListener('fetch', function (e) {
+  var istek = e.request;
+  if (istek.method !== 'GET') return;
+  var url = new URL(istek.url);
+  if (url.origin !== self.location.origin) return;
+  var agOnce = istek.mode === 'navigate' || url.pathname.indexOf('/data/') >= 0;
+  if (agOnce) {
+    e.respondWith(fetch(istek).then(function (y) { return sakla(istek, y); }).catch(function () {
+      return caches.match(istek, { ignoreSearch: true }).then(function (y) { return y || caches.match('index.html'); });
+    }));
+  } else {
+    e.respondWith(caches.match(istek).then(function (y) {
+      return y || fetch(istek).then(function (yy) { return sakla(istek, yy); });
+    }));
+  }
+});

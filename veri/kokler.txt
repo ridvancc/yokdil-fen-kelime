@@ -1,0 +1,80 @@
+# Ek ve kök listesi: ek | tür (önek/sonek/kök) | Türkçe anlamı | örnek kelimeler (;)
+# Örnekler mümkün olduğunca kelime listesinden seçildi. Kökler sınavda kelimeyi tahmin etmeye yarar,
+# ama kesin anlam için cümleye bakmak gerekir.
+anti- | önek | karşı | antibiotic;antibody;antioxidant
+auto- | önek | kendi, kendiliğinden | automatic;autoimmune
+bio- | kök | yaşam, canlı | biodiversity;biology;biomass
+chron- | kök | zaman | chronic;synchronise
+co-, con-, com- | önek | birlikte | combine;compose;concentrate;contaminate
+contra-, counter- | önek | karşı, ters | contradict;contrary
+de- | önek | ters yönde, azaltma, ayırma | decline;decompose;degrade;deplete
+dis- | önek | ayrılma, olumsuzluk | disperse;dissolve;distribute;discard
+e-, ex- | önek | dışarı | emit;extract;exhale;expose
+extra- | önek | dışında, ötesinde | extraordinary
+geo- | kök | yer, dünya | geology;geothermal
+hydro- | kök | su | hydrogen;hydroelectric
+hyper- | önek | aşırı, üstünde | hypertension
+hypo- | önek | altında, az | hypothesis;hypothermia
+in-, im-, il-, ir- | önek | değil (olumsuz) | insufficient;inevitable;immune;irreversible
+in-, im- | önek | içine | inhibit;implement;incorporate;inherent
+inter- | önek | arasında | interact;interfere;interval
+intra- | önek | içinde | intravenous
+macro- | önek | büyük | macroscopic
+micro- | önek | çok küçük | microscopic;microorganism
+mis- | önek | yanlış | mislead;misinterpret
+mono- | önek | tek | monoxide
+multi- | önek | çok | multiple;multicellular
+non- | önek | değil | non-toxic;non-renewable
+over- | önek | aşırı | overestimate;overheat
+photo- | kök | ışık | photosynthesis;photon
+poly- | önek | çok | polymer
+post- | önek | sonra | postpone
+pre- | önek | önce | predict;prevent;preliminary;precaution;prevalent
+pro- | önek | ileri, önden | prolong;produce;provoke;prone
+re- | önek | yeniden, geri | recover;recycle;restore;release;retain
+sub- | önek | altında | subsequent;substitute;substantial
+super-, sur- | önek | üstünde, ötesinde | surpass;superior
+syn-, sym- | önek | birlikte, aynı | synthesis;synthetic;symptom
+tele- | önek | uzak | telescope
+therm- | kök | ısı | thermal;thermometer
+trans- | önek | karşıya, ötesine | transform;transmit;transparent
+un- | önek | değil, ters | unprecedented;unstable
+under- | önek | altında, eksik | undergo;underestimate
+-able, -ible | sonek | -ebilir (sıfat) | feasible;reliable;soluble;renewable;compatible
+-al | sonek | ile ilgili (sıfat) | fundamental;marginal;potential;vital
+-ance, -ence | sonek | durum, nitelik (isim) | abundance;absence;presence;evidence
+-ate | sonek | yapmak (fiil) | accumulate;activate;eradicate;fluctuate
+-cide | sonek | öldüren | pesticide;herbicide
+-en | sonek | yapmak, -leştirmek (fiil) | lengthen;weaken;strengthen
+-ify | sonek | yapmak, -leştirmek (fiil) | modify;quantify;classify;purify
+-ise, -ize | sonek | yapmak, -leştirmek (fiil) | synthesise;utilise;characterise
+-ity | sonek | nitelik (isim) | capacity;density;gravity;scarcity
+-ive | sonek | eğiliminde olan (sıfat) | effective;intensive;excessive;innovative
+-less | sonek | -sız | harmless;colourless
+-logy | sonek | bilimi | biology;ecology
+-ment | sonek | eylem, sonuç (isim) | equipment;implementation;assessment
+-meter | sonek | ölçer | thermometer;voltmeter
+-ous | sonek | -lı, dolu (sıfat) | hazardous;porous;numerous;homogeneous
+-scope | sonek | gözlem aleti | microscope;telescope
+-tion, -sion | sonek | eylem, süreç (isim) | erosion;emission;mutation;suspension
+cede, ceed, cess | kök | gitmek | precede;proceed;process;exceed
+dic, dict | kök | söylemek | predict;contradict;indicate
+duc, duct | kök | götürmek, yönetmek | reduce;produce;induce;conductor
+fer | kök | taşımak | transfer;fertile
+flu, flux | kök | akmak | fluctuate;influence;fluid
+ject | kök | atmak | inject;reject;project
+mit, mis | kök | göndermek | emit;transmit;emission
+pel, puls | kök | itmek | repel;propel
+pon, pos | kök | koymak | compose;dispose;postpone;expose
+port | kök | taşımak | support;transport
+rupt | kök | kırmak | interrupt;disrupt;abrupt
+scrib, script | kök | yazmak | describe;prescribe
+solv, solu | kök | çözmek | dissolve;solvent;soluble;solution
+spect, spic | kök | bakmak | aspect;inspect;prospect
+struct | kök | kurmak | structure;construct
+tain, ten | kök | tutmak | sustain;maintain;retain;obtain;contain
+tract | kök | çekmek | extract;contract;attract
+vers, vert | kök | çevirmek | convert;reverse;diverse
+vid, vis | kök | görmek | evident;visible;vision
+vol, volv | kök | yuvarlamak | evolve;involve
+vor | kök | yemek | carnivore;herbivore

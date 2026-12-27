@@ -1,0 +1,239 @@
+{
+ "parcalar": {
+  "c1": {
+   "tur": "cloze",
+   "metin": "Cities are often several degrees warmer than the surrounding countryside, a phenomenon known as the urban heat island. The effect arises largely because asphalt, concrete and brick (21) ---- large amounts of solar radiation during the day and release it slowly after sunset. In addition, the replacement of vegetation with impermeable surfaces reduces evaporation, which would otherwise cool the air. Waste heat from vehicles, air conditioners and industry (22) ---- the problem further. (23) ---- rural areas lose heat rapidly after sunset, urban surfaces continue to radiate the energy they stored, so the temperature difference is usually greatest at night. Rising urban temperatures are not merely uncomfortable; they increase the demand for electricity for cooling and (24) ---- serious health risks for elderly residents during heat waves. (25) ---- these problems, many municipalities have begun to plant street trees, install green roofs and use light-coloured paving materials that reflect rather than absorb sunlight."
+  },
+  "c2": {
+   "tur": "cloze",
+   "metin": "CRISPR-Cas9 is a gene-editing tool adapted from a natural defence system (26) ---- bacteria use to protect themselves against viruses. When a virus infects a bacterium, the cell can store short fragments of the viral DNA in its own genome. If the same virus attacks again, these stored sequences are copied into RNA molecules that guide the Cas9 enzyme to the matching viral DNA, (27) ---- it then cuts. In 2012, researchers showed that this mechanism could be reprogrammed: by designing a guide RNA with a chosen sequence, scientists can direct Cas9 to (28) ---- any location in a genome. Once the DNA has been cut, the cell attempts to repair the break, and researchers can exploit this repair process (29) ---- disable a gene or insert a new sequence. Compared with earlier techniques, CRISPR is cheaper, faster and more precise; (30) ----, it can sometimes cut DNA at unintended sites, so these off-target effects must be carefully assessed before any clinical application."
+  }
+ },
+ "sorular": [
+  {
+   "n": 21,
+   "b": "cloze",
+   "p": "c1",
+   "k": "",
+   "s": [
+    "absorb",
+    "emit",
+    "dissolve",
+    "deplete",
+    "refute"
+   ],
+   "c": 0,
+   "a": "Yapı malzemeleri gündüz güneş ışınımını 'soğurur' (absorb), gece yavaşça geri verir; 'release it slowly after sunset' bunu gösterir. 'Emit' gündüz salım anlamı vererek cümleyle çelişir; 'dissolve' ve 'refute' anlamsızdır.",
+   "w": [
+    "absorb_v",
+    "emit_v",
+    "dissolve_v",
+    "deplete_v",
+    "refute_v",
+    "radiation_term",
+    "phenomenon_n"
+   ]
+  },
+  {
+   "n": 22,
+   "b": "cloze",
+   "p": "c1",
+   "k": "",
+   "s": [
+    "alleviates",
+    "mitigates",
+    "aggravates",
+    "conserves",
+    "verifies"
+   ],
+   "c": 2,
+   "a": "Atık ısı sorunu 'daha da' (further) kötüleştirir; 'aggravates' uyar. 'Alleviates' ve 'mitigates' hafifletme anlamıyla atık ısının etkisine ve 'further' sözcüğüne ters düşer.",
+   "w": [
+    "aggravate_v",
+    "alleviate_v",
+    "mitigate_v",
+    "conserve_v",
+    "verify_v"
+   ]
+  },
+  {
+   "n": 23,
+   "b": "cloze",
+   "p": "c1",
+   "k": "",
+   "s": [
+    "Unless",
+    "So that",
+    "Provided that",
+    "Because of",
+    "Whereas"
+   ],
+   "c": 4,
+   "a": "Kırsal alanların hızla ısı kaybetmesi ile kent yüzeylerinin ışımayı sürdürmesi karşıtlanıyor; 'whereas' uyar. 'Because of' edattır, ardından yan cümle gelemez; 'unless', 'provided that' koşul, 'so that' amaç bildirir.",
+   "w": [
+    "whereas_conj",
+    "unless_conj",
+    "so-that_conj",
+    "provided-that_conj",
+    "because-of_conj",
+    "rapidly_adv"
+   ]
+  },
+  {
+   "n": 24,
+   "b": "cloze",
+   "p": "c1",
+   "k": "",
+   "s": [
+    "cope with",
+    "run out of",
+    "phase out",
+    "give rise to",
+    "look into"
+   ],
+   "c": 3,
+   "a": "Yükselen sıcaklıklar yaşlılar için ciddi sağlık risklerine 'yol açar' (give rise to). 'Cope with' (başa çıkmak) ve 'look into' (incelemek) öznesi sıcaklık olamaz; 'phase out' (aşamalı kaldırmak) anlamı ters düşer.",
+   "w": [
+    "give-rise-to_phr",
+    "cope-with_phr",
+    "run-out-of_phr",
+    "phase-out_phr",
+    "look-into_phr",
+    "risk_n"
+   ]
+  },
+  {
+   "n": 25,
+   "b": "cloze",
+   "p": "c1",
+   "k": "",
+   "s": [
+    "In the absence of",
+    "In response to",
+    "At the expense of",
+    "With the exception of",
+    "On behalf of"
+   ],
+   "c": 1,
+   "a": "Belediyeler bu sorunlara 'karşılık olarak' (in response to) ağaç dikiyor, yeşil çatı kuruyor. 'In the absence of' sorunların yokluğunu ima eder; 'at the expense of' (pahasına) ve 'on behalf of' (adına) anlam vermez.",
+   "w": [
+    "in-response-to_prep",
+    "in-the-absence-of_prep",
+    "at-the-expense-of_prep",
+    "with-the-exception-of_prep",
+    "on-behalf-of_prep"
+   ]
+  },
+  {
+   "n": 26,
+   "b": "cloze",
+   "p": "c2",
+   "k": "",
+   "s": [
+    "whose",
+    "where",
+    "what",
+    "when",
+    "that"
+   ],
+   "c": 4,
+   "a": "'A natural defence system' ismini niteleyen ve 'use' fiilinin nesnesi olan ilgi zamiri 'that' olur. 'What' önünde isim varken kullanılmaz; 'where' ve 'when' yer ve zaman bildirir, 'whose' ardından isim ister.",
+   "w": [
+    "protect_v",
+    "bacterium_term",
+    "virus_term"
+   ]
+  },
+  {
+   "n": 27,
+   "b": "cloze",
+   "p": "c2",
+   "k": "",
+   "s": [
+    "which",
+    "where",
+    "that",
+    "whose",
+    "whom"
+   ],
+   "c": 0,
+   "a": "Virgülden sonra 'viral DNA'yı niteleyen ve 'cuts' fiilinin nesnesi olan tanımlamayan ilgi zamiri 'which'tir. 'That' virgüllü ilgi cümlesinde kullanılmaz; 'whom' insanlar için, 'where' yer için kullanılır.",
+   "w": [
+    "enzyme_term",
+    "molecule_term",
+    "fragment_term"
+   ]
+  },
+  {
+   "n": 28,
+   "b": "cloze",
+   "p": "c2",
+   "k": "",
+   "s": [
+    "barely",
+    "virtually",
+    "scarcely",
+    "merely",
+    "solely"
+   ],
+   "c": 1,
+   "a": "Yeniden programlanabilen mekanizma Cas9'u genomda 'neredeyse her' (virtually any) konuma yönlendirebilir. 'Barely' ve 'scarcely' (ancak, güçbela) olumsuz anlam taşır; 'merely' ve 'solely' 'any' ile uyuşmaz.",
+   "w": [
+    "virtually_adv",
+    "barely_adv",
+    "scarcely_adv",
+    "merely_adv",
+    "solely_adv",
+    "mechanism_n"
+   ]
+  },
+  {
+   "n": 29,
+   "b": "cloze",
+   "p": "c2",
+   "k": "",
+   "s": [
+    "so that",
+    "rather than",
+    "in order to",
+    "in case",
+    "as long as"
+   ],
+   "c": 2,
+   "a": "Onarım süreci bir geni devre dışı bırakmak 'amacıyla' kullanılıyor ve ardından yalın fiil (disable) geliyor; 'in order to' uyar. 'So that', 'in case' ve 'as long as' arkasından tam yan cümle ister; 'rather than' amacı tersine çevirir.",
+   "w": [
+    "in-order-to_conj",
+    "so-that_conj",
+    "rather-than_conj",
+    "in-case_conj",
+    "as-long-as_conj",
+    "exploit_v",
+    "process_n"
+   ]
+  },
+  {
+   "n": 30,
+   "b": "cloze",
+   "p": "c2",
+   "k": "",
+   "s": [
+    "therefore",
+    "similarly",
+    "for instance",
+    "nevertheless",
+    "in other words"
+   ],
+   "c": 3,
+   "a": "Önceki yarıda CRISPR'ın üstünlükleri, sonraki yarıda istenmeyen kesimler anlatılıyor; karşıtlık için 'nevertheless' gerekir. 'Therefore' sonuç, 'similarly' benzerlik, 'for instance' örnek bildirir.",
+   "w": [
+    "nevertheless_conj",
+    "therefore_conj",
+    "similarly_conj",
+    "for-instance_conj",
+    "in-other-words_conj",
+    "precise_adj",
+    "assess_v"
+   ]
+  }
+ ]
+}

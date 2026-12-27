@@ -1,0 +1,60 @@
+# Fen alanı terimleri (Science Word List kaynaklı seçki; okuma ve çeviri için)
+@oncelik 2
+species|term|tür (canlı; tekil ve çoğul aynı)|kind;type|More than 200 species of birds live in the wetland.|Sulak alanda 200'den fazla kuş türü yaşıyor.|||a species of sth|
+organism|term|organizma, canlı|living thing;creature;life form|Tiny organisms in the soil recycle nutrients.|Topraktaki küçük canlılar besin maddelerini geri dönüştürür.|organic (adj)||||organizma
+cell|term|hücre; pil|electrochemical cell (pil anlamı)|The human body contains trillions of cells.|İnsan vücudu trilyonlarca hücre içerir.|cellular (adj)|||
+tissue|term|doku||Muscle tissue needs a lot of oxygen.|Kas dokusu çok fazla oksijene ihtiyaç duyar.||||
+molecule|term|molekül|particle|A water molecule has two hydrogen atoms and one oxygen atom.|Bir su molekülünde iki hidrojen ve bir oksijen atomu bulunur.|molecular (adj)||||molekül
+compound|term|bileşik|chemical compound;substance|Salt is a compound of sodium and chlorine.|Tuz, sodyum ve klorun bir bileşiğidir.||||mixture (karışım)
+element|term|element; öğe|chemical element;component (öğe anlamı)|Carbon is the basic element of all living things.|Karbon tüm canlıların temel elementidir.|elemental (adj)||||element
+enzyme|term|enzim|catalyst;protein|Enzymes speed up reactions in the body.|Enzimler vücuttaki tepkimeleri hızlandırır.|enzymatic (adj)||||enzim
+protein|term|protein|nutrient;amino acid chain|Eggs are a good source of protein.|Yumurta iyi bir protein kaynağıdır.|||||protein
+nutrient|term|besin maddesi|nourishment;food;mineral|Roots take up water and nutrients from the soil.|Kökler topraktan su ve besin maddeleri alır.|nutrition (n);nutritious (adj)|||
+membrane|term|zar|layer;film;sheet|The cell membrane controls what enters the cell.|Hücre zarı hücreye neyin gireceğini denetler.|||||membran
+gene|term|gen|DNA sequence;hereditary unit|This gene controls the colour of the fruit.|Bu gen meyvenin rengini denetler.|genetic (adj);genome (n)||||gen
+inherit|term|kalıtımla almak, miras almak|be born with;receive|Children inherit half of their genes from each parent.|Çocuklar genlerinin yarısını her bir ebeveynden kalıtımla alır.|inheritance (n);inherited (adj)|||
+mutation|term|mutasyon, değişinim|alteration;change;variation|A single mutation can make a virus more dangerous.|Tek bir mutasyon bir virüsü daha tehlikeli hâle getirebilir.|mutate (v);mutant (n)||||mutasyon
+bacterium|term|bakteri (çoğ. bacteria)|microbe;germ;microorganism|Some bacteria help us digest food.|Bazı bakteriler besinleri sindirmemize yardımcı olur.|bacterial (adj)||||bakteri
+virus|term|virüs|pathogen;microbe;germ|The virus spreads through coughing.|Virüs öksürük yoluyla yayılır.|viral (adj)||||virüs
+pathogen|term|patojen, hastalık etkeni|germ;microbe;agent|Boiling water kills most pathogens.|Suyu kaynatmak patojenlerin çoğunu öldürür.|pathogenic (adj)|path (hastalık) + gen (üretmek)|||patojen
+infection|term|enfeksiyon|disease;contamination;illness|The wound was cleaned to prevent infection.|Yara enfeksiyonu önlemek için temizlendi.|infect (v);infectious (adj)||||enfeksiyon
+symptom|term|belirti|sign;indication;manifestation|Fever is a common symptom of the flu.|Ateş gribin yaygın bir belirtisidir.|symptomatic (adj)||||semptom
+diagnose|term|teşhis etmek, tanı koymak|identify;detect;determine|The disease can be diagnosed with a simple blood test.|Hastalık basit bir kan testiyle teşhis edilebilir.|diagnosis (n);diagnostic (adj)||||teşhis koymak (diyagnoz)
+vaccine|term|aşı|jab (gündelik)|The vaccine protects against four types of the virus.|Aşı virüsün dört tipine karşı koruma sağlar.|vaccinate (v);vaccination (n)|||
+immune system|term|bağışıklık sistemi|body's defences|The immune system fights infections.|Bağışıklık sistemi enfeksiyonlarla savaşır.|immunity (n)||||immün sistem
+photosynthesis|term|fotosentez||Photosynthesis converts light energy into chemical energy.|Fotosentez ışık enerjisini kimyasal enerjiye dönüştürür.||photo (ışık) + synthesis|||fotosentez
+respiration|term|solunum (hücresel solunum dahil)|cellular respiration|Respiration releases energy from food.|Solunum besinlerden enerji açığa çıkarır.|respiratory (adj)||||respirasyon (tıpta solunum)
+metabolism|term|metabolizma|metabolic processes|Exercise speeds up metabolism.|Egzersiz metabolizmayı hızlandırır.|metabolic (adj)||||metabolizma
+habitat|term|yaşam alanı, habitat|environment;home;territory|The loss of habitat is the main threat to the species.|Yaşam alanı kaybı türün başlıca tehdididir.|||||habitat
+ecosystem|term|ekosistem|environment;biome|Wetlands are rich ecosystems.|Sulak alanlar zengin ekosistemlerdir.||eco (ev/çevre) + system|||ekosistem
+biodiversity|term|biyolojik çeşitlilik|biological diversity;variety of life|Tropical forests have the highest biodiversity on Earth.|Tropik ormanlar Dünya'daki en yüksek biyolojik çeşitliliğe sahiptir.||bio (yaşam) + diversity|||biyoçeşitlilik
+extinct|term|soyu tükenmiş|vanished;died out;lost|Dodos became extinct in the seventeenth century.|Dodo kuşlarının soyu on yedinci yüzyılda tükendi.|extinction (n)||become extinct|
+predator|term|yırtıcı, avcı hayvan|hunter;carnivore|Wolves are the main predators of deer.|Kurtlar geyiklerin başlıca avcılarıdır.|predatory (adj);prey (n: av)|||prey|predatör
+climate|term|iklim|weather conditions|The climate of the region is hot and dry.|Bölgenin iklimi sıcak ve kurudur.|climatic (adj)|||weather (hava durumu)|!klima: Türkçede klima cihaz demektir; climate iklimdir
+atmosphere|term|atmosfer|air;sky|The atmosphere protects us from meteors.|Atmosfer bizi göktaşlarından korur.|atmospheric (adj)|atmo (buhar) + sphere (küre)|||atmosfer
+greenhouse gas|term|sera gazı|heat-trapping gas|Methane is a powerful greenhouse gas.|Metan güçlü bir sera gazıdır.||||
+fossil fuel|term|fosil yakıt||Burning fossil fuels releases carbon dioxide.|Fosil yakıtları yakmak karbondioksit salar.|||e.g. coal, oil, natural gas||fosil yakıt
+sediment|term|tortu, çökelti|deposit;residue;silt|Rivers carry sediment to the sea.|Nehirler denize tortu taşır.|sedimentary (adj)||||sediment (tortu)
+erosion|term|erozyon, aşınma|wearing away;abrasion|Tree roots protect the soil from erosion.|Ağaç kökleri toprağı erozyondan korur.|erode (v)|||weathering;corrosion|erozyon
+drought|term|kuraklık|dry spell;water shortage|The drought destroyed most of the harvest.|Kuraklık hasadın çoğunu yok etti.||||
+glacier|term|buzul|ice mass;river of ice|The glacier has retreated by two kilometres.|Buzul iki kilometre geri çekildi.|glacial (adj)|||
+orbit|term|yörünge; yörüngede dönmek|path;trajectory;revolve around|The Moon orbits the Earth every 27 days.|Ay her 27 günde bir Dünya'nın çevresinde döner.|orbital (adj)|||
+gravity|term|kütleçekimi, yerçekimi|gravitation;attraction|Gravity keeps the planets in their orbits.|Kütleçekimi gezegenleri yörüngelerinde tutar.|gravitational (adj)||||gravite
+friction|term|sürtünme|resistance;rubbing|Friction slows down moving objects.|Sürtünme hareket eden cisimleri yavaşlatır.|frictional (adj)|||
+density|term|yoğunluk|compactness;mass per volume|Ice has a lower density than water.|Buzun yoğunluğu sudan düşüktür.|dense (adj)||||dansite (yoğunluk)
+pressure|term|basınç; baskı|compression;stress|Air pressure falls as you climb higher.|Yükseğe çıktıkça hava basıncı düşer.|press (v)|||
+velocity|term|hız (yönlü, vektörel)|speed;rate;pace|The velocity of the rocket increased steadily.|Roketin hızı istikrarlı biçimde arttı.||||speed (sürat)
+wavelength|term|dalga boyu||Red light has a longer wavelength than blue light.|Kırmızı ışığın dalga boyu mavi ışığınkinden uzundur.||||
+radiation|term|ışınım, radyasyon|emission;rays;energy|The Sun emits radiation across many wavelengths.|Güneş birçok dalga boyunda ışınım yayar.|radiate (v);radioactive (adj)||||radyasyon
+circuit|term|devre|loop;network|A short circuit can start a fire.|Kısa devre yangın başlatabilir.||||
+voltage|term|gerilim, voltaj|potential difference;tension|The battery provides a voltage of 12 volts.|Batarya 12 voltluk bir gerilim sağlar.|||||voltaj
+current|term|akım|flow;stream|An electric current flows through the wire.|Telden bir elektrik akımı geçer.|current (adj: güncel)|||
+conductor|term|iletken|conducting material|Copper is an excellent conductor of electricity.|Bakır mükemmel bir elektrik iletkenidir.|conduct (v);conductivity (n)|||insulator (yalıtkan)|!kondüktör: Türkçede tren görevlisi; burada iletken
+insulate|term|yalıtmak|shield;protect;lag|Wool insulates the body against cold.|Yün vücudu soğuğa karşı yalıtır.|insulation (n);insulator (n)|||isolate|izole etmek
+alloy|term|alaşım|mixture of metals;blend|Steel is an alloy of iron and carbon.|Çelik demir ve karbonun bir alaşımıdır.||||
+corrosion|term|korozyon, aşınma|rusting;oxidation;deterioration|Salt water speeds up the corrosion of steel.|Tuzlu su çeliğin korozyonunu hızlandırır.|corrode (v);corrosive (adj)||||korozyon
+catalyst|term|katalizör|promoter;stimulus|Platinum acts as a catalyst in car exhausts.|Platin araba egzozlarında katalizör görevi görür.|catalyse (v)||||katalizör
+acid|term|asit|acidic substance|Lemon juice contains citric acid.|Limon suyu sitrik asit içerir.|acidic (adj);acidity (n)||||asit
+solvent|term|çözücü|dissolving agent|Water is the most common solvent in nature.|Su doğadaki en yaygın çözücüdür.|solve (v)||||solvent (çözücü)
+particle|term|parçacık, tanecik|grain;fragment;speck|Fine particles in the air can enter the lungs.|Havadaki ince tanecikler akciğerlere girebilir.|||||partikül
+fragment|term|parça, kırıntı|piece;particle;bit|Fragments of the meteorite were found in the desert.|Göktaşının parçaları çölde bulundu.|fragmentation (n);fragmentary (adj)||||!fragman: Türkçede film tanıtımı; burada parça

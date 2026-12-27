@@ -1,0 +1,259 @@
+{
+ "parcalar": {},
+ "sorular": [
+  {
+   "n": 31,
+   "b": "tamamlama",
+   "p": null,
+   "k": "Although electric vehicles produce no exhaust emissions, ----.",
+   "s": [
+    "they are therefore the most suitable means of eliminating air pollution in cities",
+    "their overall environmental benefit depends largely on how the electricity used to charge them is generated",
+    "petrol engines release carbon dioxide and nitrogen oxides directly into the air",
+    "because their batteries can be recharged at home overnight",
+    "governments in several countries offer tax incentives to people who buy them"
+   ],
+   "c": 1,
+   "a": "'Although' egzoz salımı olmamasına karşın bir çekince bekletir: çevresel yarar elektriğin nasıl üretildiğine bağlıdır. 'Therefore' içeren seçenek karşıtlık bağlacıyla çelişir; vergi teşviki seçeneği bir karşıtlık kurmaz, 'because' ile başlayan seçenekte ana cümle yoktur.",
+   "w": [
+    "although_conj",
+    "depend-on_prep",
+    "largely_adv",
+    "generate_v",
+    "emission_n",
+    "eliminate_v",
+    "suitable_adj"
+   ]
+  },
+  {
+   "n": 32,
+   "b": "tamamlama",
+   "p": null,
+   "k": "----, the bridge was closed to heavy traffic until engineers could assess the extent of the damage.",
+   "s": [
+    "Even though the structure had passed every inspection without any defects",
+    "Unless the steel used in its construction had been protected against corrosion",
+    "So that the traffic load on the deck could be increased",
+    "As soon as cracks were detected in two of its main steel girders",
+    "Whereas most modern bridges are made of reinforced concrete"
+   ],
+   "c": 3,
+   "a": "Köprünün kapatılması ve 'the damage' ifadesi bir hasarın bulunduğunu gerektirir; çatlakların tespit edilir edilmez kapatma uyar. 'Even though' seçeneği hiçbir kusur olmadığını söyleyerek 'damage' ile çelişir; 'so that' seçeneği kapatmanın amacıyla ters düşer.",
+   "w": [
+    "as-soon-as_conj",
+    "detect_v",
+    "assess_v",
+    "extent_n",
+    "corrosion_term"
+   ]
+  },
+  {
+   "n": 33,
+   "b": "tamamlama",
+   "p": null,
+   "k": "The more carbon dioxide the oceans absorb from the atmosphere, ----.",
+   "s": [
+    "the more acidic seawater becomes, which makes it harder for corals and shellfish to build their calcium carbonate skeletons",
+    "the less greenhouse gas has been emitted by industrial activity over the past century",
+    "so that marine organisms can use it for photosynthesis in deeper waters",
+    "although the pH of seawater has remained constant for millions of years",
+    "since most of the gas dissolves in the cold waters near the poles"
+   ],
+   "c": 0,
+   "a": "'The more ..., the more ...' karşılaştırma yapısı ikinci yarıda da 'the + karşılaştırma' ister; okyanus asitlenmesi anlamca da uyar. 'The less' ile başlayan seçenek yapıya uysa da emisyonla absürt bir neden-sonuç kurar; diğerleri yapıyı tamamlamaz.",
+   "w": [
+    "absorb_v",
+    "atmosphere_term",
+    "greenhouse-gas_term",
+    "emit_v",
+    "photosynthesis_term",
+    "constant_adj",
+    "dissolve_v"
+   ]
+  },
+  {
+   "n": 34,
+   "b": "tamamlama",
+   "p": null,
+   "k": "Unless a vaccine is stored at the correct temperature throughout its journey from the factory to the clinic, ----.",
+   "s": [
+    "it will be distributed more rapidly to remote areas",
+    "health workers had been trained to administer it safely",
+    "the immune system produces antibodies against the pathogen",
+    "it is therefore considered one of the most effective vaccines ever developed",
+    "it may lose its potency and fail to protect the people who receive it"
+   ],
+   "c": 4,
+   "a": "'Unless' (-medikçe) olumsuz bir sonuç bekletir: doğru sıcaklıkta saklanmayan aşı etkisini yitirebilir. Hızlı dağıtım ve 'most effective' seçenekleri koşulla mantıksal ilişki kurmaz; 'had been trained' zaman yönünden de uyumsuzdur.",
+   "w": [
+    "unless_conj",
+    "throughout_prep",
+    "protect_v",
+    "vaccine_term",
+    "immune-system_term",
+    "pathogen_term",
+    "distribute_v"
+   ]
+  },
+  {
+   "n": 35,
+   "b": "tamamlama",
+   "p": null,
+   "k": "Just as a prism separates white light into its component colours, ----.",
+   "s": [
+    "the speed of light in a vacuum is approximately 300,000 kilometres per second",
+    "astronomers could determine the temperature of a star only by measuring its distance",
+    "a spectrograph spreads the light from a distant star into a spectrum that reveals the elements in its atmosphere",
+    "because different wavelengths are bent by different amounts as they pass through the glass",
+    "white light consists of a mixture of all the visible wavelengths"
+   ],
+   "c": 2,
+   "a": "'Just as' (tıpkı ... gibi) bir benzetme kurar; ikinci yarı da ışığı bileşenlerine ayıran bir düzeneği anlatmalıdır: tayfçeker. Işık hızı ve beyaz ışığın bileşimi seçenekleri doğru bilgi olsa da benzetmeyi tamamlamaz; 'because' seçeneğinde ana cümle yoktur.",
+   "w": [
+    "separate_v",
+    "component_n",
+    "reveal_v",
+    "element_term",
+    "approximately_adv",
+    "wavelength_term",
+    "consist-of_prep"
+   ]
+  },
+  {
+   "n": 36,
+   "b": "tamamlama",
+   "p": null,
+   "k": "Some species of bacteria can double their numbers every twenty minutes under ideal conditions, ----.",
+   "s": [
+    "whereas they are unable to reproduce at all in the presence of nutrients",
+    "so that antibiotics were first discovered by Alexander Fleming in 1928",
+    "although this is why food kept in a refrigerator spoils more quickly",
+    "which means that a single cell could, in theory, give rise to millions of descendants within several hours",
+    "unless their populations had been limited by the availability of oxygen"
+   ],
+   "c": 3,
+   "a": "Yirmi dakikada ikiye katlanma, kuramsal olarak birkaç saatte milyonlarca hücreye ulaşmak demektir; 'which means that' bu sonucu bağlar. Besin varlığında üreyememe ideal koşullarla çelişir; 'although this is why' hem bağlaç hem anlam yönünden bozuktur.",
+   "w": [
+    "species_term",
+    "bacterium_term",
+    "give-rise-to_phr",
+    "presence_n",
+    "nutrient_term",
+    "ideal_adj"
+   ]
+  },
+  {
+   "n": 37,
+   "b": "tamamlama",
+   "p": null,
+   "k": "Despite having been designed to operate for only ninety days, ----.",
+   "s": [
+    "engineers expected the rover to stop working within a few weeks",
+    "the Mars rover Opportunity continued to explore the planet's surface for nearly fifteen years",
+    "dust storms are frequent and can last for several months on Mars",
+    "because its solar panels were cleaned regularly by passing winds",
+    "the mission's budget was considerably lower than that of later rovers"
+   ],
+   "c": 1,
+   "a": "'Despite having been designed' ile başlayan yapının öznesi tasarlanan araçtır ve beklenmedik bir sonuç ister: Opportunity yaklaşık on beş yıl çalıştı. Mühendislerin beklentisi karşıtlık kurmaz ve özne uyuşmaz; toz fırtınası ve bütçe seçeneklerinin öznesi de tasarlanan şey değildir.",
+   "w": [
+    "despite_conj",
+    "explore_v",
+    "nearly_adv",
+    "considerably_adv"
+   ]
+  },
+  {
+   "n": 38,
+   "b": "tamamlama",
+   "p": null,
+   "k": "----, the researchers could not rule out the possibility that the observed effect was simply due to chance.",
+   "s": [
+    "Since the study included only twelve participants",
+    "Although the sample was small and poorly controlled",
+    "Provided that the results were statistically significant",
+    "In order to increase the reliability of their findings",
+    "Because the experiment had been repeated thousands of times with consistent results"
+   ],
+   "c": 0,
+   "a": "Yalnız on iki katılımcı, sonucun şansa bağlı olma olasılığının dışlanamamasının nedenidir; 'since' neden bildirir. 'Although' küçük örneklemi bu sonuçla karşıtlar, oysa ilişki nedenseldir; binlerce tekrar seçeneği sonuçla çelişir.",
+   "w": [
+    "since_conj",
+    "rule-out_phr",
+    "observe_v",
+    "due-to_conj",
+    "sample_n",
+    "reliable_adj",
+    "consistent_adj",
+    "finding_n"
+   ]
+  },
+  {
+   "n": 39,
+   "b": "tamamlama",
+   "p": null,
+   "k": "Glaciers act as natural reservoirs, ----.",
+   "s": [
+    "although they cover about ten percent of the Earth's land surface",
+    "so that sea levels have fallen steadily over the past century",
+    "which is why deserts receive very little rainfall throughout the year",
+    "unless the temperature of the atmosphere remains below the freezing point",
+    "storing water as ice during the cold season and releasing it as meltwater during the warmer months, when rivers would otherwise run low"
+   ],
+   "c": 4,
+   "a": "'Doğal rezervuar' benzetmesini açıklayan ortaç yapısı uyar: buzullar suyu kışın depolar, sıcak aylarda bırakır. 'Although' seçeneği karşıtlık kurmaz; deniz seviyesinin düştüğü bilgisi yanlıştır, çöller seçeneği ilgisizdir.",
+   "w": [
+    "glacier_term",
+    "store_v",
+    "release_v",
+    "otherwise_conj",
+    "steadily_adv",
+    "throughout_prep"
+   ]
+  },
+  {
+   "n": 40,
+   "b": "tamamlama",
+   "p": null,
+   "k": "Whereas classical computers process information as bits that are either 0 or 1, ----.",
+   "s": [
+    "they have become faster and cheaper with every new generation of microprocessor",
+    "the first electronic computers were built during the Second World War",
+    "quantum computers use qubits, which can exist in a superposition of both states at the same time",
+    "programmers must write their code in a language that the machine can understand",
+    "transistors are usually made from semiconductor materials such as silicon"
+   ],
+   "c": 2,
+   "a": "'Whereas' bir karşıtlık kurar; klasik bitlerin karşısına iki durumu aynı anda taşıyabilen kübitler konmalıdır. Diğer seçenekler klasik bilgisayarlarla ilgili doğru ya da ilgisiz bilgiler verir ama karşıtlık oluşturmaz.",
+   "w": [
+    "whereas_conj",
+    "either-x-or_conj",
+    "process_n"
+   ]
+  },
+  {
+   "n": 41,
+   "b": "tamamlama",
+   "p": null,
+   "k": "Not only do wetlands provide habitat for a wide variety of birds and fish, ----.",
+   "s": [
+    "but they also filter pollutants from water and reduce the risk of flooding by absorbing excess rainfall",
+    "and they are therefore drained to create farmland in many regions",
+    "whereas forests store more carbon per hectare than any other ecosystem",
+    "so that migratory species rarely stop there during their long journeys",
+    "although they have been protected by an international agreement since 1971"
+   ],
+   "c": 0,
+   "a": "Devrik 'Not only do ...' yapısı ikinci yarıda 'but ... also' ister; sulak alanların ek yararları anlamca da uyar. Öteki seçenekler bu yapıyı tamamlamaz; göçmen türlerin uğramadığı seçeneği ilk yarıyla da çelişir.",
+   "w": [
+    "not-only-x-but-also_conj",
+    "habitat_term",
+    "variety_n",
+    "pollution_n",
+    "risk_n",
+    "absorb_v",
+    "excessive_adj"
+   ]
+  }
+ ]
+}

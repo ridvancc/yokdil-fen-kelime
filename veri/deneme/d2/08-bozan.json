@@ -1,0 +1,145 @@
+{
+ "parcalar": {},
+ "sorular": [
+  {
+   "n": 60,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) Lithium-ion batteries power most of today's mobile phones, laptops and electric vehicles. (II) During charging, lithium ions move from the cathode through an electrolyte to the anode, where they are stored between layers of graphite. (III) Lithium is the lightest of all metals and is soft enough to be cut with a knife. (IV) When the battery is discharged, the ions travel back to the cathode while electrons flow through the external circuit to power the device. (V) Over hundreds of such cycles, side reactions gradually reduce the amount of lithium available, which is why battery capacity declines with age.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 2,
+   "a": "Paragraf bataryanın şarj, deşarj ve yaşlanma süreçlerini sırayla anlatıyor. (III) lityumun hafifliği ve yumuşaklığı hakkında genel bir bilgi vererek iyonların hareketini anlatan II ve IV arasındaki akışı bozuyor.",
+   "w": [
+    "store_v",
+    "circuit_term",
+    "gradually_adv",
+    "reduce_v",
+    "capacity_n",
+    "decline_v"
+   ]
+  },
+  {
+   "n": 61,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) Coral reefs depend on a partnership between coral animals and microscopic algae that live inside their tissues. (II) The algae supply the coral with sugars produced by photosynthesis, while the coral provides the algae with shelter and nutrients. (III) When seawater becomes unusually warm, however, this partnership breaks down and the coral expels the algae. (IV) Without them, the coral loses its colour and, if high temperatures persist, may eventually starve to death. (V) Australia's Great Barrier Reef is the largest coral reef system in the world and stretches for more than 2,000 kilometres.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 4,
+   "a": "Paragraf mercan ile alg arasındaki ortaklığı ve sıcaklık artışıyla bu ortaklığın bozulmasını (ağarma) anlatıyor. (V) Büyük Set Resifi'nin büyüklüğüne değinerek ağarma sürecinden kopuyor.",
+   "w": [
+    "depend-on_prep",
+    "microscopic_adj",
+    "tissue_term",
+    "photosynthesis_term",
+    "nutrient_term",
+    "break-down_phr",
+    "persist_v"
+   ]
+  },
+  {
+   "n": 62,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) Turbulence in the Earth's atmosphere causes starlight to flicker and blurs the images captured by ground-based telescopes. (II) The first telescopes were built in the Netherlands in the early seventeenth century and were soon improved by Galileo. (III) To overcome this problem, many large observatories now use adaptive optics, a technology that corrects the distortion in real time. (IV) A sensor measures how the incoming light has been disturbed, and a deformable mirror changes its shape hundreds of times per second to cancel out the effect. (V) As a result, some ground-based telescopes can now produce images almost as sharp as those obtained from space.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 1,
+   "a": "Paragraf atmosfer türbülansının yarattığı bulanıklığı ve uyarlamalı optikle çözümünü anlatıyor; (III)'teki 'this problem' doğrudan (I)'e gönderme yapar. (II) teleskopların tarihine değinerek bu bağı koparıyor.",
+   "w": [
+    "atmosphere_term",
+    "measure_v",
+    "produce_v",
+    "obtain_v"
+   ]
+  },
+  {
+   "n": 63,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) Cement production is responsible for a substantial share of global carbon dioxide emissions, roughly eight percent. (II) Much of this carbon dioxide is released when limestone is heated in kilns to produce lime, the main ingredient of cement. (III) Additional emissions come from the fossil fuels burned to reach the very high temperatures that this process requires. (IV) The ancient Romans built the dome of the Pantheon from concrete, and it is still standing nearly two thousand years later. (V) Researchers are therefore developing alternative binders and methods of capturing carbon dioxide at cement plants to reduce the industry's impact on the climate.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 3,
+   "a": "Paragraf çimento üretiminin karbondioksit salımını, kaynaklarını ve azaltma çabalarını anlatıyor. (IV) Roma betonunun dayanıklılığına geçerek salım konusundan uzaklaşıyor; (V)'teki 'therefore' de (III)'e bağlanır.",
+   "w": [
+    "be-responsible-for_prep",
+    "substantial_adj",
+    "emission_n",
+    "roughly_adv",
+    "release_v",
+    "fossil-fuel_term",
+    "alternative_n",
+    "impact_n"
+   ]
+  },
+  {
+   "n": 64,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) Enzymes are proteins that speed up chemical reactions in living cells without being consumed in the process. (II) Each enzyme has an active site whose shape allows it to bind only to specific molecules, known as substrates. (III) Proteins are also an important part of the human diet and are found in foods such as meat, eggs and beans. (IV) If the temperature rises too high, the bonds that hold the enzyme in its shape break, and the active site can no longer bind its substrate. (V) This loss of shape, known as denaturation, explains why most enzymes in the human body function best within a narrow range of temperatures.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 2,
+   "a": "Paragraf enzimlerin işlevini, aktif bölgenin biçimini ve sıcaklıkla bozulmasını anlatıyor. (III) proteinlerin beslenmedeki yerine geçerek enzim konusundan sapıyor.",
+   "w": [
+    "enzyme_term",
+    "protein_term",
+    "consume_v",
+    "molecule_term",
+    "function_n",
+    "range_n"
+   ]
+  },
+  {
+   "n": 65,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) The Global Positioning System relies on a network of satellites that continuously broadcast signals containing the exact time at which each signal was sent. (II) A receiver on the ground calculates its distance from each satellite by measuring how long the signals took to arrive. (III) By combining distances from at least four satellites, the receiver can determine its position as well as correct errors in its own clock. (IV) Because the signals travel at the speed of light, even a timing error of one millionth of a second would produce a position error of about 300 metres. (V) Many people now prefer to use their smartphones rather than paper maps when they travel in unfamiliar cities.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 4,
+   "a": "Paragraf GPS'in uydu sinyalleriyle konumu nasıl hesapladığını ve zamanlama hatasının önemini teknik olarak anlatıyor. (V) insanların harita tercihine değinerek bu teknik akıştan kopuyor.",
+   "w": [
+    "rely-on_prep",
+    "continuously_adv",
+    "measure_v",
+    "combine_v",
+    "determine_v",
+    "as-well-as_conj",
+    "rather-than_conj"
+   ]
+  }
+ ]
+}

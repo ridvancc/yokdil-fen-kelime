@@ -1,0 +1,154 @@
+{
+ "parcalar": {},
+ "sorular": [
+  {
+   "n": 54,
+   "b": "paragraf",
+   "p": null,
+   "k": "Superconductors are materials that conduct electricity with zero resistance when they are cooled below a certain critical temperature. ---- For this reason, they must usually be cooled with liquid helium, which is expensive and increasingly scarce. The discovery in the 1980s of ceramic compounds that become superconducting at much higher temperatures raised hopes of cheaper applications. However, these materials are brittle and difficult to shape into wires, so their use has remained limited.",
+   "s": [
+    "Copper and aluminium, by contrast, are among the best conductors of electricity at room temperature.",
+    "Such materials are already used in the powerful magnets of the MRI scanners found in many hospitals.",
+    "As a result, ceramic superconductors have replaced metallic ones in most modern devices.",
+    "For most conventional superconductors, however, this temperature lies very close to absolute zero.",
+    "Electrical resistance in ordinary wires converts part of the energy they carry into heat."
+   ],
+   "c": 3,
+   "a": "Boşluktan sonraki 'For this reason, they must usually be cooled with liquid helium' cümlesi, kritik sıcaklığın çok düşük olduğunu söyleyen bir nedene ihtiyaç duyar; bunu yalnız 'this temperature lies very close to absolute zero' verir. Bakır-alüminyum ya da sıradan teller cümlesinde 'they' yanlış özneye gider; seramiklerin metal süperiletkenlerin yerini aldığı bilgisi son cümleyle çelişir.",
+   "w": [
+    "scarce_adj",
+    "compound_term",
+    "limit_v",
+    "conductor_term",
+    "conventional_adj",
+    "convert_v"
+   ]
+  },
+  {
+   "n": 55,
+   "b": "paragraf",
+   "p": null,
+   "k": "---- Because many island birds evolved without ground-dwelling predators, they often nest on the ground and some have even lost the ability to fly. When rats, cats or stoats arrive with human settlers, such birds have few defences against them. In New Zealand, for example, introduced predators have contributed to the decline of numerous native species, including the flightless kakapo. Conservationists have therefore removed predators from several offshore islands so that endangered birds can be relocated there safely.",
+   "s": [
+    "Nevertheless, flightless birds are generally faster runners than birds that can fly.",
+    "Most of these predators were deliberately introduced to control rabbit populations.",
+    "The kakapo, for instance, is a nocturnal parrot that feeds mainly on plants.",
+    "As a result, the populations of many island birds have recovered rapidly in recent decades.",
+    "Island ecosystems are especially vulnerable to the arrival of new predators."
+   ],
+   "c": 4,
+   "a": "Boşluk paragrafın giriş cümlesidir ve sonraki cümlelerin açıkladığı genel fikri vermelidir: ada ekosistemleri yeni avcılara karşı savunmasızdır. 'Nevertheless', 'As a result' ve 'for instance' önceki bir cümleye bağlanan ifadeler olduğu için açılışta kullanılamaz; 'these predators' da henüz söz edilmemiş bir şeye gönderme yapar.",
+   "w": [
+    "vulnerable_adj",
+    "ecosystem_term",
+    "predator_term",
+    "contribute-to_prep",
+    "remove_v",
+    "species_term",
+    "deliberately_adv",
+    "rapidly_adv",
+    "nevertheless_conj"
+   ]
+  },
+  {
+   "n": 56,
+   "b": "paragraf",
+   "p": null,
+   "k": "Concrete is the most widely used construction material in the world, valued for its strength under compression and its relatively low cost. Its production, however, comes at a significant environmental price. The manufacture of cement, the binding ingredient in concrete, requires heating limestone to very high temperatures, a process that releases carbon dioxide both from the fuel that is burned and from the limestone itself. ----",
+   "s": [
+    "Steel bars are often embedded in concrete to improve its strength under tension.",
+    "Consequently, researchers are investigating alternative binders and ways of capturing the gas before it reaches the atmosphere.",
+    "Concrete structures can therefore last for several centuries without any maintenance.",
+    "For this reason, limestone is one of the rarest rocks in the Earth's crust.",
+    "Despite this, cement is rarely used in the construction of large buildings."
+   ],
+   "c": 1,
+   "a": "Paragraf çimento üretiminin karbondioksit salımına odaklanıyor; sonuç bildiren 'Consequently' ile araştırmacıların seçenek bağlayıcılar ve gaz tutma yolları araması bu sorunu bağlar. Çelik donatı cümlesi konuyu dayanıma kaydırır; 'therefore' ve 'For this reason' ile kurulan cümleler salımdan mantıksız sonuçlar çıkarır.",
+   "w": [
+    "release_v",
+    "require_v",
+    "significant_adj",
+    "consequently_conj",
+    "investigate_v",
+    "alternative_n",
+    "relatively_adv",
+    "atmosphere_term"
+   ]
+  },
+  {
+   "n": 57,
+   "b": "paragraf",
+   "p": null,
+   "k": "One of the most productive methods for finding planets around other stars is the transit method. When a planet passes in front of its star as seen from Earth, it blocks a tiny fraction of the star's light. ---- By measuring how much the light dims and how often the dimming recurs, astronomers can estimate both the size of the planet and the length of its orbit. The method has one important limitation, however: it works only when the planet's orbit is aligned almost edge-on with our line of sight.",
+   "s": [
+    "The star itself, however, shows no change in brightness while the planet passes in front of it.",
+    "As a result, the planet becomes clearly visible in photographs taken from Earth.",
+    "However, this limitation does not apply to planets orbiting very small stars.",
+    "Sensitive telescopes can detect this slight and regular drop in brightness.",
+    "Larger planets, by contrast, block less light than smaller ones."
+   ],
+   "c": 3,
+   "a": "Önceki cümle gezegenin yıldız ışığının küçük bir kısmını engellediğini, sonraki cümle ise bu kararmanın ölçülmesini anlatıyor; aradaki köprü bu hafif ve düzenli düşüşün duyarlı teleskoplarla saptanabilmesidir. Yıldızın parlaklığının hiç değişmediğini söyleyen cümle hem önceki hem sonraki cümleyle çelişir; 'this limitation' henüz sözü edilmemiş bir sınırlamaya gönderme yapar, gezegenin fotoğraflarda açıkça görünmesi yöntemin mantığıyla uyuşmaz, büyük gezegenlerin daha az ışık engellemesi ise yanlıştır.",
+   "w": [
+    "detect_v",
+    "estimate_v",
+    "orbit_term",
+    "limitation_n",
+    "measure_v"
+   ]
+  },
+  {
+   "n": 58,
+   "b": "paragraf",
+   "p": null,
+   "k": "Car exhaust contains several harmful gases, including carbon monoxide, nitrogen oxides and unburned hydrocarbons. ---- Inside the converter, a thin coating of precious metals such as platinum and palladium acts as a catalyst, speeding up reactions that convert these pollutants into less harmful substances like carbon dioxide, nitrogen and water. Because the catalyst itself is not consumed, the converter can work for many years. It can, however, be damaged by leaded petrol, since lead coats the metal surface and prevents the gases from reaching it.",
+   "s": [
+    "Platinum is valued not only in industry but also in the manufacture of jewellery.",
+    "To reduce these emissions, most modern vehicles are fitted with a device called a catalytic converter.",
+    "These gases are produced mainly because petrol is a mixture of many different compounds.",
+    "Nevertheless, electric vehicles produce no exhaust gases at all.",
+    "The converter must therefore be replaced every few months."
+   ],
+   "c": 1,
+   "a": "Boşluktan sonraki 'Inside the converter' ifadesindeki belirli 'the converter', konvertörün daha önce tanıtılmış olmasını gerektirir; bunu yalnız 'a device called a catalytic converter' cümlesi yapar. 'The converter must therefore be replaced every few months' hem konvertörü tanıtmadan kullanır hem de 'can work for many years' ile çelişir.",
+   "w": [
+    "harmful_adj",
+    "catalyst_term",
+    "convert_v",
+    "consume_v",
+    "prevent_v",
+    "emission_n",
+    "reduce_v",
+    "device_n",
+    "compound_term"
+   ]
+  },
+  {
+   "n": 59,
+   "b": "paragraf",
+   "p": null,
+   "k": "Aquifers are underground layers of porous rock or sediment that store water. In many agricultural regions, water is pumped out of aquifers far faster than rainfall can replenish them. As the water is removed, the spaces between grains of clay and silt collapse, and the land surface above gradually sinks. ----",
+   "s": [
+    "Because compacted clay cannot hold as much water as before, this sinking also permanently reduces the aquifer's capacity to store water.",
+    "Rainfall, on the other hand, is distributed evenly throughout the year in most deserts.",
+    "This explains why aquifers are usually found at great depths beneath mountain ranges.",
+    "As a result, the land surface rises steadily as more water is extracted.",
+    "Porous rocks such as sandstone can therefore be found on every continent."
+   ],
+   "c": 0,
+   "a": "Son cümle, gözeneklerin çökmesi ve yüzeyin alçalmasının bir başka sonucunu ekleyerek paragrafı tamamlamalıdır: sıkışan kil artık eskisi kadar su tutamaz ve akiferin depolama kapasitesi kalıcı olarak azalır. 'The land surface rises' önceki cümleyle çelişir; çöllerdeki yağış ve kumtaşının yaygınlığı konudan sapar.",
+   "w": [
+    "porous_adj",
+    "store_v",
+    "sediment_term",
+    "collapse_v",
+    "gradually_adv",
+    "capacity_n",
+    "reduce_v",
+    "distribute_v",
+    "extract_v",
+    "permanent_adj"
+   ]
+  }
+ ]
+}

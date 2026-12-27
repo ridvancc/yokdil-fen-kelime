@@ -1,0 +1,147 @@
+{
+ "parcalar": {},
+ "sorular": [
+  {
+   "n": 1,
+   "b": "kelime",
+   "p": null,
+   "k": "Engineers coat the steel components of offshore wind turbines with zinc-rich primers so that the underlying metal can ---- the corrosive effects of salt water for several decades.",
+   "s": [
+    "accelerate",
+    "emit",
+    "withstand",
+    "deplete",
+    "imply"
+   ],
+   "c": 2,
+   "a": "'So that' ile amaç bildiriliyor: kaplama, metalin tuzlu suyun aşındırıcı etkisine onlarca yıl 'dayanabilmesi' (withstand) için yapılıyor. 'Accelerate' (hızlandırmak) amaca ters düşer; 'emit' ve 'deplete' bu nesneyle anlam vermez.",
+   "w": [
+    "withstand_v",
+    "accelerate_v",
+    "emit_v",
+    "deplete_v",
+    "imply_v",
+    "corrosion_term"
+   ]
+  },
+  {
+   "n": 2,
+   "b": "kelime",
+   "p": null,
+   "k": "Although the planet orbits within the habitable zone of its star, its thin atmosphere and lack of a magnetic field make it highly ---- to stellar winds that strip away surface water.",
+   "s": [
+    "vulnerable",
+    "resistant",
+    "immune",
+    "abundant",
+    "transparent"
+   ],
+   "c": 0,
+   "a": "İnce atmosfer ve manyetik alan yokluğu gezegeni yıldız rüzgârlarına karşı 'savunmasız' (vulnerable to) kılar; 'although' yaşanabilir bölgedeki konumla bu olumsuzluğu karşıtlıyor. 'Resistant' ve 'immune' tam ters anlam verir, 'abundant' ve 'transparent' 'to' ile bu anlamı kurmaz.",
+   "w": [
+    "vulnerable_adj",
+    "resistant_adj",
+    "immune_adj",
+    "abundant_adj",
+    "transparent_adj",
+    "orbit_term",
+    "atmosphere_term"
+   ]
+  },
+  {
+   "n": 3,
+   "b": "kelime",
+   "p": null,
+   "k": "In the absence of a catalyst, the decomposition of hydrogen peroxide proceeds only ---- at room temperature, which is why the solution can be stored for months in a dark bottle.",
+   "s": [
+    "rapidly",
+    "abruptly",
+    "simultaneously",
+    "deliberately",
+    "gradually"
+   ],
+   "c": 4,
+   "a": "Çözeltinin aylarca saklanabilmesi tepkimenin 'yalnızca yavaş yavaş' (only gradually) ilerlediğini gösterir. 'Rapidly' ve 'abruptly' saklanabilirlikle çelişir; 'deliberately' (kasıtlı olarak) cansız bir tepkime için anlamsızdır.",
+   "w": [
+    "gradually_adv",
+    "rapidly_adv",
+    "abruptly_adv",
+    "simultaneously_adv",
+    "deliberately_adv",
+    "catalyst_term",
+    "in-the-absence-of_prep"
+   ]
+  },
+  {
+   "n": 4,
+   "b": "kelime",
+   "p": null,
+   "k": "Ecologists use the ---- of certain lichen species on tree bark as a simple indicator of air quality, since these organisms disappear quickly where sulphur dioxide levels are high.",
+   "s": [
+    "emission",
+    "presence",
+    "magnitude",
+    "deviation",
+    "precaution"
+   ],
+   "c": 1,
+   "a": "Likenler kirli havada yok olduğuna göre, ağaç kabuğunda 'bulunmaları' (presence) hava kalitesinin göstergesidir. 'Emission' (salım) ve 'precaution' (önlem) canlı türlerle bu anlamı vermez; 'magnitude' (büyüklük) türler için kullanılmaz.",
+   "w": [
+    "presence_n",
+    "emission_n",
+    "magnitude_n",
+    "deviation_n",
+    "precaution_n",
+    "species_term",
+    "indicate_v"
+   ]
+  },
+  {
+   "n": 5,
+   "b": "kelime",
+   "p": null,
+   "k": "Seismologists cannot yet ---- the exact time and location of a major earthquake, but they can estimate the probability of one occurring along a given fault within the coming decades.",
+   "s": [
+    "trigger",
+    "release",
+    "attribute",
+    "predict",
+    "dissolve"
+   ],
+   "c": 3,
+   "a": "'But' ile olasılık tahmini, kesin zaman ve yerin 'öngörülememesi' (predict) ile karşıtlanıyor. 'Trigger' (tetiklemek) bilim insanının yapacağı bir iş değildir; 'attribute' 'to' ister, 'release' ve 'dissolve' anlamsızdır.",
+   "w": [
+    "predict_v",
+    "trigger_v",
+    "release_v",
+    "attribute_v",
+    "dissolve_v",
+    "estimate_v"
+   ]
+  },
+  {
+   "n": 6,
+   "b": "kelime",
+   "p": null,
+   "k": "Although the skeleton of the glass sponge is made of silica, the same material as ordinary window glass, it is remarkably ---- and can bend without breaking, thanks to its layered internal structure.",
+   "s": [
+    "flexible",
+    "fragile",
+    "opaque",
+    "soluble",
+    "arid"
+   ],
+   "c": 0,
+   "a": "'Although' sıradan camla karşıtlık kuruyor ve 'can bend without breaking' ifadesi iskeletin 'esnek' (flexible) olduğunu gösteriyor. 'Fragile' (kırılgan) tam tersidir; 'opaque', 'soluble' ve 'arid' bükülme anlamıyla ilgisizdir.",
+   "w": [
+    "flexible_adj",
+    "fragile_adj",
+    "opaque_adj",
+    "soluble_adj",
+    "arid_adj",
+    "remarkable_adj",
+    "structure_n"
+   ]
+  }
+ ]
+}

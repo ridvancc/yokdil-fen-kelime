@@ -1,0 +1,153 @@
+{
+ "parcalar": {},
+ "sorular": [
+  {
+   "n": 54,
+   "b": "paragraf",
+   "p": null,
+   "k": "----. Below a critical temperature, these materials conduct electric current with zero resistance, so no energy is lost as heat. However, most known superconductors reach this state only when they are cooled with liquid helium or liquid nitrogen, which makes them expensive to operate. For this reason, the search for materials that remain superconducting at room temperature is one of the major goals of condensed-matter physics.",
+   "s": [
+    "Superconductors are materials that exhibit a remarkable property when they are cooled sufficiently",
+    "Copper is the most widely used conductor in household electrical wiring",
+    "Liquid nitrogen boils at about minus 196 degrees Celsius and is relatively cheap to produce",
+    "As a result, superconducting cables have already replaced conventional power lines in most countries",
+    "Nevertheless, scientists have shown that resistance increases steadily as temperature falls"
+   ],
+   "c": 0,
+   "a": "İkinci cümledeki 'these materials' ve 'this state' göndermeleri, boşlukta süperiletkenleri ve soğutulunca ortaya çıkan özelliği tanıtan bir giriş cümlesi gerektirir. 'As a result' ve 'Nevertheless' ile başlayan cümleler başta bağlanacak bir önceki cümle bulamaz; bakır cümlesi konuyu tanıtmaz.",
+   "w": [
+    "remarkable_adj",
+    "sufficient_adj",
+    "conductor_term",
+    "current_term",
+    "relatively_adv",
+    "replace_v",
+    "conventional_adj"
+   ]
+  },
+  {
+   "n": 55,
+   "b": "paragraf",
+   "p": null,
+   "k": "Large volcanic eruptions can influence the global climate for several years. When a powerful eruption injects sulphur dioxide into the stratosphere, the gas reacts with water vapour to form tiny droplets of sulphuric acid. ----. The eruption of Mount Pinatubo in the Philippines in 1991, for example, lowered average global temperatures by about half a degree Celsius over the following year or two.",
+   "s": [
+    "Volcanic ash that falls on farmland can eventually make the soil more fertile",
+    "Consequently, most volcanoes on Earth are located along the boundaries of tectonic plates",
+    "These droplets reflect part of the incoming sunlight back into space, cooling the surface below",
+    "In contrast, eruptions under the sea rarely produce visible ash clouds",
+    "Such droplets, however, warm the lower atmosphere so much that surface temperatures rise sharply"
+   ],
+   "c": 2,
+   "a": "Damlacıkların oluşumu ile Pinatubo'nun soğutma örneği arasında soğumanın mekanizması eksik; damlacıkların güneş ışığını yansıtması bu boşluğu doldurur. Isınma bildiren seçenek 'for example' ile verilen soğuma örneğiyle çelişir; kül ve levha sınırı cümleleri akışı koparır.",
+   "w": [
+    "influence_v",
+    "react_v",
+    "fertile_adj",
+    "consequently_conj",
+    "in-contrast_conj",
+    "rarely_adv",
+    "climate_term"
+   ]
+  },
+  {
+   "n": 56,
+   "b": "paragraf",
+   "p": null,
+   "k": "Machine-learning models are trained by exposing them to large collections of examples from which they extract statistical patterns. A model designed to recognise skin diseases, for instance, learns from thousands of labelled photographs. If most of these photographs show patients with light skin, however, the model may perform poorly when it is applied to patients with darker skin. ----.",
+   "s": [
+    "The first artificial neural networks were proposed as early as the 1940s",
+    "Skin diseases are among the most common reasons for visits to a doctor",
+    "As a result, the model will be equally accurate for every group of patients",
+    "In other words, larger photographs always require less memory to process",
+    "It is therefore essential that training data represent the full diversity of the population on which the model will eventually be used"
+   ],
+   "c": 4,
+   "a": "Paragraf, dengesiz eğitim verisinin yol açtığı soruna varıyor; 'therefore' ile verinin çeşitliliğinin şart olduğu sonucunu çıkaran cümle uyar. 'Equally accurate' önceki cümleyle çelişir; sinir ağlarının tarihi ve deri hastalıkları sıklığı akışla ilgisizdir.",
+   "w": [
+    "expose_v",
+    "extract_v",
+    "pattern_n",
+    "for-instance_conj",
+    "apply_v",
+    "essential_adj",
+    "diversity_n",
+    "eventually_adv",
+    "accurate_adj"
+   ]
+  },
+  {
+   "n": 57,
+   "b": "paragraf",
+   "p": null,
+   "k": "Reverse osmosis is currently the most widely used method for removing salt from seawater. In this process, seawater is pushed at high pressure through a semi-permeable membrane that allows water molecules to pass but blocks most dissolved salts. ----. Moreover, the concentrated brine that remains must be disposed of carefully, since releasing it directly into coastal waters can harm marine organisms.",
+   "s": [
+    "Reverse osmosis therefore requires no energy apart from sunlight",
+    "Most of the Earth's fresh water is stored in glaciers and ice caps",
+    "Seawater contains, on average, about 35 grams of dissolved salt per litre",
+    "Generating such high pressure requires a considerable amount of energy, which is one of the main drawbacks of the method",
+    "In this way, the salt is chemically converted into fresh water that can be drunk safely"
+   ],
+   "c": 3,
+   "a": "Son cümledeki 'Moreover' ikinci bir sakıncayı ekliyor; demek ki boşlukta yöntemin ilk sakıncası, yüksek basıncın enerji gerektirmesi yer almalıdır. Tuzluluk bilgisi doğru olsa da sakınca bildirmez; 'requires no energy' ve tuzun suya dönüştüğünü söyleyen seçenekler bilimsel olarak yanlıştır.",
+   "w": [
+    "method_n",
+    "remove_v",
+    "pressure_term",
+    "membrane_term",
+    "molecule_term",
+    "dispose_v",
+    "considerable_adj",
+    "drawback_n",
+    "moreover_conj",
+    "generate_v"
+   ]
+  },
+  {
+   "n": 58,
+   "b": "paragraf",
+   "p": null,
+   "k": "----. Some, such as the European robin, appear to sense the Earth's magnetic field and use it as a compass. Others rely on the position of the Sun during the day and on star patterns at night. Experiments have also shown that homing pigeons can use smells carried by the wind to find their way back to their lofts.",
+   "s": [
+    "Migratory birds use a variety of cues to navigate over thousands of kilometres",
+    "Many bird species have become extinct as a result of habitat loss",
+    "The European robin is a small bird that feeds mainly on insects and worms",
+    "However, none of these birds can travel more than a few kilometres from their nests",
+    "As a result, scientists have concluded that all birds navigate by means of a single sense"
+   ],
+   "c": 0,
+   "a": "'Some ... Others ...' yapısı, boşlukta kuşların farklı yön bulma ipuçları kullandığını söyleyen genel bir konu cümlesi gerektirir. 'A single sense' seçeneği paragrafta sayılan çok sayıda ipucuyla çelişir; kızılgerdan cümlesi 'Some' için bir çoğul gönderge sağlamaz.",
+   "w": [
+    "variety_n",
+    "rely-on_prep",
+    "pattern_n",
+    "species_term",
+    "extinct_term",
+    "habitat_term",
+    "by-means-of_prep",
+    "mainly_adv"
+   ]
+  },
+  {
+   "n": 59,
+   "b": "paragraf",
+   "p": null,
+   "k": "Ocean tides are caused mainly by the gravitational pull of the Moon on the Earth's water. ----. When the Sun, the Moon and the Earth are aligned, as happens at new moon and full moon, their combined pull produces especially high tides known as spring tides. When the Sun and the Moon are at right angles to each other, by contrast, the difference between high and low tide is smallest.",
+   "s": [
+    "Tides are therefore not affected by the position of the Sun",
+    "The Sun also exerts a tidal force, although its effect is less than half that of the Moon because it is so much farther away",
+    "Tidal power stations convert the energy of moving water into electricity",
+    "As a result, there are no tides in the open ocean",
+    "Spring tides, however, occur only during the spring season"
+   ],
+   "c": 1,
+   "a": "İlk cümle Ay'ı anlatıyor, sonraki cümleler Güneş ile Ay'ın birleşik etkisinden söz ediyor; aradaki boşluk Güneş'in de gelgit kuvveti uyguladığını söylemelidir. 'Not affected by the position of the Sun' sonraki cümlelerle çelişir; 'spring tides' ilkbaharla değil birleşik etkiyle ilgilidir.",
+   "w": [
+    "mainly_adv",
+    "gravity_term",
+    "affect_v",
+    "convert_v",
+    "therefore_conj"
+   ]
+  }
+ ]
+}

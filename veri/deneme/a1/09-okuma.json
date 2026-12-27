@@ -1,0 +1,351 @@
+{
+ "parcalar": {
+  "o1": {
+   "tur": "okuma",
+   "metin": "Bees are among the most important pollinators on Earth. As they move from flower to flower collecting nectar and pollen, they transfer pollen grains between plants, enabling fertilisation and the production of seeds and fruit. A large proportion of the world's food crops, including apples, almonds and many vegetables, benefit at least partly from animal pollination, and bees perform much of this work. It is therefore a cause for concern that many bee populations, both wild and managed, have declined in recent decades.\n\nScientists have identified several factors that appear to contribute to this decline, and most researchers now agree that no single cause is responsible. The loss of habitat is one major factor: as meadows and hedgerows are converted into farmland or buildings, bees lose both their food sources and their nesting sites. Pesticides are another. A class of insecticides known as neonicotinoids has attracted particular attention, since even small doses have been shown in experiments to impair the ability of bees to navigate and forage. Parasites and diseases also play a role; the varroa mite, which feeds on honeybees and transmits viruses among them, has spread to almost every region where honeybees are kept. Climate change may further disrupt the timing between the flowering of plants and the activity of the insects that visit them.\n\nBecause these pressures interact, their combined effect may be greater than the sum of their individual effects. A colony weakened by poor nutrition, for instance, is likely to be more vulnerable to disease. For this reason, many ecologists argue that efforts to protect bees should address several threats at once, for example by restoring wildflower habitats while also reducing the use of pesticides."
+  },
+  "o2": {
+   "tur": "okuma",
+   "metin": "For more than half a century, the computing power of integrated circuits has grown at a remarkable pace, largely because engineers have managed to make transistors ever smaller. This trend is often summarised by Moore's law, the observation first made by Gordon Moore in 1965, and later revised, that the number of transistors on a chip doubles roughly every two years. Smaller transistors switch faster, consume less power and allow more components to be packed into the same area. Today's most advanced chips contain billions of them, and some of their features are only a few dozen atoms across.\n\nAt such dimensions, however, the familiar rules of electronics begin to break down. A transistor works as a switch: a voltage applied to its gate controls whether current can flow through a channel between two terminals. When the insulating layer beneath the gate becomes only a few atoms thick, electrons can pass through it by a quantum-mechanical effect known as tunnelling, even when the switch is supposed to be off. This leakage wastes energy and generates heat, which is already one of the main obstacles to further progress. Moreover, as features approach the size of individual atoms, tiny variations in the position of a few atoms can cause transistors that were designed to be identical to behave differently.\n\nEngineers have responded with a series of ingenious solutions, such as replacing silicon dioxide with materials that insulate more effectively and wrapping the gate around the channel on three or more sides to control it more tightly. Such measures have extended the life of Moore's law, but most experts agree that they cannot postpone its end indefinitely. Future gains in performance are therefore expected to come increasingly from new chip architectures and specialised processors rather than from shrinking alone."
+  },
+  "o3": {
+   "tur": "okuma",
+   "metin": "About 66 million years ago, roughly three quarters of all plant and animal species on Earth disappeared within a relatively short period of geological time. The victims included all dinosaurs except the ancestors of modern birds, as well as many marine organisms. For much of the twentieth century, the cause of this mass extinction remained a matter of lively debate.\n\nIn 1980, the physicist Luis Alvarez and his son Walter, a geologist, proposed a bold explanation. They had found that a thin layer of clay marking the boundary between the Cretaceous and Paleogene periods contained unusually high concentrations of iridium, an element that is rare in the Earth's crust but relatively abundant in many asteroids. They argued that the iridium had been delivered by an asteroid roughly ten kilometres wide that struck the Earth and triggered a global catastrophe. Many scientists were initially sceptical, partly because no crater of a suitable size and age had been found. In 1991, however, researchers identified a buried crater about 180 kilometres wide near Chicxulub on Mexico's Yucatán Peninsula, and its age matched that of the extinction remarkably well.\n\nThe impact is thought to have thrown enormous quantities of dust and sulphur-rich gases into the atmosphere, blocking sunlight for months or even years. Photosynthesis would have been severely reduced, causing food chains on land and in the oceans to collapse. Some researchers maintain that massive volcanic eruptions in what is now India, which occurred around the same time, also contributed to the crisis. While the relative importance of the two events is still discussed, the impact is now widely accepted as the principal trigger of the extinction."
+  },
+  "o4": {
+   "tur": "okuma",
+   "metin": "A single gram of healthy soil may contain billions of microorganisms belonging to thousands of different species. Far from being passive inhabitants, these bacteria, fungi and other microbes form a complex community, often called the soil microbiome, which strongly influences how well plants grow.\n\nSome of the most important interactions take place in the rhizosphere, the narrow zone of soil that surrounds plant roots. Plants release a considerable proportion of the carbon they fix through photosynthesis into this zone in the form of sugars, amino acids and other compounds. These root exudates feed microbial populations, which in return provide services to the plant. Certain bacteria, for example, convert atmospheric nitrogen into forms that plants can absorb, a process of particular importance for legumes such as peas and beans. Mycorrhizal fungi, which form partnerships with the roots of most land plants, extend thread-like filaments far into the soil and supply their hosts with phosphorus and water in exchange for carbon. Other microbes protect plants by competing with or suppressing pathogens.\n\nIntensive agriculture can disturb these relationships. Frequent ploughing breaks up fungal networks, and heavy use of chemical fertilisers may reduce a plant's dependence on its microbial partners, weakening the partnership over time. Researchers are therefore exploring ways to manage the soil microbiome deliberately, for instance by coating seeds with beneficial microbes or by adopting practices such as reduced tillage and crop rotation. Early results are encouraging, but the effects of introduced microbes often vary considerably from one field to another, partly because the newcomers must compete with the vast community that is already present."
+  },
+  "o5": {
+   "tur": "okuma",
+   "metin": "Nuclear fusion, the process that powers the Sun, releases energy when light atomic nuclei, such as those of hydrogen isotopes, combine to form heavier ones. Reproducing this process on Earth could provide a vast supply of energy with far less long-lived radioactive waste than conventional nuclear power stations produce. The central difficulty is that nuclei are positively charged and repel one another, so they fuse only when they collide at extremely high speeds. In practice, this requires heating the fuel to more than 100 million degrees Celsius, far hotter than the core of the Sun, where enormous gravitational pressure compensates for the comparatively lower temperature.\n\nAt such temperatures, the fuel becomes a plasma, a state of matter in which electrons are separated from their nuclei. No material container could survive direct contact with it. The most widely studied solution is the tokamak, a doughnut-shaped device in which powerful magnetic fields hold the charged particles of the plasma away from the walls. Because charged particles tend to spiral along magnetic field lines, a carefully shaped field can, in principle, confine the plasma for as long as required.\n\nIn reality, confinement is far from perfect. Plasmas are prone to turbulence and sudden instabilities that allow heat and particles to escape, sometimes within thousandths of a second, and some of these events can damage the inner walls of the reactor. Researchers attempt to control them by adjusting the shape of the magnetic field, injecting small pellets of frozen fuel or using computer models that predict instabilities before they develop. An alternative approach, known as inertial confinement, abandons magnetic fields altogether and instead uses intense laser pulses to compress a tiny fuel capsule so rapidly that fusion occurs before it can fly apart."
+  }
+ },
+ "sorular": [
+  {
+   "n": 66,
+   "b": "okuma",
+   "p": "o1",
+   "k": "What is the passage mainly about?",
+   "s": [
+    "The way in which bees inform other members of the colony about the location of flowers",
+    "The economic value of honey production in different parts of the world",
+    "The evidence that pesticides are the single main cause of the decline in bee numbers",
+    "The evolution of flowering plants in response to their insect pollinators",
+    "The interacting causes of the decline in bee populations and why this decline matters"
+   ],
+   "c": 4,
+   "a": "Parça arıların tozlaşmadaki önemini, azalmalarının birden çok nedenini ve bu nedenlerin etkileşimini anlatıyor. 'No single cause is responsible' cümlesi, tek nedenin pestisitler olduğunu söyleyen seçeneği açıkça çürütür; arıların haberleşmesi ve bal ekonomisi parçada geçmez.",
+   "w": [
+    "decline_v",
+    "interact_v",
+    "evidence_n"
+   ]
+  },
+  {
+   "n": 67,
+   "b": "okuma",
+   "p": "o1",
+   "k": "According to the passage, the varroa mite ----.",
+   "s": [
+    "has been found only in regions where neonicotinoids are widely used",
+    "is a rival pollinator that competes with bees for nectar",
+    "harms honeybees partly by spreading viruses among them",
+    "has been eliminated from most regions through the use of pesticides",
+    "affects wild bees more severely than managed honeybees"
+   ],
+   "c": 2,
+   "a": "İkinci paragrafta 'the varroa mite, which feeds on honeybees and transmits viruses among them' deniyor; akar arılar arasında virüs yayarak zarar verir. Akarın neredeyse her bölgeye yayıldığı söylendiği için 'only in regions' ve 'eliminated' seçenekleri parçayla çelişir.",
+   "w": [
+    "transmit_v",
+    "spread_v",
+    "virus_term",
+    "eliminate_v",
+    "severe_adj"
+   ]
+  },
+  {
+   "n": 68,
+   "b": "okuma",
+   "p": "o1",
+   "k": "It can be inferred from the passage that a conservation programme that focuses only on reducing pesticide use ----.",
+   "s": [
+    "will fully reverse the decline of bee populations within a few years",
+    "may be less effective than one that also tackles other threats such as habitat loss",
+    "is unnecessary because pesticides have no measurable effect on bees",
+    "would harm bees by reducing the number of wildflowers available to them",
+    "has already been adopted by most countries in which honeybees are kept"
+   ],
+   "c": 1,
+   "a": "Son paragrafta baskıların etkileşimli olduğu ve korumanın 'several threats at once' ele alması gerektiği söyleniyor; yalnız pestisitlere odaklanan bir programın daha az etkili olacağı çıkarılır. Pestisitlerin deneylerde arılara zarar verdiği belirtildiğinden 'no measurable effect' seçeneği yanlıştır.",
+   "w": [
+    "effective_adj",
+    "reduce_v",
+    "adopt_v",
+    "threat_n",
+    "restore_v"
+   ]
+  },
+  {
+   "n": 69,
+   "b": "okuma",
+   "p": "o2",
+   "k": "The word 'postpone' in paragraph 3 is closest in meaning to ----.",
+   "s": [
+    "delay",
+    "accelerate",
+    "predict",
+    "reveal",
+    "measure"
+   ],
+   "c": 0,
+   "a": "'Cannot postpone its end indefinitely' Moore yasasının sonunun sonsuza dek ertelenemeyeceğini anlatır; 'postpone' (ertelemek) 'delay' ile eş anlamlıdır. 'Accelerate' (hızlandırmak) tersi anlam verir, 'predict' ve 'reveal' bağlama uymaz.",
+   "w": [
+    "postpone_v",
+    "delay_v",
+    "accelerate_v",
+    "predict_v",
+    "reveal_v",
+    "measure_v"
+   ]
+  },
+  {
+   "n": 70,
+   "b": "okuma",
+   "p": "o2",
+   "k": "According to the passage, tunnelling is a problem in very small transistors because ----.",
+   "s": [
+    "it makes transistors switch more slowly as they become smaller",
+    "it allows current to leak through a transistor that is meant to be switched off",
+    "it prevents electrons from reaching the gate of the transistor",
+    "it occurs only in transistors made from materials other than silicon",
+    "it causes the insulating layer beneath the gate to grow thicker over time"
+   ],
+   "c": 1,
+   "a": "İkinci paragrafta elektronların tünelleme ile yalıtkan katmandan 'even when the switch is supposed to be off' geçtiği ve bu sızıntının enerji harcayıp ısı ürettiği söyleniyor. Parçaya göre küçük transistörler daha hızlı anahtarlanır; yalıtkanın kalınlaşması ya da silisyum dışı malzemelerle sınırlı olması parçada geçmez.",
+   "w": [
+    "generate_v",
+    "prevent_v",
+    "insulate_term",
+    "current_term"
+   ]
+  },
+  {
+   "n": 71,
+   "b": "okuma",
+   "p": "o2",
+   "k": "It can be inferred from the passage that the author believes ----.",
+   "s": [
+    "Moore's law has remained valid without any modification since it was first stated in 1965",
+    "the problem of heat in modern chips has been fully solved by new insulating materials",
+    "making transistors smaller will not on its own be enough to sustain the past rate of progress in computing",
+    "specialised processors are generally less efficient than general-purpose ones",
+    "transistors can be made indefinitely smaller as long as silicon is replaced"
+   ],
+   "c": 2,
+   "a": "Son cümle gelecekteki performans artışının 'rather than from shrinking alone' yeni mimarilerden gelmesinin beklendiğini söylüyor; küçültmenin tek başına yetmeyeceği çıkarılır. Yasanın 'later revised' olduğu belirtildiği için değişmeden kaldığını söyleyen seçenek yanlıştır; ısı hâlâ 'one of the main obstacles' olarak geçer.",
+   "w": [
+    "sustain_v",
+    "rate_n",
+    "valid_adj",
+    "efficient_adj",
+    "as-long-as_conj",
+    "replace_v"
+   ]
+  },
+  {
+   "n": 72,
+   "b": "okuma",
+   "p": "o3",
+   "k": "According to the passage, the hypothesis proposed by Luis and Walter Alvarez was originally based on ----.",
+   "s": [
+    "the identification of a large buried crater on the Yucatán Peninsula",
+    "fossil evidence that the dinosaurs had died out gradually over millions of years",
+    "the discovery of an unusual amount of a rare element in a thin layer of clay",
+    "measurements of volcanic gases trapped in ancient rocks in India",
+    "observations of asteroids that had recently passed close to the Earth"
+   ],
+   "c": 2,
+   "a": "İkinci paragrafta Alvarezlerin sınır katmanındaki kilde 'unusually high concentrations of iridium' bulduğu ve bundan yola çıktığı söyleniyor. Krater 1991'de, yani hipotezden sonra bulunduğu için ikinci seçenek hipotezin dayanağı olamaz; kademeli yok oluş ve asteroit gözlemleri parçada geçmez.",
+   "w": [
+    "hypothesis_n",
+    "rare_adj",
+    "element_term",
+    "identify_v",
+    "gradually_adv",
+    "evidence_n"
+   ]
+  },
+  {
+   "n": 73,
+   "b": "okuma",
+   "p": "o3",
+   "k": "The author mentions the discovery of the Chicxulub crater mainly in order to ----.",
+   "s": [
+    "suggest that volcanic eruptions were the main cause of the extinction",
+    "explain why iridium is rare in the Earth's crust",
+    "argue that the asteroid was much smaller than the Alvarez team had claimed",
+    "show how a major objection to the impact hypothesis was overcome",
+    "illustrate how craters are gradually erased by erosion over time"
+   ],
+   "c": 3,
+   "a": "Kraterden hemen önce bilim insanlarının 'no crater of a suitable size and age had been found' diye kuşkulu olduğu söyleniyor; 'however' ile gelen keşif bu itirazı ortadan kaldırır. Volkanizma ayrı bir paragrafta ikincil bir etken olarak geçer; asteroidin boyutu ya da erozyon tartışılmaz.",
+   "w": [
+    "illustrate_v",
+    "erosion_term",
+    "hypothesis_n"
+   ]
+  },
+  {
+   "n": 74,
+   "b": "okuma",
+   "p": "o3",
+   "k": "Which of the following best describes the current scientific view as it is presented in the passage?",
+   "s": [
+    "The impact is accepted as the main cause, although the contribution of volcanism is still debated.",
+    "Volcanic eruptions in India are now regarded as the sole cause of the extinction.",
+    "The impact hypothesis has been abandoned because a crater of suitable age was never found.",
+    "Scientists agree that the impact and volcanism contributed equally to the extinction.",
+    "The extinction is believed to have affected only animals that lived on land."
+   ],
+   "c": 0,
+   "a": "Son cümle 'the impact is now widely accepted as the principal trigger' derken iki olayın göreli öneminin 'still discussed' olduğunu ekliyor. Krater bulunduğu için hipotez terk edilmemiştir; eşit katkı ya da yalnız kara canlılarının etkilenmesi parçayla çelişir ('many marine organisms').",
+   "w": [
+    "principal_adj",
+    "trigger_v",
+    "contribute-to_prep",
+    "hypothesis_n"
+   ]
+  },
+  {
+   "n": 75,
+   "b": "okuma",
+   "p": "o4",
+   "k": "The word 'suppressing' in paragraph 2 is closest in meaning to ----.",
+   "s": [
+    "stimulating",
+    "inhibiting",
+    "identifying",
+    "transmitting",
+    "resembling"
+   ],
+   "c": 1,
+   "a": "'Protect plants by competing with or suppressing pathogens' cümlesinde mikroplar hastalık etkenlerini baskılar; 'suppress' 'inhibit' (engellemek, baskılamak) ile eş anlamlıdır. 'Stimulating' (uyarmak) tersi anlam verir ve bitkiyi korumakla çelişir.",
+   "w": [
+    "suppress_v",
+    "inhibit_v",
+    "stimulate_v",
+    "identify_v",
+    "transmit_v",
+    "resemble_v",
+    "pathogen_term"
+   ]
+  },
+  {
+   "n": 76,
+   "b": "okuma",
+   "p": "o4",
+   "k": "According to the passage, mycorrhizal fungi ----.",
+   "s": [
+    "convert nitrogen from the air into forms that legumes can absorb",
+    "are found only in the roots of legumes such as peas and beans",
+    "receive carbon from plants while helping them obtain phosphorus and water",
+    "are strengthened by frequent ploughing of agricultural soil",
+    "compete with plant roots for the sugars released into the rhizosphere"
+   ],
+   "c": 2,
+   "a": "İkinci paragrafta mikorizal mantarların bitkilere 'phosphorus and water in exchange for carbon' sağladığı belirtiliyor. Azotu dönüştürenler mantarlar değil 'certain bacteria'dır; mantarlar 'most land plants' ile ortaklık kurar ve sık sürüm ağlarını parçalar.",
+   "w": [
+    "obtain_v",
+    "convert_v",
+    "absorb_v"
+   ]
+  },
+  {
+   "n": 77,
+   "b": "okuma",
+   "p": "o4",
+   "k": "It can be inferred from the passage that coating seeds with beneficial microbes ----.",
+   "s": [
+    "has been shown to eliminate the need for chemical fertilisers",
+    "may not produce the same results in every field",
+    "is most effective in soils that are ploughed frequently",
+    "has already replaced crop rotation on most farms",
+    "reduces the number of microorganisms already living in the soil"
+   ],
+   "c": 1,
+   "a": "Son cümlede eklenen mikropların etkisinin 'vary considerably from one field to another' olduğu söyleniyor; her tarlada aynı sonucu vermeyebileceği çıkarılır. Sonuçlar yalnız 'encouraging' olarak nitelendiğinden gübre ihtiyacını ortadan kaldırdığı ya da münavebenin yerini aldığı söylenemez.",
+   "w": [
+    "beneficial_adj",
+    "vary_v",
+    "considerably_adv",
+    "eliminate_v",
+    "replace_v",
+    "effective_adj"
+   ]
+  },
+  {
+   "n": 78,
+   "b": "okuma",
+   "p": "o5",
+   "k": "According to the passage, fusion reactors on Earth must reach temperatures higher than those in the core of the Sun because ----.",
+   "s": [
+    "plasma cannot be created at temperatures lower than 100 million degrees Celsius",
+    "they lack the enormous gravitational pressure that helps nuclei fuse in the Sun",
+    "magnetic fields are able to operate only at extremely high temperatures",
+    "the hydrogen isotopes used on Earth are heavier than those found in the Sun",
+    "the walls of the reactor absorb most of the heat produced by the fuel"
+   ],
+   "c": 1,
+   "a": "Birinci paragrafın son cümlesi, Güneş'in çekirdeğinde 'enormous gravitational pressure' düşük sıcaklığı telafi ettiğini söylüyor; Dünya'da bu basınç olmadığından daha yüksek sıcaklık gerekir. Plazmanın yalnız bu sıcaklıkta oluştuğu ya da manyetik alanların sıcaklığa bağlı olduğu parçada söylenmez.",
+   "w": [
+    "pressure_term",
+    "gravity_term",
+    "absorb_v",
+    "lack_n"
+   ]
+  },
+  {
+   "n": 79,
+   "b": "okuma",
+   "p": "o5",
+   "k": "Which of the following would be the most suitable title for the passage?",
+   "s": [
+    "Why the Sun Will Eventually Stop Producing Energy",
+    "The Problem of Radioactive Waste from Conventional Nuclear Power Stations",
+    "Lasers as the Only Practical Route to Fusion Energy",
+    "Holding a Star in a Bottle: The Challenge of Confining Fusion Plasma",
+    "The Discovery of Plasma as a Fourth State of Matter"
+   ],
+   "c": 3,
+   "a": "Parça füzyonun neden çok yüksek sıcaklık gerektirdiğini ve plazmanın manyetik alanlarla ya da eylemsizlikle nasıl hapsedildiğini anlatıyor; başlık bu ana sorunu vermelidir. Radyoaktif atık ve lazer yöntemi parçada yalnız birer ayrıntıdır; lazerin tek yol olduğu söylenmez.",
+   "w": [
+    "suitable_adj",
+    "challenge_n",
+    "eventually_adv",
+    "alternative_n"
+   ]
+  },
+  {
+   "n": 80,
+   "b": "okuma",
+   "p": "o5",
+   "k": "It can be inferred from the passage that in a tokamak ----.",
+   "s": [
+    "the plasma comes into direct contact with the walls only at the start of operation",
+    "magnetic fields are replaced by laser pulses once fusion has begun",
+    "turbulence has been completely eliminated by the use of computer models",
+    "an instability that is not brought under control can quickly allow heat to reach the reactor walls",
+    "the fuel is compressed into a tiny capsule before it is heated"
+   ],
+   "c": 3,
+   "a": "Son paragrafta kararsızlıkların ısının 'within thousandths of a second' kaçmasına yol açtığı ve iç duvarlara zarar verebildiği söyleniyor; denetlenmeyen bir kararsızlığın ısıyı hızla duvarlara ulaştırabileceği çıkarılır. Lazer ve kapsül eylemsiz hapsetmeye aittir; bilgisayar modelleri kararsızlıkları yalnız öngörmeye çalışır.",
+   "w": [
+    "eliminate_v",
+    "replace_v",
+    "prone_adj",
+    "predict_v"
+   ]
+  }
+ ]
+}

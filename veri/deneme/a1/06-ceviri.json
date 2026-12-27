@@ -1,0 +1,255 @@
+{
+ "parcalar": {},
+ "sorular": [
+  {
+   "n": 42,
+   "b": "ceviri_it",
+   "p": null,
+   "k": "Unless emissions of methane are reduced alongside those of carbon dioxide, it will be extremely difficult to limit global warming to the targets set by international agreements.",
+   "s": [
+    "Metan salımları karbondioksitinkinden daha fazla azaltılırsa, küresel ısınmayı uluslararası anlaşmalarla belirlenen hedeflerle sınırlamak çok daha kolay olacaktır.",
+    "Karbondioksit salımlarının yanı sıra metan salımları da azaltılmış olsaydı, küresel ısınma uluslararası anlaşmalarda belirlenen hedeflerle sınırlanabilirdi.",
+    "Karbondioksit salımlarıyla birlikte metan salımları da azaltılmadıkça, küresel ısınmayı uluslararası anlaşmalarla belirlenen hedeflerle sınırlamak son derece zor olacaktır.",
+    "Uluslararası anlaşmalarla belirlenen hedefler, metan ve karbondioksit salımları birlikte azaltılmadıkça küresel ısınmayı sınırlamakta yetersiz kalmıştır.",
+    "Metan salımları karbondioksit salımlarıyla birlikte azaltılsa bile, küresel ısınmayı uluslararası anlaşmalarla belirlenen hedeflerle sınırlamak son derece zor olacaktır."
+   ],
+   "c": 2,
+   "a": "'Unless' '-medikçe' anlamı verir ve ana cümle gelecek zamandadır ('it will be extremely difficult'); doğru çeviri bunu korur. 'Azaltılsa bile' 'even if' karşılığıdır; 'azaltılmış olsaydı' geçmişe dönük gerçek dışı koşul kurar, 'yetersiz kalmıştır' özneyi ve zamanı değiştirir.",
+   "w": [
+    "unless_conj",
+    "emission_n",
+    "reduce_v",
+    "limit_v"
+   ]
+  },
+  {
+   "n": 43,
+   "b": "ceviri_it",
+   "p": null,
+   "k": "It was not until the invention of the electron microscope that scientists were able to observe the internal structure of viruses directly.",
+   "s": [
+    "Elektron mikroskobu icat edilmeden önce de bilim insanları virüslerin iç yapısını dolaylı yollarla gözlemleyebiliyordu.",
+    "Bilim insanları elektron mikroskobunu, virüslerin iç yapısını doğrudan gözlemleyebilmek amacıyla icat etmişlerdir.",
+    "Elektron mikroskobunun icadından sonra bile bilim insanları virüslerin iç yapısını doğrudan gözlemleyemediler.",
+    "Bilim insanlarının virüslerin dış yapısını doğrudan gözlemlemesi, elektron mikroskobunun icadından çok önce mümkün olmuştu.",
+    "Bilim insanlarının virüslerin iç yapısını doğrudan gözlemleyebilmesi ancak elektron mikroskobunun icadıyla mümkün oldu."
+   ],
+   "c": 4,
+   "a": "'It was not until X that Y' yapısı 'Y ancak X ile mümkün oldu' anlamına gelir. Diğer seçenekler cümlede olmayan bir amaç ('icat etmek amacıyla'), dolaylı gözlem ya da 'dış yapı' bilgisi ekler ya da olumsuzluğu tersine çevirir.",
+   "w": [
+    "observe_v",
+    "structure_n",
+    "virus_term"
+   ]
+  },
+  {
+   "n": 44,
+   "b": "ceviri_it",
+   "p": null,
+   "k": "Although several promising materials have been identified, none of them has yet proved durable enough for large-scale commercial use.",
+   "s": [
+    "Umut vadeden birkaç malzeme belirlenmiş olmasına rağmen, bunların hiçbirinin büyük ölçekli ticari kullanım için yeterince dayanıklı olduğu henüz kanıtlanmamıştır.",
+    "Umut vadeden birkaç malzeme belirlendiği için, bunlardan bazılarının büyük ölçekli ticari kullanım için yeterince dayanıklı olduğu kanıtlanmıştır.",
+    "Umut vadeden malzemelerin hiçbiri henüz belirlenmemiş olsa da, birkaçı büyük ölçekli ticari kullanım için yeterince dayanıklıdır.",
+    "Umut vadeden birkaç malzeme belirlenmiş olmasına rağmen, bunlardan yalnızca biri büyük ölçekli ticari kullanım için yeterince dayanıklı bulunmuştur.",
+    "Büyük ölçekli ticari kullanım için yeterince dayanıklı birkaç malzeme belirlenmiş olsa da, bunların hiçbiri henüz umut vadedici görülmemektedir."
+   ],
+   "c": 0,
+   "a": "'Although' '-e rağmen', 'none of them' 'hiçbiri', 'has yet proved' ise 'henüz kanıtlanmamıştır' karşılığıdır. 'Belirlendiği için' bağlacı, 'yalnızca biri' niceleyiciyi, son seçenek ise 'umut vadeden' ile 'dayanıklı' sıfatlarının yerini değiştirir.",
+   "w": [
+    "although_conj",
+    "identify_v",
+    "durable_adj"
+   ]
+  },
+  {
+   "n": 45,
+   "b": "ceviri_it",
+   "p": null,
+   "k": "The faster a river flows, the larger the particles of sediment it is capable of carrying downstream.",
+   "s": [
+    "Bir nehir yavaş aktıkça, akıntı yönünde daha büyük tortu parçacıklarını taşıyabilir.",
+    "Hızlı akan nehirler, akıntı yönünde taşıdıkları büyük tortu parçacıkları nedeniyle daha da hızlanır.",
+    "Bir nehir ne kadar hızlı akarsa, akıntı yönünde taşıyabildiği tortu parçacıkları da o kadar büyük olur.",
+    "Bir nehrin akıntı yönünde taşıyabildiği tortu parçacıklarının sayısı, akış hızı arttıkça azalır.",
+    "Bir nehir ne kadar hızlı akarsa, akıntı yönünde taşıdığı tortu parçacıkları da o kadar küçülür."
+   ],
+   "c": 2,
+   "a": "'The faster..., the larger...' yapısı 'ne kadar ... o kadar ...' ile çevrilir ve iki nicelik birlikte artar. Diğer seçenekler ilişkiyi tersine çevirir ('yavaş aktıkça', 'küçülür'), nedenselliği değiştirir ya da 'büyüklük' yerine 'sayı'dan söz eder.",
+   "w": [
+    "sediment_term",
+    "particle_term",
+    "be-capable-of_prep"
+   ]
+  },
+  {
+   "n": 46,
+   "b": "ceviri_it",
+   "p": null,
+   "k": "Some bacteria living near hydrothermal vents obtain their energy not from sunlight but from chemical reactions involving compounds such as hydrogen sulphide.",
+   "s": [
+    "Hidrotermal bacaların yakınında yaşayan bakterilerin tümü, enerjilerini hem güneş ışığından hem de hidrojen sülfür gibi bileşiklerden elde eder.",
+    "Hidrotermal bacaların yakınında yaşayan bazı bakteriler, güneş ışığına ulaşamadıklarında enerjilerini hidrojen sülfür gibi bileşiklerden elde eder.",
+    "Hidrojen sülfür gibi bileşikler, hidrotermal bacaların yakınında yaşayan bazı bakterilerin güneş ışığından enerji elde etmesini sağlar.",
+    "Hidrotermal bacaların yakınında yaşayan bazı bakteriler enerjilerini güneş ışığından değil, hidrojen sülfür gibi bileşikleri içeren kimyasal tepkimelerden elde eder.",
+    "Hidrotermal bacaların yakınında yaşayan bazı bakteriler, hidrojen sülfür gibi bileşikleri parçalamak için güneş ışığından elde ettikleri enerjiyi kullanır."
+   ],
+   "c": 3,
+   "a": "'Not from X but from Y' 'X'ten değil Y'den' demektir ve 'some' 'bazı' ile karşılanır. 'Tümü' niceleyiciyi, 'hem ... hem de' olumsuzluğu değiştirir; 'ulaşamadıklarında' cümlede olmayan bir koşul ekler, son iki seçenek enerjiyi yine güneş ışığına bağlar.",
+   "w": [
+    "obtain_v",
+    "compound_term",
+    "bacterium_term",
+    "involve_v",
+    "such-as_conj"
+   ]
+  },
+  {
+   "n": 47,
+   "b": "ceviri_it",
+   "p": null,
+   "k": "Had the dam been designed to withstand a stronger earthquake, the flooding that devastated the valley might have been avoided.",
+   "s": [
+    "Baraj daha güçlü bir depreme dayanacak şekilde tasarlandığı için, vadiyi harap eden sel önlenebildi.",
+    "Baraj daha güçlü bir depreme dayanacak şekilde tasarlansa bile, vadiyi harap eden sel önlenemeyebilir.",
+    "Vadiyi harap eden sel önlenmiş olsaydı, baraj daha güçlü bir depreme dayanacak şekilde tasarlanabilirdi.",
+    "Baraj daha güçlü bir depreme dayanacak şekilde tasarlanmış olsaydı, vadiyi harap eden sel önlenebilirdi.",
+    "Barajın daha güçlü bir depreme dayanacak şekilde yeniden tasarlanması, vadiyi gelecekteki sellerden koruyabilir."
+   ],
+   "c": 3,
+   "a": "'Had the dam been designed' devrik üçüncü tip koşuldur: geçmişte gerçekleşmemiş bir durum ('tasarlanmış olsaydı') ve olası sonucu ('önlenebilirdi'). 'Tasarlandığı için' gerçek bir neden bildirir, 'tasarlansa bile' karşıt koşul kurar; dördüncü seçenek koşul ile sonucun yerini değiştirir.",
+   "w": [
+    "withstand_v"
+   ]
+  },
+  {
+   "n": 48,
+   "b": "ceviri_ti",
+   "p": null,
+   "k": "Tropikal ormanlar dünyanın kara yüzeyinin yalnızca küçük bir bölümünü kaplamasına rağmen, bilinen kara türlerinin yarısından fazlasına ev sahipliği yapmaktadır.",
+   "s": [
+    "Because tropical forests cover a large part of the Earth's land surface, they are home to more than half of all known land species.",
+    "Tropical forests, which once covered more than half of the Earth's land surface, are now home to only a small number of known species.",
+    "Although tropical forests cover only a small part of the Earth's land surface, they are home to more than half of all known land species.",
+    "Although more than half of all known land species live in tropical forests, these forests are disappearing faster than any other habitat.",
+    "Even though tropical forests cover only a small part of the Earth's land surface, fewer than half of all known land species live there."
+   ],
+   "c": 2,
+   "a": "'-masına rağmen' 'although', 'yalnızca küçük bir bölüm' 'only a small part', 'yarısından fazlası' 'more than half' ile karşılanır. 'Because ... a large part' bağlacı ve niceliği, 'fewer than half' oranı değiştirir; diğer iki seçenek Türkçe cümlede olmayan bilgiler ekler.",
+   "w": [
+    "although_conj",
+    "species_term",
+    "even-though_conj",
+    "habitat_term"
+   ]
+  },
+  {
+   "n": 49,
+   "b": "ceviri_ti",
+   "p": null,
+   "k": "Bu ilacın yan etkileri, yalnızca yüksek dozlarda ve uzun süre kullanıldığında ortaya çıkmaktadır.",
+   "s": [
+    "The side effects of this drug, which is used in high doses for a long period, have only recently emerged.",
+    "The side effects of this drug emerge even when it is used in low doses for a short period.",
+    "When used in high doses or for a long period, this drug produces side effects only in some patients.",
+    "This drug should only be used in high doses for a long period so that its side effects do not emerge.",
+    "The side effects of this drug emerge only when it is used in high doses and for a long period."
+   ],
+   "c": 4,
+   "a": "'Yalnızca ... kullanıldığında' 'only when it is used' ile karşılanır ve iki koşul 've' ile bağlanır. 'Only recently' zamanı, 'even when ... low doses' koşulu, 'or' bağlacı ve 'only in some patients' niceliği değiştirir; son seçenek amaç ve tavsiye bildirir.",
+   "w": [
+    "emerge_v",
+    "effect_n"
+   ]
+  },
+  {
+   "n": 50,
+   "b": "ceviri_ti",
+   "p": null,
+   "k": "Araştırmacılar, deniz suyu sıcaklığındaki küçük bir artışın bile bazı balık türlerinin göç yollarını önemli ölçüde değiştirebileceğini öne sürmektedir.",
+   "s": [
+    "Researchers have proved that only a large increase in seawater temperature could significantly alter the migration routes of all fish species.",
+    "According to researchers, the migration routes of some fish species have significantly altered seawater temperatures in recent years.",
+    "Researchers suggest that a small increase in seawater temperature would not significantly alter the migration routes of most fish species.",
+    "Researchers suggest that even a small increase in seawater temperature could significantly alter the migration routes of some fish species.",
+    "Even though seawater temperatures have increased slightly, researchers suggest that the migration routes of some fish species have not changed."
+   ],
+   "c": 3,
+   "a": "'Küçük bir artışın bile' 'even a small increase', 'değiştirebileceğini' 'could alter', 'öne sürmektedir' 'suggest' ile karşılanır. 'Proved', 'only a large' ve 'all' fiili ve niceleyicileri, 'would not' olumluluğu değiştirir; üçüncü seçenek özne ile nesneyi yer değiştirir.",
+   "w": [
+    "significantly_adv",
+    "alter_v",
+    "species_term",
+    "increase_v",
+    "according-to_prep"
+   ]
+  },
+  {
+   "n": 51,
+   "b": "ceviri_ti",
+   "p": null,
+   "k": "Uzay aracının güneş panelleri Güneş'ten uzaklaştıkça daha az enerji üretecek; bu nedenle mühendisler aracın bazı sistemlerini kapatmak zorunda kalacak.",
+   "s": [
+    "As the spacecraft moves closer to the Sun, its solar panels will generate more energy, so engineers will be able to switch on some of its systems.",
+    "The spacecraft's solar panels generated less energy than expected, so engineers had to shut down all of its systems.",
+    "Engineers will have to shut down some of the spacecraft's systems unless its solar panels generate more energy as it moves away from the Sun.",
+    "Although the spacecraft's solar panels will generate less energy as it moves away from the Sun, engineers will not need to shut down any of its systems.",
+    "The spacecraft's solar panels will generate less energy as it moves away from the Sun; therefore, engineers will have to shut down some of its systems."
+   ],
+   "c": 4,
+   "a": "'Uzaklaştıkça' 'as it moves away', 'bu nedenle' 'therefore', 'kapatmak zorunda kalacak' 'will have to shut down' ile karşılanır. Diğerleri yönü ('closer'), zamanı ve niceliği ('generated', 'all'), bağlacı ('unless', 'although') değiştirir.",
+   "w": [
+    "generate_v",
+    "therefore_conj",
+    "unless_conj",
+    "although_conj"
+   ]
+  },
+  {
+   "n": 52,
+   "b": "ceviri_ti",
+   "p": null,
+   "k": "Kuraklığa dayanıklı bitki çeşitlerinin geliştirilmesi, iklim değişikliğinin tarım üzerindeki olumsuz etkilerini hafifletmenin en umut verici yollarından biri olarak görülmektedir.",
+   "s": [
+    "The development of drought-resistant crop varieties is regarded as one of the most promising ways of mitigating the adverse effects of climate change on agriculture.",
+    "Drought-resistant crop varieties developed in recent years have completely eliminated the adverse effects of climate change on agriculture.",
+    "The development of drought-resistant crop varieties is regarded as the only way of preventing the adverse effects of climate change on agriculture.",
+    "Climate change is regarded as one of the most important factors that hinder the development of drought-resistant crop varieties.",
+    "Developing drought-resistant crop varieties is regarded as one of the least costly ways of mitigating the adverse effects of climate change on agriculture."
+   ],
+   "c": 0,
+   "a": "'En umut verici yollarından biri' 'one of the most promising ways', 'hafifletmek' 'mitigate', 'olumsuz etkiler' 'adverse effects' ile karşılanır. 'Completely eliminated' ve 'the only way' anlamı abartır, 'least costly' sıfatı değiştirir, dördüncü seçenek özne-nesne ilişkisini bozar.",
+   "w": [
+    "drought_term",
+    "resistant_adj",
+    "mitigate_v",
+    "adverse_adj",
+    "climate_term",
+    "variety_n",
+    "eliminate_v",
+    "hinder_v",
+    "factor_n"
+   ]
+  },
+  {
+   "n": 53,
+   "b": "ceviri_ti",
+   "p": null,
+   "k": "Kuantum bilgisayarlar belirli problemleri klasik bilgisayarlardan çok daha hızlı çözebilir; ancak hatalara son derece duyarlı olmaları, pratik kullanımlarını hâlâ sınırlamaktadır.",
+   "s": [
+    "Since quantum computers are extremely sensitive to errors, they can solve certain problems much faster than classical computers.",
+    "Quantum computers can solve certain problems much faster than classical computers; however, the fact that they are extremely sensitive to errors still limits their practical use.",
+    "Quantum computers can solve all problems much faster than classical computers, and their sensitivity to errors no longer limits their practical use.",
+    "Although classical computers are extremely sensitive to errors, they can still solve certain problems faster than quantum computers.",
+    "Quantum computers, which are far less sensitive to errors than classical ones, have already replaced them in practical use."
+   ],
+   "c": 1,
+   "a": "'Belirli problemleri' 'certain problems', 'ancak' 'however', 'hâlâ sınırlamaktadır' 'still limits' ile karşılanır. 'Since' hataya duyarlılığı hızın nedeni yapar, 'all problems' ve 'no longer' niceleyiciyi ve olumsuzluğu değiştirir; son iki seçenek karşılaştırmayı tersine çevirir.",
+   "w": [
+    "however_conj",
+    "limit_v",
+    "replace_v"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,147 @@
+{
+ "parcalar": {},
+ "sorular": [
+  {
+   "n": 60,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) A rainbow forms when sunlight enters raindrops, is refracted, reflects off the back of each drop and is refracted again as it leaves. (II) Because different wavelengths of light bend by slightly different amounts, the white light is separated into its component colours. (III) Light travels at roughly 300,000 kilometres per second in a vacuum, a speed that no material object can reach. (IV) This is why red always appears on the outer edge of the primary bow and violet on its inner edge. (V) An observer can see a rainbow only when the Sun is behind them and the rain is in front of them.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 2,
+   "a": "Paragraf gökkuşağının nasıl oluştuğunu anlatıyor. (III) ışığın boşluktaki hızından söz ederek akışı koparıyor; (IV)'teki 'This is why' de (II)'deki dalga boylarının farklı kırılmasına bağlanıyor.",
+   "w": [
+    "wavelength_term",
+    "component_n",
+    "separate_v",
+    "roughly_adv"
+   ]
+  },
+  {
+   "n": 61,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) Enzymes are proteins that act as biological catalysts, accelerating chemical reactions within cells. (II) Each enzyme has an active site with a specific shape that binds only to particular molecules, known as substrates. (III) As temperature rises, molecules move faster and collide more often, so the rate of an enzyme-catalysed reaction initially increases. (IV) Proteins are also an important part of the human diet and are found in foods such as eggs, fish and beans. (V) Beyond a certain point, however, heat disrupts the enzyme's shape, its active site no longer fits the substrate, and the reaction slows dramatically.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 3,
+   "a": "Paragraf enzimlerin işleyişini ve sıcaklığın tepkime hızına etkisini anlatıyor. (IV) proteinlerin besin olarak önemine geçerek konudan sapıyor; (V)'teki 'however' ise (III)'teki ilk artışa karşıtlık kurarak doğrudan ona bağlanıyor.",
+   "w": [
+    "enzyme_term",
+    "protein_term",
+    "catalyst_term",
+    "accelerate_v",
+    "initially_adv",
+    "dramatically_adv",
+    "rate_n",
+    "molecule_term"
+   ]
+  },
+  {
+   "n": 62,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) Data compression reduces the number of bits needed to represent information, allowing files to be stored and transmitted more efficiently. (II) The first electronic computers occupied entire rooms and consumed enormous amounts of electricity. (III) Lossless methods, such as those used for text and software, allow the original data to be reconstructed exactly. (IV) Lossy methods, by contrast, permanently discard some information that human senses are unlikely to notice, as in many image and audio formats. (V) The choice between the two therefore depends on whether perfect accuracy is essential or whether a smaller file size matters more.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 1,
+   "a": "Paragraf veri sıkıştırmayı ve kayıpsız ile kayıplı yöntemleri karşılaştırıyor. (II) ilk bilgisayarların büyüklüğü ve enerji tüketiminden söz ederek akışı bozuyor; (III) ve (IV) 'by contrast' ile iki yöntemi karşılaştırır, (V) seçimin neye bağlı olduğunu söyler.",
+   "w": [
+    "reduce_v",
+    "transmit_v",
+    "store_v",
+    "discard_v",
+    "depend-on_prep",
+    "accuracy_n",
+    "essential_adj",
+    "consume_v",
+    "permanent_adj"
+   ]
+  },
+  {
+   "n": 63,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) Large volcanic eruptions can temporarily cool the Earth's climate. (II) The cooling is caused not mainly by ash, which falls out of the atmosphere within weeks, but by sulphur dioxide gas injected into the stratosphere. (III) There, the gas reacts with water vapour to form tiny droplets of sulphuric acid that reflect part of the incoming sunlight back into space. (IV) After the eruption of Mount Pinatubo in 1991, for example, average global temperatures fell by roughly half a degree Celsius over the following year or so. (V) Volcanic soils are often highly fertile, which explains why farmers continue to live on the slopes of active volcanoes.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 4,
+   "a": "Paragraf büyük patlamaların iklimi nasıl geçici olarak soğuttuğunu anlatıyor ve (IV)'te Pinatubo örneğiyle bitiyor. (V) volkanik toprakların verimliliğine geçerek iklim konusundan sapıyor.",
+   "w": [
+    "temporary_adj",
+    "acid_term",
+    "atmosphere_term",
+    "fertile_adj",
+    "react_v",
+    "climate_term",
+    "roughly_adv"
+   ]
+  },
+  {
+   "n": 64,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) Shape-memory alloys are metals that can be deformed at low temperature and then return to their original shape when heated. (II) This behaviour results from a reversible change in the arrangement of atoms within the metal's crystal structure. (III) Steel, an alloy of iron and carbon, has been produced in large quantities since the nineteenth century. (IV) Nickel-titanium, the best-known example, is used in medical devices such as stents, which can be inserted into a blood vessel in a compressed form and then expand at body temperature. (V) Similar alloys are also being tested in aircraft components that change shape in response to changes in temperature during flight.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 2,
+   "a": "Paragraf şekil hafızalı alaşımları, işleyişlerini ve kullanım alanlarını anlatıyor. (III) çeliğin üretim tarihine geçerek akışı bozuyor; (IV)'teki 'the best-known example' doğrudan şekil hafızalı alaşımlara gönderme yapar.",
+   "w": [
+    "alloy_term",
+    "structure_n",
+    "in-response-to_prep",
+    "device_n",
+    "result-from_prep",
+    "expand_v",
+    "component_n"
+   ]
+  },
+  {
+   "n": 65,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) Ocean tides are caused mainly by the gravitational pull of the Moon and, to a lesser extent, by that of the Sun. (II) Because the Moon's pull is stronger on the side of the Earth facing it, the ocean bulges towards the Moon there, while a second bulge forms on the opposite side. (III) As the Earth rotates through these bulges, most coastal locations experience two high tides and two low tides each day. (IV) The Moon has no substantial atmosphere, so its surface is exposed to extreme differences in temperature between day and night. (V) When the Sun and the Moon are aligned, at new and full moon, their combined pull produces especially large tides, known as spring tides.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 3,
+   "a": "Paragraf gelgitlerin Ay ve Güneş'in çekimiyle nasıl oluştuğunu anlatıyor. (IV) Ay yüzeyindeki sıcaklık farklarına geçerek konudan sapıyor; (V) yeniden Güneş ve Ay'ın birleşik çekimine dönüyor.",
+   "w": [
+    "gravity_term",
+    "atmosphere_term",
+    "expose_v",
+    "combine_v",
+    "substantial_adj"
+   ]
+  }
+ ]
+}

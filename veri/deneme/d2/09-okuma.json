@@ -1,0 +1,352 @@
+{
+ "parcalar": {
+  "o1": {
+   "tur": "okuma",
+   "metin": "Permafrost is ground that remains at or below 0 °C for at least two consecutive years. It underlies roughly a quarter of the exposed land in the Northern Hemisphere, mainly in Siberia, Alaska and northern Canada, and in some places it extends hundreds of metres below the surface. Because the cold slows the activity of microorganisms, the remains of plants and animals that accumulated in these soils over thousands of years have never fully decomposed. As a result, permafrost stores an immense amount of organic carbon, estimated to be roughly twice as much as is currently present in the atmosphere.\n\nAs the Arctic warms faster than the global average, the upper layers of permafrost are thawing more deeply each summer. Once the frozen material thaws, microbes begin to break down the ancient organic matter. Where oxygen is available, this decomposition releases mainly carbon dioxide. In waterlogged soils and lake sediments, however, oxygen is scarce, and microbes known as methanogens produce methane instead. Although methane persists in the atmosphere for a shorter time than carbon dioxide, it traps considerably more heat per molecule, so even modest emissions can have a significant effect on the climate.\n\nThis process creates what scientists call a positive feedback: warming causes thaw, thaw releases greenhouse gases, and these gases cause further warming. Researchers stress, however, that most of the release is likely to be gradual rather than sudden, spread over decades and centuries. The main uncertainty lies in abrupt thaw, in which ice-rich ground collapses and forms new lakes, exposing deep carbon far more rapidly than gradual surface warming would. Because such events are local and difficult to monitor, they are not yet fully represented in most climate models."
+  },
+  "o2": {
+   "tur": "okuma",
+   "metin": "Gravitational waves are ripples in the fabric of space-time produced when massive objects accelerate, for example when two black holes spiral towards each other and merge. Albert Einstein predicted their existence in 1916 as a consequence of his general theory of relativity, but he doubted that they could ever be detected, because their effect on Earth would be extraordinarily small.\n\nDetecting them required an instrument of remarkable precision. The Laser Interferometer Gravitational-Wave Observatory (LIGO) in the United States consists of two L-shaped detectors, each with arms four kilometres long. A laser beam is split in two, and each half travels along one arm, reflects off a mirror at the end and returns. Under normal conditions, the two beams recombine in such a way that their light waves cancel each other out. When a gravitational wave passes, however, it stretches one arm while compressing the other by a minute amount, far less than the width of a proton. This tiny difference alters the way the beams combine and produces a signal at the detector.\n\nBecause such small changes can also be caused by earthquakes, passing trucks or even ocean waves breaking on distant coasts, the mirrors are isolated from vibrations by elaborate suspension systems. Moreover, having two detectors separated by about 3,000 kilometres allows scientists to rule out local disturbances: a genuine gravitational wave should appear at both sites within a few milliseconds of each other.\n\nOn 14 September 2015, both LIGO detectors recorded a signal from two black holes that had merged about 1.3 billion years ago. The discovery confirmed a century-old prediction and opened a new way of observing the universe, one that does not depend on light at all."
+  },
+  "o3": {
+   "tur": "okuma",
+   "metin": "Microplastics are plastic particles smaller than five millimetres. Some are manufactured at this size, such as the beads once added to cosmetics, but most are fragments formed when larger items like bottles, bags and fishing nets break down under the effects of sunlight, waves and friction. Synthetic textiles are another important source: a single wash of polyester clothing can release thousands of tiny fibres, many of which pass through wastewater treatment plants and reach rivers and the sea.\n\nOnce in the water, microplastics enter food webs at their base. Zooplankton, the small animals that drift in the ocean, often mistake the particles for food, partly because the plastics become coated with algae and bacteria that may make them resemble natural prey. Filter feeders such as mussels and oysters, which pump large volumes of water through their bodies, also accumulate them. When fish eat these animals, the particles move one step higher in the food web, and some eventually reach the seafood consumed by humans.\n\nThe consequences for organisms are still being investigated. In laboratory studies, high concentrations of microplastics have reduced feeding and growth in some species, possibly because the particles fill the gut and create a false sense of fullness. Plastics may also carry chemical additives and absorb pollutants from the surrounding water, although it remains unclear how much of these substances is transferred to the tissues of the animals that ingest them. Critics point out that many experiments use concentrations far higher than those found in the environment, so the results may overstate the risks. For this reason, scientists are calling for long-term studies under realistic conditions before firm conclusions are drawn."
+  },
+  "o4": {
+   "tur": "okuma",
+   "metin": "For a long time, sleep was regarded as a passive state in which the brain simply rested. Research over the past few decades has overturned this view, showing that sleep plays an active role in consolidation, the process by which newly acquired memories are stabilised and integrated into existing knowledge.\n\nMuch of this work has focused on the hippocampus, a brain structure that is essential for forming memories of facts and events. During the day, the hippocampus temporarily stores information about new experiences. During deep, slow-wave sleep, it appears to replay these experiences: recordings in rats have shown that the same groups of neurons that fired while an animal explored a maze fire again in a similar sequence while it sleeps. This replay is thought to transfer information gradually to the cortex, where it can be stored for the long term. Rapid eye movement (REM) sleep, which dominates the later part of the night, seems to contribute in different ways, particularly to emotional memories and to certain motor skills.\n\nEvidence from human studies supports these findings. Volunteers who learn a list of word pairs and then sleep typically remember more of them the next day than volunteers who remain awake for the same period. Remarkably, when a sound or smell that was present during learning is presented again during slow-wave sleep, recall of the associated material often improves, suggesting that particular memories can be selectively strengthened.\n\nThese results have practical implications. Students who sacrifice sleep to study late into the night may be undermining the very process that would help them retain what they have learned."
+  },
+  "o5": {
+   "tur": "okuma",
+   "metin": "Hydrogen is often described as a clean fuel because, when it is burned or used in a fuel cell, the only by-product is water. Yet almost all of the hydrogen produced today is made from natural gas or coal, in processes that release large quantities of carbon dioxide. Green hydrogen, by contrast, is produced by using electricity from renewable sources such as wind and solar power to split water into hydrogen and oxygen, a process called electrolysis.\n\nAn electrolyser consists of two electrodes separated by an electrolyte. When a current is applied, water molecules are split: hydrogen gas forms at the negative electrode, the cathode, and oxygen gas forms at the positive electrode, the anode. The two most established technologies are alkaline electrolysers, which use a liquid solution of potassium hydroxide, and proton exchange membrane (PEM) electrolysers, which use a solid polymer membrane. PEM systems respond quickly to changes in power supply, making them well suited to fluctuating renewable sources, but they rely on scarce and expensive catalysts such as platinum and iridium.\n\nThe main obstacle to wider adoption is cost. Green hydrogen is currently considerably more expensive than hydrogen made from fossil fuels, largely because electricity accounts for most of its production cost and because electrolysers are still manufactured on a relatively small scale. In addition, a significant fraction of the electrical energy is lost as heat during electrolysis, and further losses occur when hydrogen is compressed, stored and converted back into electricity. For this reason, many experts argue that green hydrogen should be reserved for sectors that are difficult to electrify directly, such as steel production, fertiliser manufacture and long-distance shipping, rather than used for heating homes or powering cars."
+  }
+ },
+ "sorular": [
+  {
+   "n": 66,
+   "b": "okuma",
+   "p": "o1",
+   "k": "According to the passage, why has the organic matter in permafrost never fully decomposed?",
+   "s": [
+    "It has been buried too deeply for oxygen and water to reach it.",
+    "Low temperatures have restricted the activity of the microorganisms that would otherwise break it down.",
+    "Methanogens have already converted most of it into methane.",
+    "It consists mainly of minerals that cannot be broken down by microbes.",
+    "Plants and animals in the Arctic contain very little organic carbon."
+   ],
+   "c": 1,
+   "a": "Birinci paragraftaki 'Because the cold slows the activity of microorganisms, ... have never fully decomposed' cümlesi cevabı verir. Metan üretimi ancak çözülmeden sonra başlar; derinlik ve mineral açıklamaları parçada yoktur.",
+   "w": [
+    "restrict_v",
+    "decompose_v",
+    "otherwise_conj",
+    "convert_v",
+    "consist-of_prep",
+    "break-down_phr"
+   ]
+  },
+  {
+   "n": 67,
+   "b": "okuma",
+   "p": "o1",
+   "k": "It can be inferred from the passage that thawed permafrost is more likely to release methane than carbon dioxide when ----.",
+   "s": [
+    "the ground is well drained and exposed to the air",
+    "temperatures remain below 0 °C throughout the year",
+    "the organic matter has accumulated only over the last few decades",
+    "microorganisms are completely absent from the soil",
+    "the decomposing material lies in soil or sediment that is saturated with water"
+   ],
+   "c": 4,
+   "a": "İkinci paragrafta oksijenin bulunduğu yerde karbondioksit, 'waterlogged soils and lake sediments' içinde ise oksijen kıtlığı nedeniyle metan üretildiği söyleniyor. İyi drene edilmiş toprak oksijenli ortamdır; mikroorganizma yokluğunda hiçbir gaz üretilmez.",
+   "w": [
+    "release_v",
+    "sediment_term",
+    "expose_v",
+    "throughout_prep",
+    "accumulate_v",
+    "absence_n"
+   ]
+  },
+  {
+   "n": 68,
+   "b": "okuma",
+   "p": "o1",
+   "k": "The author's main purpose in the last paragraph is to ----.",
+   "s": [
+    "explain why abrupt thaw remains a major source of uncertainty in predictions of future emissions",
+    "argue that most permafrost carbon will be released suddenly within a few years",
+    "describe the methods researchers use to monitor permafrost from aircraft",
+    "show that methane is less harmful to the climate than carbon dioxide",
+    "suggest that climate models already account accurately for all permafrost processes"
+   ],
+   "c": 0,
+   "a": "Son paragraf olumlu geri beslemeyi tanımlayıp 'The main uncertainty lies in abrupt thaw' diyerek ani çözülmenin modellerde tam yer almadığını vurgular. Parça salımın çoğunun ani değil kademeli olacağını söyler; modellerin her şeyi hesaba kattığı iddiası son cümleyle çelişir.",
+   "w": [
+    "abrupt_adj",
+    "monitor_v",
+    "account-for_prep",
+    "accurate_adj",
+    "harmful_adj",
+    "purpose_n"
+   ]
+  },
+  {
+   "n": 69,
+   "b": "okuma",
+   "p": "o2",
+   "k": "According to the passage, under normal conditions the two halves of the laser beam in LIGO ----.",
+   "s": [
+    "travel along the same arm in opposite directions",
+    "are absorbed by the mirrors at the ends of the arms",
+    "cancel each other out when they recombine",
+    "produce a strong signal that reveals a gravitational wave",
+    "stretch one arm while compressing the other"
+   ],
+   "c": 2,
+   "a": "İkinci paragraftaki 'Under normal conditions, the two beams recombine in such a way that their light waves cancel each other out' cümlesi cevabı verir. Kolu esnetip sıkıştıran ışın değil kütleçekim dalgasıdır; ışınlar aynalardan yansır, soğurulmaz.",
+   "w": [
+    "absorb_v",
+    "reveal_v",
+    "produce_v"
+   ]
+  },
+  {
+   "n": 70,
+   "b": "okuma",
+   "p": "o2",
+   "k": "The word 'minute' in paragraph 2 is closest in meaning to ----.",
+   "s": [
+    "temporary",
+    "abrupt",
+    "constant",
+    "minuscule",
+    "considerable"
+   ],
+   "c": 3,
+   "a": "'By a minute amount, far less than the width of a proton' ifadesinde 'minute' son derece küçük anlamındadır; 'minuscule' karşılar. Bağlamdaki proton genişliği karşılaştırması 'considerable' anlamını dışlar; 'temporary' sözcüğün dakika anlamıyla karıştırılmasından doğan çeldiricidir.",
+   "w": [
+    "minute_adj",
+    "minuscule_adj",
+    "temporary_adj",
+    "abrupt_adj",
+    "constant_adj",
+    "considerable_adj"
+   ]
+  },
+  {
+   "n": 71,
+   "b": "okuma",
+   "p": "o2",
+   "k": "It can be inferred from the passage that using two widely separated detectors ----.",
+   "s": [
+    "helps scientists distinguish signals of cosmic origin from vibrations produced near one of the sites",
+    "makes the arms of each detector stretch by a larger amount",
+    "became unnecessary once the suspension systems had been installed",
+    "allows gravitational waves to be observed by means of visible light",
+    "enabled Einstein to confirm his prediction in 1916"
+   ],
+   "c": 0,
+   "a": "Üçüncü paragrafta iki dedektörün yerel bozulmaları dışlamayı sağladığı, gerçek bir dalganın iki yerde de milisaniyeler içinde görüneceği belirtiliyor. 'Moreover' süspansiyonun yetmediğini, ek bir önlem alındığını gösterir; Einstein tahmini doğrulamamış, algılanabileceğinden şüphe etmiştir.",
+   "w": [
+    "distinguish_v",
+    "origin_n",
+    "separate_v",
+    "by-means-of_prep",
+    "enable_v",
+    "confirm_v"
+   ]
+  },
+  {
+   "n": 72,
+   "b": "okuma",
+   "p": "o3",
+   "k": "According to the passage, most microplastics ----.",
+   "s": [
+    "are manufactured deliberately for use in cosmetics",
+    "are removed from wastewater before they reach rivers",
+    "originate from the fibres of natural fabrics such as cotton",
+    "result from the breakdown of larger plastic objects",
+    "are produced by zooplankton feeding on algae"
+   ],
+   "c": 3,
+   "a": "Birinci paragraftaki 'most are fragments formed when larger items ... break down' cümlesi cevabı verir. Kozmetik boncukları 'Some' ile azınlık olarak anılır; lifler sentetik tekstilden gelir ve arıtmadan geçip denize ulaşır.",
+   "w": [
+    "result-from_prep",
+    "deliberately_adv",
+    "remove_v",
+    "originate_v",
+    "fragment_term",
+    "synthetic_adj"
+   ]
+  },
+  {
+   "n": 73,
+   "b": "okuma",
+   "p": "o3",
+   "k": "It is stated in the passage that filter feeders such as mussels accumulate microplastics because they ----.",
+   "s": [
+    "mistake plastic particles for zooplankton",
+    "live at the very top of marine food webs",
+    "are attracted by plastics coated with bacteria from long distances",
+    "feed mainly on fish that have eaten plastic",
+    "pass large volumes of water through their bodies"
+   ],
+   "c": 4,
+   "a": "İkinci paragrafta midye ve istiridye gibi süzücülerin 'pump large volumes of water through their bodies' oldukları için plastik biriktirdikleri söylenir. Parçacıkları besin sanan zooplanktondur; balıklar süzücüleri yer, tersi değil.",
+   "w": [
+    "accumulate_v",
+    "mainly_adv"
+   ]
+  },
+  {
+   "n": 74,
+   "b": "okuma",
+   "p": "o3",
+   "k": "Which of the following best describes the author's attitude towards the risks that microplastics pose to organisms?",
+   "s": [
+    "Alarmed, because laboratory studies have proved that microplastics poison human tissues",
+    "Cautious, because much of the current evidence comes from experiments that may not reflect natural conditions",
+    "Dismissive, because microplastics are too small to be eaten by marine animals",
+    "Indifferent, since the passage makes no reference to the effects on organisms",
+    "Optimistic, because long-term studies have shown that the risks are negligible"
+   ],
+   "c": 1,
+   "a": "Son paragrafta deneylerin çevredekinden çok yüksek derişimler kullandığı ve kesin sonuç için uzun süreli çalışmalar gerektiği belirtiliyor; tutum temkinlidir. Uzun süreli çalışmalar henüz istenmektedir, yapılmış değildir; insan dokularında zehirlenme kanıtlanmış da değildir.",
+   "w": [
+    "risk_n",
+    "evidence_n",
+    "negligible_adj",
+    "tissue_term",
+    "toxic_adj"
+   ]
+  },
+  {
+   "n": 75,
+   "b": "okuma",
+   "p": "o4",
+   "k": "What is the passage mainly about?",
+   "s": [
+    "The reasons why rats are better than humans at finding their way through mazes",
+    "The harmful effects of sounds and smells on the quality of sleep",
+    "The active contribution of sleep to the stabilisation of newly formed memories",
+    "The structure of the hippocampus and its role in controlling movement",
+    "The traditional view that the brain is largely inactive during sleep"
+   ],
+   "c": 2,
+   "a": "Parça, eski 'pasif uyku' görüşünün çürütüldüğünü söyleyip uykunun bellek pekişmesindeki etkin rolünü hayvan ve insan çalışmalarıyla anlatıyor. Eski görüş yalnızca girişte geçer ve çürütülür; ses ve kokular uykuya zarar vermez, hatırlamayı güçlendirir.",
+   "w": [
+    "contribute_v",
+    "role_n",
+    "structure_n",
+    "largely_adv",
+    "harmful_adj"
+   ]
+  },
+  {
+   "n": 76,
+   "b": "okuma",
+   "p": "o4",
+   "k": "According to the passage, during slow-wave sleep the hippocampus ----.",
+   "s": [
+    "permanently erases information that is no longer needed",
+    "receives memories that have been transferred from the cortex",
+    "stops firing so that the cortex can rest",
+    "forms the emotional memories that dominate the later part of the night",
+    "reactivates patterns of neural activity that occurred during earlier experiences"
+   ],
+   "c": 4,
+   "a": "İkinci paragrafta yavaş dalga uykusunda keşif sırasında ateşlenen nöronların benzer sırayla yeniden ateşlendiği ('replay') anlatılır. Aktarım hipokampustan kortekse doğrudur, tersi değil; gecenin sonuna egemen olan REM uykusudur.",
+   "w": [
+    "pattern_n",
+    "permanent_adj",
+    "dominant_adj"
+   ]
+  },
+  {
+   "n": 77,
+   "b": "okuma",
+   "p": "o4",
+   "k": "It can be inferred from the last paragraph that students who stay up late studying ----.",
+   "s": [
+    "may retain less of what they have learned than they would if they slept",
+    "should study only during slow-wave sleep",
+    "remember word pairs better than students who sleep",
+    "can improve their recall by avoiding sounds and smells while learning",
+    "rarely suffer any consequences from losing sleep"
+   ],
+   "c": 0,
+   "a": "Son cümle uykudan fedakârlık eden öğrencilerin 'the very process that would help them retain' sürecini baltalayabileceğini söyler; yani daha az akılda tutabilirler. Sözcük çiftleri deneyinde uyuyanlar daha iyi hatırlar; ses ve koku hatırlamayı artırır.",
+   "w": [
+    "retain_v",
+    "rarely_adv",
+    "consequence_n"
+   ]
+  },
+  {
+   "n": 78,
+   "b": "okuma",
+   "p": "o5",
+   "k": "According to the passage, PEM electrolysers are well suited to renewable energy sources because they ----.",
+   "s": [
+    "do not need any catalysts to split water",
+    "can adapt rapidly to variations in the electricity supplied to them",
+    "use a liquid solution of potassium hydroxide",
+    "produce oxygen rather than hydrogen at the cathode",
+    "lose no energy as heat during electrolysis"
+   ],
+   "c": 1,
+   "a": "İkinci paragraftaki 'PEM systems respond quickly to changes in power supply, making them well suited to fluctuating renewable sources' cümlesi cevabı verir. PEM sistemleri pahalı katalizörlere dayanır; potasyum hidroksit alkali elektrolizörlerde kullanılır.",
+   "w": [
+    "adapt_v",
+    "rapidly_adv",
+    "catalyst_term",
+    "fluctuate_v",
+    "rely-on_prep",
+    "scarce_adj"
+   ]
+  },
+  {
+   "n": 79,
+   "b": "okuma",
+   "p": "o5",
+   "k": "Which of the following can be inferred from the passage?",
+   "s": [
+    "Most of the hydrogen in use today is produced without carbon dioxide emissions.",
+    "Using hydrogen to power cars is more efficient than charging electric vehicles directly.",
+    "Alkaline electrolysers depend on platinum and iridium catalysts.",
+    "A fall in the price of renewable electricity would make green hydrogen cheaper to produce.",
+    "Electrolysers are already manufactured on a scale large enough to make green hydrogen cheap."
+   ],
+   "c": 3,
+   "a": "Üçüncü paragrafta elektriğin üretim maliyetinin büyük kısmını oluşturduğu söylendiğine göre elektrik fiyatının düşmesi yeşil hidrojeni ucuzlatır. Bugünkü hidrojenin neredeyse tamamı fosil kaynaklıdır; uzmanlar otomobillerde hidrojen yerine doğrudan elektrifikasyonu önerir.",
+   "w": [
+    "account-for_prep",
+    "depend-on_prep",
+    "scale_n",
+    "efficient_adj",
+    "emission_n"
+   ]
+  },
+  {
+   "n": 80,
+   "b": "okuma",
+   "p": "o5",
+   "k": "Which of the following would be the most appropriate title for the passage?",
+   "s": [
+    "The Dangers of Storing Hydrogen in Homes",
+    "Why Natural Gas Is the Cleanest Source of Hydrogen",
+    "Green Hydrogen: How It Is Made and Why It Remains Costly",
+    "Platinum Mining and Its Environmental Impact",
+    "A Short History of the Fuel Cell"
+   ],
+   "c": 2,
+   "a": "Parça yeşil hidrojenin tanımını, elektroliz teknolojilerini ve önündeki maliyet engelini anlatır; başlık bu üç bölümü kapsamalıdır. Platin yalnızca katalizör olarak bir kez anılır; doğal gazdan üretimin karbondioksit saldığı vurgulanır.",
+   "w": [
+    "appropriate_adj",
+    "obstacle_n",
+    "impact_n"
+   ]
+  }
+ ]
+}

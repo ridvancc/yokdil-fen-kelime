@@ -1,0 +1,226 @@
+{
+ "parcalar": {
+  "c1": {
+   "tur": "cloze",
+   "metin": "Coral reefs are built by tiny animals called polyps, which live in a close partnership with microscopic algae. The algae live inside the coral tissue and supply their hosts with sugars produced (21) ---- photosynthesis, while the coral provides shelter and the nutrients the algae need. This relationship, however, is highly sensitive to temperature. When sea temperatures stay one or two degrees above the normal summer maximum for several weeks, the algae become stressed and begin to produce harmful compounds. The coral responds by (22) ---- them, and because the algae give coral much of its colour, the tissue turns pale and the white calcium carbonate skeleton beneath becomes visible. This process is known as bleaching. A bleached coral is not dead, but it is starving; (23) ---- normal conditions return fairly quickly, the algae can recolonise the tissue and the coral may recover. If the heat persists, (24) ----, many colonies die, and the reef structure gradually (25) ---- as waves and boring organisms break it down. Mass bleaching events have become more frequent as the oceans warm, leaving reefs less time to recover between them."
+  },
+  "c2": {
+   "tur": "cloze",
+   "metin": "Anyone who has owned a smartphone for several years will have noticed that its battery no longer lasts as long as it once did. This loss of capacity is a (26) ---- inevitable consequence of the chemistry inside lithium-ion cells. During charging, lithium ions move from the cathode to the graphite anode, and during discharge they travel back. In the first cycles, some of the electrolyte reacts with the anode surface to form a thin layer called the solid electrolyte interphase. This layer is essential, (27) ---- it protects the electrode from further reaction; however, it continues to grow slowly over time, consuming lithium that can no longer take part in storing charge. Other mechanisms (28) ---- to the decline as well. Repeated expansion and contraction can crack electrode particles, and at low temperatures or high charging rates metallic lithium may be deposited on the anode surface (29) ---- being inserted into it. Because these processes accelerate when a cell is kept fully charged or exposed to heat, manufacturers often recommend (30) ---- batteries only partially charged during long-term storage."
+  }
+ },
+ "sorular": [
+  {
+   "n": 21,
+   "b": "cloze",
+   "p": "c1",
+   "k": "",
+   "s": [
+    "through",
+    "against",
+    "despite",
+    "beyond",
+    "toward"
+   ],
+   "c": 0,
+   "a": "Şekerler fotosentez 'yoluyla' üretilir; araç/süreç bildiren 'through' uyar. 'Against' ve 'despite' karşıtlık, 'beyond' ve 'toward' yer/yön anlamı verir.",
+   "w": [
+    "photosynthesis_term",
+    "produce_v",
+    "nutrient_term"
+   ]
+  },
+  {
+   "n": 22,
+   "b": "cloze",
+   "p": "c1",
+   "k": "",
+   "s": [
+    "expel",
+    "expelling",
+    "to expel",
+    "expelled",
+    "having been expelled"
+   ],
+   "c": 1,
+   "a": "'Respond by' kalıbında 'by' bir edattır ve ardından isim-fiil (-ing) gelir: 'by expelling them'. Mastar ve geçmiş zaman biçimleri edattan sonra kullanılamaz; 'having been expelled' edilgen olup 'them' nesnesiyle uyuşmaz.",
+   "w": [
+    "respond_v",
+    "tissue_term"
+   ]
+  },
+  {
+   "n": 23,
+   "b": "cloze",
+   "p": "c1",
+   "k": "",
+   "s": [
+    "unless",
+    "although",
+    "provided that",
+    "whereas",
+    "so that"
+   ],
+   "c": 2,
+   "a": "Algler ancak normal koşullar çabuk geri gelirse dokuya yeniden yerleşebilir; koşul bağlacı 'provided that' (şartıyla) uyar. 'Unless' anlamı tersine çevirir, 'although' ve 'whereas' karşıtlık, 'so that' amaç bildirir.",
+   "w": [
+    "provided-that_conj",
+    "recover_v"
+   ]
+  },
+  {
+   "n": 24,
+   "b": "cloze",
+   "p": "c1",
+   "k": "",
+   "s": [
+    "likewise",
+    "however",
+    "for instance",
+    "in other words",
+    "namely"
+   ],
+   "c": 1,
+   "a": "Önceki cümlede iyileşme olasılığı, bu cümlede ise sıcaklık sürerse koloni ölümü anlatılıyor; bu karşıtlığı 'however' kurar. 'Likewise' benzerlik, 'for instance' örnek, 'in other words' ve 'namely' açıklama bildirir.",
+   "w": [
+    "however_conj",
+    "persist_v",
+    "likewise_conj",
+    "for-instance_conj",
+    "in-other-words_conj",
+    "namely_conj"
+   ]
+  },
+  {
+   "n": 25,
+   "b": "cloze",
+   "p": "c1",
+   "k": "",
+   "s": [
+    "accumulates",
+    "flourishes",
+    "expands",
+    "condenses",
+    "erodes"
+   ],
+   "c": 4,
+   "a": "Dalgalar ve delici canlılar resif yapısını parçaladıkça yapı yavaş yavaş aşınır; 'erodes' uyar. 'Accumulates', 'flourishes' ve 'expands' parçalanmayla çelişen büyüme anlamı verir, 'condenses' fiziksel olarak uyuşmaz.",
+   "w": [
+    "erode_v",
+    "accumulate_v",
+    "flourish_v",
+    "expand_v",
+    "condense_v",
+    "gradual_adj"
+   ]
+  },
+  {
+   "n": 26,
+   "b": "cloze",
+   "p": "c2",
+   "k": "",
+   "s": [
+    "scarcely",
+    "largely",
+    "deliberately",
+    "abruptly",
+    "rarely"
+   ],
+   "c": 1,
+   "a": "Kapasite kaybı pil kimyasının büyük ölçüde kaçınılmaz bir sonucudur; 'largely inevitable' uyar. 'Scarcely' ve 'rarely' paragrafın anlattığı kaçınılmazlıkla çelişir, 'deliberately' ve 'abruptly' 'inevitable' sıfatını anlamlı biçimde nitelemez.",
+   "w": [
+    "largely_adv",
+    "inevitable_adj",
+    "consequence_n",
+    "capacity_n",
+    "scarcely_adv",
+    "deliberately_adv"
+   ]
+  },
+  {
+   "n": 27,
+   "b": "cloze",
+   "p": "c2",
+   "k": "",
+   "s": [
+    "although",
+    "unless",
+    "whereas",
+    "so that",
+    "because"
+   ],
+   "c": 4,
+   "a": "Tabakanın gerekli olmasının nedeni elektrodu korumasıdır; neden bağlacı 'because' uyar. 'Although' ve 'whereas' karşıtlık, 'unless' koşul, 'so that' amaç bildirir ve bu neden-sonuç ilişkisini kurmaz.",
+   "w": [
+    "because_conj",
+    "essential_adj",
+    "protect_v",
+    "consume_v"
+   ]
+  },
+  {
+   "n": 28,
+   "b": "cloze",
+   "p": "c2",
+   "k": "",
+   "s": [
+    "result",
+    "attribute",
+    "refer",
+    "contribute",
+    "consist"
+   ],
+   "c": 3,
+   "a": "'Contribute to the decline' (düşüşe katkıda bulunmak) kalıbı uyar ve 'as well' başka mekanizmaların da etkili olduğunu gösterir. 'Result' 'to' ile değil 'in/from' ile kullanılır; 'attribute' nesne ister, 'refer to' ve 'consist' anlam vermez.",
+   "w": [
+    "contribute-to_prep",
+    "mechanism_n",
+    "decline_v",
+    "attribute_v",
+    "refer-to_phr"
+   ]
+  },
+  {
+   "n": 29,
+   "b": "cloze",
+   "p": "c2",
+   "k": "",
+   "s": [
+    "instead of",
+    "regardless of",
+    "according to",
+    "by means of",
+    "in terms of"
+   ],
+   "c": 0,
+   "a": "Lityum anoda girmek yerine yüzeyinde metal olarak birikir; 'instead of' uyar. 'Regardless of' (-e bakmaksızın), 'according to' (-e göre), 'by means of' (aracılığıyla) ve 'in terms of' (bakımından) anlamı bozar.",
+   "w": [
+    "instead_conj",
+    "regardless-of_conj",
+    "according-to_prep",
+    "by-means-of_prep",
+    "in-terms-of_prep"
+   ]
+  },
+  {
+   "n": 30,
+   "b": "cloze",
+   "p": "c2",
+   "k": "",
+   "s": [
+    "to keep",
+    "keep",
+    "kept",
+    "keeping",
+    "to have kept"
+   ],
+   "c": 3,
+   "a": "'Recommend' fiilinden sonra doğrudan nesne olarak isim-fiil gelir: 'recommend keeping batteries ...'. 'Recommend to keep' yaygın ama hatalı bir kullanımdır; yalın 'keep' ve 'kept' bu yapıda olmaz.",
+   "w": [
+    "accelerate_v",
+    "be-exposed-to_prep",
+    "partially_adv"
+   ]
+  }
+ ]
+}

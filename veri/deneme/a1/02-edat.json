@@ -1,0 +1,125 @@
+{
+ "parcalar": {},
+ "sorular": [
+  {
+   "n": 7,
+   "b": "edat",
+   "p": null,
+   "k": "The sudden drop in pressure ---- the aircraft cabin was later attributed ---- a small crack in one of the window seals.",
+   "s": [
+    "under / from",
+    "within / to",
+    "at / by",
+    "into / with",
+    "over / for"
+   ],
+   "c": 1,
+   "a": "'Attribute A to B' (A'yı B'ye bağlamak) kalıbı ikinci boşlukta 'to' ister; ilk boşlukta 'within the cabin' (kabin içinde) yer bildirir. Diğer seçeneklerin ikinci edatları (from, by, with, for) 'attribute' ile kalıp oluşturmaz.",
+   "w": [
+    "attribute_v",
+    "pressure_term"
+   ]
+  },
+  {
+   "n": 8,
+   "b": "edat",
+   "p": null,
+   "k": "Iron rusts far more quickly ---- the presence of both water and oxygen than it does in dry air.",
+   "s": [
+    "on",
+    "by",
+    "in",
+    "at",
+    "of"
+   ],
+   "c": 2,
+   "a": "'In the presence of' (... varlığında) kalıplaşmış bir edat öbeğidir; cümlenin sonundaki 'in dry air' de aynı edatla karşılaştırma yapar. Diğer edatlar 'presence' ile bu anlamı vermez.",
+   "w": [
+    "presence_n",
+    "corrosion_term"
+   ]
+  },
+  {
+   "n": 9,
+   "b": "edat",
+   "p": null,
+   "k": "Most of the Earth's fresh water is locked up ---- glaciers and ice sheets, leaving only a small fraction available ---- human use in lakes and rivers.",
+   "s": [
+    "at / from",
+    "in / for",
+    "with / of",
+    "under / by",
+    "over / on"
+   ],
+   "c": 1,
+   "a": "Su buzulların içinde tutulduğu için 'locked up in', kullanım amacı için de 'available for human use' kalıbı gerekir. 'Available from/of/by/on human use' anlamsızdır; 'locked up at/with/over' da buzul için uygun değildir.",
+   "w": [
+    "glacier_term"
+   ]
+  },
+  {
+   "n": 10,
+   "b": "edat",
+   "p": null,
+   "k": "Mars has gradually lost much of its atmosphere to space, largely ---- the disappearance of its global magnetic field billions of years ago.",
+   "s": [
+    "in spite of",
+    "in favour of",
+    "on behalf of",
+    "owing to",
+    "with regard to"
+   ],
+   "c": 3,
+   "a": "Manyetik alanın yok olması atmosfer kaybının nedenidir; neden bildiren 'owing to' (... yüzünden) uyar. 'In spite of' (-e rağmen) neden-sonuç ilişkisini tersine çevirir; 'in favour of' ve 'on behalf of' anlamca bağlama oturmaz.",
+   "w": [
+    "owing-to_conj",
+    "in-spite-of_conj",
+    "in-favour-of_prep",
+    "on-behalf-of_prep",
+    "with-regard-to_prep",
+    "largely_adv",
+    "atmosphere_term"
+   ]
+  },
+  {
+   "n": 11,
+   "b": "edat",
+   "p": null,
+   "k": "Whether a material behaves as a conductor or an insulator depends ---- the number of free electrons it contains, which in turn varies considerably ---- temperature.",
+   "s": [
+    "on / with",
+    "in / by",
+    "from / at",
+    "of / to",
+    "for / over"
+   ],
+   "c": 0,
+   "a": "'Depend on' (-e bağlı olmak) ve 'vary with' (... ile değişmek) kalıpları gerekir. Diğer seçeneklerin ilk edatları 'depend' fiiliyle kullanılmaz.",
+   "w": [
+    "depend-on_prep",
+    "conductor_term",
+    "insulate_term",
+    "vary_v",
+    "considerably_adv"
+   ]
+  },
+  {
+   "n": 12,
+   "b": "edat",
+   "p": null,
+   "k": "Unlike most other mammals, the platypus lays eggs, a reproductive trait that it shares only ---- the echidnas.",
+   "s": [
+    "to",
+    "from",
+    "by",
+    "for",
+    "with"
+   ],
+   "c": 4,
+   "a": "'Share something with someone' (bir şeyi biriyle paylaşmak) kalıbı 'with' ister; yumurtlama özelliği yalnız ekidnalarla ortaktır. 'Share to/from/by/for' bu anlamda kullanılmaz.",
+   "w": [
+    "trait_n"
+   ]
+  }
+ ]
+}
