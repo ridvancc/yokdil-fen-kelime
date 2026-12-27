@@ -50,7 +50,7 @@ circuit|term|devre|loop;network|A short circuit can start a fire.|Kısa devre ya
 voltage|term|gerilim, voltaj|potential difference;tension|The battery provides a voltage of 12 volts.|Batarya 12 voltluk bir gerilim sağlar.|||||voltaj
 current|term|akım|flow;stream|An electric current flows through the wire.|Telden bir elektrik akımı geçer.|current (adj: güncel)|||
 conductor|term|iletken|conducting material|Copper is an excellent conductor of electricity.|Bakır mükemmel bir elektrik iletkenidir.|conduct (v);conductivity (n)|||insulator (yalıtkan)|!kondüktör: Türkçede tren görevlisi; burada iletken
-insulate|term|yalıtmak|shield;protect;lag|Wool insulates the body against cold.|Yün vücudu soğuğa karşı yalıtır.|insulation (n);insulator (n)|||isolate|izole etmek
+insulate|term|yalıtmak|shield;protect|Wool insulates the body against cold.|Yün vücudu soğuğa karşı yalıtır.|insulation (n);insulator (n)|||isolate|izole etmek
 alloy|term|alaşım|mixture of metals;blend|Steel is an alloy of iron and carbon.|Çelik demir ve karbonun bir alaşımıdır.||||
 corrosion|term|korozyon, aşınma|rusting;oxidation;deterioration|Salt water speeds up the corrosion of steel.|Tuzlu su çeliğin korozyonunu hızlandırır.|corrode (v);corrosive (adj)||||korozyon
 catalyst|term|katalizör|promoter;stimulus|Platinum acts as a catalyst in car exhausts.|Platin araba egzozlarında katalizör görevi görür.|catalyse (v)||||katalizör

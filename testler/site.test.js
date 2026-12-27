@@ -644,6 +644,12 @@ function oturumBitir(s, notSec) {
     dogrula(c1.slice(0, 2).every(function (x) { return s26.Y.ekOf(x) === 'ation' || s26.Y.ekOf(x) === 'tion'; }), 'implementation için ilk çeldiriciler -tion ile bitiyor: ' + c1.slice(0, 4).join(', '));
   } else dogrula(false, 'implementation kelimesi bulunamadı');
 
+  // Bağlaç eşleri: ana işlev ve kalıp türü aynı olmalı
+  var bw = {}; s26.Y.kelimeler().forEach(function (x) { bw[x.w] = x; });
+  var esMi = function (a, b) { return s26.Y.anaIslev(bw[a]) === s26.Y.anaIslev(bw[b]) && s26.Y.yapiTuru(bw[a]) === s26.Y.yapiTuru(bw[b]); };
+  dogrula(!esMi('similarly', 'as') && !esMi('even though', 'conversely') && !esMi('moreover', 'not only ... but also'), 'yanlış bağlaç eşleri (similarly/as, even though/conversely, moreover/not only) artık eş sayılmıyor');
+  dogrula(esMi('similarly', 'likewise') && esMi('although', 'even though') && esMi('moreover', 'in addition'), 'doğru bağlaç eşleri korunuyor');
+
   // İlk açılış tanıtımı
   var s27 = ac(); await bekle();
   dogrula(s27.var_('.tanitim') && /ne yapar/.test(s27.metin('.tanitim')), 'ilk açılışta tanıtım çıkıyor');
@@ -652,6 +658,9 @@ function oturumBitir(s, notSec) {
   dogrula(/Kaydın bu cihazda/.test(s27.metin('.tanitim')) && !s27.var_('#tanitim-gec'), 'tanıtımın üçüncü adımı açıldı');
   s27.bas('#tanitim-ileri');
   dogrula(!s27.var_('.tanitim') && s27.w.localStorage.getItem('yfk-v1-tanitim') === '1', 'Başlayalım tanıtımı kapattı ve hatırladı');
+  s27.bas('#yeni-basla');
+  var kk = s27.w.document.querySelector('#kart-kelime');
+  dogrula(kk && kk.getAttribute('lang') === 'en', 'kartta İngilizce kelime lang="en" taşıyor');
   var s28 = ac({ depo: { 'yfk-v1': dolu } }); await bekle();
   dogrula(!s28.var_('.tanitim'), 'kartı olan kullanıcıya tanıtım çıkmıyor');
   [s27, s28].forEach(function (x) { x.Y.zamanlayiciDurdur(); });

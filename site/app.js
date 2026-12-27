@@ -457,7 +457,7 @@
   }
   /* Örnek cümle: hedef kelime işaretli. Metin parçaları text node olarak eklenir. */
   function ornekCumle(w, sinif) {
-    var p = h('p', { class: sinif || 'ornek' });
+    var p = h('p', { class: sinif || 'ornek', lang: 'en' });
     if (w.gap) ekle(p, [w.ex.slice(0, w.gap[0]), h('mark', null, w.ex.slice(w.gap[0], w.gap[1])), w.ex.slice(w.gap[1])]);
     else ekle(p, w.ex);
     return p;
@@ -472,7 +472,7 @@
     if (PILOT_SET[w.id] && state.settings.pilot) {
       parcalar.push(h('div', { class: 'resim' }, h('img', { src: 'resimler/' + w.w + '.svg', alt: w.w + ' için açıklayıcı çizim', width: 360, height: 180, loading: 'lazy' })));
     }
-    if (w.syn.length) parcalar.push(alan('Eş anlamlılar', w.syn.join(', ')));
+    if (w.syn.length) parcalar.push(alan('Eş anlamlılar', h('span', { lang: 'en' }, w.syn.join(', '))));
     parcalar.push(alan('Örnek', [ornekCumle(w), h('p', { class: 'ceviri' }, w.extr)]));
     if (w.col) parcalar.push(alan('Kalıp', w.col));
     if (w.conf.length) parcalar.push(alan('Karıştırma', w.conf.join('; ')));
@@ -502,7 +502,7 @@
     var k = state.cards[w.id];
     var bilgi = k ? ('Sonraki tekrar: ' + tarihYaz(k.due, true) + ' · kararlılık ' + sureYaz(Math.round(k.s)) + ' · unutma ' + k.lapses)
                   : 'Henüz çalışılmadı';
-    modalAc(w.w, [h('div', { class: 'kart-on' }, h('div', { class: 'kelime' }, w.w, sesDugmesi(w)), h('span', { class: 'tur' }, TUR_AD[w.pos])),
+    modalAc(w.w, [h('div', { class: 'kart-on' }, h('div', { class: 'kelime', lang: 'en' }, w.w, sesDugmesi(w)), h('span', { class: 'tur' }, TUR_AD[w.pos])),
       kartArka(w, { notAc: !!k }), h('p', { class: 'cok-kucuk' }, bilgi)]);
   }
 
@@ -630,7 +630,7 @@
     else ekle(etiketler, h('span', { class: 'etiket tekrar' }, 'Tekrar'));
     if (k && k.lz) ekle(etiketler, h('span', { class: 'etiket zor' }, 'Zor kelime'));
     ekle(kart, etiketler);
-    ekle(kart, h('div', { class: 'kart-on' }, h('div', { class: 'kelime', id: 'kart-kelime' }, w.w, sesDugmesi(w)), h('span', { class: 'tur' }, TUR_AD[w.pos])));
+    ekle(kart, h('div', { class: 'kart-on' }, h('div', { class: 'kelime', id: 'kart-kelime', lang: 'en' }, w.w, sesDugmesi(w)), h('span', { class: 'tur' }, TUR_AD[w.pos])));
     if (o.asama === 'tanis') {
       var tahmin = ipucuVar(w) && !oturum.cevrildi;
       if (tahmin) {
@@ -773,6 +773,7 @@
 
   // ---------- Testler (YÖKDİL tarzı 5 seçenek) ----------
   var HARF = ['A', 'B', 'C', 'D', 'E'];
+  function ingilizceMi(m) { var k = kucuk(String(m)); return !!BY_W[k] || PREPS.indexOf(k) >= 0; }
   var PREPS = ['of', 'on', 'in', 'to', 'for', 'with', 'from', 'by', 'at', 'into'];
   // Bağlaç işlevleri: aynı soruda birbirine çok yakın işlevler birlikte seçenek olmaz.
   var ISLEV_GRUP = { 'karşıtlık': 'zıtlık' };
@@ -789,6 +790,9 @@
     return a.some(function (x) { return b.indexOf(x) >= 0 || b.some(function (y) { return (ISLEV_YAKIN[x] || []).indexOf(y) >= 0; }); });
   }
   function islevAd(f) { return ISLEV_AD[f] || f; }
+  function anaIslev(w) { return (w.fn || [])[0] || ''; }
+  // İki parçalı kalıplar (not only ... but also, either ... or) tek sözcüklü bağlaçlarla eşlenmez.
+  function yapiTuru(w) { return /\.\.\./.test(w.w) || /eşleşen/.test(w.col || '') ? 'kalip' : 'tek'; }
   function anlamParcalari(w) {
     return w.tr.replace(/\([^)]*\)/g, '').split(/[,;]/).map(function (x) { return kucuk(x.trim()); }).filter(Boolean);
   }
@@ -816,7 +820,7 @@
     return { s: karisik, d: karisik.indexOf(dogru) };
   }
   function bosluklu(w, span) {
-    var p = h('p', { class: 'soru-cumle' });
+    var p = h('p', { class: 'soru-cumle', lang: 'en' });
     ekle(p, [w.ex.slice(0, span[0]), h('span', { class: 'bos', 'aria-label': 'boşluk' }, '_____'), w.ex.slice(span[1])]);
     return p;
   }
@@ -858,7 +862,7 @@
       kur: function (w) {
         var c = karistir(ayniTur(w).filter(function (x) { return !cakisir(x, w); })).map(function (x) { return x.tr; });
         var o = seceneklerKur(w.tr, c); if (!o) return null;
-        return { soru: h('p', { class: 'soru-cumle' }, h('b', null, w.w), ' (' + TUR_AD[w.pos] + ') ne demek?'), o: o, w: w };
+        return { soru: h('p', { class: 'soru-cumle' }, h('b', { lang: 'en' }, w.w), ' (' + TUR_AD[w.pos] + ') ne demek?'), o: o, w: w };
       } },
     kelime: { ad: 'Türkçe → İngilizce', ac: 'Türkçe anlamı gör, İngilizce kelimeyi seç.',
       uygun: function () { return true; },
@@ -877,7 +881,7 @@
           return !x.syn.some(function (s) { return synSet[kucuk(synTaban(s))]; });
         })).map(function (x) { return x.w; });
         var o = seceneklerKur(dogru, c); if (!o) return null;
-        return { soru: h('p', { class: 'soru-cumle' }, h('b', null, w.w), ' kelimesine anlamca en yakın olan hangisi?'), o: o, w: w,
+        return { soru: h('p', { class: 'soru-cumle' }, h('b', { lang: 'en' }, w.w), ' kelimesine anlamca en yakın olan hangisi?'), o: o, w: w,
           not: 'Eş anlamlıları: ' + w.syn.join(', ') + '.' };
       } },
     baglac: { ad: 'Bağlaç işlevi', ac: 'Sınavın 13–20. ve paragraf soruları için: bağlacın cümleye kattığı anlam.',
@@ -894,7 +898,9 @@
         }
       },
       ayniIslev: function (w, f) {
-        var esler = WORDS.filter(function (x) { return x.cat === 'baglac' && x.id !== w.id && islevler(x).indexOf(f[0]) >= 0; });
+        // Doğru cevap: ana işlevi (ilk yazılan, gruplanmamış) ve cümledeki kullanım biçimi aynı olan bağlaç.
+        // Böylece similarly için as (asıl işlevi neden), even though için conversely, moreover için not only ... but also çıkmaz.
+        var esler = WORDS.filter(function (x) { return x.cat === 'baglac' && x.id !== w.id && anaIslev(x) === anaIslev(w) && yapiTuru(x) === yapiTuru(w); });
         if (!esler.length) return null;
         var dogruW = sec(esler, 1)[0];
         var c2 = karistir(WORDS.filter(function (x) { return x.cat === 'baglac' && islevler(x).length && !islevCakisir(islevler(x), f) && !islevCakisir(islevler(x), islevler(dogruW)); })).map(function (x) { return x.w; });
@@ -1009,7 +1015,7 @@
     ekle(kutu, s.soru);
     var secs = h('div', { class: 'secenekler', role: 'group', 'aria-label': 'Seçenekler' });
     s.o.s.forEach(function (m, i) {
-      var b = h('button', { type: 'button', class: 'secenek', 'data-i': i, onclick: function () { cevapla(i); } }, h('span', { class: 'harf' }, HARF[i] + ')'), ' ', m);
+      var b = h('button', { type: 'button', class: 'secenek', 'data-i': i, onclick: function () { cevapla(i); } }, h('span', { class: 'harf' }, HARF[i] + ')'), ' ', h('span', { lang: ingilizceMi(m) ? 'en' : null }, m));
       if (test.cevap !== null) {
         b.disabled = true;
         if (i === s.o.d) b.classList.add('dogru');
@@ -1021,7 +1027,7 @@
     if (test.cevap !== null) {
       var w = s.w, dogruMu = test.cevap === s.o.d;
       var ac = h('div', { class: 'aciklama', role: 'status' }, h('p', null, h('b', null, dogruMu ? 'Doğru. ' : 'Yanlış. '), 'Cevap: ' + HARF[s.o.d] + ') ' + s.o.s[s.o.d]));
-      ekle(ac, h('p', null, h('b', null, w.w), ' (' + TUR_AD[w.pos] + '): ' + w.tr));
+      ekle(ac, h('p', null, h('b', { lang: 'en' }, w.w), ' (' + TUR_AD[w.pos] + '): ' + w.tr));
       if (s.not) ekle(ac, h('p', { class: 'kucuk' }, s.not));
       if (!dogruMu) {
         var secilen = s.o.s[test.cevap], sw = (BY_W[kucuk(secilen)] || [])[0] || WORDS.filter(function (x) { return x.tr === secilen; })[0];
@@ -1591,19 +1597,19 @@
     if (!q.p) return null;
     var metin = set.parcalar[q.p].metin;
     var isaret = q.b === 'cloze' ? '(' + q.n + ') ----' : null;
-    return h('div', { class: 'parca' }, metin.split(/\n\s*\n/).map(function (p) {
+    return h('div', { class: 'parca', lang: 'en' }, metin.split(/\n\s*\n/).map(function (p) {
       var i = isaret ? p.indexOf(isaret) : -1;
       return i < 0 ? h('p', null, p) : h('p', null, p.slice(0, i), h('mark', null, isaret), p.slice(i + isaret.length));
     }));
   }
   function soruGovdesi(set, q) {
     return [h('p', { class: 'yonerge' }, BOLUM_YONERGE[q.b] + (q.b === 'cloze' ? ' (' + q.n + ')' : '')),
-      parcaKutusu(set, q), q.k ? h('p', { class: 'soru-kok' }, q.k) : null];
+      parcaKutusu(set, q), q.k ? h('p', { class: 'soru-kok', lang: q.b === 'ceviri_ti' ? 'tr' : 'en' }, q.k) : null];
   }
   function secenekCiz(q, secili, cozuldu, tikla) {
     var kutu = h('div', { class: 'secenekler', role: 'group', 'aria-label': 'Seçenekler' });
     q.s.forEach(function (m, i) {
-      var b = h('button', { type: 'button', class: 'secenek', 'data-i': i, 'aria-pressed': !cozuldu ? (secili === i ? 'true' : 'false') : null,
+      var b = h('button', { type: 'button', class: 'secenek', 'data-i': i, lang: q.b === 'ceviri_it' ? 'tr' : 'en', 'aria-pressed': !cozuldu ? (secili === i ? 'true' : 'false') : null,
         onclick: tikla ? function () { tikla(i); } : null }, h('span', { class: 'harf' }, HARF[i] + ')'), ' ', m);
       if (!cozuldu && secili === i) b.classList.add('secili');
       if (cozuldu) { b.disabled = true; if (i === q.c) b.classList.add('dogru'); else if (i === secili) b.classList.add('yanlis'); }
@@ -2510,7 +2516,7 @@
   window.YFK = {
     durum: function () { return state; }, kelimeler: function () { return WORDS; }, kokler: function () { return ROOTS; },
     TESTLER: TESTLER, soruUret: soruUret, kokSorulari: kokSorulari, yeniGrupSec: yeniGrupSec, vadesiGelenler: vadesiGelenler,
-    notla: notla, yedekKodu: yedekKodu, yedekCoz: yedekCoz, birlestir: birlestir, okuma: function () { return OKUMA; }, bolumler: bolumler, bavulVakti: bavulVakti, dersler: function () { return DERSLER; }, durumTemizle: durumTemizle, yakin: yakin, cakisir: cakisir, sonYedek: sonYedek, yedekHatirlatma: yedekHatirlatma, cumleCeldiricileri: cumleCeldiricileri, ekOf: ekOf, tanitimGerekli: tanitimGerekli,
+    notla: notla, yedekKodu: yedekKodu, yedekCoz: yedekCoz, birlestir: birlestir, okuma: function () { return OKUMA; }, bolumler: bolumler, bavulVakti: bavulVakti, dersler: function () { return DERSLER; }, durumTemizle: durumTemizle, yakin: yakin, cakisir: cakisir, sonYedek: sonYedek, yedekHatirlatma: yedekHatirlatma, cumleCeldiricileri: cumleCeldiricileri, ekOf: ekOf, tanitimGerekli: tanitimGerekli, yapiTuru: yapiTuru, anaIslev: anaIslev,
     bugun: bugun, gunNo: gunNo, sekmeAc: sekmeAc, gunPlani: gunPlani, gunDurumu: gunDurumu, denemeler: function () { return DENEMELER; },
     sinav: function () { return sinav; }, alistirma: function () { return alistirma; }, setTemizle: setTemizle, denemeDogru: denemeDogru, zamanlayiciDurdur: zamanlayiciDurdur, oturum: function () { return oturum; }, test: function () { return test; }, PILOT: PILOT, KONTROL: KONTROL
   };
