@@ -247,6 +247,34 @@
       return false;
     }
   }
+  // Son yedek zamanı (ms) ayrı anahtarda; yedeğin kendisine girmez.
+  var YEDEK_ANAHTAR = ANAHTAR + '-yedek', kaliciDepo = null;
+  function sonYedek() { try { var x = Number(localStorage.getItem(YEDEK_ANAHTAR)); return isFinite(x) && x > 0 ? x : 0; } catch (e) { return 0; } }
+  function yedekAlindi() { try { localStorage.setItem(YEDEK_ANAHTAR, String(Date.now())); } catch (e) { /* geç */ } }
+  function iosTarayici() {
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    var yuklu = navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+    return ios && !yuklu;
+  }
+  function kaliciDepoIste() {
+    var st = navigator.storage;
+    if (!st || typeof st.persisted !== 'function' || typeof st.persist !== 'function') return;
+    st.persisted().then(function (p) { return p || st.persist(); }).then(function (p) { kaliciDepo = !!p; }, function () { kaliciDepo = false; });
+  }
+  var IOS_NOTU = 'iPhone ve iPad’de Safari, bir süre açılmayan sitelerin kaydını silebilir. Siteyi Paylaş > Ana Ekrana Ekle ile eklersen kaydın korunma olasılığı artar.';
+  /* 20+ kart varken 7 günden eski (ya da hiç alınmamış) yedek için hatırlatma. */
+  function yedekHatirlatma() {
+    var kartSay = Object.keys(state.cards).length;
+    if (kartSay < 20 || depoYok) return null;
+    var son = sonYedek(), gun = son ? Math.floor((Date.now() - son) / 86400000) : null;
+    if (gun !== null && gun < 7) return null;
+    var metin = gun === null ? kartSay + ' kartlık ilerlemenin hiç yedeği yok.' : 'Son yedeğin ' + gun + ' gün önce alındı.';
+    return h('div', { class: 'kutu yedek-hatirlat', role: 'note' },
+      h('p', null, h('b', null, metin), ' İlerleme yalnız bu tarayıcıda duruyor; tarayıcı verisi silinirse geri gelmez.'),
+      iosTarayici() ? h('p', { class: 'kucuk' }, IOS_NOTU) : null,
+      h('button', { type: 'button', class: 'btn', id: 'yedek-hatirlat-ac', onclick: yedekModal }, 'Şimdi yedekle'));
+  }
   function gunluk(g) { if (!state.daily[g]) state.daily[g] = { n: 0, r: 0 }; return state.daily[g]; }
   function fsrsKur() { F = window.FSRS.create({ retention: state.settings.retention }); }
 
@@ -526,6 +554,7 @@
       h('div', { class: 'sayi' }, h('b', null, String(olgunSay)), h('span', null, 'oturmuş (21+ gün)')),
       h('div', { class: 'sayi' }, h('b', null, ort === null ? '–' : ort.toFixed(1).replace('.', ',')), h('span', null, 'deneme ortalaması'))));
     ekle(kok, adimlarKutusu(g, vade, yeni));
+    var yh = yedekHatirlatma(); if (yh) ekle(kok, yh);
     if (depoYok) uyariGoster('Tarayıcı bu sitede kayıt tutmaya izin vermiyor (gizli sekme olabilir). Çalışabilirsin ama ilerleme kaydedilmez.', true);
   }
   function oturumBaslat(tur) {
@@ -1815,8 +1844,8 @@
       r.readAsText(f);
     });
     function kopyala() {
-      function eski() { cikis.focus(); cikis.select(); try { document.execCommand('copy'); durum.textContent = 'Kod kopyalandı.'; } catch (e) { durum.textContent = 'Kopyalanamadı; kodu seçip elle kopyala.'; } }
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(kod).then(function () { durum.textContent = 'Kod kopyalandı.'; }, eski);
+      function eski() { cikis.focus(); cikis.select(); try { document.execCommand('copy'); durum.textContent = 'Kod kopyalandı. Güvenli bir yere yapıştır (ör. kendine e-posta).'; yedekAlindi(); } catch (e) { durum.textContent = 'Kopyalanamadı; kodu seçip elle kopyala.'; } }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(kod).then(function () { durum.textContent = 'Kod kopyalandı. Güvenli bir yere yapıştır (ör. kendine e-posta).'; yedekAlindi(); }, eski);
       else eski();
     }
     function indir() {
@@ -1824,6 +1853,7 @@
       var url = URL.createObjectURL(new Blob([kod], { type: 'text/plain' }));
       var a = h('a', { href: url, download: ad }); document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      yedekAlindi(); durum.textContent = 'Dosya indirildi: ' + ad;
     }
     function yukle() {
       var gelen = yedekCoz(giris.value.trim());
@@ -1835,6 +1865,9 @@
     }
     modalAc('Yedekle ve taşı', [
       h('p', { class: 'kucuk' }, 'İlerlemen yalnızca bu tarayıcıda. Bu kodu sakla; başka cihazda yükleyince ilerlemeler birleşir. Ayarlar yedeğe dahil değildir.'),
+      h('p', { class: 'kucuk', id: 'yedek-son' }, (function () { var s = sonYedek(); return s ? 'Son yedek: ' + new Date(s).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) + '.' : 'Bu cihazda henüz yedek alınmadı.'; })() +
+        (kaliciDepo === true ? ' Tarayıcı bu siteye kalıcı kayıt izni verdi.' : kaliciDepo === false ? ' Tarayıcı kalıcı kayıt izni vermedi; düzenli yedek al.' : '')),
+      iosTarayici() ? h('p', { class: 'kucuk' }, IOS_NOTU) : null,
       h('h3', null, 'Yedek al (' + Object.keys(state.cards).length + ' kart)'), cikis,
       h('div', { class: 'satir' }, h('button', { type: 'button', class: 'btn ana', id: 'yedek-kopyala', onclick: kopyala }, 'Kodu kopyala'),
         h('button', { type: 'button', class: 'btn', id: 'yedek-indir', onclick: indir }, 'Dosya olarak indir')),
@@ -2391,6 +2424,7 @@
   }
   function kur() {
     state = kayitOku();
+    kaliciDepoIste();
     sinavOku();
     fsrsKur();
     $('#btn-sure').addEventListener('click', sureDugmesi);
@@ -2421,7 +2455,7 @@
   window.YFK = {
     durum: function () { return state; }, kelimeler: function () { return WORDS; }, kokler: function () { return ROOTS; },
     TESTLER: TESTLER, soruUret: soruUret, kokSorulari: kokSorulari, yeniGrupSec: yeniGrupSec, vadesiGelenler: vadesiGelenler,
-    notla: notla, yedekKodu: yedekKodu, yedekCoz: yedekCoz, birlestir: birlestir, okuma: function () { return OKUMA; }, bolumler: bolumler, bavulVakti: bavulVakti, dersler: function () { return DERSLER; }, durumTemizle: durumTemizle, yakin: yakin, cakisir: cakisir,
+    notla: notla, yedekKodu: yedekKodu, yedekCoz: yedekCoz, birlestir: birlestir, okuma: function () { return OKUMA; }, bolumler: bolumler, bavulVakti: bavulVakti, dersler: function () { return DERSLER; }, durumTemizle: durumTemizle, yakin: yakin, cakisir: cakisir, sonYedek: sonYedek, yedekHatirlatma: yedekHatirlatma,
     bugun: bugun, gunNo: gunNo, sekmeAc: sekmeAc, gunPlani: gunPlani, gunDurumu: gunDurumu, denemeler: function () { return DENEMELER; },
     sinav: function () { return sinav; }, alistirma: function () { return alistirma; }, setTemizle: setTemizle, denemeDogru: denemeDogru, zamanlayiciDurdur: zamanlayiciDurdur, oturum: function () { return oturum; }, test: function () { return test; }, PILOT: PILOT, KONTROL: KONTROL
   };

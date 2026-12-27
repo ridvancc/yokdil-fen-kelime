@@ -492,6 +492,26 @@ function oturumBitir(s, notSec) {
   dogrula(htmlli && imgYok && !s23.w.__kotu && /<img src=x/.test(s23.metin('body')) === false, 'soru metnindeki HTML metin olarak kaldı');
   [s19, s20, s21, s22, s23].forEach(function (x) { x.Y.zamanlayiciDurdur(); });
 
+  bolum('Yedek hatırlatması');
+  var kartlar24 = {}; s20.Y.kelimeler().slice(0, 24).forEach(function (w) { kartlar24[w.id] = { st: 2, d: 5, s: 10, last: 20813, due: 20830, first: 20810, reps: 3, lapses: 0 }; });
+  var dolu = JSON.stringify({ v: 1, cards: kartlar24 });
+  var y24 = ac({ depo: { 'yfk-v1': dolu } }); await bekle();
+  dogrula(y24.var_('.yedek-hatirlat') && /hiç yedeği yok/.test(y24.metin('.yedek-hatirlat')), '24 kart var, yedek yokken Bugün ekranında hatırlatma çıktı');
+  y24.bas('#yedek-hatirlat-ac');
+  dogrula(/henüz yedek alınmadı/.test(y24.metin('#yedek-son')), 'yedek penceresi son yedek olmadığını söylüyor');
+  y24.w.URL.createObjectURL = function () { return 'blob:x'; }; y24.w.URL.revokeObjectURL = function () {}; y24.w.HTMLAnchorElement.prototype.click = function () {};
+  y24.bas('#yedek-indir');
+  dogrula(y24.Y.sonYedek() === new Date('2026-12-27T20:00').getTime(), 'dosya indirilince son yedek zamanı kaydedildi');
+  y24.bas('#modal-kapat'); y24.Y.sekmeAc('bugun');
+  dogrula(!y24.var_('.yedek-hatirlat'), 'yedek alındıktan sonra hatırlatma kalktı');
+  var y25 = ac({ saat: '2027-01-05T20:00', depo: { 'yfk-v1': dolu, 'yfk-v1-yedek': String(new Date('2026-12-27T20:00').getTime()) } }); await bekle();
+  dogrula(/9 gün önce/.test(y25.metin('.yedek-hatirlat')), '9 günlük yedek için hatırlatma çıktı');
+  var y26 = ac({ depo: { 'yfk-v1': JSON.stringify({ v: 1, cards: {} }) } }); await bekle();
+  dogrula(!y26.var_('.yedek-hatirlat'), 'kart yokken hatırlatma çıkmıyor');
+  var yb = y26.Y.yedekCoz(y24.Y.yedekKodu());
+  dogrula(yb && Object.keys(yb.cards).length === 24, 'son yedek zamanı yedek kodunu bozmuyor');
+  [y24, y25, y26].forEach(function (x) { x.Y.zamanlayiciDurdur(); });
+
   // 16. Okuma parçaları ve temel dersler
   bolum('Okuma parçaları ve temel dersler');
   var s24 = ac({ saat: '2026-12-28T20:00' }); await bekle(); await bekle();
@@ -616,7 +636,7 @@ function oturumBitir(s, notSec) {
   dogrula(Object.keys(s25.Y.durumTemizle({ done: { x99: 1, d01: 'a' } }, false, null).done).length === 0, 'bozuk bitti kaydı atlandı');
 
   // 15. Çağrı hataları
-  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25].reduce(function (a, x) { return a.concat(x.hata); }, []);
+  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26].reduce(function (a, x) { return a.concat(x.hata); }, []);
   dogrula(toplamHata.length === 0, 'hiçbir sayfada JavaScript hatası yok: ' + toplamHata.slice(0, 3).join(' | '));
 
   console.log('\n' + gecen + ' kontrol geçti, ' + kalan + ' kontrol kaldı.');

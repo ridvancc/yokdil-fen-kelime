@@ -51,6 +51,9 @@ h3 { font-size: 17px; margin: 18px 0 8px; }
 .yukleniyor { color: var(--soluk); }
 
 .sayilar { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.yedek-hatirlat { border-color: #fcd34d; background: var(--dikkat-acik); }
+.yedek-hatirlat p { margin: 0 0 8px; }
+@media (max-width: 700px) { .sayilar { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .sayi { background: var(--kart); border: 1px solid var(--cizgi); border-radius: var(--r); padding: 12px; }
 .sayi b { display: block; font-size: 26px; line-height: 1.1; color: var(--ana-koyu); }
 .sayi span { font-size: 13.5px; color: var(--ikincil); }
