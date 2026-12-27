@@ -1,11 +1,9 @@
 # site/ klasörünü GitHub Pages'te yayınlar.
-# Depo özelken çalışmaz; depo herkese açık olunca ve Pages kaynağı
-# "GitHub Actions" seçilince her gönderimde ya da elle çalışır.
+# Şu an kullanılmıyor: site "gh-pages" dalından yayınlanıyor (README'ye bak).
+# Yalnız Pages kaynağı "GitHub Actions" yapılırsa elle çalıştırılır.
 name: Pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

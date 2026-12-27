@@ -68,8 +68,12 @@ python3 -I araclar/deneme_kontrol.py          # deneme verisini denetler
 
 ## Yayın (GitHub Pages)
 
-1. Depoyu herkese açık yapın: Settings > General > Danger Zone > Change visibility.
-2. Settings > Pages > Build and deployment > Source: **GitHub Actions**.
-3. Actions sekmesinde **Pages** iş akışını bir kez çalıştırın (Run workflow). Sonraki her gönderim siteyi kendisi günceller.
+Site https://ridvancc.github.io/yokdil-fen-kelime/ adresinde; `gh-pages` dalından yayınlanır (Settings > Pages > Source: Deploy from a branch). Bu dalda yalnız `site/` klasörünün içi durur.
 
-İş akışı yalnız `site/` klasörünü yayınlar; depo özelken çalışmaz.
+`main` dalına gönderim siteyi güncellemez. Siteyi güncellemek için `site/` değişikliğini commit ettikten sonra:
+
+```
+git push origin "$(git subtree split --prefix site)":gh-pages --force
+```
+
+Sitede bir dosya değiştiyse `site/sw.js` içindeki `SURUM` değerini de artırın; yoksa telefonlar eski sürümü gösterir.
