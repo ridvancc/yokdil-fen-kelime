@@ -344,3 +344,10 @@ img.kapak { object-fit: cover; }
 .bavul-liste small { display: block; color: var(--ikincil); }
 .sozcuk-ic { flex-direction: column; align-items: stretch; }
 .sozcuk-dugme { justify-content: flex-start; }
+.tanitim { border-color: #93c5fd; }
+.tanitim p { margin: 0 0 10px; }
+.tanitim .satir { gap: 8px; flex-wrap: wrap; }
+.not-yardim { margin-top: 10px; }
+.not-yardim summary { cursor: pointer; color: var(--ana); }
+.not-yardim ul { margin: 6px 0; padding-left: 18px; }
+.not-yardim p { margin: 4px 0 0; }

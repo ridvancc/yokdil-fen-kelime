@@ -375,7 +375,7 @@ function oturumBitir(s, notSec) {
   dogrula(tur(gn(2027, 3, 1)) === '', 'sınavdan sonra plan boş');
   var adimlar = s18.d.querySelectorAll('#bugun .adim-liste li');
   dogrula(adimlar.length === 6 && /Haftalık karışık/.test(s18.metin('#bugun .adim-liste')), 'Pazar günü 6 adım, haftalık test dahil');
-  dogrula(/1\/6 adım/.test(s18.metin('#bugun')) && /Bugün tekrar yok/.test(s18.metin('#bugun li.tamam')), 'ilerleme 1/6 (henüz tekrar yok, o adım tamam sayılır)');
+  dogrula(/1\/6 adım/.test(s18.metin('#bugun')) && /ilk kelimeleri öğrenince/.test(s18.metin('#bugun li.tamam')), 'ilerleme 1/6 (henüz tekrar yok, o adım tamam sayılır)');
   dogrula(s18.var_('#yeni-basla') && s18.var_('#adim-test') && s18.var_('#adim-bolum'), 'adımların düğmeleri var');
   s18.bas('#adim-bolum');
   var al = Y.alistirma();
@@ -644,8 +644,20 @@ function oturumBitir(s, notSec) {
     dogrula(c1.slice(0, 2).every(function (x) { return s26.Y.ekOf(x) === 'ation' || s26.Y.ekOf(x) === 'tion'; }), 'implementation için ilk çeldiriciler -tion ile bitiyor: ' + c1.slice(0, 4).join(', '));
   } else dogrula(false, 'implementation kelimesi bulunamadı');
 
+  // İlk açılış tanıtımı
+  var s27 = ac(); await bekle();
+  dogrula(s27.var_('.tanitim') && /ne yapar/.test(s27.metin('.tanitim')), 'ilk açılışta tanıtım çıkıyor');
+  dogrula(/ilk kelimeleri öğrenince/.test(s27.metin('.adimlar')), 'ilk gün "Bugün tekrar yok" yerine açıklama var');
+  s27.bas('#tanitim-ileri'); s27.bas('#tanitim-ileri');
+  dogrula(/Kaydın bu cihazda/.test(s27.metin('.tanitim')) && !s27.var_('#tanitim-gec'), 'tanıtımın üçüncü adımı açıldı');
+  s27.bas('#tanitim-ileri');
+  dogrula(!s27.var_('.tanitim') && s27.w.localStorage.getItem('yfk-v1-tanitim') === '1', 'Başlayalım tanıtımı kapattı ve hatırladı');
+  var s28 = ac({ depo: { 'yfk-v1': dolu } }); await bekle();
+  dogrula(!s28.var_('.tanitim'), 'kartı olan kullanıcıya tanıtım çıkmıyor');
+  [s27, s28].forEach(function (x) { x.Y.zamanlayiciDurdur(); });
+
   // 15. Çağrı hataları
-  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26].reduce(function (a, x) { return a.concat(x.hata); }, []);
+  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s26, s27, s28].reduce(function (a, x) { return a.concat(x.hata); }, []);
   dogrula(toplamHata.length === 0, 'hiçbir sayfada JavaScript hatası yok: ' + toplamHata.slice(0, 3).join(' | '));
 
   console.log('\n' + gecen + ' kontrol geçti, ' + kalan + ' kontrol kaldı.');

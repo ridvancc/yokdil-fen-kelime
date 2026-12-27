@@ -538,6 +538,39 @@
     var yarin = Object.keys(state.cards).filter(function (id) { return BY_ID[id] && state.cards[id].due === g + 1; }).length;
     return h('p', { class: 'kucuk ikincil' }, p.join(''), ' Yarın ' + yarin + ' tekrar var.');
   }
+  // İlk açılış tanıtımı: kart yokken ve tanıtım kapatılmamışken Bugün ekranının başında üç adım.
+  var TANITIM_ANAHTAR = ANAHTAR + '-tanitim', tanitimAdim = 0;
+  var TANITIM = [
+    ['Bu site ne yapar?', ['YÖKDİL Fen için ' + '{N} kelimeyi ve sınavın 80 soruluk düzenini çalıştırır.',
+      'Her gün Bugün ekranındaki adımları yukarıdan aşağı yap: önce tekrar, sonra yeni kelimeler, sonra kısa test. Plan sekmesi sınava kadar haftaları gösterir.']],
+    ['Kartlar nasıl çalışır?', ['Kelimeyi gör, anlamını aklından söyle, sonra “Cevabı göster”e bas.',
+      'Sonra ne kadar hatırladığını seç: Tekrar (bilemedim), Zor, İyi, Kolay. Site kelimeyi buna göre birkaç gün ya da hafta sonra yeniden sorar; düğmenin altındaki süre bunu gösterir.',
+      'Dürüst seçmen önemli: bilemediğin kelimeye Tekrar dersen daha sık gelir, bu iyi bir şey.']],
+    ['Kaydın bu cihazda', ['İlerlemen bu tarayıcıda tutulur, hesap yoktur. Tarayıcı verisi silinirse ilerleme gider.',
+      'Haftada bir üstteki 💾 Yedekle düğmesiyle kod ya da dosya al. Başka cihazda aynı yerden geri yükleyebilirsin.',
+      'Sorular sekmesinde kelime testleri, 2 tam deneme ve bölüm alıştırmaları var. Planda ilk deneme 24 Ocak’ta.']]
+  ];
+  function tanitimGerekli() {
+    if (depoYok) return false;
+    try { if (localStorage.getItem(TANITIM_ANAHTAR)) return false; } catch (e) { return false; }
+    return Object.keys(state.cards).length === 0;
+  }
+  function tanitimKapat() {
+    try { localStorage.setItem(TANITIM_ANAHTAR, '1'); } catch (e) {}
+    tanitimAdim = 0; bugunCiz();
+  }
+  function tanitimKutusu() {
+    var a = TANITIM[tanitimAdim], son = tanitimAdim === TANITIM.length - 1;
+    var kutu = h('section', { class: 'kutu tanitim', 'aria-label': 'Siteyi tanıyalım' });
+    ekle(kutu, h('div', { class: 'adim-ust' }, h('h2', null, a[0]), h('span', { class: 'rozet' }, (tanitimAdim + 1) + '/' + TANITIM.length)));
+    a[1].forEach(function (s) { ekle(kutu, h('p', null, s.replace('{N}', String(WORDS.length)))); });
+    var satir = h('div', { class: 'satir' });
+    if (tanitimAdim > 0) ekle(satir, h('button', { type: 'button', class: 'btn', id: 'tanitim-geri', onclick: function () { tanitimAdim--; bugunCiz(); } }, 'Geri'));
+    ekle(satir, h('button', { type: 'button', class: 'btn ana', id: 'tanitim-ileri', onclick: function () { if (son) tanitimKapat(); else { tanitimAdim++; bugunCiz(); } } }, son ? 'Başlayalım' : 'Sonraki'));
+    if (!son) ekle(satir, h('button', { type: 'button', class: 'btn ince', id: 'tanitim-gec', onclick: tanitimKapat }, 'Geç'));
+    ekle(kutu, satir);
+    return kutu;
+  }
   function bugunCiz() {
     var kok = bosalt($('#bugun'));
     if (oturum) { oturumCiz(kok); return; }
@@ -545,6 +578,7 @@
     var vade = vadesiGelenler(g), hak = yeniHakki(g), yeni = yeniGrupSec(hak, g);
     var gorulen = Object.keys(state.cards).filter(function (id) { return BY_ID[id]; }).length;
     var olgunSay = Object.keys(state.cards).filter(function (id) { return BY_ID[id] && olgun(state.cards[id]); }).length;
+    if (tanitimGerekli()) ekle(kok, tanitimKutusu());
     ekle(kok, sinavDurumu(g));
     var denemeler = state.exams.filter(function (e) { return DENEMELER[e.id]; });
     var ort = denemeler.length ? denemeler.reduce(function (t, e) { return t + denemePuani(e); }, 0) / denemeler.length : null;
@@ -623,7 +657,12 @@
           d[1], h('small', null, d[0] === 1 ? 'bugün tekrar' : onizleme(w.id, d[0], oturum.gun))));
       });
       ekle(kart, dugmeler);
-      ekle(kart, h('p', { class: 'cok-kucuk' }, 'Klavye: boşluk çevirir, 1–4 notlar.'));
+      ekle(kart, h('details', { class: 'not-yardim cok-kucuk' }, h('summary', null, 'Hangisini seçmeliyim?'),
+        h('ul', null, h('li', null, h('b', null, 'Tekrar: '), 'anlamı bilemedin ya da yanlış hatırladın. Bugün yeniden gelir.'),
+          h('li', null, h('b', null, 'Zor: '), 'buldun ama uzun düşündün ya da emin değildin.'),
+          h('li', null, h('b', null, 'İyi: '), 'birkaç saniyede doğru hatırladın. Çoğu zaman bu.'),
+          h('li', null, h('b', null, 'Kolay: '), 'hiç düşünmeden bildin. Bir sonraki tekrar epey uzağa atılır.')),
+        h('p', null, 'Klavye: boşluk çevirir, 1–4 seçer.')));
     }
     ekle(alanKart, kart);
     ekle(kok, alanKart);
@@ -1337,7 +1376,7 @@
         else if (md.tur === 'inceleme') dugme = h('button', { type: 'button', class: 'btn', id: 'adim-inceleme', onclick: function () { gunluk(g).i = 1; kaydet(); denemeSonucAc(md.id); } }, 'İncele');
       }
       ekle(liste, h('li', { class: tamam ? 'tamam' : '' }, h('span', { class: 'isaret', 'aria-hidden': 'true' }, tamam ? '✓' : '○'),
-        h('div', null, h('span', null, md.tur === 'tekrar' && tamam && !vade.length && !(state.daily[g] && state.daily[g].r) ? 'Bugün tekrar yok' : md.ad), tamam ? h('span', { class: 'gizli' }, ' (tamamlandı)') : null, alt, dugme ? h('div', { class: 'adim-btn' }, dugme) : null)));
+        h('div', null, h('span', null, md.tur === 'tekrar' && tamam && !vade.length && !(state.daily[g] && state.daily[g].r) ? (Object.keys(state.cards).length ? 'Bugün tekrar yok' : 'Tekrar: ilk kelimeleri öğrenince yarından başlar') : md.ad), tamam ? h('span', { class: 'gizli' }, ' (tamamlandı)') : null, alt, dugme ? h('div', { class: 'adim-btn' }, dugme) : null)));
     });
     ekle(kutu, liste);
     if (yeni.length && state.settings.eveningHint && new Date().getHours() < 17 && vade.length) {
@@ -2471,7 +2510,7 @@
   window.YFK = {
     durum: function () { return state; }, kelimeler: function () { return WORDS; }, kokler: function () { return ROOTS; },
     TESTLER: TESTLER, soruUret: soruUret, kokSorulari: kokSorulari, yeniGrupSec: yeniGrupSec, vadesiGelenler: vadesiGelenler,
-    notla: notla, yedekKodu: yedekKodu, yedekCoz: yedekCoz, birlestir: birlestir, okuma: function () { return OKUMA; }, bolumler: bolumler, bavulVakti: bavulVakti, dersler: function () { return DERSLER; }, durumTemizle: durumTemizle, yakin: yakin, cakisir: cakisir, sonYedek: sonYedek, yedekHatirlatma: yedekHatirlatma, cumleCeldiricileri: cumleCeldiricileri, ekOf: ekOf,
+    notla: notla, yedekKodu: yedekKodu, yedekCoz: yedekCoz, birlestir: birlestir, okuma: function () { return OKUMA; }, bolumler: bolumler, bavulVakti: bavulVakti, dersler: function () { return DERSLER; }, durumTemizle: durumTemizle, yakin: yakin, cakisir: cakisir, sonYedek: sonYedek, yedekHatirlatma: yedekHatirlatma, cumleCeldiricileri: cumleCeldiricileri, ekOf: ekOf, tanitimGerekli: tanitimGerekli,
     bugun: bugun, gunNo: gunNo, sekmeAc: sekmeAc, gunPlani: gunPlani, gunDurumu: gunDurumu, denemeler: function () { return DENEMELER; },
     sinav: function () { return sinav; }, alistirma: function () { return alistirma; }, setTemizle: setTemizle, denemeDogru: denemeDogru, zamanlayiciDurdur: zamanlayiciDurdur, oturum: function () { return oturum; }, test: function () { return test; }, PILOT: PILOT, KONTROL: KONTROL
   };
