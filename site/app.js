@@ -785,8 +785,24 @@
     return WORDS.filter(function (x) { return x.pos === w.pos && x.id !== w.id; });
   }
   // Cümleli sorularda şıklar rastgele seçilmez: yalnız o cümleye uymadığı elle belirlenen kelimeler (tek doğru cevap).
+  // Sınavdaki gibi zorlaştırmak için aynı ekle biten ve boyu yakın olanlar öne alınır (ör. implementation yanında suspension).
+  var EKLER = ['ation', 'tion', 'sion', 'ment', 'ance', 'ence', 'ness', 'ity', 'ise', 'ize', 'ate', 'ify', 'ous', 'ive', 'ible', 'able', 'ical', 'al', 'ic', 'ly'];
+  function ekOf(s) {
+    s = kucuk(s);
+    for (var i = 0; i < EKLER.length; i++) if (s.length > EKLER[i].length + 2 && s.slice(-EKLER[i].length) === EKLER[i]) return EKLER[i];
+    return '';
+  }
+  function benzerlik(x, w) {
+    var e = ekOf(w.w), puan = Math.random();
+    if (e && ekOf(x.w) === e) puan += 2;
+    else if (e && e.slice(-2) === ekOf(x.w).slice(-2)) puan += 1;
+    if (Math.abs(x.w.length - w.w.length) <= 3) puan += 1;
+    return puan;
+  }
   function cumleCeldiricileri(w) {
-    return karistir(ayniTur(w).filter(function (x) { return (w.yanlis || []).indexOf(x.w) >= 0 && celdiriciOlur(x, w); }))
+    return ayniTur(w).filter(function (x) { return (w.yanlis || []).indexOf(x.w) >= 0 && celdiriciOlur(x, w); })
+      .map(function (x) { return { w: x.w, p: benzerlik(x, w) }; })
+      .sort(function (a, b) { return b.p - a.p; })
       .map(function (x) { return x.w; });
   }
   var TESTLER = {
@@ -2455,7 +2471,7 @@
   window.YFK = {
     durum: function () { return state; }, kelimeler: function () { return WORDS; }, kokler: function () { return ROOTS; },
     TESTLER: TESTLER, soruUret: soruUret, kokSorulari: kokSorulari, yeniGrupSec: yeniGrupSec, vadesiGelenler: vadesiGelenler,
-    notla: notla, yedekKodu: yedekKodu, yedekCoz: yedekCoz, birlestir: birlestir, okuma: function () { return OKUMA; }, bolumler: bolumler, bavulVakti: bavulVakti, dersler: function () { return DERSLER; }, durumTemizle: durumTemizle, yakin: yakin, cakisir: cakisir, sonYedek: sonYedek, yedekHatirlatma: yedekHatirlatma,
+    notla: notla, yedekKodu: yedekKodu, yedekCoz: yedekCoz, birlestir: birlestir, okuma: function () { return OKUMA; }, bolumler: bolumler, bavulVakti: bavulVakti, dersler: function () { return DERSLER; }, durumTemizle: durumTemizle, yakin: yakin, cakisir: cakisir, sonYedek: sonYedek, yedekHatirlatma: yedekHatirlatma, cumleCeldiricileri: cumleCeldiricileri, ekOf: ekOf,
     bugun: bugun, gunNo: gunNo, sekmeAc: sekmeAc, gunPlani: gunPlani, gunDurumu: gunDurumu, denemeler: function () { return DENEMELER; },
     sinav: function () { return sinav; }, alistirma: function () { return alistirma; }, setTemizle: setTemizle, denemeDogru: denemeDogru, zamanlayiciDurdur: zamanlayiciDurdur, oturum: function () { return oturum; }, test: function () { return test; }, PILOT: PILOT, KONTROL: KONTROL
   };

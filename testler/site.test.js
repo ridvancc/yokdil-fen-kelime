@@ -635,6 +635,15 @@ function oturumBitir(s, notSec) {
   dogrula(s25.Y.durum().done.o01 > 0 && gunluk25 && gunluk25.o === 1 && gunluk25.d === 1, 'yedek birleşince bitenler geldi');
   dogrula(Object.keys(s25.Y.durumTemizle({ done: { x99: 1, d01: 'a' } }, false, null).done).length === 0, 'bozuk bitti kaydı atlandı');
 
+  // Boşluk sorusu çeldiricileri: aynı ekle bitenler öne alınır, liste dışına çıkılmaz.
+  var kw = s26.Y.kelimeler();
+  var hedef = kw.filter(function (w) { return w.w === 'implementation'; })[0];
+  if (hedef) {
+    var c1 = s26.Y.cumleCeldiricileri(hedef);
+    dogrula(c1.every(function (x) { return hedef.yanlis.indexOf(x) >= 0; }), 'boşluk çeldiricileri yalnız elle onaylanmış listeden');
+    dogrula(c1.slice(0, 2).every(function (x) { return s26.Y.ekOf(x) === 'ation' || s26.Y.ekOf(x) === 'tion'; }), 'implementation için ilk çeldiriciler -tion ile bitiyor: ' + c1.slice(0, 4).join(', '));
+  } else dogrula(false, 'implementation kelimesi bulunamadı');
+
   // 15. Çağrı hataları
   var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26].reduce(function (a, x) { return a.concat(x.hata); }, []);
   dogrula(toplamHata.length === 0, 'hiçbir sayfada JavaScript hatası yok: ' + toplamHata.slice(0, 3).join(' | '));
