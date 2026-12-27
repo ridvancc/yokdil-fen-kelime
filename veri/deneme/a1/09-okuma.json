@@ -74,7 +74,7 @@
     "may be less effective than one that also tackles other threats such as habitat loss",
     "is unnecessary because pesticides have no measurable effect on bees",
     "would harm bees by reducing the number of wildflowers available to them",
-    "has already been adopted by most countries in which honeybees are kept"
+    "has already been adopted by most of the countries in which honeybees and other pollinators are kept or protected"
    ],
    "c": 1,
    "a": "Son paragrafta baskıların etkileşimli olduğu ve korumanın 'several threats at once' ele alması gerektiği söyleniyor; yalnız pestisitlere odaklanan bir programın daha az etkili olacağı çıkarılır. Pestisitlerin deneylerde arılara zarar verdiği belirtildiğinden 'no measurable effect' seçeneği yanlıştır.",
@@ -119,7 +119,7 @@
     "it allows current to leak through a transistor that is meant to be switched off",
     "it prevents electrons from reaching the gate of the transistor",
     "it occurs only in transistors made from materials other than silicon",
-    "it causes the insulating layer beneath the gate to grow thicker over time"
+    "it causes the insulating layer beneath the gate to grow gradually thicker each time the transistor is switched on"
    ],
    "c": 1,
    "a": "İkinci paragrafta elektronların tünelleme ile yalıtkan katmandan 'even when the switch is supposed to be off' geçtiği ve bu sızıntının enerji harcayıp ısı ürettiği söyleniyor. Parçaya göre küçük transistörler daha hızlı anahtarlanır; yalıtkanın kalınlaşması ya da silisyum dışı malzemelerle sınırlı olması parçada geçmez.",
@@ -140,7 +140,7 @@
     "the problem of heat in modern chips has been fully solved by new insulating materials",
     "making transistors smaller will not on its own be enough to sustain the past rate of progress in computing",
     "specialised processors are generally less efficient than general-purpose ones",
-    "transistors can be made indefinitely smaller as long as silicon is replaced"
+    "transistors can be made indefinitely smaller as long as silicon is replaced by a new and more suitable semiconductor material"
    ],
    "c": 2,
    "a": "Son cümle gelecekteki performans artışının 'rather than from shrinking alone' yeni mimarilerden gelmesinin beklendiğini söylüyor; küçültmenin tek başına yetmeyeceği çıkarılır. Yasanın 'later revised' olduğu belirtildiği için değişmeden kaldığını söyleyen seçenek yanlıştır; ısı hâlâ 'one of the main obstacles' olarak geçer.",
@@ -205,7 +205,7 @@
     "The impact is accepted as the main cause, although the contribution of volcanism is still debated.",
     "Volcanic eruptions in India are now regarded as the sole cause of the extinction.",
     "The impact hypothesis has been abandoned because a crater of suitable age was never found.",
-    "Scientists agree that the impact and volcanism contributed equally to the extinction.",
+    "Scientists now agree that the impact and the volcanic eruptions in India contributed equally to the extinction.",
     "The extinction is believed to have affected only animals that lived on land."
    ],
    "c": 0,
@@ -251,7 +251,7 @@
     "are found only in the roots of legumes such as peas and beans",
     "receive carbon from plants while helping them obtain phosphorus and water",
     "are strengthened by frequent ploughing of agricultural soil",
-    "compete with plant roots for the sugars released into the rhizosphere"
+    "compete with plant roots for the sugars that are released into the rhizosphere by soil bacteria"
    ],
    "c": 2,
    "a": "İkinci paragrafta mikorizal mantarların bitkilere 'phosphorus and water in exchange for carbon' sağladığı belirtiliyor. Azotu dönüştürenler mantarlar değil 'certain bacteria'dır; mantarlar 'most land plants' ile ortaklık kurar ve sık sürüm ağlarını parçalar.",
@@ -336,7 +336,7 @@
     "magnetic fields are replaced by laser pulses once fusion has begun",
     "turbulence has been completely eliminated by the use of computer models",
     "an instability that is not brought under control can quickly allow heat to reach the reactor walls",
-    "the fuel is compressed into a tiny capsule before it is heated"
+    "the fuel is first compressed into a tiny capsule and then heated by a series of powerful laser pulses"
    ],
    "c": 3,
    "a": "Son paragrafta kararsızlıkların ısının 'within thousandths of a second' kaçmasına yol açtığı ve iç duvarlara zarar verebildiği söyleniyor; denetlenmeyen bir kararsızlığın ısıyı hızla duvarlara ulaştırabileceği çıkarılır. Lazer ve kapsül eylemsiz hapsetmeye aittir; bilgisayar modelleri kararsızlıkları yalnız öngörmeye çalışır.",

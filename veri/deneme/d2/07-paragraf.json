@@ -57,7 +57,7 @@
    "s": [
     "The first artificial neural networks were proposed as early as the 1940s",
     "Skin diseases are among the most common reasons for visits to a doctor",
-    "As a result, the model will be equally accurate for every group of patients",
+    "As a result, the model will be equally accurate for every group of patients, regardless of which photographs were used to train it in the first place",
     "In other words, larger photographs always require less memory to process",
     "It is therefore essential that training data represent the full diversity of the population on which the model will eventually be used"
    ],
@@ -85,7 +85,7 @@
     "Most of the Earth's fresh water is stored in glaciers and ice caps",
     "Seawater contains, on average, about 35 grams of dissolved salt per litre",
     "Generating such high pressure requires a considerable amount of energy, which is one of the main drawbacks of the method",
-    "In this way, the salt is chemically converted into fresh water that can be drunk safely"
+    "In this way, the salt is chemically converted into fresh water that can be drunk safely without any further treatment or testing"
    ],
    "c": 3,
    "a": "Son cümledeki 'Moreover' ikinci bir sakıncayı ekliyor; demek ki boşlukta yöntemin ilk sakıncası, yüksek basıncın enerji gerektirmesi yer almalıdır. Tuzluluk bilgisi doğru olsa da sakınca bildirmez; 'requires no energy' ve tuzun suya dönüştüğünü söyleyen seçenekler bilimsel olarak yanlıştır.",
@@ -137,7 +137,7 @@
     "The Sun also exerts a tidal force, although its effect is less than half that of the Moon because it is so much farther away",
     "Tidal power stations convert the energy of moving water into electricity",
     "As a result, there are no tides in the open ocean",
-    "Spring tides, however, occur only during the spring season"
+    "Spring tides, however, occur only during the spring season, when the Earth is closest to the Sun and its pull on the oceans is strongest"
    ],
    "c": 1,
    "a": "İlk cümle Ay'ı anlatıyor, sonraki cümleler Güneş ile Ay'ın birleşik etkisinden söz ediyor; aradaki boşluk Güneş'in de gelgit kuvveti uyguladığını söylemelidir. 'Not affected by the position of the Sun' sonraki cümlelerle çelişir; 'spring tides' ilkbaharla değil birleşik etkiyle ilgilidir.",

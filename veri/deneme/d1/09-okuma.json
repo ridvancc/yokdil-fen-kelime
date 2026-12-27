@@ -31,7 +31,7 @@
     "Tardigrades can survive remarkable extremes, largely through a dormant state and protective molecules, although their resistance has clear limits.",
     "Tardigrades are indestructible animals that are able to live normally in outer space.",
     "Tardigrade dormancy proves that metabolism is not necessary for any form of life.",
-    "Laboratory experiments on tardigrades are unreliable because they do not reflect natural conditions.",
+    "Laboratory experiments on tardigrades are unreliable because they do not reflect the conditions that these animals actually face in mosses, lichens and ocean sediments.",
     "Tardigrades are the only animals that can survive without water for several years."
    ],
    "c": 0,
@@ -55,7 +55,7 @@
     "become fully active again within seconds of drying out",
     "lose most of their body water and reduce their metabolism to a barely detectable level",
     "produce a protein that repairs DNA in other organisms",
-    "become more vulnerable to radiation than they are in their active state"
+    "become more vulnerable to radiation than they are in their active state, because their DNA is no longer protected"
    ],
    "c": 2,
    "a": "İkinci paragraf: 'many tardigrades lose almost all of the water in their bodies ... their metabolism slows to a level that is barely detectable'. Bacaklarını uzatmaz, içeri çekerler ('retract their legs'); son paragraf ise etkin tardigradların daha savunmasız olduğunu söyler, tun durumundakilerin değil.",
@@ -74,7 +74,7 @@
    "k": "It can be inferred from the last paragraph that ----.",
    "s": [
     "active tardigrades are more resistant to extreme conditions than dormant ones",
-    "tardigrades evolved their tolerance specifically in order to survive in outer space",
+    "tardigrades evolved their tolerance specifically in order to survive the extreme cold, radiation and vacuum that they would meet in outer space",
     "the survival records reported for tardigrades do not mean that they could live and remain active under such extreme conditions",
     "laboratory tests have failed to confirm any of the abilities attributed to tardigrades",
     "most tardigrade species live in habitats that never dry out"
@@ -99,7 +99,7 @@
     "friction prevents the edges of the plates from sliding past each other freely",
     "seismic waves become trapped in the surrounding rock",
     "groundwater levels rise in the period before a large earthquake",
-    "the strength of the rock increases steadily as the plates move apart"
+    "the strength of the rock increases steadily as the plates move apart from each other by a few centimetres per year"
    ],
    "c": 1,
    "a": "Birinci paragraf: 'friction locks the fault in place while stress gradually accumulates in the surrounding rock'. Sismik dalgalar gerilimin nedeni değil, kırılmayla açığa çıkan enerjidir; yeraltı suyu değişimi ise güvenilmez öncü belirtiler arasında sayılır.",
@@ -142,7 +142,7 @@
     "explain how the theory of plate tectonics was first developed",
     "give examples of signals that have been studied as possible warnings but have not proved dependable",
     "argue that early-warning systems are no longer necessary",
-    "describe the data used to produce long-term hazard maps"
+    "describe the data that seismologists use to produce long-term hazard maps for regions with active faults"
    ],
    "c": 2,
    "a": "Üçüncü paragraf bu olguları 'possible warning signs' olarak sayar ve 'none has proved reliable' der; amaç, araştırılmış ama güvenilmez çıkmış belirtileri örneklemektir. Parça depremlerin öngörülebildiğini değil, tersini söyler; erken uyarı sistemleri ise son paragrafta önerilen yaklaşımdır.",
@@ -208,7 +208,7 @@
     "The Discovery of the First Antibiotics",
     "How Bacteria Share Genes and Why It Matters for Antibiotic Resistance",
     "Viruses as the Main Cause of Bacterial Infections",
-    "Why Most Organisms Inherit Genes Only from Their Parents",
+    "Why Most Organisms Inherit Genes Only from Their Parents and Never from Other Species",
     "Wastewater Treatment as a Solution to Water Scarcity"
    ],
    "c": 1,
@@ -227,7 +227,7 @@
    "k": "According to the passage, astronomers expected the outer parts of spiral galaxies to orbit slowly because ----.",
    "s": [
     "the Doppler shift of light from these regions had already been measured",
-    "dark matter was known to be concentrated in large halos around galaxies",
+    "dark matter was already known to be concentrated in large invisible halos around galaxies",
     "stars in the outer regions are much larger than those near the centre",
     "gas clouds absorb much of the light emitted by the stellar disc",
     "most of a galaxy's visible matter appears to be concentrated near its centre"
@@ -270,7 +270,7 @@
    "s": [
     "Dark matter particles were first detected directly in the 1970s.",
     "Although dark matter is the favoured explanation, its exact nature has yet to be established.",
-    "Modified theories of gravity have successfully explained all of the observations.",
+    "Modified theories of gravity have successfully explained all of the observations without the need for any unseen matter.",
     "Most physicists now reject the idea that dark matter exists.",
     "Experiments searching for dark matter have been abandoned for lack of results."
    ],
@@ -289,7 +289,7 @@
    "p": "o5",
    "k": "The primary purpose of the passage is to ----.",
    "s": [
-    "argue that silicon solar cells should be replaced immediately by perovskite cells",
+    "argue that silicon solar cells should be replaced immediately by perovskite cells, which are already cheaper and more stable",
     "describe the history of the mineral after which perovskite cells are named",
     "compare the costs of different methods of recycling solar panels",
     "explain why a promising solar technology has not yet been widely adopted and how researchers are trying to overcome this",
@@ -336,7 +336,7 @@
     "may be able to convert more of the incoming sunlight into electricity than a silicon cell alone",
     "contain no lead and therefore raise no concerns about disposal",
     "were the first type of perovskite device produced in 2009",
-    "are less efficient than single perovskite cells because of their complexity"
+    "are less efficient than single perovskite cells because the extra silicon layer blocks much of the incoming light"
    ],
    "c": 1,
    "a": "Üçüncü paragraf, perovskit katmanın silisyum hücrenin üstüne yerleştirilmesiyle 'a broader range of the solar spectrum' yakalandığını söyler; buradan tandem aygıtların güneş ışığının daha büyük bir kısmını elektriğe çevirebileceği çıkarılır. Koruyucu katmanlara gerek kalmadığı ya da kurşun içermedikleri söylenmez.",

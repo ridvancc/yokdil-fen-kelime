@@ -111,6 +111,22 @@ def denetle(klasor):
     for i, h in enumerate('ABCDE'):
         if not 12 <= harfler[i] <= 20:
             hatalar.append(f'cevap anahtarı dengesiz: {h} {harfler[i]} kez (12-20 olmalı)')
+    # Doğru seçenek tek başına en uzun olmamalı: aksi hâlde soru, okumadan
+    # "en uzun şıkkı seç" taktiğiyle çözülür. Bozan sorularında şıklar I-V'dir.
+    en_uzun = collections.Counter(); bolum_say = collections.Counter()
+    for s in sorular:
+        b = BOLUM_NO.get(s['n']); sec = s.get('s')
+        if b == 'bozan' or not isinstance(sec, list) or len(sec) != 5 or not isinstance(s.get('c'), int):
+            continue
+        bolum_say[b] += 1
+        L = [len(x) for x in sec]
+        if L[s['c']] == max(L) and L.count(max(L)) == 1:
+            en_uzun[b] += 1
+    for b, adet in en_uzun.items():
+        if adet / bolum_say[b] > 0.34:
+            hatalar.append(f'{b}: {adet}/{bolum_say[b]} soruda doğru şık en uzun (en çok üçte bir)')
+    if sum(en_uzun.values()) > 0.2 * sum(bolum_say.values()):
+        hatalar.append(f'doğru şık {sum(en_uzun.values())}/{sum(bolum_say.values())} soruda en uzun (en çok %20)')
     seri, onceki = 0, None
     for s in sorular:
         seri = seri + 1 if s.get('c') == onceki else 1
@@ -118,7 +134,8 @@ def denetle(klasor):
         if seri > 3:
             hatalar.append(f'soru {s["n"]}: aynı cevap harfi 4 kez üst üste')
     ozet = {'id': meta['id'], 'ad': meta['ad'], 'soru': len(sorular), 'parca': len(parcalar),
-            'listeden_kelime': len(kullanilan), 'harf': ''.join(f'{h}{harfler[i]} ' for i, h in enumerate('ABCDE')).strip()}
+            'listeden_kelime': len(kullanilan), 'harf': ''.join(f'{h}{harfler[i]} ' for i, h in enumerate('ABCDE')).strip(),
+            'en_uzun_dogru': sum(en_uzun.values())}
     return meta, parcalar, sorular, hatalar, uyarilar, ozet
 
 

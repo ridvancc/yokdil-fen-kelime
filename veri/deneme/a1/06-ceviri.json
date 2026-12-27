@@ -11,7 +11,7 @@
     "Karbondioksit salımlarının yanı sıra metan salımları da azaltılmış olsaydı, küresel ısınma uluslararası anlaşmalarda belirlenen hedeflerle sınırlanabilirdi.",
     "Karbondioksit salımlarıyla birlikte metan salımları da azaltılmadıkça, küresel ısınmayı uluslararası anlaşmalarla belirlenen hedeflerle sınırlamak son derece zor olacaktır.",
     "Uluslararası anlaşmalarla belirlenen hedefler, metan ve karbondioksit salımları birlikte azaltılmadıkça küresel ısınmayı sınırlamakta yetersiz kalmıştır.",
-    "Metan salımları karbondioksit salımlarıyla birlikte azaltılsa bile, küresel ısınmayı uluslararası anlaşmalarla belirlenen hedeflerle sınırlamak son derece zor olacaktır."
+    "Metan salımları karbondioksit salımlarıyla birlikte büyük ölçüde azaltılsa bile, küresel ısınmayı uluslararası anlaşmalarla belirlenen hedeflerle sınırlamak son derece zor olacaktır."
    ],
    "c": 2,
    "a": "'Unless' '-medikçe' anlamı verir ve ana cümle gelecek zamandadır ('it will be extremely difficult'); doğru çeviri bunu korur. 'Azaltılsa bile' 'even if' karşılığıdır; 'azaltılmış olsaydı' geçmişe dönük gerçek dışı koşul kurar, 'yetersiz kalmıştır' özneyi ve zamanı değiştirir.",
@@ -69,7 +69,7 @@
    "k": "The faster a river flows, the larger the particles of sediment it is capable of carrying downstream.",
    "s": [
     "Bir nehir yavaş aktıkça, akıntı yönünde daha büyük tortu parçacıklarını taşıyabilir.",
-    "Hızlı akan nehirler, akıntı yönünde taşıdıkları büyük tortu parçacıkları nedeniyle daha da hızlanır.",
+    "Hızlı akan nehirler, akıntı yönünde taşıdıkları büyük tortu parçacıkları nedeniyle zamanla daha da hızlanır.",
     "Bir nehir ne kadar hızlı akarsa, akıntı yönünde taşıyabildiği tortu parçacıkları da o kadar büyük olur.",
     "Bir nehrin akıntı yönünde taşıyabildiği tortu parçacıklarının sayısı, akış hızı arttıkça azalır.",
     "Bir nehir ne kadar hızlı akarsa, akıntı yönünde taşıdığı tortu parçacıkları da o kadar küçülür."
@@ -92,7 +92,7 @@
     "Hidrotermal bacaların yakınında yaşayan bazı bakteriler, güneş ışığına ulaşamadıklarında enerjilerini hidrojen sülfür gibi bileşiklerden elde eder.",
     "Hidrojen sülfür gibi bileşikler, hidrotermal bacaların yakınında yaşayan bazı bakterilerin güneş ışığından enerji elde etmesini sağlar.",
     "Hidrotermal bacaların yakınında yaşayan bazı bakteriler enerjilerini güneş ışığından değil, hidrojen sülfür gibi bileşikleri içeren kimyasal tepkimelerden elde eder.",
-    "Hidrotermal bacaların yakınında yaşayan bazı bakteriler, hidrojen sülfür gibi bileşikleri parçalamak için güneş ışığından elde ettikleri enerjiyi kullanır."
+    "Hidrotermal bacaların yakınında yaşayan bazı bakteriler, hidrojen sülfür gibi bileşikleri parçalamak için güneş ışığından fotosentezle elde ettikleri enerjiyi kullanır."
    ],
    "c": 3,
    "a": "'Not from X but from Y' 'X'ten değil Y'den' demektir ve 'some' 'bazı' ile karşılanır. 'Tümü' niceleyiciyi, 'hem ... hem de' olumsuzluğu değiştirir; 'ulaşamadıklarında' cümlede olmayan bir koşul ekler, son iki seçenek enerjiyi yine güneş ışığına bağlar.",

@@ -28,7 +28,7 @@
    "p": "o1",
    "k": "According to the passage, why has the organic matter in permafrost never fully decomposed?",
    "s": [
-    "It has been buried too deeply for oxygen and water to reach it.",
+    "It has been buried too deeply beneath the surface for oxygen, water and sunlight to reach it at any time of the year.",
     "Low temperatures have restricted the activity of the microorganisms that would otherwise break it down.",
     "Methanogens have already converted most of it into methane.",
     "It consists mainly of minerals that cannot be broken down by microbes.",
@@ -51,7 +51,7 @@
    "p": "o1",
    "k": "It can be inferred from the passage that thawed permafrost is more likely to release methane than carbon dioxide when ----.",
    "s": [
-    "the ground is well drained and exposed to the air",
+    "the ground is well drained and its upper layers are exposed to the air for most of the summer",
     "temperatures remain below 0 °C throughout the year",
     "the organic matter has accumulated only over the last few decades",
     "microorganisms are completely absent from the soil",
@@ -78,7 +78,7 @@
     "argue that most permafrost carbon will be released suddenly within a few years",
     "describe the methods researchers use to monitor permafrost from aircraft",
     "show that methane is less harmful to the climate than carbon dioxide",
-    "suggest that climate models already account accurately for all permafrost processes"
+    "suggest that climate models already account accurately for all permafrost processes, including sudden and abrupt thaw"
    ],
    "c": 0,
    "a": "Son paragraf olumlu geri beslemeyi tanımlayıp 'The main uncertainty lies in abrupt thaw' diyerek ani çözülmenin modellerde tam yer almadığını vurgular. Parça salımın çoğunun ani değil kademeli olacağını söyler; modellerin her şeyi hesaba kattığı iddiası son cümleyle çelişir.",
@@ -141,7 +141,7 @@
    "k": "It can be inferred from the passage that using two widely separated detectors ----.",
    "s": [
     "helps scientists distinguish signals of cosmic origin from vibrations produced near one of the sites",
-    "makes the arms of each detector stretch by a larger amount",
+    "makes the arms of each detector stretch by a larger amount than they would if only one detector were operating",
     "became unnecessary once the suspension systems had been installed",
     "allows gravitational waves to be observed by means of visible light",
     "enabled Einstein to confirm his prediction in 1916"
@@ -209,7 +209,7 @@
     "Cautious, because much of the current evidence comes from experiments that may not reflect natural conditions",
     "Dismissive, because microplastics are too small to be eaten by marine animals",
     "Indifferent, since the passage makes no reference to the effects on organisms",
-    "Optimistic, because long-term studies have shown that the risks are negligible"
+    "Optimistic, because long-term studies in natural environments have already shown that the risks to organisms are negligible"
    ],
    "c": 1,
    "a": "Son paragrafta deneylerin çevredekinden çok yüksek derişimler kullandığı ve kesin sonuç için uzun süreli çalışmalar gerektiği belirtiliyor; tutum temkinlidir. Uzun süreli çalışmalar henüz istenmektedir, yapılmış değildir; insan dokularında zehirlenme kanıtlanmış da değildir.",
@@ -250,7 +250,7 @@
    "k": "According to the passage, during slow-wave sleep the hippocampus ----.",
    "s": [
     "permanently erases information that is no longer needed",
-    "receives memories that have been transferred from the cortex",
+    "receives memories that have already been transferred to it from the cortex earlier in the day",
     "stops firing so that the cortex can rest",
     "forms the emotional memories that dominate the later part of the night",
     "reactivates patterns of neural activity that occurred during earlier experiences"
@@ -272,7 +272,7 @@
     "may retain less of what they have learned than they would if they slept",
     "should study only during slow-wave sleep",
     "remember word pairs better than students who sleep",
-    "can improve their recall by avoiding sounds and smells while learning",
+    "can improve their recall by avoiding sounds and smells while they are learning new material late at night",
     "rarely suffer any consequences from losing sleep"
    ],
    "c": 0,
@@ -293,7 +293,7 @@
     "can adapt rapidly to variations in the electricity supplied to them",
     "use a liquid solution of potassium hydroxide",
     "produce oxygen rather than hydrogen at the cathode",
-    "lose no energy as heat during electrolysis"
+    "lose no energy as heat during electrolysis, so their efficiency reaches one hundred percent"
    ],
    "c": 1,
    "a": "İkinci paragraftaki 'PEM systems respond quickly to changes in power supply, making them well suited to fluctuating renewable sources' cümlesi cevabı verir. PEM sistemleri pahalı katalizörlere dayanır; potasyum hidroksit alkali elektrolizörlerde kullanılır.",
@@ -335,7 +335,7 @@
    "k": "Which of the following would be the most appropriate title for the passage?",
    "s": [
     "The Dangers of Storing Hydrogen in Homes",
-    "Why Natural Gas Is the Cleanest Source of Hydrogen",
+    "Why Natural Gas Is the Cleanest and Cheapest Source of Hydrogen for Industry",
     "Green Hydrogen: How It Is Made and Why It Remains Costly",
     "Platinum Mining and Its Environmental Impact",
     "A Short History of the Fuel Cell"

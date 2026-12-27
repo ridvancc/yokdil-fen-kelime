@@ -11,7 +11,7 @@
     "As a result, the surface of a glacier rarely shows any sign of fracture.",
     "This slow plastic flow is most pronounced deep within the glacier, where the weight of the overlying ice is greatest.",
     "Rivers, on the other hand, carry sediment to the sea far more quickly than glaciers do.",
-    "Climbers therefore prefer to cross glaciers in the late afternoon, when the ice is softest."
+    "Climbers therefore prefer to cross glaciers in the late afternoon, when the ice near the surface has been softened by the warmth of the sun."
    ],
    "c": 2,
    "a": "Boşluktan sonraki cümle 'Near the surface, by contrast' ile başlıyor; öncesinde derindeki durumdan söz edilmesi gerekir. Derinde, basıncın en yüksek olduğu yerde akışın belirginleştiğini anlatan cümle bu karşıtlığı hazırlar. 'Rarely shows any sign of fracture' çatlakları anlatan devamla çelişir; tatlı su ve nehir cümleleri konudan sapar.",
@@ -32,7 +32,7 @@
     "Willow trees grow best in damp soil close to rivers and lakes.",
     "Nevertheless, almost all medicinal plants have now been catalogued and tested.",
     "Paclitaxel, in contrast, was first synthesised in the laboratory and only later found in plants.",
-    "For this reason, pharmaceutical companies have stopped investigating natural compounds altogether.",
+    "For this reason, most large pharmaceutical companies have now stopped investigating compounds from natural sources such as plants and fungi altogether.",
     "The loss of plant biodiversity through deforestation may therefore deprive medicine of valuable resources before they are even identified."
    ],
    "c": 4,
@@ -60,7 +60,7 @@
     "Certain materials, known as superconductors, display one of the most striking phenomena in solid-state physics.",
     "As a result, MRI scanners have become cheaper than ordinary X-ray machines.",
     "Liquid nitrogen boils at a much lower temperature than water does.",
-    "Nevertheless, scientists have never managed to cool a material below room temperature."
+    "Nevertheless, scientists have never managed to cool any material below room temperature, even with the most advanced equipment available today."
    ],
    "c": 1,
    "a": "İkinci cümledeki 'In such a material' ifadesi, ilk cümlede bir malzeme türünün tanıtılmasını gerektirir; doğru seçenek süperiletken denen malzemeleri tanıtır. Bakır cümlesi bir malzeme adı verse de bakırın direnci sıfıra düşmez; 'As a result' ve 'Nevertheless' ile başlayan cümleler açılışta bağlanacak bir önceki fikir bulamaz.",
@@ -79,7 +79,7 @@
    "k": "Bats can navigate and hunt in complete darkness by using echolocation. They emit high-frequency calls and listen for the echoes that bounce back from objects around them. ---- By analysing the time delay and the changes in these echoes, a bat can determine not only the distance to an insect but also its size and direction of movement. Some moths, in turn, have evolved ears that detect bat calls, allowing them to take evasive action.",
    "s": [
     "Bats are the only mammals capable of true powered flight.",
-    "Consequently, bats find it almost impossible to locate prey that is moving.",
+    "Consequently, bats find it almost impossible to locate prey that is moving, so they feed mainly on insects that have landed on leaves or branches.",
     "These echoes return at slightly different times and frequencies depending on the position and motion of the target.",
     "Moths, however, have no means of defending themselves against bats.",
     "Many bat species also feed on fruit and nectar rather than on insects."
@@ -107,7 +107,7 @@
     "Concrete becomes stronger as it cures over a period of several weeks.",
     "As a result, cement production generates almost no greenhouse gases.",
     "Steel, on the other hand, is mainly used to reinforce concrete in tension.",
-    "However, the fuel used in cement kilns is now entirely renewable."
+    "However, the fuel used in cement kilns is now entirely renewable, so the process no longer releases any carbon dioxide into the air."
    ],
    "c": 0,
    "a": "Boşluktan sonra gelen 'In addition, ... further emissions' ifadesi, öncesinde bir salım kaynağı anılmasını gerektirir; kireçtaşının ayrışırken karbondioksit salması bunu sağlar. 'Generates almost no greenhouse gases' ve 'entirely renewable' 'further emissions' ile çelişir; betonun kürlenmesi ve çelik cümleleri akışı koparır.",
@@ -129,7 +129,7 @@
    "k": "Computer scientists distinguish between problems that are easy to solve and problems whose solutions are merely easy to check. For some tasks, such as finding the prime factors of a very large number, verifying a proposed answer takes only a moment, whereas finding the answer in the first place may take an impractically long time. Much of modern cryptography relies on exactly this asymmetry. ----",
    "s": [
     "If an efficient method of factoring large numbers were discovered, many of the encryption systems that protect online communication could be broken.",
-    "Checking an answer, therefore, is always more difficult than finding it.",
+    "Checking an answer, therefore, is always more difficult and more time-consuming than finding it, which is why encryption keys must be changed every day.",
     "Puzzles have been popular as a form of entertainment for thousands of years.",
     "Most computers today use binary code to represent numbers.",
     "As a result, cryptography no longer depends on mathematics."

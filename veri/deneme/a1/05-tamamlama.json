@@ -7,7 +7,7 @@
    "p": null,
    "k": "Although the human genome contains only about 20,000 protein-coding genes, ----.",
    "s": [
-    "so each of these genes is responsible for producing a single protein in every type of cell",
+    "so each of these genes is responsible for producing exactly one kind of protein in every type of cell that is found in the human body",
     "the number of distinct proteins produced by human cells is considerably larger, owing to processes such as alternative splicing",
     "it is therefore one of the smallest and simplest genomes found among vertebrates",
     "because most of the DNA in human cells does not code for proteins at all",
@@ -32,7 +32,7 @@
    "k": "Rather than carrying enough fuel for the entire journey, ----.",
    "s": [
     "many interplanetary probes gain speed by passing close to planets and exploiting their gravity",
-    "a much larger rocket would be needed to lift the extra fuel at launch",
+    "a much larger and heavier rocket would be needed to lift all of the extra fuel off the ground at launch",
     "fuel accounts for a significant proportion of a rocket's total mass at launch",
     "engineers would have needed several more years to design the mission",
     "the orbit of Jupiter takes roughly twelve Earth years to complete"
@@ -57,7 +57,7 @@
    "s": [
     "the readings they provide will gradually drift away from the true values",
     "they had been installed on the outer wall of the reactor building",
-    "engineers would have detected the fault several months earlier",
+    "engineers would have detected the fault in the cooling system several months earlier",
     "the accuracy of modern instruments has improved dramatically",
     "which is why the manufacturer offers a two-year warranty"
    ],
@@ -79,7 +79,7 @@
    "k": "----, the researchers were able to determine the age of the cave paintings with remarkable accuracy.",
    "s": [
     "If the cave had not been sealed by a rockfall thousands of years ago",
-    "Whereas most prehistoric art was created on portable objects such as bones",
+    "Whereas most prehistoric art was created on small portable objects such as bones, antlers and pieces of ivory",
     "By measuring the decay of radioactive isotopes in thin mineral crusts that had formed over the pigments",
     "Unless the minerals covering the paintings are removed beforehand",
     "So that the paintings could be preserved for future generations"
@@ -103,7 +103,7 @@
    "p": null,
    "k": "The more carbon dioxide that dissolves in seawater, ----.",
    "s": [
-    "the ocean becomes more acidic and shellfish find it harder to build their shells",
+    "the ocean becomes more acidic, and so shellfish and corals find it much harder to build their shells",
     "the more acidic the ocean becomes, which makes it harder for shellfish to build their shells",
     "it was less likely that marine organisms had survived",
     "so much of the heat is absorbed by the surface of the ocean",
@@ -128,7 +128,7 @@
     "so that it can withstand temperatures above its own melting point",
     "but it is also strong enough to be used in aircraft frames despite its low density",
     "although it was not isolated in pure form until the twentieth century",
-    "which is why it reacts readily with seawater and dissolves within a few days"
+    "which is why it reacts readily with seawater and dissolves completely within only a few days"
    ],
    "c": 2,
    "a": "Devrik 'Not only does...' yapısı ikinci yarıda 'but ... also' ister; titanyumun hem korozyona çok dirençli hem de düşük yoğunluğuna rağmen uçak gövdelerinde kullanılacak kadar sağlam olması bu yapıyı tamamlar. 'Whereas', 'so that', 'although' ve 'which is why' 'but also' karşılığını vermez; deniz suyunda birkaç günde çözünme ayrıca korozyon direnciyle çelişir.",
@@ -152,7 +152,7 @@
     "which is why seismologists focus instead on estimating the long-term probability of strong shaking in a given region",
     "as long as the magnitude of each event is measured accurately",
     "since they rarely cause any damage to modern buildings",
-    "so that engineers would have designed buildings to resist them",
+    "so that engineers would have designed buildings and bridges to resist them more effectively in earthquake-prone regions",
     "unless the faults that produce them had been mapped in advance"
    ],
    "c": 0,
@@ -177,7 +177,7 @@
     "it would never have formed any planets around it",
     "while its outer layers are much cooler than its core",
     "its core contracts while its outer layers expand, and the star swells into a red giant",
-    "unless its mass is considerably greater than that of the Sun"
+    "unless its mass is considerably greater than that of the Sun or of any of its neighbouring stars"
    ],
    "c": 3,
    "a": "'Once' + present perfect bir aşama tamamlandıktan sonra olacak olayı bekletir: çekirdek büzülür, dış katmanlar genişler ve yıldız kırmızı deve dönüşür. 'While...' ve 'unless...' ana cümle kurmaz; 'had been burning' ve 'would never have formed' zaman uyumunu bozar.",
@@ -200,7 +200,7 @@
     "so they must first attach to the surface of a suitable cell",
     "which explains why some of them can survive outside the body for hours",
     "most bacteria are able to grow and divide on their own in a suitable environment",
-    "the host cell had already been destroyed by the time new viruses were released"
+    "the host cell had usually already been destroyed by the time the new viruses were released"
    ],
    "c": 3,
    "a": "'Whereas' iki varlık arasında karşıtlık ister: virüsler yalnız konak hücrede çoğalırken bakterilerin çoğu kendi başına çoğalabilir. Virüslerin küçüklüğü ya da hücreye tutunması karşıtlık değil ek bilgi verir; 'which explains why' ana cümle kurmaz.",
@@ -221,7 +221,7 @@
    "k": "Had the engineers tested the turbine blades under realistic operating conditions, ----.",
    "s": [
     "they will discover the true cause of the failure next year",
-    "the blades are made of a nickel-based alloy that resists heat",
+    "the blades are made of a special nickel-based alloy that resists both heat and corrosion",
     "the cracks had been too small to be seen with the naked eye",
     "they would notice the cracks before the turbine is assembled",
     "they would have noticed the microscopic cracks that eventually caused the failure"

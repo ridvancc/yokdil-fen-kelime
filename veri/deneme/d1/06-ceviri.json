@@ -9,7 +9,7 @@
    "s": [
     "Volkanik patlamalar büyük miktarda karbondioksit saldığı için insan faaliyetleri şu anda her yıl bu gazdan tüm volkanların toplamından çok daha fazlasını salmaktadır.",
     "İnsan faaliyetleri her yıl dünyadaki tüm volkanlardan daha az karbondioksit salsa da volkanik patlamalar bu gazdan büyük miktarda salmaktadır.",
-    "Volkanik patlamalar büyük miktarda karbondioksit salmasına rağmen insan faaliyetleri geçmişte her yıl bu gazdan dünyadaki volkanların çoğundan daha fazlasını salmıştır.",
+    "Volkanik patlamalar büyük miktarda karbondioksit salmasına rağmen insan faaliyetleri geçmişte her yıl bu gazdan dünyadaki aktif volkanların çoğundan çok daha fazlasını salmıştır.",
     "Volkanik patlamalar az miktarda karbondioksit salsa da insan faaliyetleri şu anda her yıl bu gazdan tek bir volkanın saldığından çok daha fazlasını salmaktadır.",
     "Volkanik patlamalar büyük miktarda karbondioksit salsa da insan faaliyetleri şu anda her yıl bu gazdan dünyadaki tüm volkanların toplamından çok daha fazlasını salmaktadır."
    ],
@@ -191,7 +191,7 @@
    "k": "Bilim insanları, Mars'ta bir zamanlar sıvı suyun bulunduğuna dair güçlü kanıtlar elde etmiş olsa da gezegende yaşamın var olup olmadığı henüz belirlenememiştir.",
    "s": [
     "Since scientists have obtained strong evidence that liquid water once existed on Mars, it has been determined that life existed on the planet.",
-    "Although scientists have found weak evidence that liquid water still exists on Mars, they have already determined whether life existed on the planet.",
+    "Although scientists have found weak evidence that liquid water still exists on Mars, they have already determined whether life existed on the planet in the past.",
     "Scientists have obtained strong evidence that life once existed on Mars, but it has not yet been determined whether the planet had liquid water.",
     "Unless scientists obtain strong evidence that liquid water once existed on Mars, they will not determine whether life exists on the planet.",
     "Although scientists have obtained strong evidence that liquid water once existed on Mars, it has not yet been determined whether life existed on the planet."
@@ -233,7 +233,7 @@
    "p": null,
    "k": "Kuantum bilgisayarların belirli problemleri klasik bilgisayarlardan çok daha hızlı çözebileceği öngörülmektedir; ancak bu makinelerin hatalara karşı son derece duyarlı olduğu bilinmektedir.",
    "s": [
-    "It is predicted that quantum computers will be able to solve all problems much faster than classical computers, since these machines are known to be immune to errors.",
+    "It is predicted that quantum computers will be able to solve all problems much faster than classical computers, since these machines are known to be completely immune to errors of every kind.",
     "Quantum computers have already solved certain problems much faster than classical computers; therefore, these machines are no longer sensitive to errors.",
     "It is predicted that classical computers will be able to solve certain problems much faster than quantum computers; however, the latter are known to be extremely sensitive to errors.",
     "It is predicted that quantum computers will be able to solve certain problems much faster than classical computers; however, these machines are known to be extremely sensitive to errors.",
