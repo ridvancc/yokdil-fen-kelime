@@ -3,13 +3,13 @@
  * Kelime verisi ve sayfa: önce ağ, olmazsa önbellek (liste güncellenince hemen gelsin).
  * Diğer dosyalar: önce önbellek. Yalnız GET, aynı köken ve başarılı yanıtlar önbelleğe girer. */
 'use strict';
-var SURUM = 'yfk-v1-2026-12-28c';
+var SURUM = 'yfk-v1-2026-12-28d';
 var RESIMLER = ['expand', 'shrink', 'accumulate', 'fluctuate', 'decline', 'absorb', 'emit', 'penetrate', 'dissolve', 'evaporate',
   'erosion', 'photosynthesis', 'catalyst', 'wavelength', 'velocity', 'insulate', 'orbit', 'however', 'therefore', 'whereas']
   .map(function (w) { return 'resimler/' + w + '.svg'; });
 var ONCEDEN = ['./', 'index.html', 'style.css', 'app.js', 'fsrs.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
   'data/kelimeler.json', 'data/kokler.json', 'data/okuma.json', 'data/dersler.json', 'data/denemeler.json', 'data/denemeler/a1.json', 'data/denemeler/d1.json',
-  'data/denemeler/d2.json'].concat(RESIMLER);
+  'data/denemeler/d2.json'].concat(RESIMLER, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return 'resimler/hikaye/h' + (n < 10 ? '0' : '') + n + '.svg'; }));
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(SURUM).then(function (c) { return c.addAll(ONCEDEN); }).then(function () { return self.skipWaiting(); }));

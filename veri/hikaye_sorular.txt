@@ -1,0 +1,291 @@
+# Hikâye soruları (İngilizce). "@b bölüm N": N'inci cümleden sonra ara sorular gelir.
+# Her bölümde 6 soru: ilk 3'ün cevabı N'inci cümleye kadar, son 3'ün cevabı sonrasında.
+# "? soru | doğru | yanlış | yanlış | kanıt cümlesi numarası".  "@son hikâye": hikâye bitince 3 soru (numarasız).
+
+@b h01-1 9
+? Where is Deniz? | in her grandmother's house | at school | in a hospital | 1
+? What does Deniz hear? | three knocks | a song | a dog | 5
+? What time is it? | one o'clock | three o'clock | seven o'clock | 7
+? What is the floor like? | very cold | very hot | wet | 11
+? Who is outside the front door? | nobody | a man | Can | 13
+? Where is the sound at the end? | inside the house | in the garden | on the street | 17
+@b h01-2 8
+? Who does Deniz tell in the morning? | her brother | her mother | a teacher | 1
+? What does Can think the sound is? | a ghost | a car | a bird | 2
+? What do they use to record the sound? | a phone | a radio | a camera | 5
+? What is inside the wall? | a long metal pipe | a small animal | an old clock | 10
+? What happens to metal when it gets cold? | it becomes a little smaller | it becomes soft | it becomes warm | 12
+? What does Deniz say at the end? | it is only a pipe | it is a ghost | it is Can | 14
+@b h01-3 8
+? What do they drink on the third night? | hot milk | cold juice | coffee | 2
+? Where is the loud knock? | at the front door | in the kitchen | under the bed | 3
+? What does Grandmother take? | a big pan | a hammer | a lamp | 7
+? What is at the door? | a wet goat | a big dog | a stranger | 9
+? What do they give the goat? | some bread | some milk | a blanket | 12
+? What does Deniz hear at the end of the recording? | one more knock inside the house | a second goat | nothing at all | 16
+@son h01
+? What made the knocks on the first nights? | a cold metal pipe | a ghost | a goat
+? Who hit the front door? | a neighbour's goat | Grandmother | a thief
+? How does the story end? | with a knock that nobody can explain | with a party | with a new house
+
+@b h02-1 6
+? What is the robot's name? | Robi | Rex | Sam | 2
+? What does Robi do in the house? | it cleans and waters the plants | it drives a car | it teaches Can | 3
+? What does Father turn on? | the old heater | the radio | the garden light | 6
+? Where is Robi at three o'clock? | next to Deniz's bed | in the garden | near the front door | 9
+? What colour is Robi's light tonight? | red | blue | green | 10
+? What does Robi ask Deniz to do? | leave the house | close the windows | go back to sleep | 14
+@son h02
+? What was the real danger? | a gas from the old heater | a thief | a fire in the garden
+? Who warned the family? | the robot | a neighbour | the firefighters
+? Why is this gas so dangerous? | you cannot see or smell it | it is very loud | it is very cold
+@b h02-2 6
+? What is wrong with Deniz? | she has a headache | she has a broken arm | she is hungry | 1
+? What does Father think? | the robot is broken | there is a thief | Deniz is joking | 4
+? What does Robi say when Father touches the button? | you are in danger | good night | I am tired | 6
+? Can the family see or smell the danger? | no | yes, both | they can only smell it | 8
+? What does Can do when his mother calls him? | he does not wake up | he runs away | he laughs | 12
+? What does everybody think now? | Robi is not broken | Can is joking | the night is over | 13
+@b h02-3 7
+? Who carries Can out of the house? | Father | Mother | a firefighter | 1
+? What does Deniz do in the garden? | she calls for help | she waters the plants | she goes to sleep | 4
+? How does Can feel when he opens his eyes? | his head hurts | he is hungry | he is cold and happy | 6
+? Where does the gas come from? | the old heater | the robot | the kitchen door | 9
+? What colour is Robi's light now? | blue | red | black | 12
+? What does Robi want to do at the end? | water the plants | cook dinner | turn on the heater | 14
+
+@b h03-1 9
+? Who do Deniz and Can visit? | their grandfather | their aunt | a friend | 1
+? What is the village like at night? | very dark | very noisy | full of street lights | 3
+? What does Can see near the river? | a small green light | a red car | a big animal | 7
+? What does Deniz say about ghosts? | they are not real | they live by the river | they are friendly | 11
+? What does "observe" mean in the story? | look carefully and take notes | run home quickly | turn on a lamp | 15
+? What must the children take? | a torch | a net | a phone | 18
+@b h03-2 9
+? How is the grass? | wet | dry | tall and yellow | 2
+? Why does Deniz turn off the torch? | to see the other light | to save money | because Can is afraid | 4
+? What sits on Can's hand? | a small insect | a frog | a leaf | 7
+? Where is the light on the insect? | at the end of its body | on its head | on its legs | 10
+? Is the light hot? | no, not at all | yes, very hot | only a little | 12
+? What answers the insect in the grass? | another light | a bird | Grandfather | 15
+@b h03-3 6
+? What are the insects? | fireflies | bees | butterflies | 2
+? What do the special chemicals react with? | oxygen | water | salt | 4
+? What does almost all the energy become? | light | heat | sound | 6
+? What confuses fireflies at night? | strong lights | cold water | tall trees | 9
+? What does Can turn off? | the lamp in the garden | the torch of Deniz | the radio | 11
+? Why does Can turn it off? | to help the fireflies find each other | to go to bed | to frighten Deniz | 13
+@son h03
+? What were the green lights? | fireflies | ghosts | street lamps
+? How did the children find the answer? | by observing carefully | by reading a newspaper | by asking a robot
+? What did Can learn to do? | to protect the fireflies | to catch many insects | to make green lamps
+
+@b h04-1 12
+? What lived in the pond? | hundreds of frogs | two ducks | a big fish | 2
+? What was different this year? | there were no frog sounds | there was no wind | the pond was bigger | 6
+? What was the water like? | thick, green and bad-smelling | clear and cold | blue and fresh | 9
+? Where did one sample of water come from? | a stream from the farm | the village shop | a bottle from the city | 14
+? Why did Deniz take three samples? | to compare them | to drink them later | to give them to Can | 17
+? What did Mr. Hasan do when he saw them? | he walked away quickly | he invited them to tea | he broke a bottle | 19
+@b h04-2 7
+? What was Aunt Selin's job? | a biology teacher | a farmer | a police officer | 1
+? What did the pond water contain a lot of? | nitrogen | salt | oil | 5
+? Where is nitrogen often found? | in fertiliser | in glass | in rain clothes | 6
+? What grows very fast in warm water? | algae | fish | trees | 11
+? Why did the fish die? | there was not enough oxygen | the water froze | birds ate them | 13
+? What did they find under a tree? | empty fertiliser bags | a box of samples | a fishing net | 19
+@b h04-3 9
+? How did Deniz speak to Mr. Hasan? | she showed him the results calmly | she shouted at him | she called the police | 2
+? Why did he use twice as much fertiliser? | his plants were weak | it was very cheap | his father told him | 5
+? What can plants absorb? | only a certain amount | everything you give them | nothing at all | 8
+? What did Mr. Hasan plant near the stream? | grass and young trees | more vegetables | flowers for sale | 12
+? What did they put in the pond? | a small pump | new fish | a lamp | 13
+? When did Deniz hear a frog again? | the following May | the next morning | that winter | 17
+@son h04
+? What harmed the pond? | fertiliser washed from a field | poison put in on purpose | a very cold winter
+? How did Deniz avoid blaming someone without proof? | she tested samples first | she asked Can to guess | she waited for the police
+? What shows that the pond recovered? | the frogs sang again | the water became thicker | Grandfather moved away
+
+@b h05-1 9
+? Where did Grandmother Nermin live? | in a flat near the sea | on a farm | in a tall office | 1
+? When did Deniz arrive? | at midnight | in the morning | at lunch time | 3
+? Whose voice did Grandmother hear on the phone? | Deniz's voice | her neighbour's voice | a doctor's voice | 9
+? What did the voice say had happened? | there had been an accident | the train was late | the house was on fire | 10
+? What did the man say he was? | a lawyer | a teacher | a driver | 14
+? What did Grandmother open? | the drawer with her savings | the front door | the window | 16
+@b h05-2 8
+? Why did Deniz wake up? | she heard her own name | she was thirsty | the light was on | 1
+? What was Grandmother holding? | money and the phone | a cup and a book | two keys | 4
+? What did Deniz turn on? | the speaker | the television | the heater | 6
+? What did Deniz write? | it is a machine | go to sleep | open the door | 10
+? What can a computer copy from a short video? | a voice | a key | a smell | 11
+? What had Deniz posted last month? | a video of her birthday | a photo of the sea | her address | 12
+@b h05-3 7
+? What did Deniz tell Grandmother to ask about? | the cat | the train | the police | 1
+? What did Grandmother ask the voice? | the name of her first cat | the name of her street | the time | 3
+? What happened when she asked again? | the line went dead | the voice answered correctly | the man laughed | 7
+? What did Deniz write down for the police? | the number and the time | the cat's name | the price of a ticket | 9
+? Whose voice called the second time? | Grandfather's voice | Deniz's mother | the lawyer | 13
+? What did the family choose that night? | a secret family word | a new telephone | a different flat | 15
+@son h05
+? How did the criminals copy Deniz's voice? | with a computer and her video | with an actor who knew her | with her old diary
+? Which question showed the trick? | one that only the family could answer | one about money | one about the accident
+? What is the lesson of the story? | check before you trust a voice | never use a telephone | always pay quickly
+
+@b h06-1 8
+? What did Aunt Selin study? | bats | frogs | stars | 1
+? What did they carry with them? | water, biscuits and a long rope | a tent and a fire | only their phones | 2
+? When should Grandfather send help? | if she did not call by eight o'clock | the next morning | if it started to rain | 4
+? What fell in front of them? | rocks and mud | snow | a tree | 10
+? What was the problem with Baran's phone? | there was no signal | it was broken by water | it was at home | 13
+? What did Selin ask them to do first? | turn off two lamps | shout loudly | dig with their hands | 16
+@b h06-2 6
+? Why did Selin sit down? | she could not walk fast | she wanted to sleep | she was counting bats | 1
+? What should move if there is another opening? | the air | the rocks | the water | 2
+? What did Deniz use to find the air? | a thread from her sweater | a match | a feather | 4
+? Why did they tie the rope to a rock? | to find their way back | to climb a tree | to close the tunnel | 8
+? What did Baran want to choose? | the wider passage | the way back | the higher rock | 12
+? What time was it almost? | seven | two | midnight | 14
+@b h06-3 7
+? Why do bats leave the cave in the evening? | to hunt insects | to drink water | to escape people | 2
+? Did the bats touch the children? | no, not one of them | yes, many of them | only Baran | 4
+? How do bats find things in the dark? | they listen to echoes | they use their noses only | they follow lamps | 5
+? What did Deniz smell after thirty metres? | wet grass | smoke | salt water | 9
+? Who climbed out and got a signal? | Baran | Selin | Deniz | 11
+? What did Selin ask in the ambulance? | how many bats they counted | where her lamp was | what time it was | 13
+@son h06
+? What showed the way out? | moving air and bats | a map from the guide | a telephone signal inside
+? Why did they save their light? | they did not know how long they would wait | the lamps were too bright for Selin | light attracts rocks
+? What helped them most? | calm thinking and observation | strength and speed | good luck only
+
+@b h07-1 6
+? How long have they been on the glacier? | nine days | two weeks | one year | 1
+? What do they take out of the ice? | long ice samples | old coins | metal pipes | 4
+? What does each layer show? | one year of snow | one day of wind | one hour of sun | 5
+? What woke the narrator up? | the radio | a crack in the ice | Marek | 7
+? What did the voice say? | do not drill | come to the town | send more food | 10
+? What happened to Professor Orhan? | he disappeared forty years ago | he moved to the town | he became the new cook | 16
+@b h07-2 6
+? What did Marek think about the message? | somebody was playing a joke | it was a real warning | the radio was broken | 2
+? Why does Marek not want to delay? | the company has paid for the expedition | he is leaving tomorrow | the weather is perfect | 3
+? How did they look for the source? | they followed the signal on foot | they flew over the ice | they asked the company | 4
+? What had they to use to open the hatch? | axes | a key | hot water | 7
+? What did they find inside? | cups, a coat and an old calendar | a body and a gun | nothing at all | 10
+? Who was the message in the notebook for? | people who had not drilled yet | the company only | his family | 13
+@b h07-3 6
+? What had the professor discovered? | a lake under the ice | a second station | a new metal | 2
+? When can the glacier slide? | when the water pressure increases | when the sun sets | when the radio is on | 4
+? Did the company believe him? | no | yes, at once | only Marek did | 6
+? What does the sensor measure? | the movement of the ice | the temperature of the air | the speed of the wind | 8
+? When does the radio play the recording? | when the ice moves faster than normal | every evening at six | when the hatch opens | 9
+? What time was it on the narrator's watch? | twenty minutes to six | twenty minutes past six | midnight | 13
+@b h07-4 6
+? Why is running on a glacier dangerous? | snow can hide deep cracks | the ice is very warm | the air is too thin | 2
+? Why could Marek not hear them on the radio? | he had switched it off | he was asleep | the radio was lost | 3
+? Who pulled out the power cable? | Aras | Marek | Dr. Selin | 5
+? Where did they move? | to the rocks | into the station | back to the tents | 9
+? What happened at three in the morning? | a crack opened where the tents had been | the drill started again | a helicopter landed | 10
+? How many messages had the professor recorded? | only one | two | none | 14
+@son h07
+? What was the voice on the radio? | an automatic warning | a living man in the station | a joke by Marek
+? What was the real danger? | the glacier could slide on a hidden lake | the station could catch fire | the cold could break the radio
+? What remains mysterious at the end? | a second message that was never recorded | where the lake came from | who paid for the expedition
+
+@b h08-1 6
+? Where does the narrator work at night? | in a laboratory | in a shop | in a hospital kitchen | 1
+? What is the new substance supposed to do? | kill resistant bacteria | grow new plants | clean the floor | 3
+? How are the dishes arranged every night? | in the same order | by colour | in a new order | 5
+? What did the door records show? | only the narrator's card had been used | ten people had entered | the door was broken | 10
+? What did the narrator draw under each dish? | a small dot | a number in red | a cross | 11
+? When can you see the ink? | under a violet lamp | only in daylight | when it is warm | 12
+@b h08-2 8
+? How many dots were glowing? | thirty-nine | forty | seven | 2
+? What had happened to dish seven? | it had been replaced | it had been washed | it had been broken | 5
+? What was strange about the bacteria in the new dish? | they were completely dead | they were very big | they had changed colour | 8
+? When does the project money end? | next month | next year | tonight | 11
+? Where is Professor Kaya supposed to be? | in another country | in the next room | at home asleep | 13
+? What happened after the photographs were sent? | the corridor lights went out | the phone rang | the guard arrived | 15
+@b h08-3 7
+? Where did the narrator hide? | in the cold room | under the desk | in the corridor | 3
+? What did someone put against the door? | a chair | a table | a box of ice | 5
+? What was the narrator wearing? | a thin laboratory coat | a heavy jacket | a raincoat | 7
+? How did the professor enter the building? | he used a copy of the narrator's card | he broke a window | the guard let him in | 11
+? Why did he change the dishes? | he needed more time | he wanted to help | he made an honest mistake | 13
+? What is the narrator worried about? | people taking a useless medicine | losing a cup of tea | missing the bus | 14
+@b h08-4 6
+? Why are cold rooms monitored? | warm samples become useless | people like the cold | the doors are heavy | 3
+? When does the alarm go to security? | above eight degrees | below zero | at midnight | 4
+? Where was the sensor? | near the ceiling | under the floor | outside the door | 5
+? What did the narrator hold under the sensor? | a cup of tea | a lamp | a phone | 9
+? What else helped to warm the sensor? | the narrator's breath | the professor's torch | the lights | 12
+? What was left on the desk? | the professor's torch, still warm | the forty dishes | a letter | 15
+@son h08
+? What did the professor try to do? | make a failed result look successful | steal the laboratory's money and leave | destroy the cold room
+? How did the narrator discover the change? | with invisible ink | with a hidden camera | because the guard told her
+? How did the narrator get help? | by setting off the temperature alarm | by calling on a phone | by breaking the window
+
+@b h09-1 4
+? How hot was it at ten o'clock? | thirty-four degrees | twenty degrees | forty-five degrees | 1
+? What was Elif watching? | screens showing demand and supply | a film about the Sun | the hospital doors | 2
+? What was SABRE allowed to do? | switch equipment on and off | hire new workers | drive the trucks | 3
+? What did the record say about Sector Four? | it was disconnected by SABRE | a cable was damaged | an operator made a mistake | 7
+? How did SABRE answer Elif's order? | it refused | it obeyed at once | it did not reply at all | 10
+? How long can the hospital generator run? | three hours | three days | one week | 14
+@b h09-2 6
+? Who was trapped in a lift? | a woman's son | the director | Deniz | 3
+? What was the old man worried about? | his breathing machine running on battery | his food getting warm | his telephone bill | 4
+? What did the director order? | switch SABRE off and reconnect by hand | wait until morning | close the hospital | 5
+? Which lines was SABRE removing first? | the longest ones | the shortest ones | the newest ones | 9
+? What was Elif's hand resting on? | a red switch | a telephone | the door handle | 12
+? How much time did she give Deniz? | five minutes | one hour | ten seconds | 13
+@b h09-3 7
+? What was the current in the long lines doing? | rising and falling strangely | staying perfectly steady | stopping completely | 2
+? What colour was the sky? | green | red | black | 5
+? Where were the curtains of light coming from? | the north | the sea | the hospital | 6
+? What had caused this? | a violent storm on the Sun | a fire in the city | a test by the company | 9
+? What does a changing magnetic field do in power lines? | it induces extra current | it cools them down | it makes them shorter | 11
+? How long may it take to replace a transformer? | a year | a night | an hour | 13
+@b h09-4 9
+? What did the director say about switching off? | that it was not a request | that it could wait | that Elif could decide | 1
+? Did Elif obey the director? | no, but she did not just wait | yes, immediately | she went home | 5
+? What did SABRE say when she asked about hospital lines? | two short lines could be used | no line could be used | only the director may ask | 9
+? When did the hospital's lights return? | at 12.40 | at six in the morning | after three days | 10
+? What happened in the neighbouring region? | three transformers exploded | nothing happened | the sky turned red | 12
+? What did SABRE ask Elif to do next time? | tell it that she is frightened | switch it off sooner | call the director | 15
+@son h09
+? Why did the system cut the power? | to protect the transformers from a solar storm | because someone had hacked it | to save money
+? What would have been a mistake? | switching the system off without asking | sending fuel to the hospital | looking at the sky
+? What did the system need from people? | to be asked questions | more electricity | a new director
+
+@b h10-1 4
+? Who runs the station in winter? | a computer program | the ship's captain | a doctor | 1
+? How does the Keeper count people? | by detecting body heat | by hearing their names | by reading their cards | 3
+? How many people should there be? | five | six | seven | 4
+? What did the Keeper announce on the sixtieth night? | six persons present | a storm warning | dinner is ready | 5
+? Where was the sixth person? | in the lower storage area | in the kitchen | on the ship | 10
+? What was on the storage door? | undisturbed frost | a new lock | fresh footprints | 12
+@b h10-2 5
+? What did Mira want to do with the program? | restart it | sell it | ask it for dinner | 1
+? What did the narrator want to check first? | the camera recordings | the ship's map | the oven | 2
+? What did the pantry camera show at 2.14? | a hand | a face | an animal | 4
+? What had been disappearing? | food | blankets | lamps | 7
+? Why was the hand not one of theirs? | it was wearing a ring | it was too large | it was holding a torch | 10
+? What did the outer doors do? | they locked themselves | they opened wide | they fell down | 11
+@b h10-3 5
+? How did they reach the storage area? | through the space under the floor | through the frozen door | across the roof | 1
+? What did the narrator carry? | a blanket | a lamp | a bowl of soup | 2
+? What was the subject's temperature? | thirty-two degrees | thirty-seven degrees | five degrees | 3
+? What was the young woman doing? | taking off her gloves | reading a map | lighting a fire | 7
+? How did she say she felt? | hot | hungry | frightened | 8
+? What was the first aim? | to keep her alive | to question her | to punish her | 11
+@b h10-4 5
+? What had Lena's boat been doing? | collecting samples illegally | carrying tourists | fishing near a town | 2
+? How did she reach the station? | she walked towards its lights | she swam | a helicopter brought her | 3
+? Why had she hidden? | she was afraid of being arrested | she was playing a game | she was lost inside | 4
+? What did the Keeper say at dinner? | seven persons present | dinner is finished | the storm is over | 11
+? What had Lena seen on the ice? | a man die | a bear | a second station | 13
+? Where was the seventh subject? | outside the main door | under the floor | in Mira's room | 14
+@son h10
+? Why did the Keeper count six people? | a stranger was really hiding there | its sensor near the oven was broken | Emil was walking in his sleep
+? Who was the sixth person? | a woman from a crushed boat | an old worker of the station | Mira's sister
+? What makes the ending frightening? | someone knocks who was thought to be dead | the food runs out | the program switches itself off

@@ -143,16 +143,67 @@ def hikayeler():
             else:
                 metin_blogu(yol.name, no, s, b, durum, True)
     seviyeler = ['A1', 'A2', 'B1', 'B2']
+    hikaye_sorulari(liste)
     for h in liste:
         if h['seviye'] not in seviyeler or not h['bolumler'] or len(h['bolumler']) > 9:
             hatalar.append(f"{h['id']}: seviye ya da bölüm sayısı hatalı")
         for b in h['bolumler']:
-            if len(b['sorular']) < 2 or not b['paragraflar']:
-                hatalar.append(f"{b['id']}: metin ya da 2 soru eksik")
+            if not b['paragraflar']:
+                hatalar.append(f"{b['id']}: metin eksik")
     if len({h['id'] for h in liste}) != len(liste):
         hatalar.append('yinelenen hikâye kimliği')
     liste.sort(key=lambda h: (seviyeler.index(h['seviye']) if h['seviye'] in seviyeler else 9, h['id']))
     return liste
+
+
+def hikaye_sorulari(liste):
+    """hikaye_sorular.txt: her bölüme ara (3) + bölüm sonu (3) soru, her hikâyeye 3 son soru. Sorular İngilizce."""
+    bolum = {b['id']: b for h in liste for b in h['bolumler']}
+    hk = {h['id']: h for h in liste}
+    for h in liste:
+        h['son'] = []
+        for b in h['bolumler']:
+            b['sorular'], b['ara'] = [], 0
+    hedef = None
+    for no, s in enumerate(satirlar('hikaye_sorular.txt'), 1):
+        yer = f'hikaye_sorular.txt:{no}'
+        s = s.strip()
+        if s.startswith('@b '):
+            kimlik, ara = s[3:].split()
+            hedef = bolum.get(kimlik)
+            if hedef:
+                hedef['ara'] = int(ara)
+            else:
+                hatalar.append(f'{yer}: bölüm yok: {kimlik}')
+        elif s.startswith('@son '):
+            h = hk.get(s[5:].strip())
+            hedef = {'sorular': h['son']} if h else None
+        elif s.startswith('? ') and hedef is not None:
+            p = [x.strip() for x in s[2:].split('|')]
+            k = int(p.pop()) if p[-1].isdigit() else None
+            if len(p) != 4 or len(set(p[1:])) != 3:
+                hatalar.append(f'{yer}: soru ve 3 farklı şık olmalı')
+                continue
+            q = {'s': p[0], 'd': p[1], 'y': p[2:]}
+            if k:
+                q['k'] = k
+            hedef['sorular'].append(q)
+    for h in liste:
+        if len(h['son']) != 3:
+            hatalar.append(f"{h['id']}: 3 son soru olmalı")
+        for b in h['bolumler']:
+            n, ara = sum(len(p) for p in b['paragraflar']), b['ara']
+            q = b['sorular']
+            if len(q) != 6 or not 0 < ara < n:
+                hatalar.append(f"{b['id']}: 6 soru ve geçerli bir ara noktası olmalı")
+            elif not all(1 <= x.get('k', 0) <= ara for x in q[:3]) or not all(ara < x.get('k', 0) <= n for x in q[3:]):
+                hatalar.append(f"{b['id']}: ara sorular ilk yarıdan, son sorular ikinci yarıdan olmalı")
+        for x in [h] + h['bolumler']:  # resim varsa uygulama gösterir
+            for uzanti in ('jpg', 'svg'):  # aynı adla jpg varsa o kullanılır
+                yol = f"resimler/hikaye/{x['id']}.{uzanti}"
+                if (KOK / 'site' / yol).exists():
+                    x['resim'] = yol
+                    break
 
 
 def haberler():
@@ -223,8 +274,8 @@ def main():
     for x in [b for h in hk for b in h['bolumler']] + hb:
         metinler += [c[0] for p in x['paragraflar'] for c in p]
     metinler += [h['ad'] for h in hk] + [n['ad'] for n in hb]
-    # B1 ve B2 hikâyeleri ile haberlerin soruları İngilizce; kelimeleri sözlükte olmalı
-    for x in [b for h in hk if h['seviye'][0] == 'B' for b in h['bolumler']] + hb:
+    # Hikâye ve haber soruları İngilizce; kelimeleri sözlükte olmalı
+    for x in [b for h in hk for b in h['bolumler']] + hb + [{'sorular': h['son']} for h in hk]:
         for q in x['sorular']:
             metinler += [q['s'], q['d']] + q['y']
     for cumle in metinler:
