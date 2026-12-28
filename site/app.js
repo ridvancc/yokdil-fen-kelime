@@ -210,7 +210,7 @@
     if (obj.done !== undefined) {
       if (!obj.done || typeof obj.done !== 'object' || Array.isArray(obj.done)) hata++;
       else Object.keys(obj.done).forEach(function (k) {
-        if (/^[od][0-9]{2}$/.test(k) && tamsayi(obj.done[k], GMIN, GMAX)) d.done[k] = obj.done[k]; else hata++;
+        if (/^([odn][0-9]{2}|h[0-9]{2}-[0-9])$/.test(k) && tamsayi(obj.done[k], GMIN, GMAX)) d.done[k] = obj.done[k]; else hata++;
       });
     }
     d.settings = ayarTemizle(obj.settings);
@@ -1222,7 +1222,10 @@
     if (haftaGunu(g) === 0) m.push({ tur: 'test', ad: 'Haftalık karışık kelime testi (20 soru)', n: 20, kaynak: 'calisilan' });
     else if (f.no === 3) m.push({ tur: 'test', ad: 'Unuttuğun kelimelerden test (10 soru)', n: 10, kaynak: 'zor' });
     else m.push({ tur: 'test', ad: 'Kelime testi (10 soru)', n: 10, kaynak: 'calisilan' });
-    if (OKUMA.parcalar.length) m.push({ tur: 'parca', ad: 'Bir okuma parçası' });
+    if (OKUMA.parcalar.length) {
+      var sb = g === bugun() ? siradaki(bolumler()) : null, shk = sb ? hikayeBul(sb.id) : null;
+      m.push({ tur: 'parca', ad: shk ? 'Hikâye: ' + shk.ad + ' (' + (shk.bolumler.indexOf(sb) + 1) + '/' + shk.bolumler.length + ')' : 'Bir okuma' });
+    }
     var b = gununBolumu(g);
     m.push({ tur: 'bolum', ad: 'Bölüm alıştırması: ' + BOLUM_AD[b] + ', ' + bolumSayi + ' soru', bolum: b, n: bolumSayi });
     return { faz: f, maddeler: m };
@@ -1273,7 +1276,7 @@
           alt = h('p', { class: 'cok-kucuk' }, 'Bugünkü grup: ' + yeni.map(function (w) { return w.w; }).join(', '));
         } else if (md.tur === 'test') dugme = h('button', { type: 'button', class: 'btn', id: 'adim-test', onclick: function () { gunlukTestBaslat(md); } }, 'Testi başlat');
         else if (md.tur === 'ders') dugme = h('button', { type: 'button', class: 'btn', id: 'adim-ders', onclick: function () { var s = siradaki(DERSLER); if (s) dersAc(s.id); else { acikDers = null; sekmeGit('dersler'); } } }, 'Dersi aç');
-        else if (md.tur === 'parca') dugme = h('button', { type: 'button', class: 'btn', id: 'adim-parca', onclick: function () { var s = siradaki(OKUMA.parcalar); if (s) parcaAc(s.id); else { acikParca = null; sekmeGit('okuma'); } } }, 'Parçayı oku');
+        else if (md.tur === 'parca') dugme = h('button', { type: 'button', class: 'btn', id: 'adim-parca', onclick: function () { var b = siradaki(bolumler()), s = siradaki(OKUMA.parcalar); if (b) bolumAc(b.id); else if (s) parcaAc(s.id); else { acikBolum = null; sekmeGit('hikaye'); } } }, 'Oku');
         else if (md.tur === 'bolum') dugme = h('button', { type: 'button', class: 'btn', id: 'adim-bolum', onclick: function () { bolumAlistirmaBaslat(md.bolum, md.n, true); } }, 'Alıştırmaya başla');
         else if (md.tur === 'deneme') dugme = h('button', { type: 'button', class: 'btn ana', id: 'adim-deneme', onclick: function () { denemeAc(md.id); } }, 'Denemeye git');
         else if (md.tur === 'inceleme') dugme = h('button', { type: 'button', class: 'btn', id: 'adim-inceleme', onclick: function () { gunluk(g).i = 1; kaydet(); denemeSonucAc(md.id); } }, 'İncele');
@@ -1309,9 +1312,9 @@
     var kok = bosalt($('#plan')), g = bugun();
     ekle(kok, sinavDurumu(g));
     var bilgi = h('div', { class: 'kutu' }, h('h2', null, 'Sınava kadar çalışma planı'),
-      h('p', { class: 'kucuk' }, 'Her gün aynı sıra: önce o günün tekrarları, sonra temel ders (ilk haftalarda), yeni kelime, kısa bir test, bir okuma parçası ve bir bölüm alıştırması. Toplam 60–90 dakika. Aşağıdaki günlerde tekrar yazılmadı; her gün vardır.'),
+      h('p', { class: 'kucuk' }, 'Her gün aynı sıra: önce o günün tekrarları, sonra temel ders (ilk haftalarda), yeni kelime, kısa bir test, bir hikâye bölümü ve bir bölüm alıştırması. Toplam 60–90 dakika. Aşağıdaki günlerde tekrar yazılmadı; her gün vardır.'),
       h('ul', { class: 'notlar' },
-        h('li', null, h('b', null, 'Temel (' + tarihYaz(PLAN_BAS) + '–' + tarihYaz(DENEME1_GUN - 1) + '): '), 'günde bir temel ders, ' + state.settings.newPerDay + ' yeni kelime, bir okuma parçası, 5 soruluk bölüm alıştırması.'),
+        h('li', null, h('b', null, 'Temel (' + tarihYaz(PLAN_BAS) + '–' + tarihYaz(DENEME1_GUN - 1) + '): '), 'günde bir temel ders, ' + state.settings.newPerDay + ' yeni kelime, bir hikâye bölümü, 5 soruluk bölüm alıştırması.'),
         h('li', null, h('b', null, tarihYaz(DENEME1_GUN) + ' Pazar: '), 'Deneme 1 (80 soru, 180 dakika). Ertesi gün yanlışları incele.'),
         h('li', null, h('b', null, 'Pekiştirme (' + tarihYaz(DENEME1_GUN + 1) + '–' + tarihYaz(YALNIZ_TEKRAR - 1) + '): '), 'yeni kelime sürer, bölüm alıştırması 10 soruya çıkar.'),
         h('li', null, h('b', null, 'Son iki hafta (' + tarihYaz(YALNIZ_TEKRAR) + '–' + tarihYaz(SINAV - 1) + '): '), 'yeni kelime yok; tekrar, unuttuğun kelimeler ve bölüm alıştırması. ' + tarihYaz(DENEME2_GUN) + ' Pazar Deneme 2.'),
@@ -1766,7 +1769,7 @@
       h('h3', null, 'Plan ve denemeler'),
       h('ul', null,
         h('li', null, '“Bugün” ekranındaki adımları sırayla yap; Plan sekmesi sınava kadar her günü gösterir.'),
-        h('li', null, 'İngilizceye yeni başlıyorsan “Okuma” bölümündeki temel dersleri sırayla çalış; okuma parçaları kısa hikâyelerden başlar.'),
+        h('li', null, 'İngilizceye yeni başlıyorsan “Okuma” bölümündeki temel dersleri sırayla çalış; hikâyeler A1’den başlar.'),
         h('li', null, 'Okurken önce cümleyi kendin anlamaya çalış, sonra kelimeye dokun; açılan kutudan anlamına ve cümlenin Türkçesine bak.'),
         h('li', null, 'Deneme 1’i 24 Ocak, Deneme 2’yi 21 Şubat Pazar günü 180 dakikada, ara vermeden çöz. Ertesi gün yanlışları açıklamalarıyla incele.'),
         h('li', null, 'Bölüm alıştırması her gün başka bir bölümü getirir. Yanlış yaptığın sorular ayrı listede birikir.')),
@@ -1831,14 +1834,14 @@
   }
 
   // ---------- Okuma parçaları ve temel dersler ----------
-  var OKUMA = { parcalar: [], sozluk: {} }, DERSLER = [], okumaDurum = 'bekliyor'; // bekliyor | hazir | yok
-  var acikParca = null, acikDers = null, parcaCevap = {}, dersCevap = {};
+  var OKUMA = { parcalar: [], hikayeler: [], haberler: [], sozluk: {} }, DERSLER = [], okumaDurum = 'bekliyor'; // bekliyor | hazir | yok
+  var acikParca = null, acikDers = null, acikBolum = null, acikHaber = null, parcaCevap = {}, dersCevap = {}, hikayeCevap = {}, haberCevap = {};
   var SEVIYE_AD = { 1: '1. seviye: kısa hikâyeler', 2: '2. seviye: kısa bilim yazıları', 3: '3. seviye: sınava yaklaşan parçalar' };
   var SOZCUK_AYIR = /([A-Za-z]+(?:['’][A-Za-z]+)?)/;
 
   function okumaKur(veri, dersler) {
     var tamam = veri && Array.isArray(veri.parcalar) && veri.sozluk && Array.isArray(dersler);
-    OKUMA = tamam ? veri : { parcalar: [], sozluk: {} };
+    OKUMA = tamam ? { parcalar: veri.parcalar, hikayeler: veri.hikayeler || [], haberler: veri.haberler || [], sozluk: veri.sozluk } : { parcalar: [], hikayeler: [], haberler: [], sozluk: {} };
     DERSLER = tamam ? dersler : [];
     okumaDurum = tamam && OKUMA.parcalar.length && DERSLER.length ? 'hazir' : 'yok';
   }
@@ -1932,7 +1935,7 @@
 
   function parcaAc(id) { acikParca = id; parcaCevap = {}; OKUMA.parcalar.forEach(function (m) { m.sorular.forEach(function (q) { delete q.sira; }); }); sekmeGit('okuma'); window.scrollTo(0, 0); }
   function okumaCiz() {
-    var kok = bosalt($('#okuma'));
+    var kok = metinEkrani('okuma');
     if (okumaDurum !== 'hazir') { yukleniyorKutusu(kok); return; }
     var m = OKUMA.parcalar.filter(function (x) { return x.id === acikParca; })[0];
     if (m) { parcaCiz(kok, m); return; }
@@ -1950,9 +1953,9 @@
       }))));
     });
   }
-  function parcaCiz(kok, m) {
-    var panel = h('div', { class: 'sozcuk-panel', hidden: true, role: 'status' });
-    var kutu = h('div', { class: 'kutu' }, h('h2', null, m.baslik), h('p', { class: 'cok-kucuk' }, SEVIYE_AD[m.seviye]));
+  /* Okunacak metin: başlık, çeviri ve dinleme düğmeleri, paragraflar. */
+  function metinKutusu(m, ust, panel) {
+    var kutu = h('div', { class: 'kutu' }, ust);
     var hepsi = h('button', { type: 'button', class: 'btn ince', id: 'tum-tr', onclick: function () {
       var ac = hepsi.getAttribute('aria-pressed') !== 'true';
       hepsi.setAttribute('aria-pressed', ac ? 'true' : 'false');
@@ -1960,33 +1963,150 @@
       Array.prototype.forEach.call(kutu.querySelectorAll('.cumle-tr'), function (p) { p.hidden = !ac; });
     }, 'aria-pressed': 'false' }, 'Türkçesini göster');
     ekle(kutu, h('div', { class: 'okuma-arac' }, hepsi,
-      'speechSynthesis' in window ? h('button', { type: 'button', class: 'btn ince', onclick: function () { konusSirayla([].concat.apply([], m.paragraflar).map(function (c) { return c[0]; })); } }, '🔊 Parçayı dinle') : null,
+      'speechSynthesis' in window ? h('button', { type: 'button', class: 'btn ince', onclick: function () { konusSirayla([].concat.apply([], m.paragraflar).map(function (c) { return c[0]; })); } }, '🔊 Dinle') : null,
       'speechSynthesis' in window ? h('button', { type: 'button', class: 'btn ince', onclick: sesiDurdur }, 'Sesi durdur') : null));
     m.paragraflar.forEach(function (p) { ekle(kutu, okumaParagrafi(p, panel)); });
-    ekle(kok, [h('button', { type: 'button', class: 'btn ince geri', id: 'okuma-geri', onclick: function () { sesiDurdur(); acikParca = null; okumaCiz(); window.scrollTo(0, 0); } }, '← Parça listesi'), kutu]);
-
-    var sorular = h('div', { class: 'kutu', id: 'parca-sorular' }), cumleler = [].concat.apply([], m.paragraflar);
-    function soruCiz() {
-      bosalt(sorular);
-      ekle(sorular, h('h3', { class: 'ilk' }, 'Anladın mı?'));
+    return kutu;
+  }
+  /* Metnin altındaki sorular. Hepsi cevaplanınca metin bitmiş sayılır; sonrasi() alttaki düğmeleri verir. */
+  function metinSorulari(m, cevaplar, sonrasi) {
+    var kutu = h('div', { class: 'kutu', id: 'parca-sorular' }), cumleler = [].concat.apply([], m.paragraflar);
+    function hepsiMi() { return m.sorular.every(function (x, j) { return cevaplar[j] !== undefined; }); }
+    function ciz() {
+      bosalt(kutu);
+      ekle(kutu, h('h3', { class: 'ilk' }, 'Anladın mı?'));
       m.sorular.forEach(function (q, i) {
-        ekle(sorular, kisaSoru(q, i, parcaCevap, function () {
-          if (m.sorular.every(function (x, j) { return parcaCevap[j] !== undefined; })) bitir(m.id, 'o');
-          soruCiz();
+        ekle(kutu, kisaSoru(q, i, cevaplar, function () {
+          if (hepsiMi()) bitir(m.id, 'o');
+          ciz();
         }));
-        if (parcaCevap[i] !== undefined) {
+        if (cevaplar[i] !== undefined) {
           var c = cumleler[q.k - 1];
-          ekle(sorular, h('div', { class: 'ornek-kutu' }, h('p', { class: 'cok-kucuk' }, 'Cevabın geçtiği cümle'), h('p', { lang: 'en' }, c[0]), h('p', { class: 'ceviri' }, c[1])));
+          ekle(kutu, h('div', { class: 'ornek-kutu' }, h('p', { class: 'cok-kucuk' }, 'Cevabın geçtiği cümle'), h('p', { lang: 'en' }, c[0]), h('p', { class: 'ceviri' }, c[1])));
         }
       });
-      if (m.sorular.every(function (x, j) { return parcaCevap[j] !== undefined; })) {
-        var s = siradaki(OKUMA.parcalar);
-        ekle(sorular, [sonucSatiri(m.sorular, parcaCevap),
-          s ? h('button', { type: 'button', class: 'btn ana', id: 'parca-sonraki', onclick: function () { parcaAc(s.id); } }, 'Sıradaki parça: ' + s.baslik) : h('p', null, 'Bütün parçaları bitirdin.')]);
-      }
+      if (hepsiMi()) ekle(kutu, [sonucSatiri(m.sorular, cevaplar), sonrasi()]);
     }
-    soruCiz();
-    ekle(kok, [sorular, panel]);
+    ciz();
+    return kutu;
+  }
+  /* Üç metin ekranı aynı kimlikleri (soru kutusu, çeviri düğmesi) kullanır; yalnız açık olan dolu kalır. */
+  function metinEkrani(ad) { ['hikaye', 'haber', 'okuma'].forEach(function (k) { bosalt($('#' + k)); }); return $('#' + ad); }
+  function geriDugmesi(id, ad, don) {
+    return h('button', { type: 'button', class: 'btn ince geri', id: id, onclick: function () { sesiDurdur(); don(); window.scrollTo(0, 0); } }, '← ' + ad);
+  }
+  function sozcukPaneli() { return h('div', { class: 'sozcuk-panel', hidden: true, role: 'status' }); }
+  function sirala(sorulu) { sorulu.forEach(function (m) { m.sorular.forEach(function (q) { delete q.sira; }); }); }
+  /* Metinde geçen, 673'lük listedeki kelimeler. */
+  function sinavKelimeleri(m) {
+    var gorulen = {}, liste = [];
+    [].concat.apply([], m.paragraflar).forEach(function (c) {
+      c[0].split(SOZCUK_AYIR).forEach(function (parca, i) {
+        if (!(i % 2)) return;
+        var kayit = OKUMA.sozluk[parca.toLowerCase().replace('’', "'")], w = kayit && kayit[1] ? BY_ID[kayit[1]] : null;
+        if (w && !gorulen[w.id]) { gorulen[w.id] = 1; liste.push(w); }
+      });
+    });
+    if (!liste.length) return null;
+    return h('div', { class: 'kutu', id: 'metin-kelimeleri' }, h('h3', { class: 'ilk' }, 'Bu metindeki sınav kelimeleri (' + liste.length + ')'),
+      h('div', { class: 'kelime-cipleri' }, liste.map(function (w) {
+        return h('button', { type: 'button', class: 'kelime-cip', onclick: function () { kartModal(w); } }, h('b', { lang: 'en' }, w.w), ' ' + w.tr.split(',')[0]);
+      })));
+  }
+
+  function parcaCiz(kok, m) {
+    var panel = sozcukPaneli();
+    ekle(kok, [geriDugmesi('okuma-geri', 'Parça listesi', function () { acikParca = null; okumaCiz(); }),
+      metinKutusu(m, [h('h2', null, m.baslik), h('p', { class: 'cok-kucuk' }, SEVIYE_AD[m.seviye])], panel),
+      metinSorulari(m, parcaCevap, function () {
+        var s = siradaki(OKUMA.parcalar);
+        return s ? h('button', { type: 'button', class: 'btn ana', id: 'parca-sonraki', onclick: function () { parcaAc(s.id); } }, 'Sıradaki parça: ' + s.baslik) : h('p', null, 'Bütün parçaları bitirdin.');
+      }), panel]);
+  }
+
+  // ---------- Hikâyeler ----------
+  var CEFR_AD = { A1: 'A1 · Başlangıç', A2: 'A2 · Temel', B1: 'B1 · Orta', B2: 'B2 · Orta üstü' };
+  function bolumler() { return [].concat.apply([], OKUMA.hikayeler.map(function (x) { return x.bolumler; })); }
+  function hikayeBul(bolumId) { return OKUMA.hikayeler.filter(function (x) { return x.bolumler.some(function (b) { return b.id === bolumId; }); })[0] || null; }
+  function bolumAc(id) { acikBolum = id; hikayeCevap = {}; sirala(bolumler()); sekmeGit('hikaye'); window.scrollTo(0, 0); }
+  function okumaSuresi(metinler) {
+    var sayi = metinler.reduce(function (t, m) { return t + [].concat.apply([], m.paragraflar).reduce(function (u, c) { return u + c[0].split(/\s+/).length; }, 0); }, 0);
+    return Math.max(1, Math.round(sayi / 60)); // öğrenen okur için dakikada yaklaşık 60 kelime
+  }
+  function hikayeCiz() {
+    var kok = metinEkrani('hikaye');
+    if (okumaDurum !== 'hazir') { yukleniyorKutusu(kok); return; }
+    var hk = acikBolum ? hikayeBul(acikBolum) : null;
+    if (hk) { bolumCiz(kok, hk); return; }
+    var sonraki = siradaki(bolumler());
+    ekle(kok, h('div', { class: 'kutu' }, h('h2', null, 'Hikâyeler'),
+      h('p', { class: 'kucuk' }, 'Korku ve gerilim ağırlıklı, kolaydan zora bölümlü hikâyeler. Bilmediğin kelimeye dokun. Her bölümün sonunda iki soru ve o bölümdeki sınav kelimeleri var.')));
+    Object.keys(CEFR_AD).forEach(function (sv) {
+      var liste = OKUMA.hikayeler.filter(function (x) { return x.seviye === sv; });
+      if (!liste.length) return;
+      ekle(kok, h('h3', { class: 'seviye-baslik' }, CEFR_AD[sv]));
+      liste.forEach(function (x) {
+        var biten = x.bolumler.filter(function (b) { return state.done[b.id]; }).length;
+        var siradakiB = siradaki(x.bolumler) || x.bolumler[0];
+        ekle(kok, h('button', { type: 'button', class: 'hikaye-kart' + (sonraki && hikayeBul(sonraki.id) === x ? ' sirada' : ''), 'data-id': x.id, onclick: function () { bolumAc(siradakiB.id); } },
+          h('span', { class: 'kapak', 'aria-hidden': 'true' }, x.simge),
+          h('span', { class: 'bilgi' }, h('b', { lang: 'en' }, x.ad), h('small', null, x.baslik + ' · ' + x.tur), h('span', { class: 'merak' }, x.merak),
+            h('small', null, x.bolumler.length + ' bölüm · yaklaşık ' + okumaSuresi(x.bolumler) + ' dk' + (biten === x.bolumler.length ? ' · bitti ✓' : biten ? ' · ' + biten + '/' + x.bolumler.length + ' okundu' : '')))));
+      });
+    });
+  }
+  function bolumCiz(kok, hk) {
+    var no = 0;
+    hk.bolumler.forEach(function (b, i) { if (b.id === acikBolum) no = i; });
+    var m = hk.bolumler[no], panel = sozcukPaneli();
+    var secici = h('div', { class: 'bolum-secici', role: 'group', 'aria-label': 'Bölümler' }, hk.bolumler.map(function (b, i) {
+      return h('button', { type: 'button', class: b.id === m.id ? 'aktif' : '', 'aria-label': (i + 1) + '. bölüm', 'aria-current': b.id === m.id ? 'true' : null, onclick: function () { sesiDurdur(); bolumAc(b.id); } }, (i + 1) + (state.done[b.id] ? ' ✓' : ''));
+    }));
+    ekle(kok, [geriDugmesi('hikaye-geri', 'Hikâyeler', function () { acikBolum = null; hikayeCiz(); }),
+      metinKutusu(m, [h('p', { class: 'cok-kucuk' }, hk.simge + ' ' + hk.ad + ' · ' + hk.seviye), h('h2', { lang: 'en' }, m.ad), h('p', { class: 'ikincil' }, m.baslik + ' · ' + (no + 1) + '. bölüm / ' + hk.bolumler.length), secici], panel),
+      metinSorulari(m, hikayeCevap, function () {
+        var s = hk.bolumler[no + 1];
+        if (s) return h('button', { type: 'button', class: 'btn ana', id: 'bolum-sonraki', onclick: function () { bolumAc(s.id); } }, 'Devam et: ' + (no + 2) + '. bölüm');
+        var yeni = siradaki(bolumler());
+        return yeni ? h('button', { type: 'button', class: 'btn ana', id: 'bolum-sonraki', onclick: function () { bolumAc(yeni.id); } }, 'Sıradaki hikâye: ' + hikayeBul(yeni.id).ad) : h('p', null, 'Bütün hikâyeleri bitirdin.');
+      }),
+      sinavKelimeleri(m), panel]);
+  }
+
+  // ---------- Haberler ----------
+  /* Her gün güncellenen sade İngilizce siteler: uygulama kendi haber çekemez, bunlar hep günceldir. */
+  var HABER_SITELERI = [
+    ['News in Levels', 'https://www.newsinlevels.com/', 'En kolayı. Her haberin 3 seviyesi ve sesi var.'],
+    ['Breaking News English', 'https://breakingnewsenglish.com/', 'Seviyeli haberler, alıştırma ve dinleme.'],
+    ['BBC Learning English', 'https://www.bbc.co.uk/learningenglish', 'Orta ve üstü için haber anlatımları.'],
+    ['Science News Explores', 'https://www.snexplores.org/', 'Sade dille bilim haberleri.']];
+  function disBaglanti(ad, adres) { return h('a', { href: adres, target: '_blank', rel: 'noopener noreferrer' }, ad + ' ↗'); }
+  function isoGun(t) { return gunNo.apply(null, t.split('-').map(Number)); }
+  function haberAc(id) { acikHaber = id; haberCevap = {}; sirala(OKUMA.haberler); sekmeGit('haber'); window.scrollTo(0, 0); }
+  function haberCiz() {
+    var kok = metinEkrani('haber');
+    if (okumaDurum !== 'hazir') { yukleniyorKutusu(kok); return; }
+    var m = OKUMA.haberler.filter(function (x) { return x.id === acikHaber; })[0];
+    if (m) {
+      var panel = sozcukPaneli();
+      var sira = OKUMA.haberler.indexOf(m), s = OKUMA.haberler[sira + 1];
+      ekle(kok, [geriDugmesi('haber-geri', 'Haber listesi', function () { acikHaber = null; haberCiz(); }),
+        metinKutusu(m, [h('p', { class: 'cok-kucuk' }, tarihYaz(isoGun(m.tarih), true) + ' · ' + m.konu + ' · ' + m.seviye), h('h2', { lang: 'en' }, m.ad), h('p', { class: 'ikincil' }, m.baslik),
+          h('p', { class: 'cok-kucuk kaynaklar' }, 'Kaynak: ', m.kaynaklar.map(function (k, i) { return [i ? ', ' : null, disBaglanti(k[0], k[1])]; }))], panel),
+        metinSorulari(m, haberCevap, function () {
+          return s ? h('button', { type: 'button', class: 'btn ana', id: 'haber-sonraki', onclick: function () { haberAc(s.id); } }, 'Sıradaki haber') : null;
+        }),
+        sinavKelimeleri(m), panel]);
+      return;
+    }
+    ekle(kok, h('div', { class: 'kutu' }, h('h2', null, 'Haberler'),
+      h('p', { class: 'kucuk' }, 'Gerçek bilim ve yapay zekâ haberleri, sade İngilizceyle. Her haberin tarihi ve kaynağı yazılı; haber sonradan değişmiş olabilir.'),
+      h('ul', { class: 'okuma-liste' }, OKUMA.haberler.map(function (x) {
+        return listeDugmesi(x, null, tarihYaz(isoGun(x.tarih), true) + ' · ' + x.konu + ' · ' + x.seviye, function () { haberAc(x.id); });
+      }))));
+    ekle(kok, h('div', { class: 'kutu', id: 'haber-siteleri' }, h('h3', { class: 'ilk' }, 'Her gün yeni haber'),
+      h('p', { class: 'kucuk' }, 'Bu siteler sürekli güncellenir. İnternet ister, yeni sekmede açılır.'),
+      h('ul', { class: 'site-liste' }, HABER_SITELERI.map(function (x) { return h('li', null, disBaglanti(x[0], x[1]), h('small', null, x[2])); }))));
   }
 
   function dersAc(id) { acikDers = id; dersCevap = {}; DERSLER.forEach(function (d) { d.sorular.forEach(function (q) { delete q.sira; }); }); sekmeGit('dersler'); window.scrollTo(0, 0); }
@@ -2029,8 +2149,8 @@
   }
 
   // ---------- Sekmeler ----------
-  var SEKMELER = { bugun: bugunCiz, plan: planCiz, kartlar: kartlarCiz, kokler: koklerCiz, testler: testlerCiz, deneme: denemeCiz, ilerleme: ilerlemeCiz, okuma: okumaCiz, dersler: derslerCiz };
-  var UST_SEKME = { kokler: 'kartlar', deneme: 'testler', dersler: 'okuma' }; // alt görünümün alt çubuktaki karşılığı
+  var SEKMELER = { bugun: bugunCiz, plan: planCiz, kartlar: kartlarCiz, kokler: koklerCiz, testler: testlerCiz, deneme: denemeCiz, ilerleme: ilerlemeCiz, hikaye: hikayeCiz, haber: haberCiz, okuma: okumaCiz, dersler: derslerCiz };
+  var UST_SEKME = { kokler: 'kartlar', deneme: 'testler', dersler: 'hikaye', okuma: 'hikaye', haber: 'hikaye' }; // alt görünümün alt çubuktaki karşılığı
   var aktif = 'bugun';
   function sekmeAc(ad, odakla) {
     if (!SEKMELER[ad]) ad = 'bugun';
@@ -2093,7 +2213,7 @@
     sekmeAc(hashSekme());
     var ov = window.YFK_VERI ? Promise.resolve([window.YFK_VERI.okuma, window.YFK_VERI.dersler]) : okumaYukle();
     ov.then(function (v) { okumaKur(v[0], v[1]); }, function () { okumaKur(null, null); }).then(function () {
-      if (aktif === 'okuma' || aktif === 'dersler' || aktif === 'plan' || (aktif === 'bugun' && !oturum)) hepsiniCiz();
+      if (['hikaye', 'haber', 'okuma', 'dersler', 'plan'].indexOf(aktif) >= 0 || (aktif === 'bugun' && !oturum)) hepsiniCiz();
     });
     var dv = window.YFK_VERI ? Promise.resolve(window.YFK_VERI.denemeler || []) : denemeYukle();
     dv.then(function (setler) { denemeKur(setler); }, function () { denemeKur([]); }).then(function () {
@@ -2132,7 +2252,7 @@
   window.YFK = {
     durum: function () { return state; }, kelimeler: function () { return WORDS; }, kokler: function () { return ROOTS; },
     TESTLER: TESTLER, soruUret: soruUret, kokSorulari: kokSorulari, yeniGrupSec: yeniGrupSec, vadesiGelenler: vadesiGelenler,
-    notla: notla, yedekKodu: yedekKodu, yedekCoz: yedekCoz, birlestir: birlestir, okuma: function () { return OKUMA; }, dersler: function () { return DERSLER; }, durumTemizle: durumTemizle, yakin: yakin, cakisir: cakisir,
+    notla: notla, yedekKodu: yedekKodu, yedekCoz: yedekCoz, birlestir: birlestir, okuma: function () { return OKUMA; }, bolumler: bolumler, dersler: function () { return DERSLER; }, durumTemizle: durumTemizle, yakin: yakin, cakisir: cakisir,
     bugun: bugun, gunNo: gunNo, sekmeAc: sekmeAc, gunPlani: gunPlani, gunDurumu: gunDurumu, denemeler: function () { return DENEMELER; },
     sinav: function () { return sinav; }, alistirma: function () { return alistirma; }, setTemizle: setTemizle, denemeDogru: denemeDogru, zamanlayiciDurdur: zamanlayiciDurdur, oturum: function () { return oturum; }, test: function () { return test; }, PILOT: PILOT, KONTROL: KONTROL
   };

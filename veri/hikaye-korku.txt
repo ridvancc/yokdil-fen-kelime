@@ -1,0 +1,185 @@
+# Korku ve gerilim hikâyeleri (A1-A2). Biçim hikaye-a.txt ile aynı. Hepsi özgün.
+
+@hikaye h01|A1|🚪|Korku|Three Knocks|Üç tık|Büyükannenin eski evinde saat tam birde duvardan üç tık sesi geliyor. Kapıda kimse yok.
+
+@bolum One o'Clock|Saat bir
+Deniz is in her grandmother's old house. || Deniz büyükannesinin eski evindedir.
+It is a cold night. || Soğuk bir gece.
+The house is dark and quiet. || Ev karanlık ve sessiz.
+Grandmother is sleeping, and Can is sleeping too. || Büyükanne uyuyor, Can da uyuyor.
+[1] Then Deniz hears a sound: knock, knock, knock. || Derken Deniz bir ses duyar: tık, tık, tık.
+She looks at her phone. || Telefonuna bakar.
+It is one o'clock. || Saat bir.
+"Who is there?" she asks. || "Kim o?" diye sorar.
+Nobody answers. || Kimse cevap vermez.
+
+She gets out of bed. || Yataktan kalkar.
+The floor is very cold under her feet. || Yer, ayaklarının altında buz gibi.
+She walks to the front door and opens it slowly. || Giriş kapısına yürür ve kapıyı yavaşça açar.
+[2] There is nobody outside. || Dışarıda kimse yoktur.
+There are no footprints in the garden. || Bahçede ayak izi yoktur.
+She closes the door. || Kapıyı kapatır.
+Then she hears it again, behind her: knock, knock, knock. || Sonra sesi yine duyar, bu kez arkasından: tık, tık, tık.
+The sound is inside the house. || Ses evin içinden geliyor.
+? Deniz saat kaçta ses duyar? | birde | üçte | on ikide
+? Deniz kapıyı açınca ne görür? | hiç kimseyi | bir köpeği | büyükannesini
+
+@bolum The Recorder|Kayıt
+In the morning, Deniz tells her brother. || Sabah Deniz kardeşine anlatır.
+"Maybe it is a ghost," says Can. His face is white. || "Belki hayalettir," der Can. Yüzü bembeyaz.
+"I don't believe in ghosts," says Deniz. "Something makes that sound." || "Ben hayalete inanmam," der Deniz. "O sesi bir şey çıkarıyor."
+That night, they do not sleep. || O gece uyumazlar.
+[1] They put a phone near the wall and record every sound. || Duvarın yanına bir telefon koyup her sesi kaydederler.
+At midnight, the heater turns off. || Gece yarısı ısıtıcı kapanır.
+The room gets colder. || Oda soğur.
+At one o'clock, it starts: knock, knock, knock. || Saat birde başlar: tık, tık, tık.
+
+Deniz puts her ear on the wall. || Deniz kulağını duvara dayar.
+There is a long metal pipe inside. || İçeride uzun bir metal boru vardır.
+The pipe is getting cold. || Boru soğuyor.
+[2] "When metal gets cold, it becomes a little smaller," she says. "It moves and hits the wall." || "Metal soğuyunca biraz küçülür," der. "Kıpırdayıp duvara çarpar."
+Can smiles. "So there is no ghost." || Can gülümser. "Demek hayalet yok."
+"No ghost," says Deniz. "Only a pipe." || "Hayalet yok," der Deniz. "Yalnız bir boru."
+? Sesi kaydetmek için ne kullanırlar? | bir telefon | bir radyo | bir lamba
+? Deniz'e göre sesi ne çıkarıyor? | soğuyunca küçülen metal boru | bir fare | rüzgârda sallanan kapı
+
+@bolum The Fourth Knock|Dördüncü tık
+On the third night, they are not afraid. || Üçüncü gece korkmazlar.
+They drink hot milk and wait for the pipe. || Sıcak süt içip boruyu beklerler.
+At one o'clock, they hear a loud knock at the front door. || Saat birde giriş kapısından güçlü bir vuruş duyarlar.
+BANG. BANG. || GÜM. GÜM.
+This is not the pipe. || Bu boru değil.
+Can holds Deniz's arm. || Can Deniz'in koluna yapışır.
+Grandmother wakes up and takes a big pan from the kitchen. || Büyükanne uyanır ve mutfaktan büyük bir tava alır.
+She opens the door quickly. || Kapıyı hızla açar.
+
+[1] A wet goat looks at them. || Islak bir keçi onlara bakıyor.
+It is the neighbour's goat. It is hitting the door with its head. || Komşunun keçisi. Başıyla kapıya vuruyor.
+Everybody laughs for a long time. || Herkes uzun uzun güler.
+They give the goat some bread and close the door. || Keçiye biraz ekmek verip kapıyı kapatırlar.
+Deniz picks up the phone. It is still recording. || Deniz telefonu alır. Hâlâ kayıtta.
+She listens to the last minute. || Son dakikayı dinler.
+She hears the goat, the door and the laughing. || Keçiyi, kapıyı ve gülüşmeleri duyar.
+[2] Then, behind the laughing, something inside the house knocks one more time. || Sonra gülüşmelerin arkasında, evin içinde bir şey bir kez daha vurur.
+The heater is still on. || Isıtıcı hâlâ açık.
+? Kapıya vuran kimdir? | komşunun keçisi | bir yabancı | Can
+? Deniz kayıtta en sonda ne duyar? | evin içinden bir vuruş daha | keçinin sesi yok olur | büyükannesinin şarkısı
+
+@hikaye h02|A1|🤖|Yapay zekâ gerilimi|Wake Up|Uyan|Ev robotu gece üçte başucunda dikiliyor, kırmızı ışığı yanıyor ve evden çıkmanızı istiyor. Bozuldu mu?
+
+@bolum Three in the Morning|Sabahın üçü
+Deniz's family has a small robot. || Deniz'in ailesinin küçük bir robotu vardır.
+Its name is Robi. || Adı Robi.
+Robi cleans the floor, waters the plants and answers questions. || Robi yerleri temizler, çiçekleri sular ve soruları cevaplar.
+At night, it stands quietly near the kitchen door. || Geceleri mutfak kapısının yanında sessizce durur.
+Tonight is very cold, so Father closes all the windows. || Bu gece çok soğuk, bu yüzden baba bütün pencereleri kapatır.
+He turns on the old heater. Then everybody goes to bed. || Eski sobayı yakar. Sonra herkes yatar.
+
+Deniz opens her eyes in the dark. || Deniz karanlıkta gözlerini açar.
+It is three o'clock. || Saat üç.
+[1] Robi is standing next to her bed. || Robi yatağının yanında dikiliyor.
+Its light is red. || Işığı kırmızı.
+Normally its light is blue. || Normalde ışığı mavidir.
+"Please wake up," says Robi. || "Lütfen uyan," der Robi.
+"What are you doing here?" || "Burada ne yapıyorsun?"
+[2] "Please wake up. Please wake everybody. Please leave the house." || "Lütfen uyan. Lütfen herkesi uyandır. Lütfen evden çıkın."
+? Deniz gece uyanınca Robi nerededir? | yatağının yanında | bahçede | mutfak masasının altında
+? Robi ne istiyor? | herkesin uyanıp evden çıkmasını | sobanın daha çok yanmasını | bir bardak su
+
+@bolum Is It Broken?|Bozuldu mu?
+Deniz has a bad headache. || Deniz'in başı çok ağrıyor.
+She goes to her parents' room. || Annesiyle babasının odasına gider.
+Father is angry and very sleepy. || Baba kızgın ve çok uykulu.
+"Robi is broken," he says. "Turn it off and go to bed." || "Robi bozulmuş," der. "Kapat ve yat."
+He puts his hand on the button. || Elini düğmeye koyar.
+[1] "Do not turn me off," says Robi. "You are in danger." || "Beni kapatma," der Robi. "Tehlikedesiniz."
+
+"What danger?" asks Mother. "Is there a thief?" || "Ne tehlikesi?" diye sorar anne. "Hırsız mı var?"
+"No. You cannot see it, and you cannot smell it." || "Hayır. Onu göremezsiniz, koklayamazsınız."
+Can is still in bed. || Can hâlâ yatakta.
+Mother calls his name, but he does not move. || Anne adını seslenir, ama Can kıpırdamaz.
+She calls again. || Yine seslenir.
+[2] Can does not wake up. || Can uyanmıyor.
+Now nobody thinks that Robi is broken. || Artık kimse Robi'nin bozulduğunu düşünmüyor.
+? Robi'ye göre tehlike nasıl bir şeydir? | görülmeyen ve koklanmayan | çok gürültülü | dışarıdaki bir hırsız
+? Anne seslenince Can ne yapar? | uyanmaz | güler | evden kaçar
+
+@bolum The Gas|Gaz
+Father carries Can out of the house. || Baba Can'ı kucaklayıp evden çıkarır.
+Mother opens the door and the windows. || Anne kapıyı ve pencereleri açar.
+They stand in the cold garden. || Soğuk bahçede dururlar.
+Deniz calls for help. || Deniz yardım çağırır.
+After a few minutes, Can opens his eyes. || Birkaç dakika sonra Can gözlerini açar.
+"My head hurts," he says. || "Başım ağrıyor," der.
+Soon two firefighters arrive with a small machine. || Az sonra iki itfaiyeci küçük bir cihazla gelir.
+
+One of them goes into the house and comes back quickly. || Biri eve girer ve hızla geri döner.
+[1] "Carbon monoxide," she says. "It comes from your old heater." || "Karbonmonoksit," der. "Eski sobanızdan geliyor."
+[2] "It has no colour and no smell. People feel sleepy, and sometimes they never wake up." || "Rengi de kokusu da yoktur. İnsanlar uykulu hisseder, bazen de bir daha uyanmaz."
+Mother looks at Robi through the open door. || Anne açık kapıdan Robi'ye bakar.
+Its light is blue again. || Işığı yine mavi.
+"You saved us," she says. || "Bizi kurtardın," der.
+"I have one more question," says Robi. "May I water the plants now?" || "Bir sorum daha var," der Robi. "Artık çiçekleri sulayabilir miyim?"
+? Gaz nereden geliyor? | eski sobadan | robottan | bahçeden
+? Bu gaz neden tehlikelidir? | rengi ve kokusu olmadığı ve uyku verdiği için | çok gürültülü olduğu için | yalnız bitkilere zarar verdiği için
+
+@hikaye h05|A2|📞|Yapay zekâ gerilimi|The Voice on the Phone|Telefondaki ses|Gece yarısı arayan ses Deniz'in sesi: ağlıyor, para istiyor. Ama Deniz üst katta uyuyor.
+
+@bolum The Call|Arama
+Grandmother Nermin lived alone in a flat near the sea. || Nermin Nine denize yakın bir dairede tek başına yaşardı.
+On Friday evening, Deniz's train was very late. || Cuma akşamı Deniz'in treni çok gecikti.
+[1] She arrived at midnight, opened the door with her own key and went quietly to bed. || Gece yarısı geldi, kapıyı kendi anahtarıyla açtı ve sessizce yattı.
+She did not want to wake her grandmother. || Ninesini uyandırmak istemiyordu.
+An hour later, the telephone rang. || Bir saat sonra telefon çaldı.
+Grandmother found her glasses and answered it. || Nine gözlüğünü bulup açtı.
+"Granny? It's me," said a girl. She was crying. || "Nineciğim? Benim," dedi bir kız. Ağlıyordu.
+The old woman's heart almost stopped. || Yaşlı kadının yüreği duracak gibi oldu.
+It was Deniz's voice. || Bu, Deniz'in sesiydi.
+
+"I had an accident," said the voice. "I hurt someone, and the police are holding me." || "Kaza yaptım," dedi ses. "Birini yaraladım, polis beni tutuyor."
+"Oh, my child! Are you all right?" || "Ah yavrum! İyi misin?"
+"I need money tonight. Please don't tell Mum. Please, Granny, don't hang up." || "Bu gece para lazım. Lütfen anneme söyleme. Lütfen nine, telefonu kapatma."
+Then a man took the phone. He spoke calmly and politely. || Sonra telefonu bir adam aldı. Sakin ve kibar konuşuyordu.
+[2] He said that he was a lawyer and that she had only one hour. || Avukat olduğunu ve yalnız bir saati kaldığını söyledi.
+Grandmother's hands were shaking. || Ninenin elleri titriyordu.
+She opened the drawer where she kept her savings. || Birikimlerini sakladığı çekmeceyi açtı.
+? Deniz eve ne zaman geldi? | gece yarısı | sabah | cuma öğlen
+? Adam ne olduğunu söyledi? | avukat | doktor | komşu
+
+@bolum Someone on the Stairs|Merdivende biri
+Upstairs, Deniz woke up because she heard her own name. || Üst katta Deniz kendi adını duyduğu için uyandı.
+She came down the stairs in her socks. || Çoraplarıyla merdivenden indi.
+Grandmother looked up, saw her and became as white as paper. || Nine başını kaldırdı, onu gördü ve kâğıt gibi bembeyaz oldu.
+[1] In one hand she was holding the money, and in the other she was holding the phone. || Bir elinde para, öteki elinde telefon vardı.
+The girl on the phone was still crying. || Telefondaki kız hâlâ ağlıyordu.
+Deniz put a finger to her lips and turned on the speaker. || Deniz parmağını dudağına götürdü ve hoparlörü açtı.
+"Granny, why aren't you answering?" said her own voice. || "Nine, neden cevap vermiyorsun?" dedi kendi sesi.
+Deniz felt cold all over. || Deniz'in bütün bedeni buz kesti.
+
+It breathed like her, and it laughed like her between the tears. || Onun gibi soluk alıyor, gözyaşlarının arasında onun gibi gülüyordu.
+She wrote on a piece of paper: "It is a machine. Keep them talking." || Bir kâğıda yazdı: "Bu bir makine. Konuşturmaya devam et."
+[2] She knew that a computer could copy a voice from a few seconds of video. || Bir bilgisayarın birkaç saniyelik görüntüden ses kopyalayabileceğini biliyordu.
+Last month, she had posted a video of her birthday, and anyone could watch it. || Geçen ay doğum günü videosunu paylaşmıştı ve herkes izleyebiliyordu.
+? Deniz neyin farkındaydı? | bir bilgisayarın sesi kopyalayabileceğinin | ninesinin şaka yaptığının | telefonun bozuk olduğunun
+? Ses büyük olasılıkla nereden kopyalanmıştı? | paylaştığı doğum günü videosundan | okul radyosundan | ninesinin telefonundan
+
+@bolum The Test|Sınama
+Deniz wrote a second line: "Ask about the cat." || Deniz ikinci bir satır yazdı: "Kediyi sor."
+"Of course I will help you," said Grandmother. Her voice was strong now. || "Elbette yardım edeceğim," dedi nine. Sesi artık güçlüydü.
+"But tell me first: what is the name of my first cat?" || "Ama önce söyle: ilk kedimin adı ne?"
+There was a long silence. || Uzun bir sessizlik oldu.
+"Granny, there is no time," said the voice. || "Nine, zaman yok," dedi ses.
+"What is her name?" || "Adı ne?"
+[1] The line went dead. || Hat kesildi.
+
+Grandmother sat down and began to laugh with relief. || Nine oturdu ve rahatlayarak gülmeye başladı.
+Deniz was already writing down the number and the time for the police. || Deniz polise vermek için numarayı ve saati yazmaya başlamıştı bile.
+Then the telephone rang again. || Sonra telefon yine çaldı.
+Grandmother pressed the button without thinking. || Nine hiç düşünmeden düğmeye bastı.
+"Nermin," said a warm, deep voice. "It's cold here. Why did you hang up on the child?" || "Nermin," dedi sıcak, kalın bir ses. "Burası soğuk. Çocuğun yüzüne neden telefonu kapattın?"
+[2] It was Grandfather's voice. He had died the year before. || Dedenin sesiydi. Dede bir yıl önce ölmüştü.
+Deniz took the phone from her hand and switched it off. || Deniz telefonu ninesinin elinden alıp kapattı.
+That night they did two things. They called the police, and they chose a secret family word. || O gece iki şey yaptılar. Polisi aradılar ve gizli bir aile parolası seçtiler.
+? Nine "kedimin adı ne" diye sorunca ne oldu? | hat kesildi | ses doğru cevap verdi | polis konuştu
+? İkinci aramada kimin sesi duyuldu? | bir yıl önce ölen dedenin | annenin | avukatın
+

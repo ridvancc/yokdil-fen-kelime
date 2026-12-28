@@ -1,4 +1,4 @@
-# veri/dersler.txt, veri/okuma.txt ve veri/sozluk.txt dosyalarını denetler, site/data/ altına JSON üretir.
+# veri/dersler.txt, okuma.txt, hikaye*.txt, haberler.txt ve sozluk.txt dosyalarını denetler, site/data/ altına JSON üretir.
 # Çalıştırma:  python -I -X utf8 araclar/okuma_uret.py          (yalnız denetim)
 #              python -I -X utf8 araclar/okuma_uret.py --yaz    (denetim + yazma)
 import json
@@ -91,6 +91,105 @@ def parcalar():
     return liste
 
 
+def metin_blogu(dosya, no, s, hedef, durum, cevrili):
+    """Hikâye bölümü ve haber için ortak satır okuyucu: paragraf, [n] kanıt işareti, soru."""
+    yer = f'{dosya}:{no}'
+    if not s:
+        durum['yeni'] = True
+    elif s.startswith('? '):
+        p = soru_coz(s, yer)
+        if p:
+            if len(set(p[1:])) != 3:
+                hatalar.append(f'{yer}: üç farklı şık olmalı')
+            sira = len(hedef['sorular']) + 1
+            if sira not in durum['kanit']:
+                hatalar.append(f'{yer}: [{sira}] işaretli kanıt cümlesi yok')
+            hedef['sorular'].append({'s': p[0], 'd': p[1], 'y': p[2:], 'k': durum['kanit'].get(sira, 1)})
+    elif '||' in s:
+        isaretler = []
+        while re.match(r'\[\d\]', s):
+            isaretler.append(int(s[1]))
+            s = s[3:].strip()
+        if durum['yeni']:
+            hedef['paragraflar'].append([])
+            durum['yeni'] = False
+        hedef['paragraflar'][-1].append([x.strip() for x in s.split('||', 1)])
+        sayi = sum(len(x) for x in hedef['paragraflar'])
+        for i in isaretler:
+            durum['kanit'][i] = sayi
+    else:
+        hatalar.append(f'{yer}: çevirisi olmayan satır')
+
+
+def hikayeler():
+    liste = []
+    for yol in sorted((KOK / 'veri').glob('hikaye*.txt')):
+        h = b = None
+        durum = {'yeni': True, 'kanit': {}}
+        for no, s in enumerate(satirlar(yol.name), 1):
+            s = s.strip()
+            if s.startswith('@hikaye '):
+                kimlik, seviye, simge, tur, ad, baslik, merak = [x.strip() for x in s[8:].split('|', 6)]
+                h = {'id': kimlik, 'seviye': seviye, 'simge': simge, 'tur': tur, 'ad': ad, 'baslik': baslik, 'merak': merak, 'bolumler': []}
+                liste.append(h)
+                b = None
+            elif s.startswith('@bolum '):
+                ad, baslik = [x.strip() for x in s[7:].split('|', 1)]
+                b = {'id': f"{h['id']}-{len(h['bolumler']) + 1}", 'ad': ad, 'baslik': baslik, 'paragraflar': [], 'sorular': []}
+                h['bolumler'].append(b)
+                durum = {'yeni': True, 'kanit': {}}
+            elif s.startswith('#') or b is None:
+                continue
+            else:
+                metin_blogu(yol.name, no, s, b, durum, True)
+    seviyeler = ['A1', 'A2', 'B1', 'B2']
+    for h in liste:
+        if h['seviye'] not in seviyeler or not h['bolumler'] or len(h['bolumler']) > 9:
+            hatalar.append(f"{h['id']}: seviye ya da bölüm sayısı hatalı")
+        for b in h['bolumler']:
+            if len(b['sorular']) < 2 or not b['paragraflar']:
+                hatalar.append(f"{b['id']}: metin ya da 2 soru eksik")
+    if len({h['id'] for h in liste}) != len(liste):
+        hatalar.append('yinelenen hikâye kimliği')
+    liste.sort(key=lambda h: (seviyeler.index(h['seviye']) if h['seviye'] in seviyeler else 9, h['id']))
+    return liste
+
+
+def haberler():
+    liste, n, durum = [], None, None
+    for no, s in enumerate(satirlar('haberler.txt'), 1):
+        s = s.strip()
+        if s.startswith('@haber '):
+            kimlik, tarih, seviye, konu, ad, baslik = [x.strip() for x in s[7:].split('|', 5)]
+            n = {'id': kimlik, 'tarih': tarih, 'seviye': seviye, 'konu': konu, 'ad': ad, 'baslik': baslik, 'kaynaklar': [], 'paragraflar': [], 'sorular': []}
+            liste.append(n)
+            durum = {'yeni': True, 'kanit': {}}
+        elif s.startswith('@kaynak '):
+            ad, adres = [x.strip() for x in s[8:].split('|', 1)]
+            if not adres.startswith('https://'):
+                hatalar.append(f'haberler.txt:{no}: kaynak https olmalı')
+            n['kaynaklar'].append([ad, adres])
+        elif s.startswith('#') or n is None:
+            continue
+        else:
+            metin_blogu('haberler.txt', no, s, n, durum, True)
+    for n in liste:
+        if not n['kaynaklar'] or len(n['sorular']) < 2 or not re.match(r'\d{4}-\d\d-\d\d$', n['tarih']):
+            hatalar.append(f"{n['id']}: kaynak, tarih ya da soru eksik")
+    liste.sort(key=lambda n: n['tarih'], reverse=True)
+    return liste
+
+
+def kokler(k):
+    """Çekimli biçimden listedeki kök adayları: expands→expand, stopped→stop, studies→study."""
+    for ek, yerine in (('ies', 'y'), ('es', ''), ('s', ''), ('ied', 'y'), ('ed', ''), ('d', ''), ('ing', ''), ('ing', 'e')):
+        if k.endswith(ek) and len(k) - len(ek) >= 3:
+            g = k[:-len(ek)] + yerine
+            yield g
+            if ek in ('ed', 'ing') and yerine == '' and len(g) > 3 and g[-1] == g[-2]:
+                yield g[:-1]
+
+
 def sozluk_oku():
     d = {}
     for no, s in enumerate(satirlar('sozluk.txt'), 1):
@@ -109,28 +208,42 @@ def sozluk_oku():
 
 def main():
     d, m, ek = dersler(), parcalar(), sozluk_oku()
+    hk, hb = hikayeler(), haberler()
     liste = json.loads((KOK / 'site' / 'data' / 'kelimeler.json').read_text(encoding='utf-8'))
     ana = {}
     for w in liste:
         ana.setdefault(w['w'].lower(), []).append(w)
     sozluk, eksik = {}, set()
+    metinler = []
     for parca in m:
-        metin = [c[0] for p in parca['paragraflar'] for c in p]
+        metinler += [c[0] for p in parca['paragraflar'] for c in p]
         if parca['seviye'] == 3:  # 1. ve 2. seviyede sorular Türkçe, 3'te sınavdaki gibi İngilizce
             for q in parca['sorular']:
-                metin += [q['s'], q['d']] + q['y']
-        for cumle in metin:
-            for t in SOZCUK.findall(cumle):
-                k = t.lower().replace('’', "'")
-                kayit = ana.get(k)
-                if k in ek:
-                    sozluk[k] = [ek[k]]
-                    if kayit:
-                        sozluk[k].append(kayit[0]['id'])
-                elif kayit:
-                    sozluk[k] = [kayit[0]['tr'], kayit[0]['id']]
-                else:
-                    eksik.add(k)
+                metinler += [q['s'], q['d']] + q['y']
+    for x in [b for h in hk for b in h['bolumler']] + hb:
+        metinler += [c[0] for p in x['paragraflar'] for c in p]
+    metinler += [h['ad'] for h in hk] + [n['ad'] for n in hb]
+    # B1 ve B2 hikâyeleri ile haberlerin soruları İngilizce; kelimeleri sözlükte olmalı
+    for x in [b for h in hk if h['seviye'][0] == 'B' for b in h['bolumler']] + hb:
+        for q in x['sorular']:
+            metinler += [q['s'], q['d']] + q['y']
+    for cumle in metinler:
+        for t in SOZCUK.findall(cumle):
+            k = t.lower().replace('’', "'")
+            kayit = ana.get(k)
+            if k in ('minute', 'minutes'):  # listedeki "minute" sıfat (minicik); metinlerde dakika
+                sozluk[k] = ['dakika']
+                continue
+            if not kayit:
+                kayit = next((ana[g] for g in kokler(k) if g in ana), None)
+            if k in ek:
+                sozluk[k] = [ek[k]]
+                if kayit:
+                    sozluk[k].append(kayit[0]['id'])
+            elif kayit:
+                sozluk[k] = [kayit[0]['tr'], kayit[0]['id']]
+            else:
+                eksik.add(k)
     if eksik:
         hatalar.append('sözlükte anlamı olmayan: ' + ' '.join(sorted(eksik)))
     if hatalar:
@@ -139,9 +252,15 @@ def main():
     for s in (1, 2, 3):
         boy = [sum(len(SOZCUK.findall(c[0])) for p in x['paragraflar'] for c in p) for x in m if x['seviye'] == s]
         print(f'Seviye {s}: {len(boy)} parça, {min(boy)}-{max(boy)} kelime')
+    for sv in ('A1', 'A2', 'B1', 'B2'):
+        boy = [sum(len(SOZCUK.findall(c[0])) for p in b['paragraflar'] for c in p) for h in hk if h['seviye'] == sv for b in h['bolumler']]
+        if boy:
+            print(f'{sv}: {sum(1 for h in hk if h["seviye"] == sv)} hikâye, {len(boy)} bölüm, bölüm başı {min(boy)}-{max(boy)}, toplam {sum(boy)} kelime')
+    boy = [sum(len(SOZCUK.findall(c[0])) for p in n['paragraflar'] for c in p) for n in hb]
+    print(f'{len(hb)} haber, {min(boy)}-{max(boy)} kelime; hikâyelerde listeden {len({v[1] for v in sozluk.values() if len(v) > 1})} ayrı kelime (tüm metinler)')
     print(f'{len(d)} ders, {sum(len(x["sorular"]) for x in d)} ders sorusu, sözlükte {len(sozluk)} biçim')
     if '--yaz' in sys.argv:
-        for ad, veri in (('dersler.json', d), ('okuma.json', {'parcalar': m, 'sozluk': sozluk})):
+        for ad, veri in (('dersler.json', d), ('okuma.json', {'parcalar': m, 'hikayeler': hk, 'haberler': hb, 'sozluk': sozluk})):
             (KOK / 'site' / 'data' / ad).write_text(json.dumps(veri, ensure_ascii=False, separators=(',', ':')), encoding='utf-8', newline='\n')
         print('yazıldı: site/data/dersler.json, site/data/okuma.json')
     return 0

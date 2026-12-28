@@ -1,0 +1,89 @@
+# Haberler: gerçek olaylar, kaynaklardaki bilgilerden bu uygulama için kendi cümlelerimizle yazıldı (kopya metin yok).
+# @haber kimlik|tarih (YYYY-AA-GG)|seviye|konu|İngilizce başlık|Türkçe başlık
+# "@kaynak ad|adres" (en az bir). "İngilizce || Türkçe"; "? soru | doğru | yanlış | yanlış"; [1], [2] kanıt cümlesi.
+# En yeni haber en üstte görünür; sıra tarihe göre uygulamada yapılır.
+
+@haber n01|2026-12-18|B2|Yapay zekâ|AI is changing mathematics|Yapay zekâ matematiği değiştiriyor
+@kaynak Science / EurekAlert|https://www.eurekalert.org/news-releases/1155717
+[1] The journal Science has named the effect of artificial intelligence on mathematics as its Breakthrough of the Year for 2026. || Science dergisi, yapay zekânın matematik üzerindeki etkisini 2026'nın Yılın Buluşu seçti.
+During the year, AI systems produced proposed solutions to some very old and famous problems. || Yıl boyunca yapay zekâ sistemleri çok eski ve ünlü bazı problemler için çözüm önerileri üretti.
+One of the most remarkable claims concerns the Riemann hypothesis, a question about prime numbers that mathematicians have studied for more than 160 years. || En çarpıcı iddialardan biri, matematikçilerin 160 yılı aşkın süredir uğraştığı, asal sayılarla ilgili Riemann hipotezi hakkında.
+
+However, a claim is not the same as a confirmed result. || Ancak bir iddia, doğrulanmış bir sonuç demek değildir.
+[2] Several of these proofs are so long and complex that people have not yet finished checking them. || Bu ispatların birkaçı o kadar uzun ve karmaşık ki insanlar henüz incelemeyi bitirmedi.
+In one case, an AI company withdrew some of its own papers shortly after publishing them. || Bir örnekte, bir yapay zekâ şirketi yayımladığı bazı makaleleri kısa süre sonra geri çekti.
+Some researchers are excited, while others are worried about their jobs and about unequal access to powerful computers. || Bazı araştırmacılar heyecanlı, bazıları ise işleri ve güçlü bilgisayarlara eşit olmayan erişim konusunda kaygılı.
+? Which magazine chose this as the Breakthrough of the Year? | Science | a local newspaper | a company website
+? Why should we be careful about some of the new proofs? | people have not finished checking them | they are too short | nobody has read any mathematics this year
+
+@haber n02|2026-12-16|B2|Fizik|Superconductivity near zero degrees|Sıfır dereceye yakın süperiletkenlik
+@kaynak TechSpot|https://techspot.com/news/115038-superconductors-inch-closer-room-temperature-three-labs-hit.html
+A superconductor is a material that carries electricity without any resistance, so no energy is lost as heat. || Süperiletken, elektriği hiç direnç göstermeden taşıyan, bu yüzden ısı olarak hiç enerji kaybettirmeyen bir maddedir.
+Usually, this happens only at extremely low temperatures. || Genellikle bu yalnız aşırı düşük sıcaklıklarda olur.
+[1] On 16 December, three independent research groups published papers in the journal Nature about a material that becomes superconducting close to the freezing point of water. || 16 Aralık'ta üç bağımsız araştırma grubu, suyun donma noktasına yakın sıcaklıkta süperiletken olan bir madde hakkında Nature dergisinde makaleler yayımladı.
+The material contains the elements lanthanum and scandium together with hydrogen. || Madde, lantan ve skandiyum elementleriyle birlikte hidrojen içeriyor.
+
+There is a serious limitation. || Ciddi bir sınırlama var.
+[2] The effect appears only under enormous pressure, more than two million times the pressure of the air around us. || Etki yalnız devasa bir basınç altında, çevremizdeki hava basıncının iki milyon katından fazlasında ortaya çıkıyor.
+Therefore, it cannot yet be used in power lines or in everyday devices. || Bu yüzden henüz elektrik hatlarında ya da günlük cihazlarda kullanılamaz.
+Earlier claims in this field turned out to be unreliable, so results from three separate teams are particularly important. || Bu alandaki eski bazı iddialar güvenilmez çıktı; o nedenle üç ayrı ekibin sonuç bulması özellikle önemli.
+? What is the main limitation of the new material? | it needs enormous pressure | it works only in sunlight | it is a liquid
+? Why is it important that three teams reported it? | earlier claims in the field were unreliable | they all work in one room | Nature needs three papers
+
+@haber n03|2026-12-16|B1|Yapay zekâ|Four US states take AI companies to court|ABD'de dört eyalet yapay zekâ şirketlerine dava açtı
+@kaynak CTV News|https://www.ctvnews.ca/sci-tech/article/ai-companies-sued-by-4-states-seeking-more-safety-measures-before-high-risk-technology-is-released/
+[1] Four American states have started a court case against several companies that develop artificial intelligence. || Dört Amerikan eyaleti, yapay zekâ geliştiren birkaç şirkete dava açtı.
+The states are Rhode Island, Kentucky, New Hampshire and New Mexico. || Eyaletler Rhode Island, Kentucky, New Hampshire ve New Mexico.
+The companies include OpenAI, Google, Meta and Anthropic, and also some Chinese firms. || Şirketler arasında OpenAI, Google, Meta ve Anthropic ile bazı Çin şirketleri var.
+
+[2] The states do not ask for money. || Eyaletler para istemiyor.
+They want independent experts to check the most powerful AI systems before people can use them. || En güçlü yapay zekâ sistemlerinin, insanların kullanımına açılmadan önce bağımsız uzmanlarca denetlenmesini istiyorlar.
+They also want better protection for workers who report safety problems. || Güvenlik sorunlarını bildiren çalışanların daha iyi korunmasını da istiyorlar.
+Anthropic said that it already tests its models and invites outside experts to check its work. || Anthropic, modellerini zaten test ettiğini ve çalışmasını denetlemeleri için dışarıdan uzman çağırdığını söyledi.
+OpenAI said that it supports national rules. || OpenAI ise ülke çapında kuralları desteklediğini söyledi.
+The court has not made a decision yet. || Mahkeme henüz karar vermedi.
+? What do the states want? | independent checks before powerful systems are released | a large amount of money | free computers for schools
+? Has the court decided the case? | no, not yet | yes, the states have won | yes, the companies have won
+
+@haber n04|2026-12-09|B1|Uzay|Two spacecraft at Mercury|Merkür'de iki uzay aracı
+@kaynak ESA|https://www.esa.int/Science_Exploration/Space_Science/BepiColombo/Latest_updates_BepiColombo_s_arrival_at_Mercury
+@kaynak DLR|https://www.dlr.de/en/latest/news/2026/bepicolombo-two-spacecraft-successfully-separate-at-mercury
+[1] After a journey of eight years, the BepiColombo mission has reached an important moment at Mercury. || Sekiz yıllık bir yolculuğun ardından BepiColombo görevi Merkür'de önemli bir aşamaya ulaştı.
+On the night of 9 December, its two science spacecraft separated from each other. || 9 Aralık gecesi iki bilim uzay aracı birbirinden ayrıldı.
+One was built by the European Space Agency and the other by the Japanese space agency. || Birini Avrupa Uzay Ajansı, ötekini Japon uzay ajansı yaptı.
+[2] It is the first time that a mission has had two spacecraft in orbit around Mercury at the same time. || Bir görevin Merkür'ün yörüngesinde aynı anda iki uzay aracı bulundurması ilk kez oluyor.
+
+Mercury is the closest planet to the Sun, so it is very difficult to study. || Merkür Güneş'e en yakın gezegendir, bu yüzden incelenmesi çok zordur.
+The spacecraft must survive strong heat and radiation. || Araçların güçlü ısıya ve ışınıma dayanması gerekiyor.
+The two machines will examine the surface, the inside and the magnetic field of the planet. || İki araç gezegenin yüzeyini, içini ve manyetik alanını inceleyecek.
+Their main scientific work is expected to begin in April 2027. || Asıl bilimsel çalışmalarının Nisan 2027'de başlaması bekleniyor.
+? How long did the journey take? | eight years | eight days | eighty years
+? What is new about this mission? | two spacecraft are orbiting Mercury at the same time | people are walking on Mercury | it brought rocks back to Earth
+
+@haber n05|2026-11-24|B1|Uzay|A record-breaking quasar|Rekor kıran bir kuasar
+@kaynak Science News|https://www.sciencenews.org/article/record-black-hole-euclj1729-quasar
+@kaynak NY1 / AP|https://ny1.com/nyc/all-boroughs/ap-top-news/2026/11/24/scientists-discover-quasar-formed-within-a-mere-630-million-years-of-the-big-bang-setting-a-record
+[1] Astronomers have found the most distant quasar that has ever been seen. || Gökbilimciler şimdiye dek görülen en uzak kuasarı buldu.
+A quasar is an extremely bright object which gets its energy from a giant black hole. || Kuasar, enerjisini dev bir kara delikten alan aşırı parlak bir gök cismidir.
+The light from this one shows the universe only 630 million years after the Big Bang. || Bunun ışığı evreni Büyük Patlama'dan yalnız 630 milyon yıl sonraki hâliyle gösteriyor.
+
+A team discovered it in the data of the European telescope Euclid. || Bir ekip onu Avrupa'nın Euclid teleskobunun verilerinde keşfetti.
+The James Webb Space Telescope then confirmed the finding. || Ardından James Webb Uzay Teleskobu bulguyu doğruladı.
+[2] The black hole is about 360 million times heavier than the Sun. || Kara delik Güneş'ten yaklaşık 360 milyon kat daha ağır.
+Scientists want to understand how such a large black hole could grow so quickly when the universe was still young. || Bilim insanları, evren henüz gençken bu kadar büyük bir kara deliğin nasıl bu kadar hızlı büyüyebildiğini anlamak istiyor.
+? Which telescope confirmed the finding? | James Webb | a small telescope in a garden | Euclid's camera only, with no other check
+? What do scientists want to understand? | how the black hole grew so quickly | why the Sun is yellow | how to travel to the quasar
+
+@haber n06|2026-11-10|B2|İklim|Fossil emissions may fall slightly|Fosil yakıt salımları biraz düşebilir
+@kaynak Ludwig-Maximilians-Universität|https://www.lmu.de/en/newsroom/news-overview/news/fossil-co2-emissions-set-to-fall-slightly-in-2026-25d47770.html
+@kaynak Carbon Brief|https://www.carbonbrief.org/analysis-fossil-fuel-co2-emissions-set-to-dip-in-2026-as-iran-conflict-hits-oil-use
+[1] According to the Global Carbon Budget, carbon dioxide emissions from fossil fuels are expected to fall by about 0.4 percent in 2026. || Küresel Karbon Bütçesi'ne göre fosil yakıtlardan kaynaklanan karbondioksit salımlarının 2026'da yaklaşık yüzde 0,4 düşmesi bekleniyor.
+The estimate is preliminary, so the final figure may be different. || Bu bir ön tahmin; kesin rakam farklı olabilir.
+Emissions are predicted to decline in China, the United States and the European Union, but to rise in India. || Salımların Çin, ABD ve Avrupa Birliği'nde azalacağı, Hindistan'da ise artacağı öngörülüyor.
+
+The news is less positive than it appears. || Haber göründüğü kadar olumlu değil.
+[2] Part of the fall is caused by a temporary shortage of oil linked to the conflict involving Iran. || Düşüşün bir kısmı, İran'ı da içeren çatışmayla bağlantılı geçici bir petrol sıkıntısından kaynaklanıyor.
+Moreover, when changes in land use are included, total emissions are still expected to reach a record level. || Üstelik arazi kullanımındaki değişiklikler de hesaba katılınca toplam salımların yine rekor düzeye ulaşması bekleniyor.
+Scientists therefore warn that a lasting decrease has not yet begun. || Bu nedenle bilim insanları kalıcı bir azalmanın henüz başlamadığı konusunda uyarıyor.
+? What is expected for fossil fuel emissions in 2026? | a slight fall | a very large rise | exactly no change
+? Why is the news less positive than it appears? | part of the fall is temporary and total emissions may be a record | India has no factories | the estimate is certainly final

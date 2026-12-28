@@ -302,3 +302,22 @@ h3.ilk { margin-top: 0; }
 @media (max-width: 700px) {
   .sozcuk-panel { bottom: calc(72px + env(safe-area-inset-bottom)); }
 }
+
+/* Hikâyeler ve haberler */
+.alt-sekme[data-ust="hikaye"] button { padding-left: 4px; padding-right: 4px; }
+.seviye-baslik { margin: 18px 2px 8px; }
+.hikaye-kart { display: flex; gap: 12px; width: 100%; text-align: left; background: var(--kart); border: 1px solid var(--cizgi); border-radius: var(--r); padding: 12px; margin-bottom: 10px; box-shadow: var(--golge); }
+.hikaye-kart.sirada { border: 2px solid var(--ana); }
+.hikaye-kart .kapak { flex: 0 0 64px; height: 84px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 34px; background: linear-gradient(160deg, #1e1b4b, #312e81 60%, #7f1d1d); }
+.hikaye-kart .bilgi { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.hikaye-kart .bilgi b { font-size: 17px; }
+.hikaye-kart .bilgi small { color: var(--ikincil); font-size: 13px; }
+.hikaye-kart .merak { font-size: 14.5px; line-height: 1.45; }
+.bolum-secici { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.bolum-secici button { min-width: 44px; min-height: 40px; border: 1px solid var(--cizgi); background: #fff; border-radius: 10px; font-weight: 700; }
+.bolum-secici button.aktif { background: var(--ana); border-color: var(--ana); color: #fff; }
+.kelime-cipleri { display: flex; flex-wrap: wrap; gap: 6px; }
+.kelime-cip { border: 1px solid var(--cizgi); background: var(--ana-cok-acik); border-radius: 999px; padding: 6px 12px; font-size: 14px; }
+.site-liste { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.site-liste small { display: block; color: var(--ikincil); }
+.kaynaklar a { word-break: break-word; }

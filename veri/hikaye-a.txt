@@ -1,0 +1,212 @@
+# A1 ve A2 hikâyeleri. Hepsi bu uygulama için özgün yazıldı.
+# @hikaye kimlik|seviye|simge|tür|İngilizce ad|Türkçe ad|merak cümlesi
+# @bolum İngilizce ad|Türkçe ad
+# "İngilizce || Türkçe"; boş satır yeni paragraf. Satır başındaki [1], [2]: o sorunun cevabı bu cümlede.
+# "? soru | doğru | yanlış | yanlış"
+
+@hikaye h03|A1|✨|Gece gizemi|The Green Light|Yeşil ışık|Köyde gece zifiri karanlık. Derken dere kenarında yeşil ışıklar yanıp sönmeye başlıyor.
+
+@bolum A Light in the Dark|Karanlıkta bir ışık
+Deniz and Can visit their grandfather. || Deniz ile Can dedelerini ziyaret eder.
+He lives in a small village with many trees and a little river. || Dedeleri, çok ağaçlı ve küçük bir deresi olan bir köyde yaşar.
+At night the village is very dark. || Gece köy çok karanlıktır.
+There are no street lights. || Sokak lambası yoktur.
+Can looks out of the window. || Can pencereden dışarı bakar.
+"Deniz! Look! A green light!" || "Deniz! Bak! Yeşil bir ışık!"
+[1] A small light is moving near the river. || Dere kenarında küçük bir ışık hareket ediyor.
+It goes on, and then it goes off. || Yanıyor, sonra sönüyor.
+Then there are two lights. Then ten! || Sonra iki ışık olur. Sonra on!
+
+Can is afraid. "Are they eyes? Are they ghosts?" || Can korkar. "Bunlar göz mü? Hayalet mi?"
+"Ghosts are not real," says Deniz. || "Hayalet diye bir şey yok," der Deniz.
+"Then what are they?" || "O zaman ne bunlar?"
+"I don't know yet. Let's observe." || "Henüz bilmiyorum. Gözlem yapalım."
+"What does observe mean?" || "Gözlem yapmak ne demek?"
+[2] "It means we look carefully and take notes." || "Dikkatle bakıp not almak demek."
+Grandfather hears them and smiles. || Dede onları duyar ve gülümser.
+He knows the answer, but he does not say it. || Cevabı biliyor ama söylemiyor.
+"Go and find out," he says. "But wear your shoes and take a torch." || "Gidip öğrenin," der. "Ama ayakkabılarınızı giyin ve bir el feneri alın."
+? Işık nerede hareket ediyor? | dere kenarında | mutfakta | bir sokak lambasında
+? Deniz'e göre gözlem yapmak ne demektir? | dikkatle bakıp not almak | hemen eve dönmek | ışığı söndürmek
+
+@bolum At the River|Dere kenarında
+They walk to the river slowly. || Dereye yavaşça yürürler.
+The grass is wet. || Otlar ıslak.
+Deniz turns off the torch. || Deniz el fenerini kapatır.
+[1] "If our light is on, we cannot see their light," she says. || "Bizim ışığımız açıksa onların ışığını göremeyiz," der.
+They sit and wait. || Oturup beklerler.
+Soon the green lights come back. || Az sonra yeşil ışıklar geri gelir.
+One light flies very close to Can and sits on his hand. || Bir ışık Can'ın çok yakınına uçar ve eline konar.
+It is a small insect! || Küçük bir böcek bu!
+"A bug with a lamp!" says Can. || "Lambalı böcek!" der Can.
+
+Deniz looks carefully. The light is at the end of its body. || Deniz dikkatle bakar. Işık, böceğin vücudunun ucundadır.
+"Is it hot?" she asks. || "Sıcak mı?" diye sorar.
+[2] "No," says Can. "It is not hot at all." || "Hayır," der Can. "Hiç sıcak değil."
+Deniz writes: "The light is green. It is not hot. It goes on and off." || Deniz yazar: "Işık yeşil. Sıcak değil. Yanıp sönüyor."
+The insect flies away. || Böcek uçup gider.
+A light in the grass answers it: on, off, on. || Otların arasından bir ışık ona cevap verir: yan, sön, yan.
+"They are talking," says Deniz quietly. || "Konuşuyorlar," der Deniz usulca.
+? Deniz el fenerini neden kapatır? | böceklerin ışığını görebilmek için | pili bittiği için | Can uyumak istediği için
+? Can'ın elindeki ışık nasıldır? | hiç sıcak değildir | çok sıcaktır | kırmızıdır
+
+@bolum The Cold Light|Soğuk ışık
+At home, Grandfather makes tea. || Evde dede çay yapar.
+[1] "They are fireflies," he says. "In my childhood there were thousands." || "Onlar ateş böceği," der. "Benim çocukluğumda binlercesi vardı."
+"How do they make light?" asks Deniz. || "Nasıl ışık üretiyorlar?" diye sorar Deniz.
+"There are special chemicals in their bodies. These chemicals react with oxygen and produce light." || "Vücutlarında özel kimyasallar var. Bu kimyasallar oksijenle tepkimeye girip ışık üretir."
+"A lamp gets hot, but a firefly stays cool." || "Lamba ısınır, ama ateş böceği serin kalır."
+"Almost all the energy becomes light, not heat." || "Enerjinin neredeyse tamamı ısıya değil, ışığa dönüşür."
+
+Can is surprised. "Why are there fewer fireflies now?" || Can şaşırır. "Neden artık daha az ateş böceği var?"
+Grandfather looks out of the window. || Dede pencereden dışarı bakar.
+[2] "Strong lights at night confuse them. Chemicals in the fields harm them. And wet places are disappearing." || "Geceleri güçlü ışıklar onları şaşırtıyor. Tarlalardaki kimyasallar onlara zarar veriyor. Islak yerler de yok oluyor."
+Can thinks for a moment. || Can bir an düşünür.
+Then he gets up and turns off the lamp in the garden. || Sonra kalkıp bahçedeki lambayı söndürür.
+"What are you doing?" asks Deniz. || "Ne yapıyorsun?" diye sorar Deniz.
+"I am helping them find each other," says Can. || "Birbirlerini bulmalarına yardım ediyorum," der Can.
+In the dark, one green light goes on. Then another. || Karanlıkta yeşil bir ışık yanar. Sonra bir tane daha.
+? Bu böcekler nedir? | ateş böceği | arı | kelebek
+? Ateş böcekleri neden azalıyor? | ışıklar, kimyasallar ve ıslak yerlerin yok olması yüzünden | çocuklar onları izlediği için | geceler karanlık olduğu için
+
+@hikaye h04|A2|🐸|Doğa dedektifliği|The Silent Pond|Susan gölet|Bu yaz köyde bir şey eksik: kurbağalar susmuş. Kim susturdu onları?
+
+@bolum No Songs Tonight|Bu gece şarkı yok
+Every summer, the nights in Grandfather's village were very noisy. || Dedenin köyünde her yaz geceler çok gürültülü geçerdi.
+Hundreds of frogs lived in the pond behind the school, and they sang until morning. || Okulun arkasındaki gölette yüzlerce kurbağa yaşar, sabaha kadar öterdi.
+Grandfather often complained about them, but he also said that he could not sleep without them. || Dede sık sık onlardan yakınır, ama onlar olmadan uyuyamadığını da söylerdi.
+This year, something was different. || Bu yıl bir şey farklıydı.
+On the first night, Deniz lay in bed and listened. || Deniz ilk gece yatağında uzanıp dinledi.
+[1] She heard a dog, a car and the wind, but she did not hear any frogs. || Bir köpek, bir araba ve rüzgâr duydu, ama hiç kurbağa sesi duymadı.
+
+The next morning, she went to the pond with Can. || Ertesi sabah Can ile gölete gitti.
+The water was not clear any more. || Su artık berrak değildi.
+It was thick and green, and it smelled terrible. || Koyu ve yeşildi; berbat kokuyordu.
+Near the edge, they found two dead fish. || Kıyıda iki ölü balık buldular.
+"Did someone put poison in the water?" asked Can. || "Biri suya zehir mi koydu?" diye sordu Can.
+"Maybe," said Deniz, "but we cannot accuse anyone without evidence." || "Belki," dedi Deniz, "ama kanıt olmadan kimseyi suçlayamayız."
+She took three empty bottles out of her bag. || Çantasından üç boş şişe çıkardı.
+[2] She filled one from the pond, one from the river and one from the small stream that came from the farm. || Birini göletten, birini nehirden, birini de çiftlikten gelen küçük dereden doldurdu.
+Then she wrote the place and the time on each bottle. || Sonra her şişeye yeri ve saati yazdı.
+"Why three?" asked Can. || "Neden üç tane?" diye sordu Can.
+"Because we need to compare them. One sample tells us very little." || "Çünkü onları karşılaştırmamız gerek. Tek örnek bize çok az şey söyler."
+
+On the way home, they saw Mr. Hasan, the farmer. || Eve dönerken çiftçi Hasan Bey'i gördüler.
+He looked at the bottles, looked at the children and quickly walked away. || Şişelere baktı, çocuklara baktı ve hızla uzaklaştı.
+"He is the one!" whispered Can. || "O yaptı!" diye fısıldadı Can.
+Deniz was not so sure. || Deniz o kadar emin değildi.
+? Deniz ilk gece neyi duymadı? | kurbağaları | rüzgârı | köpeği
+? Deniz neden üç şişe su aldı? | suları karşılaştırmak için | evde içmek için | balık taşımak için
+
+@bolum The Green Water|Yeşil su
+Their aunt Selin was a biology teacher in the city. || Teyzeleri Selin şehirde biyoloji öğretmeniydi.
+She came to the village at the weekend with a small box of equipment. || Hafta sonu küçük bir kutu malzemeyle köye geldi.
+She tested the three samples on the kitchen table. || Üç örneği mutfak masasında test etti.
+The river water was normal. || Nehir suyu normaldi.
+[1] The pond water and the stream water contained a lot of nitrogen. || Gölet suyu ile dere suyunda çok fazla azot vardı.
+"Farmers use nitrogen to help plants grow," she explained. "It is in fertiliser." || "Çiftçiler bitkiler büyüsün diye azot kullanır," diye açıkladı. "Gübrenin içindedir."
+"So Mr. Hasan poisoned the frogs!" said Can. || "Demek kurbağaları Hasan Bey zehirledi!" dedi Can.
+
+"It is not so simple. Fertiliser is food for plants. The problem is that it also feeds algae." || "O kadar basit değil. Gübre bitkiler için besindir. Sorun şu ki yosunları da besler."
+She put a drop of pond water under a microscope. || Bir damla gölet suyunu mikroskobun altına koydu.
+Thousands of tiny green cells were moving in it. || İçinde binlerce minik yeşil hücre kıpırdıyordu.
+"In warm weather, algae grow very fast. They cover the surface and block the light." || "Sıcak havada yosunlar çok hızlı büyür. Yüzeyi kaplayıp ışığı keserler."
+"Plants under the water die. Then bacteria break down the dead plants and consume a lot of oxygen." || "Su altındaki bitkiler ölür. Sonra bakteriler ölü bitkileri parçalar ve çok oksijen tüketir."
+[2] "Fish and young frogs cannot survive without oxygen." || "Balıklar ve yavru kurbağalar oksijen olmadan yaşayamaz."
+
+Deniz remembered something: it had rained very heavily two weeks earlier. || Deniz bir şey hatırladı: iki hafta önce çok kuvvetli yağmur yağmıştı.
+"The rain washed the fertiliser from the field into the stream," she said slowly. || "Yağmur gübreyi tarladan dereye taşıdı," dedi ağır ağır.
+"That is a reasonable explanation," said Aunt Selin. "But now you have to check it." || "Bu akla yatkın bir açıklama," dedi Selin Teyze. "Ama şimdi onu doğrulaman gerek."
+That afternoon, they walked along the stream. || O öğleden sonra dere boyunca yürüdüler.
+It started next to Mr. Hasan's biggest field. || Dere, Hasan Bey'in en büyük tarlasının yanından başlıyordu.
+Under a tree, they found several empty fertiliser bags. || Bir ağacın altında birkaç boş gübre çuvalı buldular.
+? Gölet ve dere suyunda çok miktarda ne vardı? | azot | tuz | yağ
+? Balıklar ve yavru kurbağalar neden yaşayamaz? | suda oksijen kalmadığı için | su çok soğuk olduğu için | yosunlar onları yediği için
+
+@bolum A Second Chance|İkinci bir şans
+Deniz did not want to shout at Mr. Hasan. || Deniz Hasan Bey'e bağırmak istemiyordu.
+She knocked on his door and showed him the results. || Kapısını çaldı ve sonuçları gösterdi.
+He listened quietly for a long time. || Hasan Bey uzun süre sessizce dinledi.
+"I did not know," he said at last. || "Bilmiyordum," dedi sonunda.
+[1] "Last spring my plants were weak, so I used twice as much fertiliser." || "Geçen bahar bitkilerim cılızdı, ben de iki kat gübre kullandım."
+"Did they grow better?" asked Deniz. || "Daha iyi büyüdüler mi?" diye sordu Deniz.
+"No," he admitted. "Only my bills grew." || "Hayır," diye itiraf etti. "Yalnız faturalarım büyüdü."
+Aunt Selin explained that plants can only absorb a certain amount. || Selin Teyze, bitkilerin ancak belli bir miktarı emebildiğini anlattı.
+The rest stays in the soil until water carries it away. || Gerisi, su alıp götürene kadar toprakta kalır.
+
+Together they made a plan. || Birlikte bir plan yaptılar.
+Mr. Hasan agreed to test his soil before he added anything. || Hasan Bey bir şey eklemeden önce toprağını test ettirmeyi kabul etti.
+[2] He also planted grass and young trees between the field and the stream, so that their roots could catch the extra nutrients. || Ayrıca tarla ile dere arasına, kökleri fazla besinleri tutsun diye ot ve genç ağaç dikti.
+The villagers removed a lot of algae and put a small pump in the pond to add oxygen. || Köylüler yosunun çoğunu temizledi ve oksijen katmak için gölete küçük bir pompa koydu.
+Nothing happened for many weeks. || Haftalarca hiçbir şey olmadı.
+"The frogs are not coming back," said Can sadly. || "Kurbağalar geri gelmiyor," dedi Can üzgün üzgün.
+"Nature needs time," said Deniz. || "Doğaya zaman gerek," dedi Deniz.
+
+The following May, she woke up in the middle of the night. || Ertesi mayısta gece yarısı uyandı.
+One frog was singing. Then a second one joined it. || Bir kurbağa ötüyordu. Sonra ikincisi ona katıldı.
+In the next room, Grandfather opened his window and complained very loudly. || Yan odada dede penceresini açtı ve bağıra çağıra yakındı.
+He sounded extremely happy. || Sesi son derece mutlu geliyordu.
+? Hasan Bey neden iki kat gübre kullanmıştı? | bitkileri cılız olduğu için | gübre ucuz olduğu için | teyze söylediği için
+? Ot ve ağaçlar ne işe yarayacaktı? | kökleriyle fazla besinleri tutacaktı | kurbağalara ev olacaktı | dereyi kurutacaktı
+
+@hikaye h06|A2|🦇|Macera|The Way Out|Çıkış yolu|Mağaranın girişi bir anda kapanıyor. Telefon çekmiyor, ışık azalıyor. Geriye yalnız akıl kalıyor.
+
+@bolum The Cave|Mağara
+Aunt Selin studied bats, and one Saturday she took Deniz and Baran to a cave in the mountains. || Selin Teyze yarasaları inceliyordu; bir cumartesi Deniz ile Baran'ı dağlardaki bir mağaraya götürdü.
+They wore helmets with lamps and carried water, biscuits and a long rope. || Lambalı kasklar taktılar; yanlarında su, bisküvi ve uzun bir ip vardı.
+Before they went in, Selin sent a message to Grandfather. || İçeri girmeden önce Selin dedeye mesaj gönderdi.
+[1] "If I do not call you by eight o'clock, send help," she wrote. || "Saat sekize kadar aramazsam yardım gönder," diye yazdı.
+Inside, the air was cool and humid. || İçeride hava serin ve nemliydi.
+Water dropped slowly from the ceiling. || Tavandan yavaşça su damlıyordu.
+Selin showed them hundreds of small bats which were sleeping upside down. || Selin onlara baş aşağı uyuyan yüzlerce küçük yarasa gösterdi.
+"Don't wake them," she said. "They need their energy for the night." || "Onları uyandırmayın," dedi. "Gece için enerjiye ihtiyaçları var."
+
+Two hours later, they were walking back when they heard a terrible noise. || İki saat sonra geri yürürken korkunç bir gürültü duydular.
+Rocks and mud were falling in front of them. || Önlerine kaya ve çamur dökülüyordu.
+Selin pushed the children back, but a stone hit her foot. || Selin çocukları geri itti, ama ayağına bir taş çarptı.
+When the dust settled, the entrance had disappeared. || Toz yatışınca girişin yok olduğunu gördüler.
+Baran looked at his phone. There was no signal. || Baran telefonuna baktı. Çekmiyordu.
+"We are going to die here," he said. || "Burada öleceğiz," dedi.
+"No," said Selin calmly, although her face was white. "We are going to think." || "Hayır," dedi Selin, yüzü bembeyaz olsa da sakince. "Düşüneceğiz."
+[2] "First, turn off two lamps. We must not waste our light." || "Önce iki lambayı kapatın. Işığımızı boşa harcamamalıyız."
+? Selin, saat sekize kadar aramazsa ne olmasını istedi? | yardım gönderilmesini | çocukların uyumasını | yarasaların uyandırılmasını
+? Kazadan sonra Selin ilk olarak ne istedi? | iki lambanın kapatılmasını | telefonla oyun oynanmasını | kayalara tırmanılmasını
+
+@bolum Following the Air|Havanın izinde
+Selin could not walk fast, so she sat on a flat rock. || Selin hızlı yürüyemiyordu, bu yüzden düz bir kayaya oturdu.
+"A cave sometimes has more than one opening," she said. "If there is another one, the air should move." || "Mağaraların bazen birden fazla ağzı olur," dedi. "Başka bir ağız varsa havanın hareket etmesi gerekir."
+Deniz wet her finger and held it up, but she could not feel anything. || Deniz parmağını ıslatıp havaya kaldırdı, ama hiçbir şey hissedemedi.
+Then she pulled a thin thread from her sweater. || Sonra kazağından ince bir iplik çekti.
+[1] She held it high and waited without breathing. || İpliği yukarıda tuttu ve nefesini tutarak bekledi.
+Very slowly, the thread moved towards the left. || İplik çok yavaşça sola doğru kıpırdadı.
+
+The left tunnel was narrow and low. || Soldaki tünel dar ve alçaktı.
+Deniz and Baran tied the rope to a rock, so that they could find their way back to Selin. || Deniz ile Baran, Selin'e dönüş yolunu bulabilmek için ipi bir kayaya bağladılar.
+They crawled for a long time on their hands and knees. || Uzun süre elleri ve dizleri üstünde süründüler.
+At one point the tunnel divided into two identical passages. || Bir noktada tünel birbirinin aynı iki geçide ayrıldı.
+The thread hardly moved in either of them. || İplik ikisinde de hemen hemen hiç kıpırdamıyordu.
+Baran wanted to choose the wider one. || Baran geniş olanı seçmek istedi.
+"Wait," said Deniz. "What time is it?" || "Bekle," dedi Deniz. "Saat kaç?"
+[2] It was almost seven, and the sun was going down. || Saat yediye geliyordu ve güneş batmak üzereydi.
+Far behind them, they heard the sound of many small wings. || Çok arkalarından bir sürü küçük kanat sesi duydular.
+? Deniz hava akımını neyle buldu? | kazağından çektiği ince bir iplikle | telefonuyla | bir bisküviyle
+? Saat yediye gelirken dışarıda ne oluyordu? | güneş batıyordu | yağmur başlıyordu | güneş doğuyordu
+
+@bolum The Guides|Rehberler
+"The bats!" said Deniz. "They are waking up." || "Yarasalar!" dedi Deniz. "Uyanıyorlar."
+[1] "Every evening they leave the cave to hunt insects, and they know the way out." || "Her akşam böcek avlamak için mağaradan çıkarlar ve çıkış yolunu bilirler."
+The children switched off their lamps and sat very still. || Çocuklar lambalarını söndürüp hiç kıpırdamadan oturdular.
+The bats flew past their heads in complete darkness, but not one of them touched them. || Yarasalar zifiri karanlıkta başlarının üstünden geçti, ama biri bile onlara değmedi.
+Bats make very high sounds and listen to the echoes. || Yarasalar çok tiz sesler çıkarır ve yankıları dinler.
+[2] In this way, they can detect a wall, an insect or a child without seeing it. || Böylece bir duvarı, bir böceği ya da bir çocuğu görmeden algılayabilirler.
+All the wings went into the narrow passage, not the wide one. || Bütün kanatlar geniş geçide değil, dar geçide girdi.
+
+Deniz turned on one lamp and followed them. || Deniz bir lambayı açıp peşlerinden gitti.
+After thirty metres, she smelled wet grass. || Otuz metre sonra ıslak ot kokusu aldı.
+Then she saw a small piece of orange sky between two rocks. || Sonra iki kayanın arasında küçük bir turuncu gökyüzü parçası gördü.
+Baran climbed out and got a signal immediately. || Baran dışarı tırmandı ve telefon hemen çekmeye başladı.
+By nine o'clock, the rescue team had carried Selin out of the cave. || Saat dokuza doğru kurtarma ekibi Selin'i mağaradan çıkarmıştı.
+In the ambulance, she asked only one question. || Ambulansta yalnız tek bir soru sordu.
+"How many bats did you count?" || "Kaç yarasa saydınız?"
+? Yarasalar akşamları mağaradan neden çıkar? | böcek avlamak için | su içmek için | insanlardan kaçmak için
+? Yarasalar karanlıkta yolu nasıl bulur? | çıkardıkları sesin yankısını dinleyerek | çok güçlü gözleriyle | kokulu ipleri izleyerek

@@ -503,7 +503,7 @@ function oturumBitir(s, notSec) {
   dogrula(eksik24.length === 0, 'parçalardaki her kelimenin anlamı var: ' + eksik24.slice(0, 5).join(' '));
 
   s24.bas('#adim-ders');
-  dogrula(!s24.d.querySelector('#dersler').hidden && !s24.d.querySelector('.alt-sekme[data-ust="okuma"]').hidden && s24.d.querySelector('nav.sekmeler button[aria-current="page"]').getAttribute('data-sekme') === 'okuma', 'ders, Okuma altında açıldı');
+  dogrula(!s24.d.querySelector('#dersler').hidden && !s24.d.querySelector('.alt-sekme[data-ust="hikaye"]').hidden && s24.d.querySelector('nav.sekmeler button[aria-current="page"]').getAttribute('data-sekme') === 'hikaye', 'ders, Okuma altında açıldı');
   function hepsiniDogru(kutu, sorular) {
     sorular.forEach(function (q, i) {
       var soru = s24.d.querySelectorAll(kutu + ' .kisa-soru')[i];
@@ -514,30 +514,62 @@ function oturumBitir(s, notSec) {
   dogrula(/Sonuç: 3\/3/.test(s24.metin('#ders-sorular')) && s24.Y.durum().done.d01 > 0, 'ders bitti olarak kaydedildi');
   dogrula(s24.var_('#ders-sonraki'), 'sıradaki ders düğmesi çıktı');
 
+  // hikâyeler
   s24.Y.sekmeAc('bugun');
+  dogrula(/Hikâye: Three Knocks \(1\/3\)/.test(s24.metin('#bugun')), 'günün adımı ilk hikâye bölümü');
   s24.bas('#adim-parca');
-  dogrula(!s24.d.querySelector('#okuma').hidden && /Elif/.test(s24.metin('#okuma h2')), 'ilk okuma parçası açıldı');
-  var tr24 = s24.d.querySelector('#okuma .cumle-tr');
+  dogrula(!s24.d.querySelector('#hikaye').hidden && /One o'Clock/.test(s24.metin('#hikaye h2')), 'ilk bölüm açıldı');
+  var b1 = s24.Y.bolumler()[0];
+  dogrula(!s24.d.querySelector('#hikaye .okuma-paragraf .ses') && s24.d.querySelectorAll('#hikaye .okuma-en').length === b1.paragraflar.length, 'bölüm paragraf halinde, cümle başı hoparlör yok');
+  dogrula(s24.d.querySelector('#hikaye .okuma-en').textContent === b1.paragraflar[0].map(function (c) { return c[0]; }).join(' '), 'paragraf metni eksiksiz');
+  var tr24 = s24.d.querySelector('#hikaye .cumle-tr');
   dogrula(tr24.hidden, 'çeviri başta gizli');
-  dogrula(!s24.d.querySelector('#okuma .okuma-paragraf .ses') && s24.d.querySelectorAll('#okuma .okuma-en').length === s24.Y.okuma().parcalar[0].paragraflar.length, 'parça paragraf halinde, cümle başı hoparlör yok');
-  dogrula(s24.d.querySelector('#okuma .okuma-en').textContent === s24.Y.okuma().parcalar[0].paragraflar[0].map(function (c) { return c[0]; }).join(' '), 'paragraf metni eksiksiz');
   s24.bas('#tum-tr');
-  dogrula(/tohumu/.test(tr24.parentNode.parentNode.textContent) && !tr24.hidden, 'çeviri açıldı');
-  dogrula(Array.prototype.every.call(s24.d.querySelectorAll('#okuma .cumle-tr'), function (p) { return !p.hidden; }), 'tüm Türkçe açıldı');
-  Array.prototype.filter.call(s24.d.querySelectorAll('#okuma .sozcuk'), function (b) { return b.textContent === 'seed'; })[0].click();
-  dogrula(!s24.d.querySelector('#okuma .sozcuk-panel').hidden && /tohum/.test(s24.metin('#okuma .sozcuk-panel')), 'kelimeye dokununca anlamı çıktı');
-  var cumle24 = s24.d.querySelector('#okuma .sozcuk-cumle');
+  dogrula(Array.prototype.every.call(s24.d.querySelectorAll('#hikaye .cumle-tr'), function (p) { return !p.hidden; }), 'tüm Türkçe açıldı');
+  Array.prototype.filter.call(s24.d.querySelectorAll('#hikaye .sozcuk'), function (b) { return b.textContent === 'grandmother\'s' || b.textContent === 'night'; })[0].click();
+  dogrula(!s24.d.querySelector('#hikaye .sozcuk-panel').hidden && s24.metin('#hikaye .sozcuk-anlam').length > 1, 'kelimeye dokununca anlamı çıktı');
+  var cumle24 = s24.d.querySelector('#hikaye .sozcuk-cumle');
   dogrula(cumle24.hidden, 'cümle çevirisi kutuda başta gizli');
-  s24.bas('#okuma .sozcuk-cumle-ac');
-  dogrula(!cumle24.hidden && /tohum/.test(cumle24.textContent), 'kutudan cümlenin Türkçesi açıldı');
-  hepsiniDogru('#parca-sorular', s24.Y.okuma().parcalar[0].sorular);
-  dogrula(/Sonuç: 2\/2/.test(s24.metin('#parca-sorular')) && s24.Y.durum().done.o01 > 0 && /Cevabın geçtiği cümle/.test(s24.metin('#parca-sorular')), 'parça bitti, kanıt cümlesi gösterildi');
+  s24.bas('#hikaye .sozcuk-cumle-ac');
+  dogrula(!cumle24.hidden && cumle24.textContent.length > 5, 'kutudan cümlenin Türkçesi açıldı');
+  hepsiniDogru('#parca-sorular', b1.sorular);
+  dogrula(/Sonuç: 2\/2/.test(s24.metin('#parca-sorular')) && s24.Y.durum().done['h01-1'] > 0 && /Cevabın geçtiği cümle/.test(s24.metin('#parca-sorular')), 'bölüm bitti, kanıt cümlesi gösterildi');
   s24.Y.sekmeAc('bugun');
-  dogrula(!s24.var_('#adim-ders') && !s24.var_('#adim-parca') && s24.d.querySelectorAll('#bugun .adim-liste li.tamam').length === 3, 'ders ve parça adımı tamamlandı');
-  s24.Y.sekmeAc('okuma'); s24.bas('#okuma-geri');
+  dogrula(!s24.var_('#adim-ders') && !s24.var_('#adim-parca') && s24.d.querySelectorAll('#bugun .adim-liste li.tamam').length === 3, 'ders ve okuma adımı tamamlandı');
+  s24.Y.sekmeAc('hikaye');
+  s24.bas('#bolum-sonraki');
+  dogrula(/The Recorder/.test(s24.metin('#hikaye h2')), 'devam et ikinci bölümü açtı');
+  s24.bas('#hikaye-geri');
+  dogrula(s24.d.querySelectorAll('#hikaye .hikaye-kart').length === s24.Y.okuma().hikayeler.length && /1\/3 okundu/.test(s24.metin('#hikaye .hikaye-kart[data-id="h01"]')), 'hikâye listesi ve ilerleme');
+
+  // bütün hikâye ve haber metinleri eksiksiz: her kelimenin anlamı, her sorunun kanıt cümlesi var
+  var tum24 = s24.Y.bolumler().concat(s24.Y.okuma().haberler), bozuk24 = [];
+  tum24.forEach(function (m) {
+    var c = [].concat.apply([], m.paragraflar);
+    c.forEach(function (x) { (x[0].match(/[A-Za-z]+(?:['’][A-Za-z]+)?/g) || []).forEach(function (t) { if (!sozluk[t.toLowerCase().replace('’', "'")]) bozuk24.push(t); }); });
+    m.sorular.forEach(function (q) { if (!c[q.k - 1] || q.y.length !== 2 || q.y.indexOf(q.d) >= 0) bozuk24.push(m.id); });
+  });
+  dogrula(tum24.length >= 40 && !bozuk24.length, 'hikâye ve haberlerde sözlük ve sorular tam: ' + bozuk24.slice(0, 5).join(' '));
+
+  // haberler
+  s24.Y.sekmeAc('haber');
+  var haber24 = s24.Y.okuma().haberler;
+  dogrula(s24.d.querySelectorAll('#haber .okuma-oge').length === haber24.length && haber24.every(function (x, i) { return !i || haber24[i - 1].tarih >= x.tarih; }), 'haberler yeniden eskiye listelendi');
+  dogrula(Array.prototype.every.call(s24.d.querySelectorAll('#haber-siteleri a'), function (a) { return /^https:/.test(a.href) && /noopener/.test(a.rel) && a.target === '_blank'; }) && s24.d.querySelectorAll('#haber-siteleri a').length === 4, 'güncel haber siteleri bağlantıları');
+  s24.bas('#haber .okuma-oge');
+  dogrula(/Kaynak:/.test(s24.metin('#haber')) && s24.d.querySelector('#haber .kaynaklar a').href.indexOf('https://') === 0 && /2026/.test(s24.metin('#haber .cok-kucuk')), 'haberde tarih ve kaynak var');
+  hepsiniDogru('#parca-sorular', haber24[0].sorular);
+  dogrula(s24.Y.durum().done[haber24[0].id] > 0, 'haber okundu olarak kaydedildi');
+
+  // kısa parçalar
+  s24.Y.sekmeAc('okuma');
+  s24.bas('#okuma .okuma-oge');
+  hepsiniDogru('#parca-sorular', s24.Y.okuma().parcalar[0].sorular);
+  dogrula(s24.Y.durum().done.o01 > 0, 'kısa parça bitti');
+  s24.bas('#okuma-geri');
   dogrula(s24.d.querySelectorAll('#okuma .okuma-oge').length === 20 && s24.d.querySelector('#okuma .okuma-oge.sirada').getAttribute('data-id') === 'o02', 'listede sıradaki parça işaretli');
   var kod24 = s24.Y.yedekKodu(), cozulen = s24.Y.yedekCoz(kod24);
-  dogrula(cozulen && cozulen.done.d01 > 0 && cozulen.done.o01 > 0, 'yedek biten ders ve parçayı taşıyor');
+  dogrula(cozulen && cozulen.done.d01 > 0 && cozulen.done.o01 > 0 && cozulen.done['h01-1'] > 0 && cozulen.done.n01 > 0, 'yedek biten ders, parça, bölüm ve haberi taşıyor');
   var s25 = ac({ saat: '2026-12-28T21:00' }); await bekle(); await bekle();
   s25.Y.birlestir(s25.Y.yedekCoz(kod24));
   var gunluk25 = s25.Y.durum().daily[s25.Y.bugun()];

@@ -12,6 +12,8 @@ YÖKDİL Fen Bilimleri sınavı için kelime, bağlaç ve edat çalışma sitesi
 - **Testler** (5 seçenekli, cevap sonrası açıklamalı): boşluk doldurma, İngilizce→Türkçe, Türkçe→İngilizce, eş anlamlı, bağlaç işlevi, edat, karıştırılanlar, karışık.
 - **Hafıza eklemeleri**: yeni kelimenin ilk tekrarı ertesi gün (arada uyku); kök veya Türkçe benzeri olan kelimelerde önce tahmin; yanlış dost uyarısı (ör. fragment ≠ fragman); 4 kez unutulan kelimeye kendi hafıza notu; oturmuş kelimelerde (kararlılık 21 gün ve üstü) arada bir kendi cümleni yazma.
 - **Temel dersler**: İngilizceyi sıfırdan anlatan 16 kısa Türkçe ders (cümle yapısı, olmak fiili, zamanlar, edilgen, bağlaçlar, ilgi cümleleri, uzun cümle çözme, sınav taktikleri); her ders üç soruyla biter.
+- **Hikâyeler**: A1’den B2’ye korku-gerilim ağırlıklı, bölümlü 10 özgün hikâye; her bölümde sorular ve o bölümdeki sınav kelimeleri.
+- **Haberler**: tarihli ve kaynaklı kısa bilim/yapay zekâ haberleri (`veri/haberler.txt`, elle eklenir) ve her gün güncellenen sade İngilizce sitelere bağlantılar.
 - **Okuma parçaları**: üç seviyede 20 özgün parça (65-200 kelime). Kelimeye dokununca Türkçe anlamı, açılan kutudan cümlenin çevirisine de bakılır; sesli okuma ve sonunda anlama soruları vardır.
 - **Bugün ekranı ve çalışma planı**: Bugün ekranında sınava kalan gün, başvuru tarihleri ve "Bugünün adımları" (tekrar, temel ders, yeni kelime, kısa test, okuma parçası, günün bölüm alıştırması) ilerleme çubuğuyla gösterilir. Plan sekmesi 27 Aralık'tan 28 Şubat 2027'ye kadar her günü listeler: Temel dönem, 24 Ocak Deneme 1, Pekiştirme, son iki hafta yalnız tekrar ve 21 Şubat Deneme 2. Geçmiş günler çalışıldı ya da çalışılmadı olarak işaretlenir.
 - **Deneme sınavları**: gerçek YÖKDİL Fen sırasıyla iki özgün tam deneme (80 soru, 180 dakika sayaç, soru haritası, sonuçta puan = doğru × 1,25, bölüm bölüm döküm ve her sorunun Türkçe açıklaması). Süren deneme sayfa yenilense de kaldığı yerden sürer; süre gerçek saate göre işler.
@@ -57,7 +59,7 @@ node testler/fsrs.test.js <ts-fsrs klasörü>/dist/index.cjs
 node testler/site.test.js <jsdom klasörü>
 ```
 
-Site denemesi 159 kontrol yapar: temiz açılış, yeni kelime ve tekrar oturumları, unutma ve zor kelime, geri alma, bozuk kayıt, zararlı ve bozuk yedek kodu, iki cihazın birleşmesi, bütün test türlerinde her kelime için üretilen soruların taranması (5 farklı seçenek, tek doğru), ayarlar, silme, resim denemesi, sınav takvimi, depolamanın kapalı olduğu durum, gün gün plan ve Bugünün adımları, bölüm alıştırması, tam deneme (cevaplama, klavye, soru haritası, sayfa yenilenince devam, süre dolunca kendiliğinden bitme, sonuç ve puan, yedeğe dahil olma), bozuk deneme kaydı ve soru metnindeki HTML'in metin olarak kalması; ayrıca ders ve okuma ekranları (bitirme, kayıt, yedek).
+Site denemesi 171 kontrol yapar: temiz açılış, yeni kelime ve tekrar oturumları, unutma ve zor kelime, geri alma, bozuk kayıt, zararlı ve bozuk yedek kodu, iki cihazın birleşmesi, bütün test türlerinde her kelime için üretilen soruların taranması (5 farklı seçenek, tek doğru), ayarlar, silme, resim denemesi, sınav takvimi, depolamanın kapalı olduğu durum, gün gün plan ve Bugünün adımları, bölüm alıştırması, tam deneme (cevaplama, klavye, soru haritası, sayfa yenilenince devam, süre dolunca kendiliğinden bitme, sonuç ve puan, yedeğe dahil olma), bozuk deneme kaydı ve soru metnindeki HTML'in metin olarak kalması; ayrıca ders ve okuma ekranları (bitirme, kayıt, yedek).
 
 ```
 python3 -I araclar/deneme_kontrol.py          # deneme verisini denetler
