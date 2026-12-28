@@ -636,17 +636,17 @@ function oturumBitir(s, notSec) {
   dogrula(Object.keys(s25.Y.durumTemizle({ done: { x99: 1, d01: 'a' } }, false, null).done).length === 0, 'bozuk bitti kaydı atlandı');
 
   // Boşluk sorusu çeldiricileri: aynı ekle bitenler öne alınır, liste dışına çıkılmaz.
-  var kw = s26.Y.kelimeler();
+  var kw = y26.Y.kelimeler();
   var hedef = kw.filter(function (w) { return w.w === 'implementation'; })[0];
   if (hedef) {
-    var c1 = s26.Y.cumleCeldiricileri(hedef);
+    var c1 = y26.Y.cumleCeldiricileri(hedef);
     dogrula(c1.every(function (x) { return hedef.yanlis.indexOf(x) >= 0; }), 'boşluk çeldiricileri yalnız elle onaylanmış listeden');
-    dogrula(c1.slice(0, 2).every(function (x) { return s26.Y.ekOf(x) === 'ation' || s26.Y.ekOf(x) === 'tion'; }), 'implementation için ilk çeldiriciler -tion ile bitiyor: ' + c1.slice(0, 4).join(', '));
+    dogrula(c1.slice(0, 2).every(function (x) { return y26.Y.ekOf(x) === 'ation' || y26.Y.ekOf(x) === 'tion'; }), 'implementation için ilk çeldiriciler -tion ile bitiyor: ' + c1.slice(0, 4).join(', '));
   } else dogrula(false, 'implementation kelimesi bulunamadı');
 
   // Bağlaç eşleri: ana işlev ve kalıp türü aynı olmalı
-  var bw = {}; s26.Y.kelimeler().forEach(function (x) { bw[x.w] = x; });
-  var esMi = function (a, b) { return s26.Y.anaIslev(bw[a]) === s26.Y.anaIslev(bw[b]) && s26.Y.yapiTuru(bw[a]) === s26.Y.yapiTuru(bw[b]); };
+  var bw = {}; y26.Y.kelimeler().forEach(function (x) { bw[x.w] = x; });
+  var esMi = function (a, b) { return y26.Y.anaIslev(bw[a]) === y26.Y.anaIslev(bw[b]) && y26.Y.yapiTuru(bw[a]) === y26.Y.yapiTuru(bw[b]); };
   dogrula(!esMi('similarly', 'as') && !esMi('even though', 'conversely') && !esMi('moreover', 'not only ... but also'), 'yanlış bağlaç eşleri (similarly/as, even though/conversely, moreover/not only) artık eş sayılmıyor');
   dogrula(esMi('similarly', 'likewise') && esMi('although', 'even though') && esMi('moreover', 'in addition'), 'doğru bağlaç eşleri korunuyor');
 
@@ -666,7 +666,7 @@ function oturumBitir(s, notSec) {
   [s27, s28].forEach(function (x) { x.Y.zamanlayiciDurdur(); });
 
   // 15. Çağrı hataları
-  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s26, s27, s28].reduce(function (a, x) { return a.concat(x.hata); }, []);
+  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28].reduce(function (a, x) { return a.concat(x.hata); }, []);
   dogrula(toplamHata.length === 0, 'hiçbir sayfada JavaScript hatası yok: ' + toplamHata.slice(0, 3).join(' | '));
 
   console.log('\n' + gecen + ' kontrol geçti, ' + kalan + ' kontrol kaldı.');
