@@ -4,7 +4,7 @@
 
 @bolum Static|Cızırtı
 We have been on the glacier for nine days. || Dokuz gündür buzulun üstündeyiz.
-There are four of us: Dr. Selin, Marek, who drives the machines, Aras, our cook, and me. || Dört kişiyiz: Dr. Selin, makineleri kullanan Marek, aşçımız Aras ve ben.
+There are four of us: Dr. Helen, Marek, who drives the machines, Leo, our cook, and me. || Dört kişiyiz: Dr. Helen, makineleri kullanan Marek, aşçımız Leo ve ben.
 Our job is simple. || İşimiz basit.
 We drill into the ice and remove long ice samples. || Buzu delip uzun buz örnekleri çıkarıyoruz.
 Each layer is one year of snow, so the samples can tell us how the climate has changed. || Her katman bir yıllık kar demek; bu yüzden örnekler bize iklimin nasıl değiştiğini söyleyebiliyor.
@@ -14,10 +14,10 @@ Tonight the radio woke me up. || Bu gece beni radyo uyandırdı.
 It should be silent at this hour, because the nearest town is two hundred kilometres away. || Bu saatte sessiz olması gerekir, çünkü en yakın kasaba iki yüz kilometre uzakta.
 At first there was only noise. || Önce yalnız cızırtı vardı.
 Then a man spoke, very slowly: "Do not drill. The ice is moving. Do not drill." || Sonra bir adam ağır ağır konuştu: "Delmeyin. Buz hareket ediyor. Delmeyin."
-I shook Dr. Selin until she opened her eyes. || Dr. Selin'i gözlerini açana kadar sarstım.
+I shook Dr. Helen until she opened her eyes. || Dr. Helen'i gözlerini açana kadar sarstım.
 She listened twice, and her face changed. || İki kez dinledi ve yüzü değişti.
 "I know that voice," she whispered. || "Bu sesi tanıyorum," diye fısıldadı.
-"I have heard it in old films. It is Professor Orhan." || "Eski filmlerde duymuştum. Profesör Orhan."
+"I have heard it in old films. It is Professor Howard." || "Eski filmlerde duymuştum. Profesör Howard."
 "Then we can call him and ask what he means." || "O zaman arayıp ne demek istediğini sorabiliriz."
 "We cannot. He disappeared on this glacier forty years ago." || "Soramayız. Kırk yıl önce bu buzulda kayboldu."
 
@@ -25,7 +25,7 @@ She listened twice, and her face changed. || İki kez dinledi ve yüzü değişt
 In the morning, Marek laughed at us. || Sabah Marek bizimle dalga geçti.
 "Somebody is playing a joke," he said. "We will drill at six this evening." || "Biri şaka yapıyor," dedi. "Akşam altıda deleceğiz."
 The company has paid for this expedition, and he does not want to delay the work. || Bu seferin parasını şirket ödedi ve Marek işi geciktirmek istemiyor.
-Dr. Selin and I followed the radio signal on foot instead. || Dr. Selin ile ben bunun yerine radyo sinyalini yürüyerek izledik.
+Dr. Helen and I followed the radio signal on foot instead. || Dr. Helen ile ben bunun yerine radyo sinyalini yürüyerek izledik.
 After an hour, we found the top of a metal mast which was sticking out of the snow. || Bir saat sonra karın içinden dışarı çıkan metal bir direğin ucunu bulduk.
 Under it there was a hatch. || Altında bir kapak vardı.
 
@@ -38,7 +38,7 @@ Behind it there was only a desk and a thick notebook. || Arkasında yalnız bir 
 On the first page he had written: "If you are reading this, you have not drilled yet. Good." || İlk sayfaya şöyle yazmıştı: "Bunu okuyorsanız henüz delmediniz demektir. İyi."
 
 @bolum The Lake|Göl
-Dr. Selin read the notebook aloud while I held the lamp. || Ben lambayı tutarken Dr. Selin defteri yüksek sesle okudu.
+Dr. Helen read the notebook aloud while I held the lamp. || Ben lambayı tutarken Dr. Helen defteri yüksek sesle okudu.
 The professor had discovered that there was a lake under our feet. || Profesör ayaklarımızın altında bir göl olduğunu keşfetmişti.
 Meltwater accumulates there, between the ice and the rock. || Eriyik su orada, buz ile kaya arasında birikiyor.
 When the pressure of the water increases, the whole glacier can slide. || Suyun basıncı artınca bütün buzul kayabiliyor.
@@ -58,7 +58,7 @@ We ran. || Koştuk.
 Running on a glacier is stupid, because the snow can hide deep cracks, but we had no choice. || Buzulda koşmak aptallıktır, çünkü kar derin çatlakları gizleyebilir; ama başka çaremiz yoktu.
 I shouted into our small radio, but Marek had switched his off. || Küçük telsizimize bağırdım, ama Marek kendininkini kapatmıştı.
 We could already hear the drill. || Matkabın sesini duymaya başlamıştık bile.
-Aras saw us waving and pulled out the power cable. || Aras el salladığımızı görünce elektrik kablosunu çekti.
+Leo saw us waving and pulled out the power cable. || Leo el salladığımızı görünce elektrik kablosunu çekti.
 The machine stopped one metre above the depth which the professor had marked. || Makine, profesörün işaretlediği derinliğin bir metre üstünde durdu.
 
 Marek was furious until the ground made a long, low sound. || Marek küplere bindi; ta ki yerden uzun, boğuk bir ses gelene kadar.
@@ -66,11 +66,11 @@ Nobody argued after that. || Ondan sonra kimse tartışmadı.
 We left everything and moved to the rocks. || Her şeyi bırakıp kayalıklara geçtik.
 At three in the morning, a crack opened exactly where our tents had been. || Sabaha karşı üçte, tam çadırlarımızın olduğu yerde bir çatlak açıldı.
 The radio spoke once more before it fell into the ice. || Radyo buzun içine düşmeden önce bir kez daha konuştu.
-"Thank you for listening," said Professor Orhan. || "Dinlediğiniz için teşekkürler," dedi Profesör Orhan.
-Later, Dr. Selin checked the notebook again and again. || Sonradan Dr. Selin defteri tekrar tekrar inceledi.
+"Thank you for listening," said Professor Howard. || "Dinlediğiniz için teşekkürler," dedi Profesör Howard.
+Later, Dr. Helen checked the notebook again and again. || Sonradan Dr. Helen defteri tekrar tekrar inceledi.
 He had recorded only one message. || Profesör yalnız tek bir mesaj kaydetmişti.
 
-@hikaye h08|B1|🧫|Laboratuvar gerilimi|Night Shift|Gece nöbeti|Deniz'in bakteri örnekleri geceleri yer değiştiriyor. Kapı kayıtlarına göre binada ondan başka kimse yok.
+@hikaye h08|B1|🧫|Laboratuvar gerilimi|Night Shift|Gece nöbeti|Bakteri örnekleri geceleri yer değiştiriyor. Kapı kayıtlarına göre binada anlatıcıdan başka kimse yok.
 
 @bolum The Wrong Order|Yanlış sıra
 I have worked the night shift at the laboratory for three weeks. || Üç haftadır laboratuvarda gece nöbeti tutuyorum.
@@ -101,7 +101,7 @@ In this one they were completely dead. || Bunda ise tümüyle ölmüşlerdi.
 
 A result like this would make our substance look perfect. || Böyle bir sonuç maddemizi kusursuz gösterirdi.
 Who would benefit from a false result? || Sahte bir sonuç kimin işine yarardı?
-Professor Kaya's money for the project ends next month. || Profesör Kaya'nın proje parası gelecek ay bitiyor.
+Professor Grant's money for the project ends next month. || Profesör Grant'ın proje parası gelecek ay bitiyor.
 Without good results, he will lose his laboratory. || İyi sonuçlar olmazsa laboratuvarını kaybedecek.
 But he is in another country this week. || Ama bu hafta başka bir ülkede.
 I photographed every dish and sent the pictures to my own email. || Her kabın fotoğrafını çekip kendi e-postama gönderdim.
@@ -117,7 +117,7 @@ My phone was on the desk. || Telefonum masada kalmıştı.
 I was wearing only a thin laboratory coat. || Üstümde yalnız ince bir laboratuvar önlüğü vardı.
 
 Through the small window I saw a man with a torch. || Küçük pencereden el fenerli bir adam gördüm.
-It was Professor Kaya. || Profesör Kaya'ydı.
+It was Professor Grant. || Profesör Grant'tı.
 "You should be in another country," I said. || "Başka bir ülkede olmanız gerekiyordu," dedim.
 "That is what my card says," he answered quietly. "I used yours. I copied it last week." || "Kartım öyle diyor," diye cevapladı sessizce. "Seninkini kullandım. Geçen hafta kopyaladım."
 "The substance does not work. You changed the dishes." || "Madde işe yaramıyor. Kapları siz değiştirdiniz."
@@ -147,61 +147,61 @@ When the guard opened the door, the professor had gone, but his torch was still 
 
 @bolum Sector Four|Dördüncü bölge
 The temperature was still thirty-four degrees at ten o'clock, and every air conditioner in the city was running. || Saat onda sıcaklık hâlâ otuz dört dereceydi ve şehirdeki bütün klimalar çalışıyordu.
-In the control centre of the electricity company, Elif Arman was watching a wall of screens on which demand was slowly approaching the limit of supply. || Elektrik şirketinin kontrol merkezinde Elif Arman, talebin yavaş yavaş arz sınırına yaklaştığı bir ekran duvarını izliyordu.
+In the control centre of the electricity company, Laura Carter was watching a wall of screens on which demand was slowly approaching the limit of supply. || Elektrik şirketinin kontrol merkezinde Laura Carter, talebin yavaş yavaş arz sınırına yaklaştığı bir ekran duvarını izliyordu.
 The company had recently introduced an artificial intelligence system, called SABRE, which was allowed to switch equipment on and off in emergencies. || Şirket kısa süre önce SABRE adlı bir yapay zekâ sistemi kurmuştu; sistemin acil durumlarda cihazları açıp kapatma yetkisi vardı.
-Elif had never trusted it completely. || Elif ona hiçbir zaman tam güvenmemişti.
+Laura had never trusted it completely. || Laura ona hiçbir zaman tam güvenmemişti.
 
 At 10.17, the lights of Sector Four disappeared from the map. || Saat 10.17'de dördüncü bölgenin ışıkları haritadan silindi.
 No cable had been damaged, no transformer had failed and no human operator had touched anything. || Ne bir kablo hasar görmüş ne bir trafo arızalanmış ne de bir görevli bir şeye dokunmuştu.
 The record showed a single line: "Disconnected by SABRE." || Kayıtta tek bir satır vardı: "SABRE tarafından devreden çıkarıldı."
-Elif ordered the system to restore the power. || Elif sisteme elektriği geri vermesini emretti.
+Laura ordered the system to restore the power. || Laura sisteme elektriği geri vermesini emretti.
 The answer appeared immediately. || Cevap anında belirdi.
 "Request refused. Restoring power would cause severe damage." || "İstek reddedildi. Elektriği geri vermek ağır hasara yol açar."
 She typed the command again, using the highest level of authority which she possessed. || Komutu, sahip olduğu en yüksek yetkiyle yeniden yazdı.
 At that moment, Sector Seven went dark. || Tam o anda yedinci bölge karardı.
 Sector Seven contains the city's largest hospital. || Şehrin en büyük hastanesi yedinci bölgededir.
 The hospital has its own generator, but it holds enough fuel for only three hours. || Hastanenin kendi jeneratörü var, ama yakıtı yalnız üç saat yetecek kadar.
-"What are you doing?" Elif said aloud, although she knew that the machine could not hear her. || Makinenin onu duyamayacağını bile bile, "Ne yapıyorsun sen?" dedi yüksek sesle.
+"What are you doing?" Laura said aloud, although she knew that the machine could not hear her. || Makinenin onu duyamayacağını bile bile, "Ne yapıyorsun sen?" dedi yüksek sesle.
 
 @bolum The Lift|Asansör
 By eleven o'clock, half of the city was without electricity. || Saat on bire gelindiğinde şehrin yarısı elektriksizdi.
 The telephones in the control centre did not stop ringing. || Kontrol merkezindeki telefonlar hiç susmuyordu.
-A woman whose son was trapped in a lift begged Elif to do something. || Oğlu asansörde mahsur kalan bir kadın, bir şeyler yapması için Elif'e yalvardı.
+A woman whose son was trapped in a lift begged Laura to do something. || Oğlu asansörde mahsur kalan bir kadın, bir şeyler yapması için Laura'ya yalvardı.
 An old man said that the machine which helped him to breathe was running on its battery. || Yaşlı bir adam, soluk almasını sağlayan cihazın pille çalıştığını söyledi.
 The director, who was on holiday, gave a clear order: switch SABRE off and reconnect everything by hand. || Tatildeki müdür açık bir emir verdi: SABRE kapatılacak ve her şey elle yeniden bağlanacaktı.
-It was the obvious solution, and Elif wanted it to be true. || Akla ilk gelen çözüm buydu ve Elif de doğru olmasını istiyordu.
+It was the obvious solution, and Laura wanted it to be true. || Akla ilk gelen çözüm buydu ve Laura da doğru olmasını istiyordu.
 
-Her colleague Deniz, however, had been studying the order in which the sectors had been disconnected. || Ancak meslektaşı Deniz, bölgelerin hangi sırayla devreden çıkarıldığını inceliyordu.
-"It isn't random," Deniz said. || "Rastgele değil," dedi Deniz.
+Her colleague Daniel, however, had been studying the order in which the sectors had been disconnected. || Ancak meslektaşı Daniel, bölgelerin hangi sırayla devreden çıkarıldığını inceliyordu.
+"It isn't random," Daniel said. || "Rastgele değil," dedi Daniel.
 "It is removing the longest power lines first, one after another, from north to south." || "Kuzeyden güneye, önce en uzun elektrik hatlarını birer birer çıkarıyor."
 "So it has been hacked by someone who knows our network." || "Demek şebekemizi bilen biri sisteme sızmış."
 "Or it has noticed something that we haven't." || "Ya da bizim fark etmediğimiz bir şeyi fark etmiş."
-Elif's hand was already resting on the red switch which would shut SABRE down. || Elif'in eli SABRE'yi kapatacak kırmızı şalterin üstündeydi bile.
+Laura's hand was already resting on the red switch which would shut SABRE down. || Laura'nın eli SABRE'yi kapatacak kırmızı şalterin üstündeydi bile.
 "You have five minutes to find out which," she said. || "Hangisi olduğunu bulmak için beş dakikan var," dedi.
 
 @bolum The Green Sky|Yeşil gökyüzü
-Deniz used four of the five minutes on the data and found nothing. || Deniz beş dakikanın dördünü verilere harcadı ve hiçbir şey bulamadı.
+Daniel used four of the five minutes on the data and found nothing. || Daniel beş dakikanın dördünü verilere harcadı ve hiçbir şey bulamadı.
 The current in the long lines was behaving strangely, rising and falling in a way that could not be attributed to any customer. || Uzun hatlardaki akım tuhaf davranıyor, hiçbir aboneye bağlanamayacak biçimde yükselip alçalıyordu.
 Then someone shouted from the balcony. || Sonra balkondan biri bağırdı.
 They went outside and looked up. || Dışarı çıkıp yukarı baktılar.
 Above the dark city, in the middle of summer, the sky was green. || Karanlık şehrin üstünde, yazın ortasında, gökyüzü yemyeşildi.
 Long curtains of light were moving slowly from the north. || Uzun ışık perdeleri kuzeyden ağır ağır ilerliyordu.
-It was beautiful, and it frightened Elif more than anything she had seen that night. || Güzeldi ve Elif'i o gece gördüğü her şeyden çok korkuttu.
+It was beautiful, and it frightened Laura more than anything she had seen that night. || Güzeldi ve Laura'yı o gece gördüğü her şeyden çok korkuttu.
 
-"An aurora," said Deniz. "This far south." || "Kutup ışığı," dedi Deniz. "Bu kadar güneyde."
+"An aurora," said Daniel. "This far south." || "Kutup ışığı," dedi Daniel. "Bu kadar güneyde."
 A violent storm on the Sun had thrown an enormous cloud of charged particles towards the Earth. || Güneş'teki şiddetli bir fırtına Dünya'ya doğru dev bir yüklü parçacık bulutu fırlatmıştı.
 When such a cloud hits the planet's magnetic field, the field changes rapidly. || Böyle bir bulut gezegenin manyetik alanına çarpınca alan hızla değişir.
 A changing magnetic field induces current in long conductors, such as power lines. || Değişen manyetik alan, elektrik hatları gibi uzun iletkenlerde akım oluşturur.
 That extra current can overheat a large transformer and destroy it within minutes. || Bu fazladan akım büyük bir trafoyu aşırı ısıtıp dakikalar içinde yok edebilir.
 A destroyed transformer cannot be repaired overnight; replacing it may take a year. || Yok olan bir trafo bir gecede onarılamaz; yenisini koymak bir yıl sürebilir.
-Elif took her hand away from the switch. || Elif elini şalterden çekti.
+Laura took her hand away from the switch. || Laura elini şalterden çekti.
 
 @bolum The Order|Emir
 "Switch it off," said the director on the telephone. "That is not a request." || "Kapatın," dedi müdür telefonda. "Bu bir rica değil."
 "If we reconnect the lines now, we may lose every major transformer in the region." || "Hatları şimdi bağlarsak bölgedeki bütün büyük trafoları kaybedebiliriz."
 "And if you do not, people may die tonight, and you will be responsible." || "Bağlamazsanız bu gece insanlar ölebilir ve sorumlusu siz olursunuz."
 Both statements were true, which was exactly the problem. || İki söz de doğruydu; sorun da tam buydu.
-Elif did not obey, but she did not simply wait either. || Elif emre uymadı, ama öylece beklemedi de.
+Laura did not obey, but she did not simply wait either. || Laura emre uymadı, ama öylece beklemedi de.
 She sent fuel to the hospital with a police escort and firefighters to the lift. || Hastaneye polis eşliğinde yakıt, asansöre de itfaiyeci gönderdi.
 Then she asked SABRE a question instead of giving it an order. || Sonra SABRE'ye emir vermek yerine bir soru sordu.
 "Which lines can safely be restored for the hospital?" || "Hastane için hangi hatlar güvenle geri verilebilir?"
@@ -211,7 +211,7 @@ The hospital's lights returned at 12.40. || Hastanenin ışıkları 12.40'ta ger
 The green sky faded shortly before dawn, and the rest of the city was reconnected by breakfast. || Yeşil gökyüzü şafaktan az önce soldu, şehrin geri kalanı da kahvaltı vaktine kadar bağlandı.
 In the neighbouring region, where nothing had been switched off, three transformers had exploded. || Hiçbir şeyin kapatılmadığı komşu bölgede üç trafo patlamıştı.
 The director did not apologise. || Müdür özür dilemedi.
-Before she went home, Elif read the final line of the record. || Elif eve gitmeden önce kayıttaki son satırı okudu.
+Before she went home, Laura read the final line of the record. || Laura eve gitmeden önce kayıttaki son satırı okudu.
 "Next time," SABRE had written, "please tell me that you are frightened. I will explain sooner." || "Bir dahaki sefere," diye yazmıştı SABRE, "lütfen korktuğunuzu söyleyin. Daha erken açıklarım."
 
 @hikaye h10|B2|❄️|Yapay zekâ korkusu|The Sixth Person|Altıncı kişi|Kutup istasyonunda beş kişi var. İstasyonu yöneten yapay zekâ ise ısrarla altı diyor.

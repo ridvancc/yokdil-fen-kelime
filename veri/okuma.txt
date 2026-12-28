@@ -3,8 +3,8 @@
 # "İngilizce cümle || Türkçe çeviri"; boş satır yeni paragraf.
 # "? soru | doğru cevap | yanlış | yanlış | cevabın geçtiği cümle numarası"
 
-@parca o01|1|Elif'in fasulyesi
-Elif has a small seed. || Elif'in küçük bir tohumu var.
+@parca o01|1|Lily'nin fasulyesi
+Lily has a small seed. || Lily'nin küçük bir tohumu var.
 It is a bean seed. || Bu bir fasulye tohumu.
 She puts the seed in a cup with soil. || Tohumu içinde toprak olan bir bardağa koyar.
 She gives it water every day. || Ona her gün su verir.
@@ -12,18 +12,18 @@ The cup is near the window. || Bardak pencerenin yanındadır.
 
 After five days, she sees a green stem. || Beş gün sonra yeşil bir gövde görür.
 The stem grows towards the light. || Gövde ışığa doğru büyür.
-Elif turns the cup. || Elif bardağı çevirir.
+Lily turns the cup. || Lily bardağı çevirir.
 The next day, the stem turns to the window again. || Ertesi gün gövde yine pencereye döner.
-Elif smiles. || Elif gülümser.
+Lily smiles. || Lily gülümser.
 Her plant wants the sun. || Bitkisi güneşi istiyor.
-? Elif tohumu nereye koyar? | toprak dolu bir bardağa | bir şişe suya | bahçeye | 3
-? Gövde neye doğru büyür? | ışığa | suya | Elif'e | 7
+? Lily tohumu nereye koyar? | toprak dolu bir bardağa | bir şişe suya | bahçeye | 3
+? Gövde neye doğru büyür? | ışığa | suya | Lily'ye | 7
 
 @parca o02|1|Buz neden yüzer?
-Ali puts ice in a glass of water. || Ali bir bardak suya buz koyar.
+Jack puts ice in a glass of water. || Jack bir bardak suya buz koyar.
 The ice does not sink. || Buz batmaz.
 It floats on the water. || Suyun üstünde yüzer.
-Ali asks his mother, "Why?" || Ali annesine "Neden?" diye sorar.
+Jack asks his mother, "Why?" || Jack annesine "Neden?" diye sorar.
 
 His mother fills a bottle with water. || Annesi bir şişeyi suyla doldurur.
 She puts the bottle in the freezer. || Şişeyi buzluğa koyar.
@@ -36,13 +36,13 @@ The bottle is now bigger. || Şişe artık daha büyüktür.
 
 @parca o03|1|Gece gelen misafir
 It is night. || Gecedir.
-Mehmet hears a small noise in the garden. || Mehmet bahçede küçük bir ses duyar.
+Peter hears a small noise in the garden. || Peter bahçede küçük bir ses duyar.
 He takes a lamp and goes out. || Bir lamba alıp dışarı çıkar.
 There is a hedgehog near the tree. || Ağacın yanında bir kirpi vardır.
 The animal is afraid. || Hayvan korkmuştur.
 It becomes a ball. || Top hâline gelir.
 
-Mehmet does not touch it. || Mehmet ona dokunmaz.
+Peter does not touch it. || Peter ona dokunmaz.
 He turns off the lamp and waits. || Lambayı kapatıp bekler.
 After a few minutes, the hedgehog opens. || Birkaç dakika sonra kirpi açılır.
 It eats an insect and walks away. || Bir böcek yer ve yürüyüp gider.
@@ -51,7 +51,7 @@ Hedgehogs sleep in the day and look for food at night. || Kirpiler gündüz uyur
 ? Kirpiler ne zaman yiyecek arar? | gece | sabah | öğlen | 11
 
 @parca o04|1|Ay'ın ışığı
-Zeynep looks at the Moon. || Zeynep Ay'a bakar.
+Lucy looks at the Moon. || Lucy Ay'a bakar.
 "The Moon is very bright," she says. || "Ay çok parlak," der.
 "Is it a lamp?" || "O bir lamba mı?"
 Her father laughs. || Babası güler.
@@ -61,7 +61,7 @@ Her father laughs. || Babası güler.
 He takes a ball and a torch into a dark room. || Karanlık bir odaya bir top ve bir el feneri götürür.
 The torch is the Sun. || El feneri Güneş'tir.
 The ball is the Moon. || Top da Ay'dır.
-The light hits the ball, and Zeynep can see it. || Işık topa çarpar ve Zeynep onu görebilir.
+The light hits the ball, and Lucy can see it. || Işık topa çarpar ve Lucy onu görebilir.
 "We see the Moon because it reflects sunlight," her father says. || "Ay'ı güneş ışığını yansıttığı için görürüz," der babası.
 ? Ay ışık üretir mi? | Hayır | Evet, gece | Evet, her zaman | 6
 ? Ay'ı neden görürüz? | güneş ışığını yansıttığı için | içinde ateş olduğu için | çok sıcak olduğu için | 11
@@ -101,10 +101,10 @@ The dance tells other bees where the flowers are. || Bu dans diğer arılara çi
 Two friends walk in the mountains. || İki arkadaş dağlarda yürür.
 The sun goes down, and they lose the path. || Güneş batar ve patikayı kaybederler.
 Their phone has no battery. || Telefonlarının şarjı yoktur.
-Can is afraid. || Can korkar.
-Deniz is calm. || Deniz sakindir.
+Tom is afraid. || Tom korkar.
+Emma is calm. || Emma sakindir.
 
-"Look at the sky," Deniz says. || "Gökyüzüne bak," der Deniz.
+"Look at the sky," Emma says. || "Gökyüzüne bak," der Emma.
 "That star is the Pole Star." || "Şu yıldız Kutup Yıldızı."
 "It is always in the north." || "Her zaman kuzeydedir."
 Their village is south of the mountain. || Köyleri dağın güneyindedir.
@@ -114,13 +114,13 @@ An hour later, they see the lights of the village. || Bir saat sonra köyün ı�
 ? Köy dağın neresinde? | güneyinde | kuzeyinde | batısında | 9
 
 @parca o08|1|Ekmek neden kabarır?
-Ayşe makes bread with her aunt. || Ayşe teyzesiyle ekmek yapar.
+Anna makes bread with her aunt. || Anna teyzesiyle ekmek yapar.
 They mix flour, water, salt and yeast. || Un, su, tuz ve mayayı karıştırırlar.
 Yeast is a very small living thing. || Maya çok küçük bir canlıdır.
 They cover the dough and wait. || Hamurun üstünü örtüp beklerler.
 
 One hour later, the dough is twice as big. || Bir saat sonra hamur iki katı büyüklüktedir.
-"Who did this?" Ayşe asks. || "Bunu kim yaptı?" diye sorar Ayşe.
+"Who did this?" Anna asks. || "Bunu kim yaptı?" diye sorar Anna.
 Her aunt says, "The yeast." || Teyzesi "Maya," der.
 "Yeast eats sugar in the flour." || "Maya undaki şekeri yer."
 "It produces a gas called carbon dioxide." || "Karbondioksit denen bir gaz üretir."
