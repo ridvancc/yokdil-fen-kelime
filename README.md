@@ -73,14 +73,8 @@ python3 -I araclar/okuma_uret.py              # ders ve okuma verisini denetler
 - Sınav tarihleri ÖSYM 2027 sınav takvimine göredir (YÖKDİL/1: 28 Şubat 2027). Başvurudan önce ÖSYM'nin sitesinden kontrol edin.
 - Kelime listesi, örnek cümleler ve çizimler bu proje için hazırlandı.
 
-## Yayın (GitHub Pages)
+## Yayın
 
-Site https://ridvancc.github.io/yokdil-fen-kelime/ adresinde; `gh-pages` dalından yayınlanır (Settings > Pages > Source: Deploy from a branch). Bu dalda yalnız `site/` klasörünün içi durur.
+GitHub Pages kapalı. `main` dalına gönderilen `site/` klasörünü yayın sunucusu kendiliğinden çeker (en geç 15 dakika).
 
-`main` dalına gönderim siteyi güncellemez. Siteyi güncellemek için `site/` değişikliğini commit ettikten sonra:
-
-```
-git push origin "$(git subtree split --prefix site)":gh-pages --force
-```
-
-Sitede bir dosya değiştiyse `site/sw.js` içindeki `SURUM` değerini de artırın; yoksa telefonlar eski sürümü gösterir.
+Sitede bir dosya değiştiyse `site/sw.js` içindeki `SURUM` değerini de artırın; sunucu ve telefonlar yeni sürümü ona bakarak anlar.
