@@ -1767,7 +1767,7 @@
       h('ul', null,
         h('li', null, '“Bugün” ekranındaki adımları sırayla yap; Plan sekmesi sınava kadar her günü gösterir.'),
         h('li', null, 'İngilizceye yeni başlıyorsan “Okuma” bölümündeki temel dersleri sırayla çalış; okuma parçaları kısa hikâyelerden başlar.'),
-        h('li', null, 'Okurken önce cümleyi kendin anlamaya çalış, sonra kelimeye dokun ya da “TR” ile çevirisine bak.'),
+        h('li', null, 'Okurken önce cümleyi kendin anlamaya çalış, sonra kelimeye dokun; açılan kutudan anlamına ve cümlenin Türkçesine bak.'),
         h('li', null, 'Deneme 1’i 24 Ocak, Deneme 2’yi 21 Şubat Pazar günü 180 dakikada, ara vermeden çöz. Ertesi gün yanlışları açıklamalarıyla incele.'),
         h('li', null, 'Bölüm alıştırması her gün başka bir bölümü getirir. Yanlış yaptığın sorular ayrı listede birikir.')),
       h('h3', null, 'Notlar ne demek?'),
@@ -1882,28 +1882,34 @@
       h('span', null, h('b', null, x.baslik), h('small', null, altYazi + (x === sonraki ? ' · sıradaki' : '') + (biten ? ' · bitti' : '')))));
   }
 
-  function sozcukGoster(metin, panel) {
+  function sozcukGoster(metin, panel, ceviri) {
     var k = metin.toLowerCase().replace('’', "'"), kayit = OKUMA.sozluk[k], w = kayit && kayit[1] ? BY_ID[kayit[1]] : null;
+    var cumleTr = h('p', { class: 'sozcuk-cumle', hidden: true }, ceviri);
     bosalt(panel);
     ekle(panel, h('div', { class: 'sozcuk-ic' },
       h('div', null, h('b', null, metin), ' ', dinleDugmesi(metin, metin + ' kelimesini seslendir'), h('div', { class: 'sozcuk-anlam' }, kayit ? kayit[0] : 'Bu kelime sözlükte yok.')),
       h('div', { class: 'sozcuk-dugme' },
+        h('button', { type: 'button', class: 'btn ince sozcuk-cumle-ac', onclick: function () { cumleTr.hidden = !cumleTr.hidden; } }, 'Cümlenin Türkçesi'),
         w ? h('button', { type: 'button', class: 'btn ince', onclick: function () { kartModal(w); } }, 'Kelime kartı') : null,
         h('button', { type: 'button', class: 'btn ince', 'aria-label': 'Anlam kutusunu kapat', onclick: function () { panel.hidden = true; } }, 'Kapat'))));
+    ekle(panel, cumleTr);
     panel.hidden = false;
   }
-  function okumaCumlesi(cumle, panel) {
-    var en = h('p', { class: 'cumle-en', lang: 'en' });
-    cumle[0].split(SOZCUK_AYIR).forEach(function (parca, i) {
-      if (!parca) return;
-      if (i % 2) ekle(en, h('button', { type: 'button', class: 'sozcuk', onclick: function () { sozcukGoster(parca, panel); } }, parca));
-      else ekle(en, parca);
+  /* Cümleler tek paragraf içinde akar. Kelimeye bitişik noktalama satır sonunda ayrılmasın diye birlikte tutulur. */
+  function okumaParagrafi(cumleler, panel) {
+    var en = h('p', { class: 'okuma-en', lang: 'en' });
+    cumleler.forEach(function (cumle, no) {
+      if (no) ekle(en, ' ');
+      cumle[0].split(/(\s+)/).forEach(function (obek) {
+        var parcalar = obek.split(SOZCUK_AYIR);
+        if (parcalar.length < 2) { if (obek) ekle(en, obek); return; }
+        ekle(en, h('span', { class: 'bitisik' }, parcalar.map(function (parca, i) {
+          return i % 2 ? h('button', { type: 'button', class: 'sozcuk', onclick: function () { sozcukGoster(parca, panel, cumle[1]); } }, parca) : parca || null;
+        })));
+      });
     });
-    var tr = h('p', { class: 'cumle-tr', hidden: true }, cumle[1]);
-    var ac = h('button', { type: 'button', class: 'tr-btn', 'aria-expanded': 'false', 'aria-label': 'Cümlenin Türkçesini göster veya gizle',
-      onclick: function () { tr.hidden = !tr.hidden; ac.setAttribute('aria-expanded', tr.hidden ? 'false' : 'true'); } }, 'TR');
-    ekle(en, [' ', h('span', { class: 'cumle-arac' }, ac, dinleDugmesi(cumle[0]))]);
-    return h('div', { class: 'cumle' }, en, tr);
+    var tr = h('p', { class: 'cumle-tr', hidden: true }, cumleler.map(function (c) { return c[1]; }).join(' '));
+    return h('div', { class: 'okuma-paragraf' }, en, tr);
   }
 
   /* Üç (ya da iki) seçenekli kısa soru. cevaplar[i] = seçilen metin; şık sırası açılışta bir kez karıştırılır. */
@@ -1933,7 +1939,7 @@
     var sonraki = siradaki(OKUMA.parcalar);
     var biten = OKUMA.parcalar.filter(function (x) { return state.done[x.id]; }).length;
     ekle(kok, h('div', { class: 'kutu' }, h('h2', null, 'Okuma parçaları'),
-      h('p', { class: 'kucuk' }, 'Kolaydan zora ' + OKUMA.parcalar.length + ' parça. Bilmediğin kelimeye dokun, anlamı çıksın. Cümlenin Türkçesi için sonundaki “TR” düğmesine bas. Önce kendin anlamaya çalış.'),
+      h('p', { class: 'kucuk' }, 'Kolaydan zora ' + OKUMA.parcalar.length + ' parça. Bilmediğin kelimeye dokun, anlamı çıksın. Açılan kutudan o cümlenin Türkçesine de bakabilirsin. Önce kendin anlamaya çalış.'),
       h('p', { class: 'cok-kucuk' }, biten + '/' + OKUMA.parcalar.length + ' parça bitti. Parça, altındaki soruların hepsini cevaplayınca biter.')));
     [1, 2, 3].forEach(function (s) {
       var liste = OKUMA.parcalar.filter(function (x) { return x.seviye === s; });
@@ -1950,14 +1956,13 @@
     var hepsi = h('button', { type: 'button', class: 'btn ince', id: 'tum-tr', onclick: function () {
       var ac = hepsi.getAttribute('aria-pressed') !== 'true';
       hepsi.setAttribute('aria-pressed', ac ? 'true' : 'false');
-      hepsi.textContent = ac ? 'Türkçeyi gizle' : 'Tüm Türkçeyi göster';
+      hepsi.textContent = ac ? 'Türkçeyi gizle' : 'Türkçesini göster';
       Array.prototype.forEach.call(kutu.querySelectorAll('.cumle-tr'), function (p) { p.hidden = !ac; });
-      Array.prototype.forEach.call(kutu.querySelectorAll('.tr-btn'), function (b) { b.setAttribute('aria-expanded', ac ? 'true' : 'false'); });
-    }, 'aria-pressed': 'false' }, 'Tüm Türkçeyi göster');
+    }, 'aria-pressed': 'false' }, 'Türkçesini göster');
     ekle(kutu, h('div', { class: 'okuma-arac' }, hepsi,
       'speechSynthesis' in window ? h('button', { type: 'button', class: 'btn ince', onclick: function () { konusSirayla([].concat.apply([], m.paragraflar).map(function (c) { return c[0]; })); } }, '🔊 Parçayı dinle') : null,
       'speechSynthesis' in window ? h('button', { type: 'button', class: 'btn ince', onclick: sesiDurdur }, 'Sesi durdur') : null));
-    m.paragraflar.forEach(function (p) { ekle(kutu, h('div', { class: 'okuma-paragraf' }, p.map(function (c) { return okumaCumlesi(c, panel); }))); });
+    m.paragraflar.forEach(function (p) { ekle(kutu, okumaParagrafi(p, panel)); });
     ekle(kok, [h('button', { type: 'button', class: 'btn ince geri', id: 'okuma-geri', onclick: function () { sesiDurdur(); acikParca = null; okumaCiz(); window.scrollTo(0, 0); } }, '← Parça listesi'), kutu]);
 
     var sorular = h('div', { class: 'kutu', id: 'parca-sorular' }), cumleler = [].concat.apply([], m.paragraflar);
