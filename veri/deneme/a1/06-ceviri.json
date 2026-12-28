@@ -117,7 +117,7 @@
     "Barajın daha güçlü bir depreme dayanacak şekilde yeniden tasarlanması, vadiyi gelecekteki sellerden koruyabilir."
    ],
    "c": 3,
-   "a": "'Had the dam been designed' devrik üçüncü tip koşuldur: geçmişte gerçekleşmemiş bir durum ('tasarlanmış olsaydı') ve olası sonucu ('önlenebilirdi'). 'Tasarlandığı için' gerçek bir neden bildirir, 'tasarlansa bile' karşıt koşul kurar; dördüncü seçenek koşul ile sonucun yerini değiştirir.",
+   "a": "'Had the dam been designed' devrik üçüncü tip koşuldur: geçmişte gerçekleşmemiş bir durum ('tasarlanmış olsaydı') ve olası sonucu ('önlenebilirdi'). 'Tasarlandığı için' gerçek bir neden bildirir, 'tasarlansa bile' karşıt koşul kurar; üçüncü seçenek koşul ile sonucun yerini değiştirir.",
    "w": [
     "withstand_v"
    ]
@@ -156,7 +156,7 @@
     "The side effects of this drug emerge only when it is used in high doses and for a long period."
    ],
    "c": 4,
-   "a": "'Yalnızca ... kullanıldığında' 'only when it is used' ile karşılanır ve iki koşul 've' ile bağlanır. 'Only recently' zamanı, 'even when ... low doses' koşulu, 'or' bağlacı ve 'only in some patients' niceliği değiştirir; son seçenek amaç ve tavsiye bildirir.",
+   "a": "'Yalnızca ... kullanıldığında' 'only when it is used' ile karşılanır ve iki koşul 've' ile bağlanır. 'Only recently' zamanı, 'even when ... low doses' koşulu, 'or' bağlacı ve 'only in some patients' niceliği değiştirir; dördüncü seçenek amaç ve tavsiye bildirir.",
    "w": [
     "emerge_v",
     "effect_n"
@@ -175,7 +175,7 @@
     "Even though seawater temperatures have increased slightly, researchers suggest that the migration routes of some fish species have not changed."
    ],
    "c": 3,
-   "a": "'Küçük bir artışın bile' 'even a small increase', 'değiştirebileceğini' 'could alter', 'öne sürmektedir' 'suggest' ile karşılanır. 'Proved', 'only a large' ve 'all' fiili ve niceleyicileri, 'would not' olumluluğu değiştirir; üçüncü seçenek özne ile nesneyi yer değiştirir.",
+   "a": "'Küçük bir artışın bile' 'even a small increase', 'değiştirebileceğini' 'could alter', 'öne sürmektedir' 'suggest' ile karşılanır. 'Proved', 'only a large' ve 'all' fiili ve niceleyicileri, 'would not' olumluluğu değiştirir; ikinci seçenek özne ile nesneyi yer değiştirir.",
    "w": [
     "significantly_adv",
     "alter_v",

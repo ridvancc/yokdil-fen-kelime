@@ -1,0 +1,272 @@
+# Sıfırdan temel dil bilgisi dersleri. Biçim:
+# @ders kimlik|başlık|kısa özet
+# "# " alt başlık, "> İngilizce || Türkçe" örnek, "! " dikkat notu, düz satır anlatım,
+# "? soru | doğru cevap | yanlış | yanlış | açıklama" (şıklar ekranda karıştırılır).
+
+@ders d01|Cümlenin iskeleti: özne ve fiil|İngilizcede fiil ortada durur.
+# Sıra farklı
+Türkçede fiil sonda gelir: "Güneş suyu ısıtır." İngilizcede fiil özneden hemen sonra gelir: önce kim, sonra ne yapıyor, sonra neyi.
+> The sun heats the water. || Güneş suyu ısıtır.
+> Plants produce oxygen. || Bitkiler oksijen üretir.
+> Scientists study the ocean. || Bilim insanları okyanusu inceler.
+# Cümleyi böyle çöz
+1) Fiili bul. 2) Fiilin solundaki parça öznedir (kim/ne). 3) Sağındaki parça nesne ya da tamamlayıcıdır. 4) Türkçeye çevirirken fiili en sona at.
+# Sonundaki -s
+Özne tekilse (o, güneş, bitki) geniş zamanda fiil -s alır. Özne çoğulsa almaz.
+> The plant needs light. || Bitkinin ışığa ihtiyacı vardır.
+> Plants need light. || Bitkilerin ışığa ihtiyacı vardır.
+! Uzun cümlede özne birkaç kelime olabilir: "The temperature of the ocean" tek bir öznedir (okyanusun sıcaklığı).
+? "Bees carry pollen." cümlesinde fiil hangisi? | carry | Bees | pollen | Bees özne (arılar), carry fiil (taşır), pollen nesne (polen).
+? "The moon reflects sunlight." ne demek? | Ay güneş ışığını yansıtır. | Güneş ışığı ayı yansıtır. | Ay güneş ışığı üretir. | Sıra: özne (the moon) + fiil (reflects) + nesne (sunlight).
+? Hangisi doğru? | Water boils at 100 degrees. | Water boil at 100 degrees. | Waters boils at 100 degrees. | Water tekil sayılır, fiil -s alır.
+
+@ders d02|Olmak fiili: is, are, was, were|"-dir, idi" anlamını veren küçük kelimeler.
+# Şimdi: am, is, are
+Türkçedeki "-dır/-dir" eki İngilizcede ayrı bir kelimedir. I için am, tekil için is, çoğul ve you için are kullanılır.
+> Water is a compound. || Su bir bileşiktir.
+> Metals are good conductors. || Metaller iyi iletkendir.
+> I am a student. || Ben öğrenciyim.
+# Geçmiş: was, were
+> The experiment was successful. || Deney başarılıydı.
+> The results were surprising. || Sonuçlar şaşırtıcıydı.
+# Olumsuz: not eklenir
+> The gas is not toxic. || Gaz zehirli değildir.
+# Var: there is / there are
+> There is water on Mars. || Mars'ta su vardır.
+> There are many species in the ocean. || Okyanusta birçok tür vardır.
+? "Diamonds ___ very hard." boşluğa ne gelir? | are | is | am | Diamonds çoğul, bu yüzden are.
+? "There was a problem." ne demek? | Bir sorun vardı. | Bir sorun var. | Sorun orada olacak. | was geçmiş zaman: vardı.
+? "The sample is not pure." ne demek? | Örnek saf değildir. | Örnek saftır. | Örnek saf değildi. | is not: değildir (şimdi).
+
+@ders d03|Küçük ama sık kelimeler|the, a, of, this, their, it, and, or...
+# a / an / the
+a ve an "bir" demektir; sesli harfle başlayan kelimeden önce an gelir. the ise bilinen, sözü geçmiş şeyi gösterir; Türkçeye çoğu zaman çevrilmez.
+> A planet orbits a star. || Bir gezegen bir yıldızın çevresinde döner.
+> The planet is very cold. || (O) gezegen çok soğuktur.
+# of: -nın, -nin (sağdan sola okunur)
+> the surface of the Moon || Ay'ın yüzeyi
+> the speed of light || ışığın hızı
+# İşaret ve sahiplik
+this = bu, these = bunlar, that = şu/o, those = onlar. its = onun, their = onların, our = bizim.
+> Bats use their ears. || Yarasalar kulaklarını kullanır.
+> This process releases heat. || Bu süreç ısı açığa çıkarır.
+# Bağlayan küçükler
+and = ve, or = veya, but = ama, also = ayrıca, only = yalnızca, not = değil, more = daha, most = en / çoğu, some = bazı, many = birçok, all = hepsi, each = her bir.
+# it
+it "o" demektir ve az önce anılan şeyin yerine geçer. Parçada it görünce "neyin yerine geçti?" diye sor.
+> Ice floats because it is less dense than water. || Buz yüzer, çünkü (o) sudan daha az yoğundur.
+? "the mass of the Earth" ne demek? | Dünya'nın kütlesi | kütlenin Dünya'sı | Dünya ve kütle | of yapısı sağdan sola çevrilir.
+? "Some birds cannot fly." ne demek? | Bazı kuşlar uçamaz. | Bütün kuşlar uçamaz. | Hiçbir kuş uçamaz. | some: bazı.
+? "Plants store energy in their roots." cümlesinde "their" kimi gösterir? | bitkilerin | enerjinin | köklerin | their = onların; yani bitkilerin kökleri.
+
+@ders d04|Geniş zaman ve şimdiki zaman|Her zaman olan ile şu anda olan.
+# Geniş zaman: fiil (ya da fiil + s)
+Bilim metinlerinin çoğu bu zamandadır: hep doğru olan şeyler.
+> Heat expands metals. || Isı metalleri genleştirir.
+> Whales breathe air. || Balinalar hava solur.
+# Olumsuz ve soru: do / does
+> Fish do not breathe with lungs. || Balıklar akciğerle solumaz.
+> The Moon does not produce light. || Ay ışık üretmez.
+> Why does ice float? || Buz neden yüzer?
+# Şimdiki zaman: am/is/are + fiil-ing
+> The glaciers are melting. || Buzullar eriyor.
+> Scientists are testing a new vaccine. || Bilim insanları yeni bir aşıyı deniyor.
+! -ing gördüğünde önünde is/are varsa "-yor" diye çevir.
+? "The Earth is getting warmer." ne demek? | Dünya ısınıyor. | Dünya ısındı. | Dünya ısınacak. | is + -ing: şu anda süren olay.
+? "Snakes ___ not have legs." | do | does | are | Snakes çoğul: do not.
+? Hangi cümle "her zaman doğru" bir bilgi verir? | Water freezes at zero degrees. | Water is freezing now. | Water froze yesterday. | Geniş zaman genel doğruları anlatır.
+
+@ders d05|Geçmiş zaman|Olmuş bitmiş olaylar: -ed ve düzensiz fiiller.
+# Kural: fiil + ed
+> The team discovered a new species. || Ekip yeni bir tür keşfetti.
+> The temperature increased. || Sıcaklık arttı.
+# Sık görülen düzensizler
+find → found (buldu), give → gave (verdi), take → took (aldı), make → made (yaptı), become → became (oldu), begin → began (başladı), grow → grew (büyüdü), fall → fell (düştü), rise → rose (yükseldi), think → thought (düşündü).
+> The comet became very bright. || Kuyruklu yıldız çok parlak oldu.
+# Olumsuz: did not + yalın fiil
+> The drug did not work. || İlaç işe yaramadı.
+# used to: eskiden
+> People used to think the Earth was flat. || İnsanlar eskiden Dünya'nın düz olduğunu düşünürdü.
+? "Fleming found penicillin in 1928." cümlesinde "found" ne demek? | buldu | kurar | bulacak | found, find fiilinin geçmişidir.
+? "The plants did not grow." ne demek? | Bitkiler büyümedi. | Bitkiler büyümez. | Bitkiler büyüdü. | did not: -medi.
+? "Dinosaurs used to live here." ne demek? | Dinozorlar eskiden burada yaşardı. | Dinozorlar burayı kullandı. | Dinozorlar burada yaşayacak. | used to: eskiden olan, artık olmayan.
+
+@ders d06|have / has / had + fiil|Present Perfect ve Past Perfect.
+# have / has + fiilin 3. hâli
+Geçmişte başlayıp bugünü ilgilendiren olay. Türkçeye "-di" ya da "-mıştır" diye çevrilir.
+> Scientists have discovered thousands of planets. || Bilim insanları binlerce gezegen keşfetmiştir.
+> The climate has changed. || İklim değişti.
+# since ve for
+since = -den beri, for = -dır (süre).
+> Levels have risen since 1900. || Düzeyler 1900'den beri yükseldi.
+> We have studied this for ten years. || Bunu on yıldır inceliyoruz.
+# had + 3. hâl: daha önce olmuş
+İki geçmiş olaydan önce olanı gösterir: "-mıştı".
+> By 1980, the lake had disappeared. || 1980'e gelindiğinde göl yok olmuştu.
+> The fire had stopped before we arrived. || Biz varmadan önce yangın sönmüştü.
+? "Researchers have found a new drug." ne demek? | Araştırmacılar yeni bir ilaç bulmuştur. | Araştırmacıların yeni bir ilacı var. | Araştırmacılar yeni bir ilaç bulacak. | have + found: bulmuştur (have burada "sahip olmak" değil).
+? "since 2000" ne demek? | 2000'den beri | 2000'e kadar | 2000 yıldır | since: -den beri.
+? Hangisi "daha önce olmuştu" anlamı verir? | had melted | has melted | will melt | had + 3. hâl: geçmişten de önce.
+
+@ders d07|will, can, may, must, should|Fiilin anlamını değiştiren yardımcılar.
+# Hepsi yalın fiil alır
+will = -ecek, can = -ebilir (yetenek), may / might = -ebilir (belki), must = -meli (zorunlu) ya da "olmalı", should = -meli (öneri), could = -ebilirdi / -ebilir.
+> This method may reduce costs. || Bu yöntem maliyeti düşürebilir.
+> All samples must be kept cold. || Bütün örnekler soğuk tutulmalıdır.
+> Sea levels will rise. || Deniz seviyesi yükselecek.
+# Geçmiş tahmin: modal + have + 3. hâl
+must have = -mış olmalı, may/might have = -mış olabilir, cannot have = -mış olamaz, should have = -meliydi (ama olmadı).
+> The rock must have formed under water. || Kaya su altında oluşmuş olmalı.
+> The team should have checked the data. || Ekip verileri kontrol etmeliydi.
+! Sınavın dil bilgisi sorularında bu yapı çok sorulur.
+? "Mars may have had oceans." ne demek? | Mars'ta okyanuslar olmuş olabilir. | Mars'ta okyanuslar olmalı. | Mars'ta okyanus olacak. | may have: -mış olabilir.
+? "You should wear gloves." ne demek? | Eldiven takmalısın (öneri). | Eldiven takabilirsin. | Eldiven takmışsın. | should: öneri, -meli.
+? "The animal cannot have survived." ne demek? | Hayvan hayatta kalmış olamaz. | Hayvan hayatta kalamaz. | Hayvan hayatta kalmalıydı. | cannot have: -mış olamaz.
+
+@ders d08|Edilgen yapı: be + 3. hâl|"Yapılır, yapıldı" cümleleri.
+# Yapan belli değilse ya da önemsizse
+be fiili (is, are, was, were, be, been) + fiilin 3. hâli = edilgen. Türkçede "-ılır, -ıldı".
+> Glass is made from sand. || Cam kumdan yapılır.
+> The virus was discovered in 1892. || Virüs 1892'de keşfedildi.
+> The data are being analysed. || Veriler analiz ediliyor.
+> The bridge has been repaired. || Köprü onarıldı.
+> The waste must be stored safely. || Atık güvenli biçimde saklanmalıdır.
+# Yapan: by
+> Pollen is carried by insects. || Polen böcekler tarafından taşınır.
+! "was increased" (artırıldı) ile "increased" (arttı) farklıdır. Önünde be fiili var mı diye bak.
+? "The samples were heated." ne demek? | Örnekler ısıtıldı. | Örnekler ısıttı. | Örnekler sıcaktı. | were + heated: edilgen, geçmiş.
+? "Energy cannot be created." ne demek? | Enerji yaratılamaz. | Enerji yaratamaz. | Enerji yaratılmadı. | cannot be + 3. hâl: -ılamaz.
+? "Heat is released by the reaction." cümlesinde ısıyı açığa çıkaran ne? | tepkime | ısı | belli değil | by sonrası yapanı söyler.
+
+@ders d09|Edatlar: in, on, at, to, for, with, by|Yer, zaman ve sık kalıplar.
+# Temel anlamlar
+in = içinde, on = üzerinde, at = -de (nokta), to = -e, from = -den, for = için / boyunca, with = ile, by = ile / tarafından / -e kadar, between = arasında, during = sırasında, without = -sız.
+> Fish live in water. || Balıklar suda yaşar.
+> The reaction occurs at room temperature. || Tepkime oda sıcaklığında gerçekleşir.
+> Cells divide during growth. || Hücreler büyüme sırasında bölünür.
+# Kalıpla ezberlenenler (sınavın 7-12. soruları)
+depend on = -e bağlı olmak, consist of = -den oluşmak, lead to = -e yol açmak, result in = ile sonuçlanmak, result from = -den kaynaklanmak, be responsible for = -den sorumlu olmak, be exposed to = -e maruz kalmak, contribute to = -e katkıda bulunmak.
+> Health depends on diet. || Sağlık beslenmeye bağlıdır.
+> The disease results from a mutation. || Hastalık bir mutasyondan kaynaklanır.
+! "result in" sonucu, "result from" nedeni gösterir.
+? "Air consists ___ several gases." | of | on | to | consist of: -den oluşmak.
+? "Smoking leads ___ many diseases." | to | from | with | lead to: -e yol açmak.
+? "The flood resulted from heavy rain." cümlesinde neden hangisi? | heavy rain | the flood | resulted | result from'dan sonra neden gelir.
+
+@ders d10|Bağlaçlar: çünkü, ama, bu yüzden|Sınavda en çok puan getiren kelimeler.
+# Neden
+because / since / as = çünkü, -dığı için. (because of / due to / owing to + isim)
+> Ice floats because it is less dense. || Buz daha az yoğun olduğu için yüzer.
+> The flight was delayed due to fog. || Uçuş sis yüzünden ertelendi.
+# Sonuç
+so / therefore / thus / consequently / hence = bu yüzden.
+> The soil was dry; therefore, the seeds did not grow. || Toprak kuruydu; bu yüzden tohumlar büyümedi.
+# Zıtlık
+but = ama; however = ancak; although / even though = -e rağmen (+ cümle); despite / in spite of = -e rağmen (+ isim); whereas / while = oysa.
+> Although it is small, the bird flies very far. || Küçük olmasına rağmen kuş çok uzağa uçar.
+> Despite its size, the bird flies very far. || Boyutuna rağmen kuş çok uzağa uçar.
+> Metals conduct heat well, whereas wood does not. || Metaller ısıyı iyi iletir, oysa tahta iletmez.
+# Ekleme ve örnek
+moreover / furthermore / in addition = ayrıca; for example / for instance / such as = örneğin, gibi.
+# Koşul ve zaman
+if = eğer; unless = -medikçe; when = -ince; before = -meden önce; after = -dikten sonra; until = -e kadar.
+? "___ it was cold, the plants survived." (-e rağmen) | Although | Because | Therefore | Zıtlık ve ardından cümle: although.
+? "therefore" ne anlatır? | sonuç | zıtlık | örnek | therefore: bu yüzden.
+? "Unless we act, the species will disappear." ne demek? | Harekete geçmezsek tür yok olacak. | Harekete geçersek tür yok olacak. | Tür yok olsa da harekete geçeceğiz. | unless: -medikçe / -mezsek.
+
+@ders d11|which, who, that: ilgi cümleleri|"-an, -en" diye çevrilen parçalar.
+# İsmi anlatan ek cümle
+which (şey), who (insan), that (ikisi de), where (yer), whose (-nın). Bu parça önündeki ismi niteler; Türkçede ismin ÖNÜNE alınır.
+> Bacteria that live in the gut help us. || Bağırsakta yaşayan bakteriler bize yardım eder.
+> The scientist who discovered it won a prize. || Onu keşfeden bilim insanı ödül kazandı.
+> Venus, which is very hot, has thick clouds. || Çok sıcak olan Venüs'ün kalın bulutları vardır.
+# Kısaltılmış hâli: -ing ve -ed
+which/that atılabilir: etken ise -ing, edilgen ise 3. hâl kalır.
+> Animals living in deserts save water. || Çöllerde yaşayan hayvanlar su biriktirir.
+> The methods used in the study are new. || Çalışmada kullanılan yöntemler yenidir.
+! Ana fiili ararken bu ara parçayı parantez içine al: "The methods (used in the study) are new."
+? "Plants that grow in shade need less light." cümlesinin ana fiili hangisi? | need | grow | that | "that grow in shade" özneyi niteler; ana fiil need.
+? "a gas produced by cows" ne demek? | ineklerin ürettiği bir gaz | inek üreten bir gaz | gaz üreten inekler | produced by: tarafından üretilen.
+? "the lake where the fish died" ne demek? | balıkların öldüğü göl | gölde ölen balık | balıklar gölde nerede öldü | where: -dığı yer.
+
+@ders d12|-ing, to + fiil ve isim zincirleri|Fiilden isim ve uzun isim grupları.
+# -ing isim olabilir: "-mak, -ma"
+> Breathing is essential. || Soluk almak zorunludur.
+> Heating water increases its energy. || Suyu ısıtmak enerjisini artırır.
+# to + fiil: "-mek için"
+> Scientists use satellites to measure ice. || Bilim insanları buzu ölçmek için uydu kullanır.
+# by + -ing: "-erek"
+> Plants cool themselves by losing water. || Bitkiler su kaybederek serinler.
+# İsim zinciri: SONDAKİ kelime asıl isimdir
+> carbon dioxide emissions || karbondioksit salımları
+> solar energy systems || güneş enerjisi sistemleri
+> water treatment plant || su arıtma tesisi
+! Sıfatlar ismin önünde durur: "a rapid global increase" = hızlı, küresel bir artış.
+? "ocean temperature measurements" ifadesinde asıl isim hangisi? | measurements (ölçümler) | ocean (okyanus) | temperature (sıcaklık) | Zincirde son kelime asıl isimdir: okyanus sıcaklığı ölçümleri.
+? "by using less energy" ne demek? | daha az enerji kullanarak | daha az enerji kullanmak için | daha az enerji kullanılan | by + -ing: -erek.
+? "To protect the soil, farmers plant trees." ne demek? | Toprağı korumak için çiftçiler ağaç diker. | Toprak çiftçileri ve ağaçları korur. | Çiftçiler toprağı koruyup ağaç dikti. | cümle başında to + fiil: -mek için.
+
+@ders d13|Koşul cümleleri: if|Üç temel kalıp.
+# Genel doğru ve olası gelecek
+if + geniş zaman, sonuç geniş zaman ya da will.
+> If you heat ice, it melts. || Buzu ısıtırsan erir.
+> If it rains, the river will rise. || Yağmur yağarsa nehir yükselecek.
+# Şu an gerçek olmayan
+if + geçmiş zaman, would + fiil. Türkçe: "-se -ırdı".
+> If the Earth had no atmosphere, it would be very cold. || Dünya'nın atmosferi olmasaydı çok soğuk olurdu.
+# Geçmişte olmamış
+if + had + 3. hâl, would have + 3. hâl.
+> If they had tested the water, they would have found the bacteria. || Suyu test etselerdi bakteriyi bulurlardı.
+! "Had they tested the water, ..." de aynı şeydir: if düşer, had başa gelir.
+? "If plants get no light, they die." ne demek? | Bitkiler ışık almazsa ölür. | Bitkiler ışık alırsa ölür. | Bitkiler ışık almadı ve öldü. | if + geniş zaman: genel doğru.
+? "If I had more time, I would study." cümlesi ne anlatır? | şu an zamanım yok | zamanım vardı ve çalıştım | yarın kesin çalışacağım | Geçmiş zaman + would: şu an gerçek olmayan durum.
+? "Had the dam been stronger, it would not have broken." ne demek? | Baraj daha sağlam olsaydı yıkılmazdı. | Baraj sağlamdı ve yıkılmadı. | Baraj sağlam olursa yıkılmaz. | Had başta: "eğer ... olsaydı".
+
+@ders d14|Karşılaştırma: daha, en, ne kadar... o kadar|more, -er, than, the most.
+# daha: -er ya da more, ... than
+> Jupiter is larger than Earth. || Jüpiter Dünya'dan büyüktür.
+> Gold is more expensive than iron. || Altın demirden pahalıdır.
+# en: the -est ya da the most
+> the deepest point in the ocean || okyanustaki en derin nokta
+> the most common gas || en yaygın gaz
+# as ... as: kadar
+> Some fish are as small as a fingernail. || Bazı balıklar bir tırnak kadar küçüktür.
+# the more..., the more...: ne kadar..., o kadar...
+> The higher you climb, the colder it gets. || Ne kadar yükseğe çıkarsan hava o kadar soğur.
+? "Light travels faster than sound." ne demek? | Işık sesten hızlı yol alır. | Ses ışıktan hızlı yol alır. | Işık ses kadar hızlıdır. | faster than: -den hızlı.
+? "The more we learn, the more we ask." ne demek? | Ne kadar çok öğrenirsek o kadar çok sorarız. | Çok öğrenir ama az sorarız. | Daha fazla öğrenmeliyiz ve sormalıyız. | the more..., the more: ne kadar..., o kadar.
+? "as hot as the Sun" ne demek? | Güneş kadar sıcak | Güneş'ten sıcak | en sıcak güneş | as...as: kadar.
+
+@ders d15|Uzun cümle nasıl çözülür|Sınavdaki uzun cümleler için 5 adım.
+# Adımlar
+1) Bağlaçları işaretle (although, because, which...). Her biri yeni bir parça başlatır.
+2) Ana cümlenin fiilini bul.
+3) O fiilin öznesini bul (of ile uzayabilir).
+4) Ara parçaları (which..., ...ed by, virgül arası) şimdilik parantez içine al.
+5) Önce ana cümleyi çevir, sonra parçaları ekle. Fiil Türkçede sona gider.
+# Örnek
+> Although coral reefs cover less than one percent of the ocean floor, they support about a quarter of all marine species. || Mercan resifleri okyanus tabanının yüzde birinden azını kaplasa da bütün deniz türlerinin yaklaşık dörtte birine ev sahipliği yapar.
+Parçala: (Although coral reefs cover less than one percent of the ocean floor) + they support + about a quarter of all marine species.
+> The heat that is trapped by greenhouse gases warms the surface of the planet. || Sera gazlarının tuttuğu ısı gezegenin yüzeyini ısıtır.
+Parçala: The heat (that is trapped by greenhouse gases) + warms + the surface of the planet.
+? "The rise in sea level caused by melting ice threatens many cities." cümlesinin ana fiili? | threatens | caused | melting | "caused by melting ice" ara parçadır; asıl fiil threatens.
+? Aynı cümlenin ana öznesi hangisi? | The rise in sea level | melting ice | many cities | Fiilin yaptığını yapan: deniz seviyesindeki yükselme.
+? Bilmediğin bir kelime çıkarsa ilk ne yapmalısın? | fiili ve özneyi bulup devam etmek | cümleyi bırakmak | her kelimeyi tek tek çevirmek | İskeleti bulunca bilinmeyen kelimenin anlamı çoğu zaman tahmin edilir.
+
+@ders d16|Sınav sorularında taktik|80 soru, 180 dakika, yanlış doğruyu götürmez.
+# Genel
+Boş bırakma. Puan = doğru sayısı × 1,25. Takıldığın soruyu işaretle, geç, sonra dön.
+# Kelime ve edat (1-12)
+Önce boşluğun cümlede ne olduğuna bak (fiil mi, isim mi). Edatta yanındaki fiili ya da sıfatı ara: depend ... on.
+# Dil bilgisi ve boşluklu metin (13-30)
+Zaman ipuçları: in 1990 (geçmiş), since (have + 3. hâl), by the time (had). Bağlaçta iki parçanın ilişkisine bak: neden mi, zıtlık mı?
+# Cümle tamamlama ve çeviri (31-53)
+Çeviride önce ana fiilin zamanını ve olumlu/olumsuz olduğunu kontrol et; yanlış şıkların çoğu buradan elenir. Sonra özneyi ve sayıları karşılaştır.
+# Paragraf soruları (54-65)
+Boşluktan sonraki cümlede this, such, however gibi kelimeler önceki cümleyi işaret eder. Anlamı bozan cümle, konuya uzaktan benzeyen ama başka şeyden söz edendir.
+# Okuma (66-80)
+Önce soruyu oku, sonra parçada o yeri ara. Cevap parçada yazanın başka sözlerle söylenmiş hâlidir. Kendi bilgini değil parçayı kullan.
+! Bu taktikler genel yol gösterir; her soruda işe yaramayabilir.
+? Yanlış cevap doğruyu götürür mü? | Hayır | Evet, dört yanlış bir doğruyu | Evet, her yanlış bir doğruyu | Bu yüzden hiçbir soruyu boş bırakma.
+? Çeviri sorusunda ilk neyi kontrol edersin? | ana fiilin zamanını ve olumlu/olumsuzluğunu | en uzun şıkkı | ilk kelimeyi | Yanlış şıklar en çok burada elenir.
+? Boşluktan sonra "Such a material..." geliyorsa boşlukta ne olmalı? | bir malzemeyi tanıtan cümle | zıt bir örnek | parçanın sonucu | "such a" daha önce anılan bir şeyi işaret eder.

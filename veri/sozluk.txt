@@ -1,0 +1,126 @@
+# Okuma parçalarında kelimeye dokununca çıkan anlamlar (parçadaki anlamıyla). "kelime=anlam", "|" ile ayrılır.
+# Burada olmayan kelimeler kelime listesinden alınır. araclar/okuma_uret.py eksik kalanı bildirir.
+once=bir kez; bir zamanlar; -ince | since=o zamandan beri; -den beri; -dığı için | delay=gecikme; geciktirmek
+a=bir | abandoned=bırakılmış, terk edilmiş | able=yapabilen (be able to: -ebilmek) | about=hakkında; yaklaşık | according=göre (according to)
+achieved=ulaştı, başardı | acids=asitler | active=etkin | added=ekledi, eklendi | addition=ekleme (in addition: ayrıca)
+afraid=korkmuş | africa=Afrika | after=-den sonra | again=yine, tekrar | against=karşı | ago=önce | agree=aynı fikirde olmak | air=hava
+alexander=Alexander (özel ad) | algae=algler, su yosunları | ali=Ali (özel ad) | all=hepsi, bütün | almost=neredeyse
+alphafold=AlphaFold (yapay zekâ sisteminin adı) | alphafold's=AlphaFold'un | already=zaten, şimdiden | also=ayrıca, de/da | always=her zaman
+amino=amino | amounts=miktarlar | an=bir | analysis=inceleme, analiz | ancestors=atalar | ancient=eski, antik | and=ve
+animal=hayvan | animals=hayvanlar | another=başka bir | antibiotics=antibiyotikler | antibodies=antikorlar | appear=görünmek
+are=-dır, -dırlar (olmak) | around=çevresinde; yaklaşık | arrive=varmak, ulaşmak | arrives=ulaşır | ask=sormak | asks=sorar
+asleep=uyur hâlde | astronomers=gök bilimciler | astronomically=akıl almaz ölçüde | at=-de, -da | aunt=teyze, hala | author=yazar
+available=ulaşılabilir, mevcut | awake=uyanık | away=uzağa (walk away: uzaklaşmak) | ay=Ay | back=arka; geri | backs=sırtlar
+bacteria=bakteriler | ball=top | based=dayalı | batteries=piller, aküler | battery=pil | be=olmak | bean=fasulye
+become=olmak, hâline gelmek | becomes=olur, hâline gelir | bee=arı | been=olmuş (be'nin 3. hâli) | bees=arılar | before=-meden önce
+believe=inanmak | below=altında | beneath=altında | best=en iyi | better=daha iyi | between=arasında | big=büyük | bigger=daha büyük
+billions=milyarlar | bleached=beyazlamış | bleaching=beyazlama | bodies=vücutlar | body=vücut, gövde | bone=kemik | bones=kemikler
+bottle=şişe | brain=beyin | bread=ekmek | break=kırmak, ayrılmak | breaks=kırar, ayrılır | breathes=solur | bright=parlak
+brighter=daha parlak | broken=kırılmış, parçalanmış | brush=fırça | build=kurmak; birikmek (build up) | buildings=binalar | builds=kurar
+but=ama | by=tarafından; ile; -e kadar | c=C | calcium=kalsiyum | called=adlı, denen; adını verdi | calm=sakin | camel=deve | camels=develer
+can=-ebilir | cannot=-emez | carbon=karbon | carbonate=karbonat | carefully=dikkatle | carried=taşınır, taşınmış | carry=taşımak; yürütmek (carry out)
+cells=hücreler | centimetres=santimetre | century=yüzyıl | certain=belirli, bazı | chain=zincir | chance=şans, olasılık | chances=olasılıklar
+changed=değiştirdi | changes=değişir, değişiklikler | cheapest=en ucuz | chemical=kimyasal | chemicals=kimyasal maddeler
+chemosynthesis=kemosentez | children=çocuklar | clams=deniz tarakları | clean=temiz; temizlemek | cleaned=temizledik; temizlendi
+cleaning=temizleme | clock=saat | clouds=bulutlar | cold=soğuk | collecting=toplama | colour=renk | come=gelmek | comes=gelir
+communities=topluluklar | community=toplum, topluluk | comparing=karşılaştırarak | completed=tamamlanmış | completely=tamamen
+computer=bilgisayar | conditions=koşullar | contain=içermek | contaminated=kirlenmiş | continues=sürer | continuous=sürekli
+coral=mercan | corals=mercanlar | correct=doğru | correctly=doğru biçimde | could=-ebilirdi, -ebildi | countries=ülkeler
+cover=örtmek, kaplamak | covered=kaplanmış | cup=bardak, fincan | cycles=döngüler | dance=dans; dans etmek | dances=dans eder
+dark=karanlık | darkness=karanlık | day=gün, gündüz | days=günler | dead=ölü | decades=on yıllar | deep=derin | deeper=daha derine
+degree=derece | degrees=derece | delayed=geciktirdi | denisovans=Denisovalılar (eski bir insan grubu) | deniz=Deniz (özel ad)
+depend=bağlı olmak (depend on) | depending=bağlı olarak | depends=bağlıdır | deserts=çöller | designed=tasarlanmış | designing=tasarlamak
+desk=masa | determined=belirlenmiş, belirledi | determines=belirler | determining=belirlemek | developing=geliştirmek; geliştiriyor
+did=yaptı (geçmiş zaman yardımcısı) | dies=ölür | difficult=zor | difficulties=güçlükler | digesting=sindirmek | digestion=sindirim
+dimensional=boyutlu | dioxide=dioksit | directly=doğrudan | disappears=yok olur | discovery=keşif | disease=hastalık | diseases=hastalıklar
+distance=uzaklık | distances=uzaklıklar | distant=uzak | divided=bölünmüş | dna=DNA (kalıtım molekülü) | do=yapmak | does=yapar (soru/olumsuz yardımcısı)
+dough=hamur | down=aşağı | dreams=rüyalar | drink=içmek | drinking=içme | drinks=içer | drop=damla | drugs=ilaçlar | dry=kuru, kurak
+during=sırasında | dust=toz | e=E | each=her bir | earlier=daha önceki, daha eski | early=erken, ilk | earth=Dünya | earthquake=deprem
+earthquakes=depremler | easily=kolayca | easy=kolay | eats=yer | ecosystems=ekosistemler | eight=sekiz | electric=elektrik
+electricity=elektrik | electrons=elektronlar | elif=Elif (özel ad) | elsewhere=başka yerde | encouraged=yöneltti, teşvik etti | energy=enerji
+engineers=mühendisler | enormous=muazzam, çok büyük | enough=yeterince | enter=girmek, karışmak | entire=bütün, tüm | environments=ortamlar
+ernst=Ernst (özel ad) | even=hatta, bile | every=her | exactly=tam olarak | exam=sınav | example=örnek (for example: örneğin) | exist=var olmak
+existed=vardı | expanding=genişliyor | expansion=genişleme | expel=dışarı atmak | experiment=deney | experimental=deneysel
+experiments=deneyler | explain=açıklamak | explanation=açıklama | exploring=araştıran, keşfeden | extremely=son derece | eyes=gözler
+fact=gerçek | fades=azalır, sönükleşir | faint=sönük | fall=düşmek; yağış | fallen=düştü | falls=düşer | far=uzak; çok (far more: çok daha)
+farther=daha uzak | fast=hızlı | faster=daha hızlı | fat=yağ | father=baba | few=birkaç; az | fighting=savaşmak | fills=doldurur
+finds=bulur | finger=parmak | first=ilk | fish=balık | five=beş | fleming=Fleming (özel ad) | flies=uçar | floats=yüzer (batmaz)
+floor=taban, zemin | florey=Florey (özel ad) | flour=un | flower=çiçek | flowers=çiçekler | fold=katlanmak | folds=katlanır | food=yiyecek, besin
+for=için; boyunca | form=biçim; oluşturmak | formed=oluştu | forms=biçimler; oluşturur | fossils=fosiller | found=buldu; bulunmuş
+fragments=parçalar | freely=serbestçe, ücretsiz | frees=serbest bırakır | freezer=buzluk | freezes=donar | friends=arkadaşlar
+from=-den, -dan | fruit=meyve | galaxies=galaksiler | galaxy=galaksi | garden=bahçe | gas=gaz | genetic=genetik | genomes=genomlar (bütün genler)
+get=almak, elde etmek; -leşmek | gets=alır; -leşir | giant=dev | give=vermek | gives=verir | glass=cam; bardak | global=küresel
+goes=gider | grandfather=dede | green=yeşil | group=grup | growing=büyüyen | grows=büyür | gut=bağırsak | had=sahipti; -mıştı
+half=yarım | hand=el (on the other hand: öte yandan) | handle=ellemek, tutmak | happen=olmak, meydana gelmek | hard=sert; zor | harmless=zararsız
+has=sahip; -mıştır | have=sahip olmak; -mış | he=o (erkek) | health=sağlık | hears=duyar | heat=ısı; ısıtmak | hedgehog=kirpi | hedgehogs=kirpiler
+helps=yardım eder | her=onun; ona (kadın) | highly=son derece | him=ona (erkek) | his=onun (erkek) | history=tarih | hits=çarpar | holes=delikler
+holiday=tatil | home=ev, yuva | hosts=konaklar (ev sahibi canlılar) | hot=sıcak | hour=saat | how=nasıl | howard=Howard (özel ad) | huge=çok büyük
+human=insan | humans=insanlar | hump=hörgüç | hundred=yüz | hundreds=yüzlerce | hydrogen=hidrojen | i=ben | ice=buz | icy=buzlu | ideas=düşünceler
+identified=tanımlandı | if=eğer | ill=hasta | important=önemli | impossible=imkânsız | in=içinde, -de | includes=içerir | infections=enfeksiyonlar
+inferred=çıkarılabilir (it can be inferred: çıkarılabilir) | infinite=sonsuz | information=bilgi | infrared=kızılötesi | insect=böcek | inside=içinde
+intelligence=zekâ | interacts=etkileşir | interested=ilgili | into=içine; -e | invader=istilacı | is=-dır (olmak) | it=o (nesne, hayvan) | its=onun
+james=James (özel ad) | journey=yolculuk | keeps=tutar, saklar | killed=öldürdü | know=bilmek | knowing=bilmek | knowledge=bilgi | known=bilinen
+laboratories=laboratuvarlar | laboratory=laboratuvar | lamp=lamba | land=kara, toprak | large=büyük | last=son | later=daha sonra | laughs=güler
+launched=fırlatıldı | learn=öğrenmek | learned=öğrendi | leaves=ayrılır | led=yol açtı | left=ayrılmış; sol | less=daha az | level=düzey | lies=yatar, bulunur
+life=yaşam | light=ışık; hafif | lighter=daha hafif | lights=ışıklar | like=gibi; benzemek | likely=olası | limiting=sınırlamak | litres=litre | little=küçük; az
+live=yaşamak | lived=yaşadı | lives=yaşar; hayatlar | living=yaşayan, canlı | local=yerel | long=uzun | longer=daha uzun (no longer: artık değil)
+look=bakmak | looked=baktı | looks=bakar; görünür | lose=kaybetmek | lot=çok (a lot of) | made=yaptı; yapılır | make=yapmak | makes=yapar | many=birçok
+marine=denizle ilgili, deniz | material=madde, malzeme | matter=madde | maximum=en yüksek değer | may=-ebilir (olasılık) | mean=anlamına gelmek
+means=demektir | meet=buluşmak, karşılaşmak | meets=karşılaşır | mehmet=Mehmet (özel ad) | memory=bellek, hafıza | mention=söz etmek
+mentioned=sözü edilen | metal=metal | methods=yöntemler | metres=metre | microbes=mikroplar | microplastics=mikroplastikler | might=-ebilirdi, belki
+milder=daha hafif | millimetres=milimetre | million=milyon | millions=milyonlarca | mineral=mineral | minerals=mineraller | minutes=dakika
+mirror=ayna | mix=karıştırmak | mle=ME (mle: Türkçe) | models=modeller | molecules=moleküller | months=aylar | moon=Ay; uydu | moons=uydular
+more=daha çok | morning=sabah | most=çoğu; en | mother=anne | mould=küf | mountain=dağ | mountains=dağlar | mouth=ağız | mouths=ağızlar
+move=hareket etmek | moving=hareket eden | much=çok | multiply=çoğalmak | must=-meli, gerekli | my=benim | neanderthal=Neandertal (eski bir insan türü)
+near=yakınında | necessarily=zorunlu olarak (not necessarily: mutlaka değil) | necessary=gerekli | nectar=nektar (çiçek özü) | need=ihtiyaç duymak; ihtiyaç
+needed=gerekli | needs=ihtiyaç duyar | neither=ne ... ne de | never=asla | new=yeni | next=sonraki | ngilizce=İngilizce | night=gece | no=hayır; hiç
+noise=ses, gürültü | none=hiçbiri, hiç | nor=ne de | normal=normal | north=kuzey | nose=burun | not=değil | now=şimdi | number=sayı
+object=cisim, nesne | observations=gözlemler | occur=meydana gelmek | occurs=meydana gelir | ocean=okyanus | oceans=okyanuslar | of=-nın, -den
+off=(turn off: kapatmak) | offer=sunmak | often=sık sık, çoğu zaman | oil=yağ | old=eski, yaşlı | on=üzerinde | one=bir | only=yalnızca
+opened=açtı | openings=açıklıklar | opens=açılır | or=veya | organic=organik | organisms=organizmalar, canlılar | other=diğer | our=bizim
+out=dışarı | outer=dış | outside=dışında | over=üzerinde; boyunca | overcome=aşmak, üstesinden gelmek | overfishing=aşırı avlanma
+oxidising=yükseltgeyerek (oksitleyerek) | pacific=Pasifik | panel=panel | panels=paneller | paper=kâğıt | paragraph=paragraf | part=parça, bölüm
+particles=parçacıklar | particular=belirli | partnership=ortaklık | passage=parça (metin) | past=geçmiş | path=patika, yol | penicillin=penisilin
+people=insanlar | percent=yüzde | period=dönem | phone=telefon | piece=parça | pieces=parçalar | places=yerler | plant=bitki | plants=bitkiler
+plastic=plastik | plastics=plastikler | plate=kap, levha | plates=kaplar, levhalar | pole=kutup | pollen=polen | population=nüfus, topluluk
+powder=toz | power=güç, elektrik | powerful=güçlü | practically=neredeyse | predicted=tahmin edilen, öngördü | predicting=tahmin etmek
+predictions=tahminler | preparation=hazırlık | preparing=hazırlanıyor | preservation=korunma | preserved=korunmuş | pressures=baskılar
+prevented=önlenir | price=fiyat | problem=sorun | produces=üretir | producing=üretmek; üretiyor | production=üretim | programs=programlar
+progress=ilerleme | projects=projeler | properly=düzgün biçimde | protects=korur | proteins=proteinler | proved=kanıtladı | provide=sağlamak
+put=koymak | puts=koyar | quarter=çeyrek, dörtte bir | quickly=hızla | quite=oldukça | rather=oldukça (rather than: yerine) | re=(re-examine: yeniden)
+reach=ulaşmak | reaches=ulaşır | reactions=tepkimeler | read=okumak | real=gerçek | reason=neden | recent=son, yakın zamandaki | recognise=tanımak
+reconsider=yeniden düşünmek | recovering=elde etmek, geri kazanmak | recovers=toparlanır | recovery=toparlanma | reduces=azaltır | reducing=azaltmak
+reefs=resifler | reflects=yansıtır | regions=bölgeler | released=açığa çıkan; salan | reliably=güvenilir biçimde | rem=REM (hızlı göz hareketi evresi)
+remains=kalır; kalıntılar | remember=hatırlamak | repeat=tekrarlanmak | research=araştırma | researchers=araştırmacılar | response=tepki
+rest=dinlenme | result=sonuç (as a result: sonuç olarak) | results=sonuçlar | return=geri dönmek; karşılık (in return) | returned=döndü
+revealed=ortaya çıkardı | rich=zengin | richer=daha zengin | rise=yükselmek | rivers=nehirler | rocks=kayalar | room=oda | sad=üzgün
+safe=güvenli | salt=tuz | same=aynı | sand=kum | save=kurtarmak, korumak | saved=kurtardı | saves=korur, biriktirir | saw=gördü | say=söylemek
+says=der | scientist=bilim insanı | scientists=bilim insanları | sea=deniz | seabed=deniz tabanı | seabirds=deniz kuşları | seawater=deniz suyu
+second=ikinci | see=görmek | seed=tohum | seeds=tohumlar | seen=görülmüş | sees=görür | sends=gönderir | sensitive=hassas, duyarlı
+sequence=dizilim, sıra | several=birkaç | shape=şekil | shapes=şekiller | she=o (kadın) | shelter=barındırmak | shine=parlamak | short=kısa
+show=göstermek | showed=gösterdi | shown=gösterilmiş | shows=gösterir | silicon=silisyum | similar=benzer | simple=basit | single=tek
+sink=batmak | sinking=çöken, batan | skeleton=iskelet | skeletons=iskeletler | sky=gökyüzü | sleep=uyku; uyumak | sleeping=uyumak
+slide=kaymak | slow=yavaş | slowly=yavaşça | small=küçük | smaller=daha küçük | smiles=gülümser | snow=kar | so=bu yüzden; öyle | soft=yumuşak
+soil=toprak | solar=güneşle ilgili | solved=çözdü | some=bazı, biraz | soon=kısa sürede | sources=kaynaklar | south=güney | space=uzay; yer
+spectrum=tayf (ışık aralığı) | speed=hız | spend=geçirmek, harcamak | stages=evreler | star=yıldız | started=başladı | starves=aç kalır
+stay=kalmak | stays=kalır | still=hâlâ | stone=taş | stop=durdurmak | stopped=durdu | stored=biriken, depolanan | stores=depolar
+strengthened=pekişir, güçlenir | stress=gerilim, stres | stretched=gerilmiş | stretches=gerer | structures=yapılar | students=öğrenciler
+studied=incelendi | study=çalışmak; incelemek | studying=çalışma; inceliyor | substance=madde | substances=maddeler | such=böyle, gibi (such as: örneğin)
+suddenly=aniden | sugar=şeker | suggest=öne sürmek, göstermek | sulphide=sülfür | summer=yaz | sun=Güneş | sunlight=güneş ışığı
+supply=sağlamak; kaynak | supported=desteklenen | surface=yüzey | surfaces=yüzeyler | surprising=şaşırtıcı | surrounding=çevredeki
+survival=hayatta kalma | swallow=yutmak | sweat=terlemek | system=sistem | take=almak; sürmek | takes=alır; sürer | task=iş, görev
+telescope=teleskop | telescope's=teleskobun | telescopes=teleskoplar | tells=anlatır, söyler | temperature=sıcaklık | ten=on | term=vade (long-term: uzun vadeli)
+than=-den (karşılaştırma) | that=o, şu; ki; -en/-an | the=belirli olan şeyi gösterir (çoğu kez çevrilmez) | their=onların | them=onları, onlara
+then=sonra; o zaman | there=orada; var (there is/are) | these=bunlar | they=onlar | thing=şey, varlık | third=üçüncü, üçte bir | thirsty=susamış
+this=bu | those=şunlar, -enler | though=gerçi, ancak | thousand=bin | thousands=binlerce | three=üç | through=içinden, yoluyla | throw=atmak
+time=zaman | tiny=minicik | tissues=dokular | to=-e; -mek için | today=bugün | together=birlikte | tonnes=ton | tools=aletler | torch=el feneri
+touch=dokunmak | towards=-e doğru | travels=yol alır | tree=ağaç | tried=çalıştı, denedi | true=doğru | tube=tüp | turn=dönmek, çevirmek
+turns=döner, dönüşür | twice=iki kat | two=iki | understanding=anlamak | understood=anladı | universe=evren | unknown=bilinmeyen
+unlike=-den farklı olarak | up=yukarı | us=bizi, bize | use=kullanmak | used=kullanılır; kullandı | uses=kullanır | usual=olağan | usually=genellikle
+vaccinated=aşılanmış | very=çok | view=görüş, bakış | village=köy | viruses=virüsler | visible=görünür | vivid=canlı, net | wait=beklemek
+waits=bekler | walk=yürümek | walks=yürür | wants=ister | war=savaş | warm=ılık, sıcak | warmer=daha sıcak | warming=ısınma | warmth=sıcaklık
+was=idi | waste=atık | water=su | wavelengths=dalga boyları | waves=dalgalar | way=yol, biçim | ways=yollar | we=biz | webb=Webb (özel ad)
+weeks=haftalar | well=iyi; iyice | were=idiler | what=ne; -dığı şey | wheels=çarklar | when=ne zaman; -ince | where=nerede; -dığı yer | which=ki o; hangi
+white=beyaz | who=kim; -en (kişi) | whole=bütün | whose=-nın (kimin) | why=neden | will=-ecek | wind=rüzgâr | window=pencere | with=ile
+within=içinde | without=-sız, olmadan | work=çalışma; çalışmak | world=dünya | worms=solucanlar | would=-ecekti, -ırdı | year=yıl | years=yıllar
+yeast=maya | yellow=sarı | you=sen, siz | zeynep=Zeynep (özel ad)

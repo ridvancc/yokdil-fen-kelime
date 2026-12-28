@@ -1,0 +1,341 @@
+# Seviyeli okuma parçaları. Hepsi bu uygulama için özgün yazıldı.
+# @parca kimlik|seviye (1-3)|Türkçe başlık
+# "İngilizce cümle || Türkçe çeviri"; boş satır yeni paragraf.
+# "? soru | doğru cevap | yanlış | yanlış | cevabın geçtiği cümle numarası"
+
+@parca o01|1|Elif'in fasulyesi
+Elif has a small seed. || Elif'in küçük bir tohumu var.
+It is a bean seed. || Bu bir fasulye tohumu.
+She puts the seed in a cup with soil. || Tohumu içinde toprak olan bir bardağa koyar.
+She gives it water every day. || Ona her gün su verir.
+The cup is near the window. || Bardak pencerenin yanındadır.
+
+After five days, she sees a green stem. || Beş gün sonra yeşil bir gövde görür.
+The stem grows towards the light. || Gövde ışığa doğru büyür.
+Elif turns the cup. || Elif bardağı çevirir.
+The next day, the stem turns to the window again. || Ertesi gün gövde yine pencereye döner.
+Elif smiles. || Elif gülümser.
+Her plant wants the sun. || Bitkisi güneşi istiyor.
+? Elif tohumu nereye koyar? | toprak dolu bir bardağa | bir şişe suya | bahçeye | 3
+? Gövde neye doğru büyür? | ışığa | suya | Elif'e | 7
+
+@parca o02|1|Buz neden yüzer?
+Ali puts ice in a glass of water. || Ali bir bardak suya buz koyar.
+The ice does not sink. || Buz batmaz.
+It floats on the water. || Suyun üstünde yüzer.
+Ali asks his mother, "Why?" || Ali annesine "Neden?" diye sorar.
+
+His mother fills a bottle with water. || Annesi bir şişeyi suyla doldurur.
+She puts the bottle in the freezer. || Şişeyi buzluğa koyar.
+In the morning, the water is ice. || Sabah su buz olmuştur.
+The bottle is now bigger. || Şişe artık daha büyüktür.
+"Water takes more space when it freezes," she says. || "Su donunca daha çok yer kaplar," der.
+"So a cup of ice is lighter than a cup of water." || "Bu yüzden bir bardak buz, bir bardak sudan hafiftir."
+? Buz bardakta ne yapar? | suyun üstünde yüzer | dibe batar | hemen kaybolur | 3
+? Su donunca ne olur? | daha çok yer kaplar | daha az yer kaplar | ağırlığı iki katına çıkar | 9
+
+@parca o03|1|Gece gelen misafir
+It is night. || Gecedir.
+Mehmet hears a small noise in the garden. || Mehmet bahçede küçük bir ses duyar.
+He takes a lamp and goes out. || Bir lamba alıp dışarı çıkar.
+There is a hedgehog near the tree. || Ağacın yanında bir kirpi vardır.
+The animal is afraid. || Hayvan korkmuştur.
+It becomes a ball. || Top hâline gelir.
+
+Mehmet does not touch it. || Mehmet ona dokunmaz.
+He turns off the lamp and waits. || Lambayı kapatıp bekler.
+After a few minutes, the hedgehog opens. || Birkaç dakika sonra kirpi açılır.
+It eats an insect and walks away. || Bir böcek yer ve yürüyüp gider.
+Hedgehogs sleep in the day and look for food at night. || Kirpiler gündüz uyur, gece yiyecek arar.
+? Kirpi korkunca ne yapar? | top hâline gelir | ağaca çıkar | hızla koşar | 6
+? Kirpiler ne zaman yiyecek arar? | gece | sabah | öğlen | 11
+
+@parca o04|1|Ay'ın ışığı
+Zeynep looks at the Moon. || Zeynep Ay'a bakar.
+"The Moon is very bright," she says. || "Ay çok parlak," der.
+"Is it a lamp?" || "O bir lamba mı?"
+Her father laughs. || Babası güler.
+
+"No," he says. || "Hayır," der.
+"The Moon does not make light." || "Ay ışık üretmez."
+He takes a ball and a torch into a dark room. || Karanlık bir odaya bir top ve bir el feneri götürür.
+The torch is the Sun. || El feneri Güneş'tir.
+The ball is the Moon. || Top da Ay'dır.
+The light hits the ball, and Zeynep can see it. || Işık topa çarpar ve Zeynep onu görebilir.
+"We see the Moon because it reflects sunlight," her father says. || "Ay'ı güneş ışığını yansıttığı için görürüz," der babası.
+? Ay ışık üretir mi? | Hayır | Evet, gece | Evet, her zaman | 6
+? Ay'ı neden görürüz? | güneş ışığını yansıttığı için | içinde ateş olduğu için | çok sıcak olduğu için | 11
+
+@parca o05|1|Dedenin eski saati
+My grandfather has an old clock. || Dedemin eski bir saati var.
+One day, the clock stopped. || Bir gün saat durdu.
+He was sad. || Dedem üzüldü.
+I opened the back of the clock with him. || Saatin arkasını onunla birlikte açtım.
+We saw many small wheels. || Birçok küçük çark gördük.
+
+There was a lot of dust between the wheels. || Çarkların arasında çok toz vardı.
+The wheels could not turn. || Çarklar dönemiyordu.
+We cleaned them with a soft brush. || Onları yumuşak bir fırçayla temizledik.
+Then he put a drop of oil on the metal. || Sonra metalin üzerine bir damla yağ koydu.
+Oil reduces friction. || Yağ sürtünmeyi azaltır.
+The clock started again. || Saat yeniden çalıştı.
+? Saat neden çalışmıyordu? | çarkların arasında toz vardı | pili bitmişti | camı kırılmıştı | 6
+? Yağ ne işe yarar? | sürtünmeyi azaltır | tozu artırır | metali ısıtır | 10
+
+@parca o06|1|Küçük arı
+A bee leaves its home in the morning. || Bir arı sabah yuvasından çıkar.
+It looks for flowers. || Çiçek arar.
+It finds a yellow flower and drinks its nectar. || Sarı bir çiçek bulur ve nektarını içer.
+Some yellow powder stays on its body. || Vücudunda biraz sarı toz kalır.
+This powder is pollen. || Bu toz polendir.
+
+Then the bee flies to another flower. || Sonra arı başka bir çiçeğe uçar.
+Some pollen falls on this flower. || Polenin bir kısmı bu çiçeğe düşer.
+Now the flower can make seeds and fruit. || Artık çiçek tohum ve meyve üretebilir.
+When the bee goes home, it dances. || Arı yuvaya dönünce dans eder.
+The dance tells other bees where the flowers are. || Bu dans diğer arılara çiçeklerin yerini anlatır.
+? Arının vücudunda kalan sarı toz nedir? | polen | nektar | kum | 5
+? Arı neden dans eder? | çiçeklerin yerini anlatmak için | ısınmak için | uyumak için | 10
+
+@parca o07|1|Kayıp yol ve yıldız
+Two friends walk in the mountains. || İki arkadaş dağlarda yürür.
+The sun goes down, and they lose the path. || Güneş batar ve patikayı kaybederler.
+Their phone has no battery. || Telefonlarının şarjı yoktur.
+Can is afraid. || Can korkar.
+Deniz is calm. || Deniz sakindir.
+
+"Look at the sky," Deniz says. || "Gökyüzüne bak," der Deniz.
+"That star is the Pole Star." || "Şu yıldız Kutup Yıldızı."
+"It is always in the north." || "Her zaman kuzeydedir."
+Their village is south of the mountain. || Köyleri dağın güneyindedir.
+So they turn their backs to the star and walk. || Bu yüzden yıldızı arkalarına alıp yürürler.
+An hour later, they see the lights of the village. || Bir saat sonra köyün ışıklarını görürler.
+? Kutup Yıldızı hangi yöndedir? | kuzey | güney | doğu | 8
+? Köy dağın neresinde? | güneyinde | kuzeyinde | batısında | 9
+
+@parca o08|1|Ekmek neden kabarır?
+Ayşe makes bread with her aunt. || Ayşe teyzesiyle ekmek yapar.
+They mix flour, water, salt and yeast. || Un, su, tuz ve mayayı karıştırırlar.
+Yeast is a very small living thing. || Maya çok küçük bir canlıdır.
+They cover the dough and wait. || Hamurun üstünü örtüp beklerler.
+
+One hour later, the dough is twice as big. || Bir saat sonra hamur iki katı büyüklüktedir.
+"Who did this?" Ayşe asks. || "Bunu kim yaptı?" diye sorar Ayşe.
+Her aunt says, "The yeast." || Teyzesi "Maya," der.
+"Yeast eats sugar in the flour." || "Maya undaki şekeri yer."
+"It produces a gas called carbon dioxide." || "Karbondioksit denen bir gaz üretir."
+"The gas makes small holes in the bread." || "Gaz ekmeğin içinde küçük delikler yapar."
+? Maya nedir? | çok küçük bir canlı | bir tür tuz | bir tür un | 3
+? Hamuru büyüten nedir? | karbondioksit gazı | tuz | soğuk su | 9
+
+@parca o09|2|Antibiyotik nasıl bulundu?
+In 1928, a scientist called Alexander Fleming returned from a holiday. || 1928'de Alexander Fleming adlı bir bilim insanı tatilden döndü.
+On his desk, there were several glass plates with bacteria on them. || Masasında üzerinde bakteri olan birkaç cam kap vardı.
+One of the plates had a problem: a mould was growing on it. || Kaplardan birinde bir sorun vardı: üzerinde bir küf büyüyordu.
+Most people would throw such a plate away. || Çoğu insan böyle bir kabı atardı.
+Fleming looked at it carefully. || Fleming ona dikkatle baktı.
+
+Around the mould, there were no bacteria. || Küfün çevresinde hiç bakteri yoktu.
+He understood that the mould was producing a substance that killed them. || Küfün onları öldüren bir madde ürettiğini anladı.
+He called this substance penicillin. || Bu maddeye penisilin adını verdi.
+However, it was very difficult to produce in large amounts. || Ancak onu büyük miktarlarda üretmek çok zordu.
+
+More than ten years later, Howard Florey and Ernst Chain solved much of this problem. || On yıldan fazla bir süre sonra Howard Florey ve Ernst Chain bu sorunu büyük ölçüde çözdü.
+During the Second World War, penicillin saved many lives. || İkinci Dünya Savaşı sırasında penisilin birçok hayat kurtardı.
+Today, we know that antibiotics must be used carefully, because some bacteria become resistant to them. || Bugün antibiyotiklerin dikkatli kullanılması gerektiğini biliyoruz, çünkü bazı bakteriler onlara direnç kazanıyor.
+? Fleming kabın üzerinde ne fark etti? | küfün çevresinde bakteri olmadığını | bakterilerin küfü yediğini | camın çatladığını | 6
+? Penisilin ilk başta neden yaygınlaşmadı? | çok miktarda üretmek zordu | bakteriler zaten dirençliydi | kimse inanmadı ve çalışmayı yasakladı | 9
+? Antibiyotikler neden dikkatli kullanılmalı? | bazı bakteriler direnç kazanıyor | çok pahalı oldukları için | küf yaptıkları için | 12
+
+@parca o10|2|Çöldeki deve
+Deserts are very dry places. || Çöller çok kurak yerlerdir.
+They are often extremely hot during the day and cold at night. || Gündüz genellikle aşırı sıcak, gece soğukturlar.
+Camels can live there, although there is very little water. || Develer, çok az su olmasına rağmen orada yaşayabilir.
+How do they do this? || Bunu nasıl yaparlar?
+
+Many people believe that a camel stores water in its hump. || Birçok kişi devenin hörgücünde su depoladığına inanır.
+This is not true. || Bu doğru değildir.
+The hump is mainly fat, which the animal uses when food is scarce. || Hörgüç esas olarak yağdır; hayvan yiyecek azken bunu kullanır.
+
+A camel saves water in other ways. || Deve suyu başka yollarla korur.
+Its body temperature can rise by several degrees during the day, so it does not need to sweat much. || Vücut sıcaklığı gündüz birkaç derece yükselebilir, böylece çok terlemesi gerekmez.
+Its nose takes back some of the water from the air that it breathes out. || Burnu, verdiği soluktaki suyun bir kısmını geri alır.
+When a thirsty camel finds water, it can drink more than a hundred litres in a short time. || Susamış bir deve su bulunca kısa sürede yüz litreden fazla içebilir.
+? Devenin hörgücünde esas olarak ne vardır? | yağ | su | hava | 7
+? Deve neden çok terlemek zorunda değildir? | vücut sıcaklığı birkaç derece yükselebildiği için | gece yürüdüğü için | tüyü olmadığı için | 9
+
+@parca o11|2|Okyanustaki plastik
+Every year, millions of tonnes of plastic enter the oceans. || Her yıl milyonlarca ton plastik okyanuslara karışır.
+Much of it comes from land, carried by rivers and wind. || Bunun büyük kısmı nehirler ve rüzgârla karadan gelir.
+Unlike food or paper, most plastics decompose very slowly. || Yiyecek ya da kâğıdın aksine çoğu plastik çok yavaş ayrışır.
+Instead, sunlight and waves break them into smaller and smaller pieces. || Bunun yerine güneş ışığı ve dalgalar onları giderek küçülen parçalara ayırır.
+Pieces that are smaller than five millimetres are called microplastics. || Beş milimetreden küçük parçalara mikroplastik denir.
+
+Fish and seabirds may swallow these pieces because they look like food. || Balıklar ve deniz kuşları bu parçaları yiyeceğe benzedikleri için yutabilir.
+Microplastics have also been found in drinking water, in salt and even in the human body. || Mikroplastikler içme suyunda, tuzda ve hatta insan vücudunda da bulunmuştur.
+Researchers are still studying how they affect our health. || Araştırmacılar sağlığımızı nasıl etkilediklerini hâlâ inceliyor.
+
+Cleaning the whole ocean is almost impossible. || Bütün okyanusu temizlemek neredeyse imkânsızdır.
+Therefore, the most effective solution is to stop plastic before it reaches the water. || Bu yüzden en etkili çözüm, plastiği suya ulaşmadan durdurmaktır.
+This means producing less waste and collecting it properly. || Bu da daha az atık üretmek ve onu düzgün toplamak demektir.
+? Mikroplastik ne demek? | 5 milimetreden küçük plastik parçaları | 5 metreden uzun plastikler | suda hızla eriyen plastik | 5
+? Yazara göre en etkili çözüm hangisi? | plastiği suya ulaşmadan durdurmak | bütün okyanusu süzmek | balık avını durdurmak | 10
+
+@parca o12|2|Uyurken beynimiz
+We spend about one third of our lives asleep. || Hayatımızın yaklaşık üçte birini uyuyarak geçiririz.
+For a long time, sleep was seen as a simple rest. || Uzun süre uyku basit bir dinlenme olarak görüldü.
+However, the brain remains very active during the night. || Ancak beyin gece boyunca çok etkin kalır.
+
+While we sleep, the brain goes through several stages that repeat in cycles. || Uyurken beyin döngüler hâlinde tekrarlanan birkaç evreden geçer.
+In one of them, called REM sleep, our eyes move quickly and most vivid dreams occur. || REM uykusu denen evrede gözlerimiz hızlı hareket eder ve canlı rüyaların çoğu görülür.
+Deep sleep, on the other hand, is important for the body to recover. || Derin uyku ise vücudun toparlanması için önemlidir.
+
+Sleep also helps memory. || Uyku belleğe de yardım eder.
+Information that we learn during the day is strengthened during the night. || Gündüz öğrendiğimiz bilgiler gece pekişir.
+For this reason, students who study and then sleep well often remember more than those who stay awake all night. || Bu nedenle çalışıp sonra iyi uyuyan öğrenciler, sabaha kadar uyanık kalanlardan çoğu zaman daha çok şey hatırlar.
+If you are preparing for an exam, sleeping is part of studying. || Bir sınava hazırlanıyorsan uyumak çalışmanın bir parçasıdır.
+? Canlı rüyaların çoğu hangi evrede görülür? | REM uykusunda | derin uykuda | uyanıkken | 5
+? Parçaya göre gece uyanık kalıp çalışan öğrenci için ne söylenebilir? | genellikle daha az hatırlar | her zaman daha yüksek puan alır | daha iyi dinlenir | 9
+
+@parca o13|2|Güneş enerjisi
+The Sun sends an enormous amount of energy to the Earth. || Güneş Dünya'ya muazzam miktarda enerji gönderir.
+Solar panels turn a part of this energy into electricity. || Güneş panelleri bu enerjinin bir kısmını elektriğe dönüştürür.
+They are usually made of silicon, a material found in sand. || Genellikle kumda bulunan bir madde olan silisyumdan yapılırlar.
+When light hits the panel, it frees electrons, and these moving electrons form an electric current. || Işık panele çarpınca elektronları serbest bırakır; hareket eden bu elektronlar elektrik akımı oluşturur.
+
+In recent decades, the price of solar panels has fallen dramatically. || Son on yıllarda güneş panellerinin fiyatı çarpıcı biçimde düştü.
+As a result, solar power is now one of the cheapest sources of new electricity in many countries. || Sonuç olarak güneş enerjisi artık birçok ülkede en ucuz yeni elektrik kaynaklarından biridir.
+
+There is, however, an obvious problem: the Sun does not shine at night. || Ancak açık bir sorun vardır: Güneş gece parlamaz.
+Clouds also reduce production. || Bulutlar da üretimi azaltır.
+For this reason, engineers are developing better batteries to store energy for later use. || Bu nedenle mühendisler enerjiyi sonra kullanmak üzere depolamak için daha iyi piller geliştiriyor.
+? Paneller genellikle neden yapılır? | silisyumdan | demirden | plastikten | 3
+? Güneş enerjisinin parçada söylenen sorunu nedir? | gece üretim olmaması | panellerin giderek pahalanması | kumun tükenmesi | 7
+
+@parca o14|2|Depremi önceden bilebilir miyiz?
+The outer part of the Earth is not a single piece. || Dünya'nın dış kısmı tek parça değildir.
+It is divided into large plates that move very slowly, only a few centimetres a year. || Yılda yalnızca birkaç santimetre, çok yavaş hareket eden büyük levhalara bölünmüştür.
+Where two plates meet, stress can build up in the rocks for many years. || İki levhanın buluştuğu yerlerde kayalarda yıllarca gerilim birikebilir.
+When the rocks suddenly break or slide, this stored energy is released as an earthquake. || Kayalar aniden kırılır ya da kayarsa biriken bu enerji deprem olarak açığa çıkar.
+
+Scientists know quite well where large earthquakes are likely to happen. || Bilim insanları büyük depremlerin nerede olabileceğini oldukça iyi bilir.
+What they cannot do is say exactly when one will occur. || Yapamadıkları şey, tam olarak ne zaman olacağını söylemektir.
+No method has yet been able to predict the day of a large earthquake reliably. || Henüz hiçbir yöntem büyük bir depremin gününü güvenilir biçimde tahmin edememiştir.
+
+This is why preparation is so important. || Hazırlığın bu kadar önemli olmasının nedeni budur.
+Buildings that are designed correctly can save thousands of lives. || Doğru tasarlanmış binalar binlerce hayat kurtarabilir.
+? Deprem enerjisi ne zaman açığa çıkar? | kayalar aniden kırıldığında ya da kaydığında | levhalar durduğunda | hava çok ısındığında | 4
+? Bilim insanları neyi yapamaz? | depremin tam zamanını söylemeyi | depremlerin olası yerlerini belirlemeyi | sağlam bina tasarlamayı | 6
+
+@parca o15|2|Aşılar bağışıklığa ne öğretir?
+Our immune system protects us against harmful organisms such as viruses and bacteria. || Bağışıklık sistemimiz bizi virüs ve bakteri gibi zararlı organizmalara karşı korur.
+When it meets an invader for the first time, its response can be slow. || Bir istilacıyla ilk kez karşılaştığında tepkisi yavaş olabilir.
+This gives the invader time to multiply and make us ill. || Bu, istilacıya çoğalıp bizi hasta etmesi için zaman verir.
+
+A vaccine shows the immune system a harmless form or a part of the invader. || Aşı, bağışıklık sistemine istilacının zararsız bir biçimini ya da bir parçasını gösterir.
+The body produces antibodies against it and keeps some memory cells. || Vücut ona karşı antikor üretir ve bir miktar bellek hücresi saklar.
+If the real organism arrives later, these cells recognise it and react much more quickly. || Gerçek organizma sonradan gelirse bu hücreler onu tanır ve çok daha hızlı tepki verir.
+As a result, the disease is often prevented or becomes much milder. || Sonuçta hastalık çoğu zaman önlenir ya da çok daha hafif geçer.
+
+When most people in a community are immune, the disease cannot spread easily. || Bir toplumdaki insanların çoğu bağışık olunca hastalık kolay yayılamaz.
+This also protects those who cannot be vaccinated. || Bu, aşılanamayan kişileri de korur.
+? Aşı bağışıklık sistemine ne gösterir? | istilacının zararsız bir biçimini ya da parçasını | güçlü bir antibiyotiği | hasta bir hücreyi iyileştirmeyi | 4
+? Toplumun çoğu bağışık olunca ne olur? | hastalık kolay yayılamaz | virüsler daha hızlı çoğalır | bellek hücreleri yok olur | 8
+
+@parca o16|3|Karanlık okyanusta yaşam
+Sunlight fades rapidly as one goes deeper into the sea, and below about a thousand metres there is practically none. || Denizde derine indikçe güneş ışığı hızla azalır ve yaklaşık bin metrenin altında neredeyse hiç kalmaz.
+Because plants and algae cannot carry out photosynthesis in such darkness, most animals living there depend on organic particles that slowly sink from the surface. || Bitkiler ve algler böyle bir karanlıkta fotosentez yapamadığından, orada yaşayan hayvanların çoğu yüzeyden yavaşça çöken organik parçacıklara bağımlıdır.
+This continuous fall of material, often called marine snow, includes dead organisms and waste. || Sıklıkla deniz karı denen bu sürekli madde yağışı ölü canlıları ve atıkları içerir.
+
+In 1977, however, researchers exploring the floor of the Pacific made a surprising discovery. || Ancak 1977'de Pasifik tabanını araştıran bilim insanları şaşırtıcı bir keşif yaptı.
+Around openings that released hot, mineral-rich water, they found dense communities of giant tube worms, clams and other animals. || Sıcak ve mineral bakımından zengin su fışkırtan açıklıkların çevresinde dev tüp solucanları, deniz tarakları ve başka hayvanlardan oluşan kalabalık topluluklar buldular.
+These communities were far richer than the surrounding seabed. || Bu topluluklar çevredeki deniz tabanından çok daha zengindi.
+
+The explanation lies in bacteria that obtain energy from chemical reactions rather than from light. || Açıklama, enerjisini ışıktan değil kimyasal tepkimelerden elde eden bakterilerde yatar.
+By oxidising substances such as hydrogen sulphide, they produce organic matter, a process known as chemosynthesis. || Hidrojen sülfür gibi maddeleri yükseltgeyerek organik madde üretirler; bu sürece kemosentez denir.
+Some of these bacteria live inside the bodies of the tube worms, which have neither a mouth nor a gut. || Bu bakterilerin bir kısmı, ne ağzı ne de bağırsağı olan tüp solucanlarının vücudunda yaşar.
+In return for a safe home and a supply of chemicals, the bacteria provide their hosts with food. || Güvenli bir yuva ve kimyasal madde karşılığında bakteriler konaklarına besin sağlar.
+
+The discovery showed that entire ecosystems can be supported without depending directly on sunlight. || Bu keşif, ekosistemlerin bütünüyle doğrudan güneş ışığına bağlı olmadan da ayakta durabileceğini gösterdi.
+It has also led some scientists to ask whether similar forms of life might exist beneath the icy surfaces of certain moons. || Ayrıca bazı bilim insanlarının, benzer yaşam biçimlerinin bazı uyduların buzlu yüzeyleri altında bulunup bulunamayacağını sormasına yol açtı.
+? What is called "marine snow"? | dead organisms and waste sinking from the surface | ice that forms on the deep sea floor | hot water rich in minerals | 3
+? According to the passage, tube worms get their food from ----. | bacteria living inside their bodies | particles they take in through their mouths | plants growing near the openings | 10
+? Why does the author mention certain moons? | to suggest that life without sunlight might exist elsewhere | to explain how the openings were formed | to show that photosynthesis occurs in ice | 12
+
+@parca o17|3|Yapay zekâ ve proteinler
+Proteins carry out most of the work in living cells, from digesting food to fighting infections. || Proteinler, besinleri sindirmekten enfeksiyonlarla savaşmaya kadar canlı hücrelerdeki işlerin çoğunu yapar.
+Each protein is a long chain of amino acids that folds into a particular three-dimensional shape. || Her protein, belirli bir üç boyutlu şekle katlanan uzun bir amino asit zinciridir.
+This shape largely determines what the protein can do, so knowing it is essential for understanding diseases and designing drugs. || Bu şekil proteinin ne yapabileceğini büyük ölçüde belirler; bu yüzden onu bilmek hastalıkları anlamak ve ilaç tasarlamak için zorunludur.
+
+Determining the structure of a single protein in the laboratory, however, could take months or even years. || Ancak tek bir proteinin yapısını laboratuvarda belirlemek aylar, hatta yıllar alabiliyordu.
+For about half a century, scientists therefore tried to predict the shape directly from the sequence of amino acids. || Bu yüzden bilim insanları yaklaşık yarım yüzyıl boyunca şekli doğrudan amino asit diziliminden tahmin etmeye çalıştı.
+Progress was slow because a chain can fold in an astronomically large number of ways. || Bir zincir akıl almaz sayıda farklı biçimde katlanabildiği için ilerleme yavaştı.
+
+In 2020, an artificial intelligence system called AlphaFold achieved a level of accuracy that was often comparable to experimental methods. || 2020'de AlphaFold adlı bir yapay zekâ sistemi, çoğu zaman deneysel yöntemlerle karşılaştırılabilir bir doğruluk düzeyine ulaştı.
+It had learned from the structures of many proteins that researchers had previously determined by experiment. || Sistem, araştırmacıların daha önce deneyle belirlediği birçok proteinin yapısından öğrenmişti.
+Predicted structures for hundreds of millions of proteins have since been made freely available. || O zamandan beri yüz milyonlarca proteinin tahmin edilen yapısı ücretsiz erişime açıldı.
+
+This does not mean that laboratory work is no longer needed. || Bu, laboratuvar çalışmasına artık gerek kalmadığı anlamına gelmez.
+The predictions are less reliable for flexible regions, and they do not show every way in which a protein interacts with other molecules. || Tahminler esnek bölgelerde daha az güvenilirdir ve bir proteinin başka moleküllerle etkileşmesinin her yolunu göstermez.
+Nevertheless, a task that once delayed many research projects can now often be completed within minutes. || Yine de bir zamanlar birçok araştırmayı geciktiren bir iş artık çoğu kez dakikalar içinde tamamlanabiliyor.
+? What largely determines the function of a protein? | its three-dimensional shape | the number of cells that contain it | the speed of digestion | 3
+? Why was progress in predicting protein shapes slow? | a chain can fold in a huge number of ways | scientists were not interested in drugs | proteins could not be studied by experiment | 6
+? It can be inferred from the passage that ----. | experiments are still necessary despite AlphaFold | AlphaFold's predictions are always correct | laboratory methods have been abandoned | 10
+
+@parca o18|3|Mercan resifleri neden beyazlar?
+Coral reefs cover less than one percent of the ocean floor, yet they shelter about a quarter of all known marine species. || Mercan resifleri okyanus tabanının yüzde birinden azını kaplar, ama bilinen deniz türlerinin yaklaşık dörtte birini barındırır.
+A coral is not a plant but an animal that builds a hard skeleton of calcium carbonate. || Mercan bir bitki değil, kalsiyum karbonattan sert bir iskelet kuran bir hayvandır.
+Inside its tissues live tiny algae that carry out photosynthesis. || Dokularının içinde fotosentez yapan küçük algler yaşar.
+The algae supply the coral with much of its energy and also give it most of its colour. || Algler mercana enerjisinin büyük bölümünü sağlar ve rengin çoğunu da verir.
+
+This partnership is highly sensitive to temperature. || Bu ortaklık sıcaklığa karşı çok hassastır.
+When the water remains only about one degree warmer than the usual summer maximum for several weeks, the coral may expel its algae. || Su birkaç hafta boyunca olağan yaz en yükseğinden yalnızca yaklaşık bir derece daha sıcak kalırsa mercan alglerini dışarı atabilir.
+The white skeleton then becomes visible through the transparent tissue, a phenomenon known as bleaching. || O zaman beyaz iskelet saydam dokunun arkasından görünür; bu olaya beyazlama denir.
+
+A bleached coral is not necessarily dead. || Beyazlamış bir mercan mutlaka ölü değildir.
+If conditions return to normal soon enough, the algae can come back and the coral may recover. || Koşullar yeterince çabuk normale dönerse algler geri gelebilir ve mercan toparlanabilir.
+If the heat continues, however, the animal starves and its skeleton is soon covered by other organisms. || Ancak sıcaklık sürerse hayvan aç kalır ve iskeleti kısa sürede başka canlılarla kaplanır.
+
+Reducing local pressures such as pollution and overfishing can improve the chances of recovery. || Kirlilik ve aşırı avlanma gibi yerel baskıları azaltmak toparlanma şansını artırabilir.
+Most researchers agree, though, that the long-term survival of reefs depends on limiting global warming. || Ancak araştırmacıların çoğu, resiflerin uzun vadede hayatta kalmasının küresel ısınmayı sınırlamaya bağlı olduğunda hemfikirdir.
+? Where do corals get much of their energy? | from algae living in their tissues | from their calcium carbonate skeletons | from the heat of the water | 4
+? Why does a bleached coral look white? | its skeleton can be seen through the tissue | the algae turn white | it is covered with salt | 7
+? According to the passage, a bleached coral ----. | may recover if conditions improve in time | is always dead | recovers faster when the water gets warmer | 9
+
+@parca o19|3|Gökyüzündeki zaman makinesi
+When we look at a distant object in space, we do not see it as it is now. || Uzaydaki uzak bir cisme baktığımızda onu şimdiki hâliyle görmeyiz.
+Light travels extremely fast, but its speed is not infinite, and the distances in the universe are enormous. || Işık son derece hızlı yol alır, ama hızı sonsuz değildir ve evrendeki uzaklıklar muazzamdır.
+Sunlight needs about eight minutes to reach the Earth, so we always see the Sun as it was eight minutes ago. || Güneş ışığının Dünya'ya ulaşması yaklaşık sekiz dakika sürer; yani Güneş'i hep sekiz dakika önceki hâliyle görürüz.
+
+For galaxies, the delay can be millions or even billions of years. || Galaksiler için bu gecikme milyonlarca, hatta milyarlarca yıl olabilir.
+Astronomers use this fact to study the past of the universe directly. || Gök bilimciler bu gerçeği evrenin geçmişini doğrudan incelemek için kullanır.
+The farther a galaxy is, the earlier the period in which we observe it. || Bir galaksi ne kadar uzaksa, onu o kadar eski bir dönemde gözlemleriz.
+
+Because the universe is expanding, light from very distant galaxies is stretched to longer wavelengths during its journey. || Evren genişlediği için çok uzak galaksilerden gelen ışık, yolculuğu sırasında daha uzun dalga boylarına gerilir.
+Much of it arrives as infrared radiation, which human eyes cannot detect. || Bunun büyük kısmı, insan gözünün algılayamadığı kızılötesi ışınım olarak ulaşır.
+The James Webb Space Telescope, launched in 2021, was designed to observe mainly in this part of the spectrum. || 2021'de fırlatılan James Webb Uzay Teleskobu esas olarak tayfın bu bölümünde gözlem yapmak üzere tasarlandı.
+Its large mirror and its distance from the warmth of the Earth allow it to detect extremely faint sources. || Büyük aynası ve Dünya'nın sıcaklığından uzakta oluşu, son derece sönük kaynakları algılamasını sağlar.
+
+Its observations have already revealed galaxies that existed when the universe was only a few hundred million years old. || Gözlemleri şimdiden, evren henüz birkaç yüz milyon yaşındayken var olan galaksileri ortaya çıkardı.
+Some of them appear brighter than many models had predicted, which has encouraged researchers to re-examine their ideas about how the first galaxies formed. || Bazıları birçok modelin öngördüğünden daha parlak görünüyor; bu da araştırmacıları ilk galaksilerin nasıl oluştuğuna dair düşüncelerini yeniden incelemeye yöneltti.
+? Why do we see the Sun as it was eight minutes ago? | its light takes about eight minutes to reach us | the Earth turns once every eight minutes | telescopes work slowly | 3
+? Why does light from very distant galaxies often arrive as infrared? | the expansion of the universe stretches it | galaxies do not produce visible light at all | the telescope's mirror changes it | 7
+? The observations mentioned in the last paragraph have ----. | led scientists to reconsider some ideas about early galaxies | proved that all earlier models were completely correct | shown that the universe is not expanding | 12
+
+@parca o20|3|Antik DNA ne anlatıyor?
+For a long time, knowledge about ancient humans was based mainly on bones, tools and other remains. || Uzun süre eski insanlara ilişkin bilgiler esas olarak kemiklere, aletlere ve başka kalıntılara dayandı.
+Over the past few decades, scientists have added a powerful new source: DNA preserved in fossils. || Son birkaç on yılda bilim insanları güçlü bir yeni kaynak ekledi: fosillerde korunmuş DNA.
+Recovering it is far from easy. || Onu elde etmek hiç de kolay değildir.
+After an organism dies, its DNA breaks into short fragments and is easily contaminated by microbes and by the people who handle the remains. || Bir canlı öldükten sonra DNA'sı kısa parçalara ayrılır ve mikroplar ile kalıntıları elleyen insanlar tarafından kolayca kirletilir.
+
+To overcome these difficulties, researchers work in extremely clean laboratories and use methods that can read millions of fragments at once. || Bu güçlükleri aşmak için araştırmacılar son derece temiz laboratuvarlarda çalışır ve milyonlarca parçayı aynı anda okuyabilen yöntemler kullanır.
+Computer programs then put the pieces together by comparing them with the genomes of living species. || Ardından bilgisayar programları parçaları, yaşayan türlerin genomlarıyla karşılaştırarak bir araya getirir.
+Cold and dry environments offer the best chance of preservation, whereas in warm and humid places DNA usually disappears quickly. || Soğuk ve kuru ortamlar korunma için en iyi şansı sunar; sıcak ve nemli yerlerde ise DNA genellikle hızla yok olur.
+
+The results have changed our view of human history. || Sonuçlar insanlık tarihine bakışımızı değiştirdi.
+Analysis of Neanderthal DNA showed that they and our ancestors had children together. || Neandertal DNA'sının incelenmesi, onlarla atalarımızın ortak çocukları olduğunu gösterdi.
+As a result, most people whose ancestors lived outside Africa carry a small amount of Neanderthal DNA today. || Bunun sonucunda ataları Afrika dışında yaşamış insanların çoğu bugün az miktarda Neandertal DNA'sı taşır.
+In addition, a previously unknown group, the Denisovans, was first identified largely from the DNA in a tiny finger bone. || Ayrıca daha önce bilinmeyen bir grup olan Denisovalılar ilk kez büyük ölçüde küçücük bir parmak kemiğindeki DNA'dan tanımlandı.
+? Why is it difficult to study ancient DNA? | it is broken into pieces and easily contaminated | it can only be found in living species | it disappears completely in cold places | 4
+? Where is DNA most likely to be preserved? | in cold and dry environments | in warm and humid places | in seawater | 7
+? The Denisovans are mentioned as an example of ----. | a group identified mainly through genetic evidence | a species known only from its stone tools | a population that never left Africa | 11

@@ -11,6 +11,8 @@ var APP_JS = fs.readFileSync(path.join(SITE, 'app.js'), 'utf8');
 var KELIMELER = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'kelimeler.json'), 'utf8'));
 var KOKLER = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'kokler.json'), 'utf8'));
 var DENEME_LISTE = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'denemeler.json'), 'utf8'));
+var OKUMA = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'okuma.json'), 'utf8'));
+var DERSLER = JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'dersler.json'), 'utf8'));
 var DENEMELER = DENEME_LISTE.map(function (x) { return JSON.parse(fs.readFileSync(path.join(SITE, 'data', 'denemeler', x.id + '.json'), 'utf8')); });
 
 var gecen = 0, kalan = 0, hatalar = [];
@@ -29,7 +31,7 @@ function ac(opt) {
   w.scrollTo = function () {};
   w.TextEncoder = TextEncoder; w.TextDecoder = TextDecoder; // tarayıcılarda var, jsdom'da yok
   Object.keys(opt.depo || {}).forEach(function (k) { w.localStorage.setItem(k, opt.depo[k]); });
-  w.YFK_VERI = { kelimeler: opt.kelimeler || KELIMELER, kokler: KOKLER, denemeler: opt.denemeler || DENEMELER };
+  w.YFK_VERI = { kelimeler: opt.kelimeler || KELIMELER, kokler: KOKLER, denemeler: opt.denemeler || DENEMELER, okuma: OKUMA, dersler: DERSLER };
   w.eval(FSRS_JS); w.eval(APP_JS);
   return { dom: dom, w: w, d: w.document, hata: hataListe, Y: w.YFK,
     bas: function (sec) { var el = w.document.querySelector(sec); if (!el) throw new Error('yok: ' + sec); el.click(); return el; },
@@ -372,8 +374,8 @@ function oturumBitir(s, notSec) {
   dogrula(tur(gn(2027, 2, 28)) === 'sinav' && /hafif/.test(tur(gn(2027, 2, 27))), 'sınav günü ve önceki gün hafif');
   dogrula(tur(gn(2027, 3, 1)) === '', 'sınavdan sonra plan boş');
   var adimlar = s18.d.querySelectorAll('#bugun .adim-liste li');
-  dogrula(adimlar.length === 4 && /Haftalık karışık/.test(s18.metin('#bugun .adim-liste')), 'Pazar günü 4 adım, haftalık test dahil');
-  dogrula(/1\/4 adım/.test(s18.metin('#bugun')) && /Bugün tekrar yok/.test(s18.metin('#bugun li.tamam')), 'ilerleme 1/4 (henüz tekrar yok, o adım tamam sayılır)');
+  dogrula(adimlar.length === 6 && /Haftalık karışık/.test(s18.metin('#bugun .adim-liste')), 'Pazar günü 6 adım, haftalık test dahil');
+  dogrula(/1\/6 adım/.test(s18.metin('#bugun')) && /Bugün tekrar yok/.test(s18.metin('#bugun li.tamam')), 'ilerleme 1/6 (henüz tekrar yok, o adım tamam sayılır)');
   dogrula(s18.var_('#yeni-basla') && s18.var_('#adim-test') && s18.var_('#adim-bolum'), 'adımların düğmeleri var');
   s18.bas('#adim-bolum');
   var al = Y.alistirma();
@@ -390,7 +392,7 @@ function oturumBitir(s, notSec) {
   dogrula(Y.durum().tests.some(function (t) { return t.ty === 'bolum' && t.ok === dg; }), 'alıştırma kaydedildi');
   dogrula(Y.durum().qw.length === al.sorular.length - dg, 'yanlış sorular listeye eklendi');
   s18.bas('#bugune-don2');
-  dogrula(/2\/4 adım/.test(s18.metin('#bugun')) && s18.d.querySelectorAll('#bugun .adim-liste li.tamam').length === 2, 'bölüm adımı tamamlandı olarak işaretlendi');
+  dogrula(/2\/6 adım/.test(s18.metin('#bugun')) && s18.d.querySelectorAll('#bugun .adim-liste li.tamam').length === 2, 'bölüm adımı tamamlandı olarak işaretlendi');
   s18.bas('#adim-test');
   dogrula(Y.test() && Y.test().sorular.length === 20 && !s18.d.querySelector('#testler').hidden, 'adımdan 20 soruluk test açıldı');
   s18.Y.sekmeAc('plan');
@@ -490,8 +492,55 @@ function oturumBitir(s, notSec) {
   dogrula(htmlli && imgYok && !s23.w.__kotu && /<img src=x/.test(s23.metin('body')) === false, 'soru metnindeki HTML metin olarak kaldı');
   [s19, s20, s21, s22, s23].forEach(function (x) { x.Y.zamanlayiciDurdur(); });
 
+  // 16. Okuma parçaları ve temel dersler
+  bolum('Okuma parçaları ve temel dersler');
+  var s24 = ac({ saat: '2026-12-28T20:00' }); await bekle(); await bekle();
+  dogrula(s24.Y.okuma().parcalar.length === 20 && s24.Y.dersler().length === 16, '20 parça, 16 ders yüklendi');
+  dogrula(s24.var_('#adim-ders') && s24.var_('#adim-parca') && /Cümlenin iskeleti/.test(s24.metin('#bugun')), 'Bugün ekranında ders ve parça adımı var');
+  var sozluk = s24.Y.okuma().sozluk, eksik24 = [];
+  s24.Y.okuma().parcalar.forEach(function (m) { m.paragraflar.forEach(function (p) { p.forEach(function (c) {
+    (c[0].match(/[A-Za-z]+(?:['’][A-Za-z]+)?/g) || []).forEach(function (x) { if (!sozluk[x.toLowerCase().replace('’', "'")]) eksik24.push(x); }); }); }); });
+  dogrula(eksik24.length === 0, 'parçalardaki her kelimenin anlamı var: ' + eksik24.slice(0, 5).join(' '));
+
+  s24.bas('#adim-ders');
+  dogrula(!s24.d.querySelector('#dersler').hidden && !s24.d.querySelector('.alt-sekme[data-ust="okuma"]').hidden && s24.d.querySelector('nav.sekmeler button[aria-current="page"]').getAttribute('data-sekme') === 'okuma', 'ders, Okuma altında açıldı');
+  function hepsiniDogru(kutu, sorular) {
+    sorular.forEach(function (q, i) {
+      var soru = s24.d.querySelectorAll(kutu + ' .kisa-soru')[i];
+      Array.prototype.filter.call(soru.querySelectorAll('.secenek'), function (b) { return b.textContent === q.d; })[0].click();
+    });
+  }
+  hepsiniDogru('#ders-sorular', s24.Y.dersler()[0].sorular);
+  dogrula(/Sonuç: 3\/3/.test(s24.metin('#ders-sorular')) && s24.Y.durum().done.d01 > 0, 'ders bitti olarak kaydedildi');
+  dogrula(s24.var_('#ders-sonraki'), 'sıradaki ders düğmesi çıktı');
+
+  s24.Y.sekmeAc('bugun');
+  s24.bas('#adim-parca');
+  dogrula(!s24.d.querySelector('#okuma').hidden && /Elif/.test(s24.metin('#okuma h2')), 'ilk okuma parçası açıldı');
+  var tr24 = s24.d.querySelector('#okuma .cumle-tr');
+  dogrula(tr24.hidden, 'çeviri başta gizli');
+  s24.bas('#okuma .tr-btn');
+  dogrula(!tr24.hidden && /tohumu/.test(tr24.textContent), 'TR düğmesi çeviriyi gösterdi');
+  s24.bas('#tum-tr');
+  dogrula(Array.prototype.every.call(s24.d.querySelectorAll('#okuma .cumle-tr'), function (p) { return !p.hidden; }), 'tüm Türkçe açıldı');
+  Array.prototype.filter.call(s24.d.querySelectorAll('#okuma .sozcuk'), function (b) { return b.textContent === 'seed'; })[0].click();
+  dogrula(!s24.d.querySelector('#okuma .sozcuk-panel').hidden && /tohum/.test(s24.metin('#okuma .sozcuk-panel')), 'kelimeye dokununca anlamı çıktı');
+  hepsiniDogru('#parca-sorular', s24.Y.okuma().parcalar[0].sorular);
+  dogrula(/Sonuç: 2\/2/.test(s24.metin('#parca-sorular')) && s24.Y.durum().done.o01 > 0 && /Cevabın geçtiği cümle/.test(s24.metin('#parca-sorular')), 'parça bitti, kanıt cümlesi gösterildi');
+  s24.Y.sekmeAc('bugun');
+  dogrula(!s24.var_('#adim-ders') && !s24.var_('#adim-parca') && s24.d.querySelectorAll('#bugun .adim-liste li.tamam').length === 3, 'ders ve parça adımı tamamlandı');
+  s24.Y.sekmeAc('okuma'); s24.bas('#okuma-geri');
+  dogrula(s24.d.querySelectorAll('#okuma .okuma-oge').length === 20 && s24.d.querySelector('#okuma .okuma-oge.sirada').getAttribute('data-id') === 'o02', 'listede sıradaki parça işaretli');
+  var kod24 = s24.Y.yedekKodu(), cozulen = s24.Y.yedekCoz(kod24);
+  dogrula(cozulen && cozulen.done.d01 > 0 && cozulen.done.o01 > 0, 'yedek biten ders ve parçayı taşıyor');
+  var s25 = ac({ saat: '2026-12-28T21:00' }); await bekle(); await bekle();
+  s25.Y.birlestir(s25.Y.yedekCoz(kod24));
+  var gunluk25 = s25.Y.durum().daily[s25.Y.bugun()];
+  dogrula(s25.Y.durum().done.o01 > 0 && gunluk25 && gunluk25.o === 1 && gunluk25.d === 1, 'yedek birleşince bitenler geldi');
+  dogrula(Object.keys(s25.Y.durumTemizle({ done: { x99: 1, d01: 'a' } }, false, null).done).length === 0, 'bozuk bitti kaydı atlandı');
+
   // 15. Çağrı hataları
-  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23].reduce(function (a, x) { return a.concat(x.hata); }, []);
+  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25].reduce(function (a, x) { return a.concat(x.hata); }, []);
   dogrula(toplamHata.length === 0, 'hiçbir sayfada JavaScript hatası yok: ' + toplamHata.slice(0, 3).join(' | '));
 
   console.log('\n' + gecen + ' kontrol geçti, ' + kalan + ' kontrol kaldı.');

@@ -11,7 +11,9 @@ YÖKDİL Fen Bilimleri sınavı için kelime, bağlaç ve edat çalışma sitesi
 - **Kendini sınama**: kart önce yalnız kelimeyi gösterir, anlam cevabı görmeden hatırlanır. Yeni kelime önce bir kez tanıtılır, birkaç kart sonra hatırlanması istenir.
 - **Testler** (5 seçenekli, cevap sonrası açıklamalı): boşluk doldurma, İngilizce→Türkçe, Türkçe→İngilizce, eş anlamlı, bağlaç işlevi, edat, karıştırılanlar, karışık.
 - **Hafıza eklemeleri**: yeni kelimenin ilk tekrarı ertesi gün (arada uyku); kök veya Türkçe benzeri olan kelimelerde önce tahmin; yanlış dost uyarısı (ör. fragment ≠ fragman); 4 kez unutulan kelimeye kendi hafıza notu; oturmuş kelimelerde (kararlılık 21 gün ve üstü) arada bir kendi cümleni yazma.
-- **Bugün ekranı ve çalışma planı**: Bugün ekranında sınava kalan gün, başvuru tarihleri ve "Bugünün adımları" (tekrar, yeni kelime, kısa test, günün bölüm alıştırması) ilerleme çubuğuyla gösterilir. Plan sekmesi 27 Aralık'tan 28 Şubat 2027'ye kadar her günü listeler: Temel dönem, 24 Ocak Deneme 1, Pekiştirme, son iki hafta yalnız tekrar ve 21 Şubat Deneme 2. Geçmiş günler çalışıldı ya da çalışılmadı olarak işaretlenir.
+- **Temel dersler**: İngilizceyi sıfırdan anlatan 16 kısa Türkçe ders (cümle yapısı, olmak fiili, zamanlar, edilgen, bağlaçlar, ilgi cümleleri, uzun cümle çözme, sınav taktikleri); her ders üç soruyla biter.
+- **Okuma parçaları**: üç seviyede 20 özgün parça (65-200 kelime). Kelimeye dokununca Türkçe anlamı, cümle sonundaki “TR” ile çevirisi açılır; sesli okuma ve sonunda anlama soruları vardır.
+- **Bugün ekranı ve çalışma planı**: Bugün ekranında sınava kalan gün, başvuru tarihleri ve "Bugünün adımları" (tekrar, temel ders, yeni kelime, kısa test, okuma parçası, günün bölüm alıştırması) ilerleme çubuğuyla gösterilir. Plan sekmesi 27 Aralık'tan 28 Şubat 2027'ye kadar her günü listeler: Temel dönem, 24 Ocak Deneme 1, Pekiştirme, son iki hafta yalnız tekrar ve 21 Şubat Deneme 2. Geçmiş günler çalışıldı ya da çalışılmadı olarak işaretlenir.
 - **Deneme sınavları**: gerçek YÖKDİL Fen sırasıyla iki özgün tam deneme (80 soru, 180 dakika sayaç, soru haritası, sonuçta puan = doğru × 1,25, bölüm bölüm döküm ve her sorunun Türkçe açıklaması). Süren deneme sayfa yenilense de kaldığı yerden sürer; süre gerçek saate göre işler.
 - **Bölüm alıştırması**: ayrı 80 soruluk alıştırma bankasından tek bölüm (kelime, edat, dilbilgisi, boşluk doldurma metni, cümle tamamlama, iki yönlü çeviri, paragraf tamamlama, anlamı bozan cümle, okuma) ve yanlış yapılan soruların tekrarı. Çözülmemiş denemelerin soruları alıştırmaya karışmaz.
 - **Çıkmış sorular**: yalnız ÖSYM'nin soru kitapçığı sayfalarına bağlantı. Sitedeki bütün sorular ve metinler bu proje için yazıldı; ÖSYM sorusu kopyalanmadı.
@@ -30,6 +32,7 @@ YÖKDİL Fen Bilimleri sınavı için kelime, bağlaç ve edat çalışma sitesi
 - `veri/`: düzenlenebilir kelime listeleri (`*.txt`) ve `kokler.txt`.
 - `araclar/kontrol.py`: listeleri denetleyip `site/data/*.json` üretir.
 - `veri/deneme/<id>/`: deneme ve alıştırma soruları (parça parça JSON). `araclar/deneme_kontrol.py --yaz` denetleyip `site/data/denemeler/` altına yazar (bölüm aralıkları, 5 farklı seçenek, şık dağılımı, boşluk ve metin kontrolleri).
+- `veri/dersler.txt`, `veri/okuma.txt`, `veri/sozluk.txt`: dersler, okuma parçaları ve dokununca çıkan anlamlar. `araclar/okuma_uret.py --yaz` denetleyip `site/data/` altına yazar; anlamı olmayan bir kelime kalırsa hata verir.
 - `testler/`: FSRS doğrulaması ve sitenin uçtan uca denemesi.
 
 ## Kelime listesini düzenleme
@@ -54,10 +57,11 @@ node testler/fsrs.test.js <ts-fsrs klasörü>/dist/index.cjs
 node testler/site.test.js <jsdom klasörü>
 ```
 
-Site denemesi 142 kontrol yapar: temiz açılış, yeni kelime ve tekrar oturumları, unutma ve zor kelime, geri alma, bozuk kayıt, zararlı ve bozuk yedek kodu, iki cihazın birleşmesi, bütün test türlerinde her kelime için üretilen soruların taranması (5 farklı seçenek, tek doğru), ayarlar, silme, resim denemesi, sınav takvimi, depolamanın kapalı olduğu durum, gün gün plan ve Bugünün adımları, bölüm alıştırması, tam deneme (cevaplama, klavye, soru haritası, sayfa yenilenince devam, süre dolunca kendiliğinden bitme, sonuç ve puan, yedeğe dahil olma), bozuk deneme kaydı ve soru metnindeki HTML'in metin olarak kalması.
+Site denemesi 159 kontrol yapar: temiz açılış, yeni kelime ve tekrar oturumları, unutma ve zor kelime, geri alma, bozuk kayıt, zararlı ve bozuk yedek kodu, iki cihazın birleşmesi, bütün test türlerinde her kelime için üretilen soruların taranması (5 farklı seçenek, tek doğru), ayarlar, silme, resim denemesi, sınav takvimi, depolamanın kapalı olduğu durum, gün gün plan ve Bugünün adımları, bölüm alıştırması, tam deneme (cevaplama, klavye, soru haritası, sayfa yenilenince devam, süre dolunca kendiliğinden bitme, sonuç ve puan, yedeğe dahil olma), bozuk deneme kaydı ve soru metnindeki HTML'in metin olarak kalması; ayrıca ders ve okuma ekranları (bitirme, kayıt, yedek).
 
 ```
 python3 -I araclar/deneme_kontrol.py          # deneme verisini denetler
+python3 -I araclar/okuma_uret.py              # ders ve okuma verisini denetler
 ```
 
 ## Kaynaklar ve lisans

@@ -137,7 +137,7 @@
   var state, F, depoYok = false, yuklemeRaporu = { atlanan: 0, bozuk: false };
 
   function yeniDurum() {
-    return { v: 1, cards: {}, settings: Object.assign({}, VARSAYILAN), log: [], tests: [], daily: {}, exams: [], qw: [] };
+    return { v: 1, cards: {}, settings: Object.assign({}, VARSAYILAN), log: [], tests: [], daily: {}, exams: [], qw: [], done: {} };
   }
   function tamsayi(x, lo, hi) { return Number.isInteger(x) && x >= lo && x <= hi; }
   function sayi(x, lo, hi) { return typeof x === 'number' && isFinite(x) && x >= lo && x <= hi; }
@@ -203,8 +203,14 @@
       if (!obj.daily || typeof obj.daily !== 'object' || Array.isArray(obj.daily)) hata++;
       else Object.keys(obj.daily).forEach(function (k) {
         var g = Number(k), v = obj.daily[k];
-        if (tamsayi(g, GMIN, GMAX) && v && typeof v === 'object' && tamsayi(v.n, 0, 10000) && tamsayi(v.r, 0, 100000)) { d.daily[g] = { n: v.n, r: v.r }; if (v.i === 1) d.daily[g].i = 1; }
+        if (tamsayi(g, GMIN, GMAX) && v && typeof v === 'object' && tamsayi(v.n, 0, 10000) && tamsayi(v.r, 0, 100000)) { d.daily[g] = { n: v.n, r: v.r }; ['i', 'o', 'd'].forEach(function (f) { if (v[f] === 1) d.daily[g][f] = 1; }); }
         else hata++;
+      });
+    }
+    if (obj.done !== undefined) {
+      if (!obj.done || typeof obj.done !== 'object' || Array.isArray(obj.done)) hata++;
+      else Object.keys(obj.done).forEach(function (k) {
+        if (/^[od][0-9]{2}$/.test(k) && tamsayi(obj.done[k], GMIN, GMAX)) d.done[k] = obj.done[k]; else hata++;
       });
     }
     d.settings = ayarTemizle(obj.settings);
@@ -251,7 +257,7 @@
     return new TextDecoder('utf-8', { fatal: true }).decode(bytes);
   }
   function yedekKodu() {
-    var veri = JSON.stringify({ app: 'yfk', v: 1, at: Date.now(), cards: state.cards, log: state.log, tests: state.tests, daily: state.daily, exams: state.exams, qw: state.qw });
+    var veri = JSON.stringify({ app: 'yfk', v: 1, at: Date.now(), cards: state.cards, log: state.log, tests: state.tests, daily: state.daily, exams: state.exams, qw: state.qw, done: state.done });
     return 'YFK1-' + fnv(veri) + '-' + b64Kodla(veri);
   }
   /* Kodu çözer ve tamamen doğrular. Herhangi bir sorun varsa null döner; hiçbir şey yazmaz. */
@@ -299,8 +305,9 @@
     Object.keys(gelen.daily).forEach(function (g) {
       var a = state.daily[g], b = gelen.daily[g];
       state.daily[g] = a ? { n: Math.max(a.n, b.n), r: Math.max(a.r, b.r) } : b;
-      if (a && (a.i || b.i)) state.daily[g].i = 1;
+      if (a) ['i', 'o', 'd'].forEach(function (f) { if (a[f] || b[f]) state.daily[g][f] = 1; });
     });
+    Object.keys(gelen.done).forEach(function (id) { state.done[id] = Math.max(state.done[id] || 0, gelen.done[id]); });
     return { eklenen: eklenen, guncellenen: guncellenen };
   }
 
@@ -1198,6 +1205,7 @@
     if (g === SINAV - 1) return { faz: f, maddeler: [{ tur: 'tekrar', ad: 'Hafif tekrar: yalnız bugünkü kartlar' }, { tur: 'hafif', ad: 'Erken yat; yeni çalışma yok' }] };
     var bolumSayi = f.no >= 2 ? 10 : 5;
     m.push({ tur: 'tekrar', ad: 'Bugünkü tekrarlar' });
+    var dersGunu = g !== DENEME1_GUN && g !== DENEME2_GUN && g < DENEME1_GUN;
     if (g === DENEME1_GUN || g === DENEME2_GUN) {
       m.push({ tur: 'deneme', ad: (g === DENEME1_GUN ? 'Deneme 1' : 'Deneme 2') + ': 80 soru, 180 dakika', id: g === DENEME1_GUN ? 'd1' : 'd2' });
       return { faz: f, maddeler: m };
@@ -1205,10 +1213,16 @@
     if (g === DENEME1_GUN + 1 || g === DENEME2_GUN + 1) {
       m.push({ tur: 'inceleme', ad: (g === DENEME1_GUN + 1 ? 'Deneme 1' : 'Deneme 2') + ' yanlışlarını açıklamalarıyla incele', id: g === DENEME1_GUN + 1 ? 'd1' : 'd2' });
     }
+    // Temel dönemde her gün sıradaki ders; o günden önce hepsi bittiyse madde kalkar.
+    if (dersGunu && DERSLER.some(function (x) { return !state.done[x.id] || state.done[x.id] >= g; })) {
+      var sd = g === bugun() ? siradaki(DERSLER) : null;
+      m.push({ tur: 'ders', ad: sd ? 'Temel ders: ' + sd.baslik : 'Bir temel ders' });
+    }
     if (g < YALNIZ_TEKRAR) m.push({ tur: 'yeni', ad: state.settings.newPerDay + ' yeni kelime' });
     if (haftaGunu(g) === 0) m.push({ tur: 'test', ad: 'Haftalık karışık kelime testi (20 soru)', n: 20, kaynak: 'calisilan' });
     else if (f.no === 3) m.push({ tur: 'test', ad: 'Unuttuğun kelimelerden test (10 soru)', n: 10, kaynak: 'zor' });
     else m.push({ tur: 'test', ad: 'Kelime testi (10 soru)', n: 10, kaynak: 'calisilan' });
+    if (OKUMA.parcalar.length) m.push({ tur: 'parca', ad: 'Bir okuma parçası' });
     var b = gununBolumu(g);
     m.push({ tur: 'bolum', ad: 'Bölüm alıştırması: ' + BOLUM_AD[b] + ', ' + bolumSayi + ' soru', bolum: b, n: bolumSayi });
     return { faz: f, maddeler: m };
@@ -1226,6 +1240,8 @@
       case 'bolum': return gunTestleri(g, 'bolum').length > 0;
       case 'deneme': return state.exams.some(function (e) { return e.d === g; });
       case 'inceleme': return !!(state.daily[g] && state.daily[g].i);
+      case 'ders': return !!gl.d;
+      case 'parca': return !!gl.o;
       default: return false;
     }
   }
@@ -1256,6 +1272,8 @@
           dugme = h('button', { type: 'button', class: vade.length ? 'btn' : 'btn ana', id: 'yeni-basla', onclick: function () { oturumBaslat('yeni'); } }, 'Yeni kelimeleri öğren (' + yeni.length + ')');
           alt = h('p', { class: 'cok-kucuk' }, 'Bugünkü grup: ' + yeni.map(function (w) { return w.w; }).join(', '));
         } else if (md.tur === 'test') dugme = h('button', { type: 'button', class: 'btn', id: 'adim-test', onclick: function () { gunlukTestBaslat(md); } }, 'Testi başlat');
+        else if (md.tur === 'ders') dugme = h('button', { type: 'button', class: 'btn', id: 'adim-ders', onclick: function () { var s = siradaki(DERSLER); if (s) dersAc(s.id); else { acikDers = null; sekmeGit('dersler'); } } }, 'Dersi aç');
+        else if (md.tur === 'parca') dugme = h('button', { type: 'button', class: 'btn', id: 'adim-parca', onclick: function () { var s = siradaki(OKUMA.parcalar); if (s) parcaAc(s.id); else { acikParca = null; sekmeGit('okuma'); } } }, 'Parçayı oku');
         else if (md.tur === 'bolum') dugme = h('button', { type: 'button', class: 'btn', id: 'adim-bolum', onclick: function () { bolumAlistirmaBaslat(md.bolum, md.n, true); } }, 'Alıştırmaya başla');
         else if (md.tur === 'deneme') dugme = h('button', { type: 'button', class: 'btn ana', id: 'adim-deneme', onclick: function () { denemeAc(md.id); } }, 'Denemeye git');
         else if (md.tur === 'inceleme') dugme = h('button', { type: 'button', class: 'btn', id: 'adim-inceleme', onclick: function () { gunluk(g).i = 1; kaydet(); denemeSonucAc(md.id); } }, 'İncele');
@@ -1291,9 +1309,9 @@
     var kok = bosalt($('#plan')), g = bugun();
     ekle(kok, sinavDurumu(g));
     var bilgi = h('div', { class: 'kutu' }, h('h2', null, 'Sınava kadar çalışma planı'),
-      h('p', { class: 'kucuk' }, 'Her gün aynı sıra: önce o günün tekrarları, sonra yeni kelime, sonra kısa bir test ve bir bölüm alıştırması. Toplam 45–70 dakika. Aşağıdaki günlerde tekrar yazılmadı; her gün vardır.'),
+      h('p', { class: 'kucuk' }, 'Her gün aynı sıra: önce o günün tekrarları, sonra temel ders (ilk haftalarda), yeni kelime, kısa bir test, bir okuma parçası ve bir bölüm alıştırması. Toplam 60–90 dakika. Aşağıdaki günlerde tekrar yazılmadı; her gün vardır.'),
       h('ul', { class: 'notlar' },
-        h('li', null, h('b', null, 'Temel (' + tarihYaz(PLAN_BAS) + '–' + tarihYaz(DENEME1_GUN - 1) + '): '), 'günde ' + state.settings.newPerDay + ' yeni kelime, 5 soruluk bölüm alıştırması.'),
+        h('li', null, h('b', null, 'Temel (' + tarihYaz(PLAN_BAS) + '–' + tarihYaz(DENEME1_GUN - 1) + '): '), 'günde bir temel ders, ' + state.settings.newPerDay + ' yeni kelime, bir okuma parçası, 5 soruluk bölüm alıştırması.'),
         h('li', null, h('b', null, tarihYaz(DENEME1_GUN) + ' Pazar: '), 'Deneme 1 (80 soru, 180 dakika). Ertesi gün yanlışları incele.'),
         h('li', null, h('b', null, 'Pekiştirme (' + tarihYaz(DENEME1_GUN + 1) + '–' + tarihYaz(YALNIZ_TEKRAR - 1) + '): '), 'yeni kelime sürer, bölüm alıştırması 10 soruya çıkar.'),
         h('li', null, h('b', null, 'Son iki hafta (' + tarihYaz(YALNIZ_TEKRAR) + '–' + tarihYaz(SINAV - 1) + '): '), 'yeni kelime yok; tekrar, unuttuğun kelimeler ve bölüm alıştırması. ' + tarihYaz(DENEME2_GUN) + ' Pazar Deneme 2.'),
@@ -1748,6 +1766,8 @@
       h('h3', null, 'Plan ve denemeler'),
       h('ul', null,
         h('li', null, '“Bugün” ekranındaki adımları sırayla yap; Plan sekmesi sınava kadar her günü gösterir.'),
+        h('li', null, 'İngilizceye yeni başlıyorsan “Okuma” bölümündeki temel dersleri sırayla çalış; okuma parçaları kısa hikâyelerden başlar.'),
+        h('li', null, 'Okurken önce cümleyi kendin anlamaya çalış, sonra kelimeye dokun ya da “TR” ile çevirisine bak.'),
         h('li', null, 'Deneme 1’i 24 Ocak, Deneme 2’yi 21 Şubat Pazar günü 180 dakikada, ara vermeden çöz. Ertesi gün yanlışları açıklamalarıyla incele.'),
         h('li', null, 'Bölüm alıştırması her gün başka bir bölümü getirir. Yanlış yaptığın sorular ayrı listede birikir.')),
       h('h3', null, 'Notlar ne demek?'),
@@ -1810,12 +1830,206 @@
       durum]);
   }
 
+  // ---------- Okuma parçaları ve temel dersler ----------
+  var OKUMA = { parcalar: [], sozluk: {} }, DERSLER = [], okumaDurum = 'bekliyor'; // bekliyor | hazir | yok
+  var acikParca = null, acikDers = null, parcaCevap = {}, dersCevap = {};
+  var SEVIYE_AD = { 1: '1. seviye: kısa hikâyeler', 2: '2. seviye: kısa bilim yazıları', 3: '3. seviye: sınava yaklaşan parçalar' };
+  var SOZCUK_AYIR = /([A-Za-z]+(?:['’][A-Za-z]+)?)/;
+
+  function okumaKur(veri, dersler) {
+    var tamam = veri && Array.isArray(veri.parcalar) && veri.sozluk && Array.isArray(dersler);
+    OKUMA = tamam ? veri : { parcalar: [], sozluk: {} };
+    DERSLER = tamam ? dersler : [];
+    okumaDurum = tamam && OKUMA.parcalar.length && DERSLER.length ? 'hazir' : 'yok';
+  }
+  function okumaYukle() {
+    function al(yol) { return fetch(yol, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(yol); return r.json(); }); }
+    return Promise.all([al('data/okuma.json'), al('data/dersler.json')]);
+  }
+  /* Kimliklerden henüz bitirilmemiş ilkini döndürür. */
+  function siradaki(liste) { return liste.filter(function (x) { return !state.done[x.id]; })[0] || null; }
+  function bitir(id, alan_) {
+    var g = bugun();
+    state.done[id] = g;
+    gunluk(g)[alan_] = 1;
+    kaydet();
+  }
+  function dinleDugmesi(metin, etiket) {
+    if (!('speechSynthesis' in window)) return null;
+    return h('button', { type: 'button', class: 'ses', 'aria-label': etiket || 'Cümleyi seslendir', onclick: function () { konus(metin); } }, '🔊');
+  }
+  /* Uzun metin tek seferde okutulunca bazı tarayıcılar yarıda kesiyor; cümle cümle sıraya konur. */
+  function konusSirayla(cumleler) {
+    if (!('speechSynthesis' in window) || typeof window.SpeechSynthesisUtterance !== 'function') return;
+    try {
+      window.speechSynthesis.cancel();
+      cumleler.forEach(function (metin) {
+        var u = new window.SpeechSynthesisUtterance(metin);
+        u.lang = state.settings.voice; u.rate = 0.9;
+        window.speechSynthesis.speak(u);
+      });
+    } catch (e) { /* ses yoksa sessiz geç */ }
+  }
+  function sesiDurdur() { try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* geç */ } }
+  function yukleniyorKutusu(kok) {
+    ekle(kok, h('p', { class: okumaDurum === 'bekliyor' ? 'yukleniyor' : 'uyari hata' },
+      okumaDurum === 'bekliyor' ? 'Yükleniyor…' : 'Okuma parçaları yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.'));
+  }
+  function listeDugmesi(x, sonraki, altYazi, ac) {
+    var biten = !!state.done[x.id];
+    return h('li', null, h('button', { type: 'button', class: 'okuma-oge' + (x === sonraki ? ' sirada' : ''), 'data-id': x.id, onclick: ac },
+      h('span', { class: 'isaret', 'aria-hidden': 'true' }, biten ? '✓' : '○'),
+      h('span', null, h('b', null, x.baslik), h('small', null, altYazi + (x === sonraki ? ' · sıradaki' : '') + (biten ? ' · bitti' : '')))));
+  }
+
+  function sozcukGoster(metin, panel) {
+    var k = metin.toLowerCase().replace('’', "'"), kayit = OKUMA.sozluk[k], w = kayit && kayit[1] ? BY_ID[kayit[1]] : null;
+    bosalt(panel);
+    ekle(panel, h('div', { class: 'sozcuk-ic' },
+      h('div', null, h('b', null, metin), ' ', dinleDugmesi(metin, metin + ' kelimesini seslendir'), h('div', { class: 'sozcuk-anlam' }, kayit ? kayit[0] : 'Bu kelime sözlükte yok.')),
+      h('div', { class: 'sozcuk-dugme' },
+        w ? h('button', { type: 'button', class: 'btn ince', onclick: function () { kartModal(w); } }, 'Kelime kartı') : null,
+        h('button', { type: 'button', class: 'btn ince', 'aria-label': 'Anlam kutusunu kapat', onclick: function () { panel.hidden = true; } }, 'Kapat'))));
+    panel.hidden = false;
+  }
+  function okumaCumlesi(cumle, panel) {
+    var en = h('p', { class: 'cumle-en', lang: 'en' });
+    cumle[0].split(SOZCUK_AYIR).forEach(function (parca, i) {
+      if (!parca) return;
+      if (i % 2) ekle(en, h('button', { type: 'button', class: 'sozcuk', onclick: function () { sozcukGoster(parca, panel); } }, parca));
+      else ekle(en, parca);
+    });
+    var tr = h('p', { class: 'cumle-tr', hidden: true }, cumle[1]);
+    var ac = h('button', { type: 'button', class: 'tr-btn', 'aria-expanded': 'false', 'aria-label': 'Cümlenin Türkçesini göster veya gizle',
+      onclick: function () { tr.hidden = !tr.hidden; ac.setAttribute('aria-expanded', tr.hidden ? 'false' : 'true'); } }, 'TR');
+    ekle(en, [' ', h('span', { class: 'cumle-arac' }, ac, dinleDugmesi(cumle[0]))]);
+    return h('div', { class: 'cumle' }, en, tr);
+  }
+
+  /* Üç (ya da iki) seçenekli kısa soru. cevaplar[i] = seçilen metin; şık sırası açılışta bir kez karıştırılır. */
+  function kisaSoru(q, i, cevaplar, sonra) {
+    var secilen = cevaplar[i];
+    if (!q.sira) q.sira = karistir([q.d].concat(q.y));
+    var liste = h('ul', { class: 'secenekler' });
+    q.sira.forEach(function (metin) {
+      var sinif = 'secenek';
+      if (secilen !== undefined) sinif += metin === q.d ? ' dogru' : metin === secilen ? ' yanlis' : '';
+      ekle(liste, h('li', null, h('button', { type: 'button', class: sinif, disabled: secilen !== undefined,
+        onclick: function () { cevaplar[i] = metin; sonra(); } }, metin)));
+    });
+    return h('div', { class: 'kisa-soru' }, h('p', { class: 'soru-kok' }, h('b', null, (i + 1) + '. '), q.s), liste);
+  }
+  function sonucSatiri(sorular, cevaplar) {
+    var ok = sorular.filter(function (q, i) { return cevaplar[i] === q.d; }).length;
+    return h('p', { class: 'sonuc-satir', role: 'status' }, h('b', null, 'Sonuç: ' + ok + '/' + sorular.length + '. '), ok === sorular.length ? 'Hepsi doğru.' : 'Yeşil olanlar doğru cevaplar.');
+  }
+
+  function parcaAc(id) { acikParca = id; parcaCevap = {}; OKUMA.parcalar.forEach(function (m) { m.sorular.forEach(function (q) { delete q.sira; }); }); sekmeGit('okuma'); window.scrollTo(0, 0); }
+  function okumaCiz() {
+    var kok = bosalt($('#okuma'));
+    if (okumaDurum !== 'hazir') { yukleniyorKutusu(kok); return; }
+    var m = OKUMA.parcalar.filter(function (x) { return x.id === acikParca; })[0];
+    if (m) { parcaCiz(kok, m); return; }
+    var sonraki = siradaki(OKUMA.parcalar);
+    var biten = OKUMA.parcalar.filter(function (x) { return state.done[x.id]; }).length;
+    ekle(kok, h('div', { class: 'kutu' }, h('h2', null, 'Okuma parçaları'),
+      h('p', { class: 'kucuk' }, 'Kolaydan zora ' + OKUMA.parcalar.length + ' parça. Bilmediğin kelimeye dokun, anlamı çıksın. Cümlenin Türkçesi için sonundaki “TR” düğmesine bas. Önce kendin anlamaya çalış.'),
+      h('p', { class: 'cok-kucuk' }, biten + '/' + OKUMA.parcalar.length + ' parça bitti. Parça, altındaki soruların hepsini cevaplayınca biter.')));
+    [1, 2, 3].forEach(function (s) {
+      var liste = OKUMA.parcalar.filter(function (x) { return x.seviye === s; });
+      if (!liste.length) return;
+      ekle(kok, h('div', { class: 'kutu' }, h('h3', { class: 'ilk' }, SEVIYE_AD[s]), h('ul', { class: 'okuma-liste' }, liste.map(function (x) {
+        var boy = x.paragraflar.reduce(function (t, p) { return t + p.length; }, 0);
+        return listeDugmesi(x, sonraki, boy + ' cümle', function () { parcaAc(x.id); });
+      }))));
+    });
+  }
+  function parcaCiz(kok, m) {
+    var panel = h('div', { class: 'sozcuk-panel', hidden: true, role: 'status' });
+    var kutu = h('div', { class: 'kutu' }, h('h2', null, m.baslik), h('p', { class: 'cok-kucuk' }, SEVIYE_AD[m.seviye]));
+    var hepsi = h('button', { type: 'button', class: 'btn ince', id: 'tum-tr', onclick: function () {
+      var ac = hepsi.getAttribute('aria-pressed') !== 'true';
+      hepsi.setAttribute('aria-pressed', ac ? 'true' : 'false');
+      hepsi.textContent = ac ? 'Türkçeyi gizle' : 'Tüm Türkçeyi göster';
+      Array.prototype.forEach.call(kutu.querySelectorAll('.cumle-tr'), function (p) { p.hidden = !ac; });
+      Array.prototype.forEach.call(kutu.querySelectorAll('.tr-btn'), function (b) { b.setAttribute('aria-expanded', ac ? 'true' : 'false'); });
+    }, 'aria-pressed': 'false' }, 'Tüm Türkçeyi göster');
+    ekle(kutu, h('div', { class: 'okuma-arac' }, hepsi,
+      'speechSynthesis' in window ? h('button', { type: 'button', class: 'btn ince', onclick: function () { konusSirayla([].concat.apply([], m.paragraflar).map(function (c) { return c[0]; })); } }, '🔊 Parçayı dinle') : null,
+      'speechSynthesis' in window ? h('button', { type: 'button', class: 'btn ince', onclick: sesiDurdur }, 'Sesi durdur') : null));
+    m.paragraflar.forEach(function (p) { ekle(kutu, h('div', { class: 'okuma-paragraf' }, p.map(function (c) { return okumaCumlesi(c, panel); }))); });
+    ekle(kok, [h('button', { type: 'button', class: 'btn ince geri', id: 'okuma-geri', onclick: function () { sesiDurdur(); acikParca = null; okumaCiz(); window.scrollTo(0, 0); } }, '← Parça listesi'), kutu]);
+
+    var sorular = h('div', { class: 'kutu', id: 'parca-sorular' }), cumleler = [].concat.apply([], m.paragraflar);
+    function soruCiz() {
+      bosalt(sorular);
+      ekle(sorular, h('h3', { class: 'ilk' }, 'Anladın mı?'));
+      m.sorular.forEach(function (q, i) {
+        ekle(sorular, kisaSoru(q, i, parcaCevap, function () {
+          if (m.sorular.every(function (x, j) { return parcaCevap[j] !== undefined; })) bitir(m.id, 'o');
+          soruCiz();
+        }));
+        if (parcaCevap[i] !== undefined) {
+          var c = cumleler[q.k - 1];
+          ekle(sorular, h('div', { class: 'ornek-kutu' }, h('p', { class: 'cok-kucuk' }, 'Cevabın geçtiği cümle'), h('p', { lang: 'en' }, c[0]), h('p', { class: 'ceviri' }, c[1])));
+        }
+      });
+      if (m.sorular.every(function (x, j) { return parcaCevap[j] !== undefined; })) {
+        var s = siradaki(OKUMA.parcalar);
+        ekle(sorular, [sonucSatiri(m.sorular, parcaCevap),
+          s ? h('button', { type: 'button', class: 'btn ana', id: 'parca-sonraki', onclick: function () { parcaAc(s.id); } }, 'Sıradaki parça: ' + s.baslik) : h('p', null, 'Bütün parçaları bitirdin.')]);
+      }
+    }
+    soruCiz();
+    ekle(kok, [sorular, panel]);
+  }
+
+  function dersAc(id) { acikDers = id; dersCevap = {}; DERSLER.forEach(function (d) { d.sorular.forEach(function (q) { delete q.sira; }); }); sekmeGit('dersler'); window.scrollTo(0, 0); }
+  function derslerCiz() {
+    var kok = bosalt($('#dersler'));
+    if (okumaDurum !== 'hazir') { yukleniyorKutusu(kok); return; }
+    var d = DERSLER.filter(function (x) { return x.id === acikDers; })[0];
+    if (d) { dersCiz(kok, d); return; }
+    var sonraki = siradaki(DERSLER);
+    ekle(kok, h('div', { class: 'kutu' }, h('h2', null, 'Temel dersler'),
+      h('p', { class: 'kucuk' }, 'İngilizceyi hiç bilmeyen biri için, sırayla. Her ders birkaç dakika sürer ve üç kısa soruyla biter. ' + DERSLER.filter(function (x) { return state.done[x.id]; }).length + '/' + DERSLER.length + ' ders bitti.'),
+      h('ul', { class: 'okuma-liste' }, DERSLER.map(function (x, i) { return listeDugmesi(x, sonraki, (i + 1) + '. ders · ' + x.ozet, function () { dersAc(x.id); }); }))));
+  }
+  function dersCiz(kok, d) {
+    var kutu = h('div', { class: 'kutu ders' }, h('h2', null, d.baslik), h('p', { class: 'ikincil' }, d.ozet));
+    d.bloklar.forEach(function (b) {
+      if (b[0] === 'b') ekle(kutu, h('h3', null, b[1]));
+      else if (b[0] === 'o') ekle(kutu, h('div', { class: 'ornek-kutu' }, h('p', { lang: 'en' }, b[1], ' ', dinleDugmesi(b[1])), h('p', { class: 'ceviri' }, b[2])));
+      else if (b[0] === 'u') ekle(kutu, h('p', { class: 'ders-not' }, b[1]));
+      else ekle(kutu, h('p', null, b[1]));
+    });
+    ekle(kok, [h('button', { type: 'button', class: 'btn ince geri', id: 'ders-geri', onclick: function () { acikDers = null; derslerCiz(); window.scrollTo(0, 0); } }, '← Ders listesi'), kutu]);
+    var sorular = h('div', { class: 'kutu', id: 'ders-sorular' });
+    function soruCiz() {
+      bosalt(sorular);
+      ekle(sorular, h('h3', { class: 'ilk' }, 'Kısa sınama'));
+      var hepsiMi = function () { return d.sorular.every(function (x, j) { return dersCevap[j] !== undefined; }); };
+      d.sorular.forEach(function (q, i) {
+        ekle(sorular, kisaSoru(q, i, dersCevap, function () { if (hepsiMi()) bitir(d.id, 'd'); soruCiz(); }));
+        if (dersCevap[i] !== undefined) ekle(sorular, h('p', { class: 'aciklama kucuk' }, q.a));
+      });
+      if (hepsiMi()) {
+        var s = siradaki(DERSLER);
+        ekle(sorular, [sonucSatiri(d.sorular, dersCevap),
+          s ? h('button', { type: 'button', class: 'btn ana', id: 'ders-sonraki', onclick: function () { dersAc(s.id); } }, 'Sıradaki ders: ' + s.baslik) : h('p', null, 'Bütün dersleri bitirdin.')]);
+      }
+    }
+    soruCiz();
+    ekle(kok, sorular);
+  }
+
   // ---------- Sekmeler ----------
-  var SEKMELER = { bugun: bugunCiz, plan: planCiz, kartlar: kartlarCiz, kokler: koklerCiz, testler: testlerCiz, deneme: denemeCiz, ilerleme: ilerlemeCiz };
-  var UST_SEKME = { kokler: 'kartlar', deneme: 'testler' }; // alt görünümün alt çubuktaki karşılığı
+  var SEKMELER = { bugun: bugunCiz, plan: planCiz, kartlar: kartlarCiz, kokler: koklerCiz, testler: testlerCiz, deneme: denemeCiz, ilerleme: ilerlemeCiz, okuma: okumaCiz, dersler: derslerCiz };
+  var UST_SEKME = { kokler: 'kartlar', deneme: 'testler', dersler: 'okuma' }; // alt görünümün alt çubuktaki karşılığı
   var aktif = 'bugun';
   function sekmeAc(ad, odakla) {
     if (!SEKMELER[ad]) ad = 'bugun';
+    if (ad !== aktif) sesiDurdur();
     aktif = ad;
     Object.keys(SEKMELER).forEach(function (k) { $('#' + k).hidden = k !== ad; });
     var ust = UST_SEKME[ad] || ad;
@@ -1872,6 +2086,10 @@
     if (yuklemeRaporu.bozuk) uyariGoster('Kayıtlı ilerleme bozuk olduğu için okunamadı. Ham kopyası tarayıcıda ayrı bir anahtarda saklandı; varsa yedek kodunla geri yükleyebilirsin.', true);
     else if (yuklemeRaporu.atlanan) uyariGoster('Kayıttaki ' + yuklemeRaporu.atlanan + ' bozuk parça atlandı; geri kalan ilerleme yüklendi.');
     sekmeAc(hashSekme());
+    var ov = window.YFK_VERI ? Promise.resolve([window.YFK_VERI.okuma, window.YFK_VERI.dersler]) : okumaYukle();
+    ov.then(function (v) { okumaKur(v[0], v[1]); }, function () { okumaKur(null, null); }).then(function () {
+      if (aktif === 'okuma' || aktif === 'dersler' || aktif === 'plan' || (aktif === 'bugun' && !oturum)) hepsiniCiz();
+    });
     var dv = window.YFK_VERI ? Promise.resolve(window.YFK_VERI.denemeler || []) : denemeYukle();
     dv.then(function (setler) { denemeKur(setler); }, function () { denemeKur([]); }).then(function () {
       if (aktif === 'deneme' || aktif === 'ilerleme' || (aktif === 'bugun' && !oturum)) hepsiniCiz();
@@ -1909,7 +2127,7 @@
   window.YFK = {
     durum: function () { return state; }, kelimeler: function () { return WORDS; }, kokler: function () { return ROOTS; },
     TESTLER: TESTLER, soruUret: soruUret, kokSorulari: kokSorulari, yeniGrupSec: yeniGrupSec, vadesiGelenler: vadesiGelenler,
-    notla: notla, yedekKodu: yedekKodu, yedekCoz: yedekCoz, birlestir: birlestir, durumTemizle: durumTemizle, yakin: yakin, cakisir: cakisir,
+    notla: notla, yedekKodu: yedekKodu, yedekCoz: yedekCoz, birlestir: birlestir, okuma: function () { return OKUMA; }, dersler: function () { return DERSLER; }, durumTemizle: durumTemizle, yakin: yakin, cakisir: cakisir,
     bugun: bugun, gunNo: gunNo, sekmeAc: sekmeAc, gunPlani: gunPlani, gunDurumu: gunDurumu, denemeler: function () { return DENEMELER; },
     sinav: function () { return sinav; }, alistirma: function () { return alistirma; }, setTemizle: setTemizle, denemeDogru: denemeDogru, zamanlayiciDurdur: zamanlayiciDurdur, oturum: function () { return oturum; }, test: function () { return test; }, PILOT: PILOT, KONTROL: KONTROL
   };
