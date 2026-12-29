@@ -554,7 +554,7 @@ function oturumBitir(s, notSec) {
   dogrula(DERSLER.map(function (x) { return x.id; }).join(',').indexOf('d15,cv1,cv2,cv3,cv4,cz1') >= 0, 'çeviri dersleri uzun cümle dersinden sonra geliyor');
   dogrula(['sira', 'adimlar'].every(function (w) { return fs.existsSync(path.join(SITE, 'resimler', 'ceviri', w + '.svg')) && swMetin.indexOf("'" + w + "'") >= 0; }) && swMetin.indexOf('data/denemeler/g1.json') >= 0, 'çeviri resimleri ve günlük bank önbelleğe alınıyor');
   s24.Y.dersAc('cv2');
-  var cvDugme = s24.d.querySelector('#dersler .ders .ders-alistirma');
+  var cvDugme = s24.d.querySelector('#dersler .ders-alistirma');
   dogrula(cvDugme && cvDugme.getAttribute('data-bolum') === 'ceviri_it', 'çeviri dersinde alıştırma düğmesi var');
   cvDugme.click();
   var cvAl = s24.Y.alistirma();
@@ -567,7 +567,7 @@ function oturumBitir(s, notSec) {
   var czResim = s24.d.querySelector('#dersler .ders .resim img');
   dogrula(czResim && czResim.getAttribute('src') === 'resimler/cloze/turler.svg' && czResim.getAttribute('alt'), 'ilk boşluklu metin dersi çizimiyle açılıyor');
   s24.Y.dersAc('cz3');
-  var czDugme = s24.d.querySelector('#dersler .ders .ders-alistirma');
+  var czDugme = s24.d.querySelector('#dersler .ders-alistirma');
   dogrula(czDugme && czDugme.getAttribute('data-bolum') === 'cloze', 'çözümlü örnek dersinde boşluklu metin alıştırması var');
   czDugme.click();
   var czAl = s24.Y.alistirma();
@@ -576,7 +576,7 @@ function oturumBitir(s, notSec) {
   dogrula(Y_g1Cloze() === 35, 'günlük bankada 7 boşluklu metin (35 soru) var');
   dogrula(['zincir', 'sapma'].every(function (w) { return fs.existsSync(path.join(SITE, 'resimler', 'paragraf', w + '.svg')) && swMetin.indexOf("resimler/paragraf/") >= 0; }), 'paragraf resimleri var ve önbelleğe alınıyor');
   s24.Y.dersAc('ab1');
-  var abDugme = s24.d.querySelector('#dersler .ders .ders-alistirma');
+  var abDugme = s24.d.querySelector('#dersler .ders-alistirma');
   dogrula(abDugme && abDugme.getAttribute('data-bolum') === 'bozan' && s24.d.querySelector('#dersler .ders .resim img').getAttribute('src') === 'resimler/paragraf/sapma.svg', 'anlamı bozan cümle dersi resimli ve alıştırma düğmeli');
   abDugme.click();
   var abAl = s24.Y.alistirma();
@@ -592,7 +592,7 @@ function oturumBitir(s, notSec) {
   var a1d = DENEMELER.filter(function (x) { return x.id === 'a1'; })[0].sorular.filter(function (q) { return q.b === 'dilbilgisi'; });
   dogrula(!s24.Y.baglacSorusu(a1d.filter(function (q) { return q.n === 13; })[0]) && !s24.Y.baglacSorusu(a1d.filter(function (q) { return q.n === 17; })[0]) && s24.Y.baglacSorusu(a1d.filter(function (q) { return q.n === 15; })[0]), 'zaman ve ilgi zamiri soruları bağlaç sayılmıyor, bağlaç sorusu sayılıyor');
   s24.Y.dersAc('bg8');
-  var bgAlD = s24.d.querySelector('#dersler .ders .ders-alistirma');
+  var bgAlD = s24.d.querySelector('#dersler .ders-alistirma');
   dogrula(bgAlD && bgAlD.getAttribute('data-bolum') === 'baglac', 'bağlaç yöntem dersinde alıştırma düğmesi var');
   bgAlD.click();
   var bgAl = s24.Y.alistirma();
@@ -600,7 +600,7 @@ function oturumBitir(s, notSec) {
   // bg1-bg7: her ders yalnız kendi grubunun sorularını açar (hiç bilmeyen öğrenci henüz görmediği grubu görmez)
   [['bg1', 'baglac_zitlik'], ['bg2', 'baglac_sebep'], ['bg3', 'baglac_amac'], ['bg4', 'baglac_kosul'], ['bg5', 'baglac_zaman'], ['bg6', 'baglac_ekleme'], ['bg7', 'baglac_benzer']].forEach(function (x) {
     s24.Y.dersAc(x[0]);
-    var dg = s24.d.querySelector('#dersler .ders .ders-alistirma');
+    var dg = s24.d.querySelector('#dersler .ders-alistirma');
     dogrula(dg && dg.getAttribute('data-bolum') === x[1], x[0] + ' dersinin sonunda kendi grubunun alıştırma düğmesi var');
     if (!dg) return;
     dg.click();
@@ -780,8 +780,34 @@ function oturumBitir(s, notSec) {
   dogrula(yd31 && yd31.done.bg1 === g29 && yd31.qw.length === 2, 'yedekte yeni ders kimlikleri (bg1, cz3) ve 101+ numaralı günlük sorular geçerli sayılıyor');
   [s29, s30, s31].forEach(function (x) { x.Y.zamanlayiciDurdur(); });
 
+  // 14b. Hiç bilmeyen öğrenci yolu: ilk açılıştan derse, dersten alıştırmaya
+  bolum('Hiç bilmeyen öğrenci yolu');
+  var s32 = ac({ saat: '2026-12-29T20:00' }); await bekle(); await bekle();
+  var bolumGun = function (S, g) { var m = S.Y.gunPlani(g).maddeler.filter(function (x) { return x.tur === 'bolum'; })[0]; return m && m.bolum; };
+  var ilk10 = []; for (var g32 = s32.Y.bugun(); g32 < s32.Y.bugun() + 10; g32++) ilk10.push(bolumGun(s32, g32));
+  dogrula(ilk10.every(function (b) { return b === 'kelime'; }), 'hiç ders bitmeden günün bölüm alıştırması yalnız kelime: ' + ilk10.join(','));
+  dogrula(!s32.var_('#adim-karma'), 'ders görülmeden karışık alıştırma adımı yok');
+  s32.bas('#adim-ders');
+  dogrula(s32.Y.durum().done.d01 === undefined && /Cümlenin iskeleti/.test(s32.metin('#dersler .ders h2')), 'Bugün ekranındaki ders düğmesi ilk dersi açtı');
+  var q32 = s32.Y.dersler()[0].sorular;
+  q32.forEach(function (q, i) { var soru = s32.d.querySelectorAll('#ders-sorular .kisa-soru')[i]; Array.prototype.filter.call(soru.querySelectorAll('.secenek'), function (b) { return b.textContent !== q.d; })[0].click(); });
+  dogrula(s32.var_('#ders-yeniden') && /Sonuç: 0\//.test(s32.metin('#ders-sorular')), 'hepsi yanlışsa soruları yeniden çözme düğmesi var');
+  s32.bas('#ders-yeniden');
+  dogrula(!/Sonuç:/.test(s32.metin('#ders-sorular')) && !s32.var_('#ders-yeniden') && s32.d.querySelectorAll('#ders-sorular .secenek:not([disabled])').length === q32.length * 3, 'yeniden çözünce sorular boşaldı');
+  q32.forEach(function (q, i) { var soru = s32.d.querySelectorAll('#ders-sorular .kisa-soru')[i]; Array.prototype.filter.call(soru.querySelectorAll('.secenek'), function (b) { return b.textContent === q.d; })[0].click(); });
+  dogrula(!s32.var_('#ders-yeniden') && s32.var_('#ders-bugune') && s32.var_('#ders-sonraki'), 'hepsi doğru: yeniden çöz yok, sıradaki ders ve Bugün düğmesi var');
+  s32.bas('#ders-bugune');
+  dogrula(!s32.d.querySelector('#bugun').hidden && /1\/1|tamam/.test(s32.metin('#bugun')), 'dersten Bugün ekranına dönüldü');
+  s32.Y.dersAc('cv2');
+  var kutu32 = s32.d.querySelector('#ders-sorular'), dg32 = kutu32.querySelector('.ders-alistirma');
+  dogrula(dg32 && !s32.d.querySelector('#dersler .ders .ders-alistirma') && kutu32.querySelector('.kisa-soru').compareDocumentPosition(dg32) & 4, 'alıştırma düğmesi kısa sınamanın ardında');
+  s32.Y.durum().done.cv2 = s32.Y.bugun();
+  var gunler32 = []; for (var h32 = s32.Y.bugun(); h32 < s32.Y.bugun() + 10; h32++) gunler32.push(bolumGun(s32, h32));
+  dogrula(gunler32.indexOf('ceviri_it') >= 0 && gunler32.indexOf('cloze') < 0 && gunler32.indexOf('paragraf') < 0, 'dersi biten bölüm sıraya girdi, dersi görülmeyenler girmedi: ' + gunler32.join(','));
+  s32.Y.zamanlayiciDurdur();
+
   // 15. Çağrı hataları
-  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31].reduce(function (a, x) { return a.concat(x.hata); }, []);
+  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31, s32].reduce(function (a, x) { return a.concat(x.hata); }, []);
   dogrula(toplamHata.length === 0, 'hiçbir sayfada JavaScript hatası yok: ' + toplamHata.slice(0, 3).join(' | '));
 
   console.log('\n' + gecen + ' kontrol geçti, ' + kalan + ' kontrol kaldı.');

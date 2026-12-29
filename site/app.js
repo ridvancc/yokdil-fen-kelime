@@ -542,7 +542,7 @@
   var TANITIM_ANAHTAR = ANAHTAR + '-tanitim', tanitimAdim = 0;
   var TANITIM = [
     ['Bu site ne yapar?', ['YÖKDİL Fen için ' + '{N} kelimeyi ve sınavın 80 soruluk düzenini çalıştırır.',
-      'Her gün Bugün ekranındaki adımları yukarıdan aşağı yap: önce tekrar, sonra yeni kelimeler, sonra kısa test. Plan sekmesi sınava kadar haftaları gösterir.']],
+      'Her gün Bugün ekranındaki adımları yukarıdan aşağı yap: önce tekrar, sonra günün temel dersi (İngilizceyi sıfırdan anlatır), sonra yeni kelimeler ve kısa sorular. İngilizcen zayıfsa dersleri atlama; her soru türü dersi bitince alıştırmaya girer.']],
     ['Kartlar nasıl çalışır?', ['Kelimeyi gör, anlamını aklından söyle, sonra “Cevabı göster”e bas.',
       'Sonra ne kadar hatırladığını seç: Tekrar (bilemedim), Zor, İyi, Kolay. Site kelimeyi buna göre birkaç gün ya da hafta sonra yeniden sorar; düğmenin altındaki süre bunu gösterir.',
       'Dürüst seçmen önemli: bilemediğin kelimeye Tekrar dersen daha sık gelir, bu iyi bir şey.']],
@@ -1311,7 +1311,20 @@
     return null;
   }
   function karmaAcik(g) { return KARMA.filter(function (k) { var d = state.done[k.ders]; return !!d && (g >= bugun() || d <= g); }); }
-  function gununBolumu(g) { var i = (Math.max(g, PLAN_BAS) - PLAN_BAS) % BOLUM_SIRA.length; return BOLUM_SIRA[i]; }
+  /* Bölümün ön dersi: dersi görülmemiş bölüm günün bölüm alıştırmasına gelmez. Hiç bilmeyen öğrenci ilk gün
+     çeviri ya da paragraf sorusuyla karşılaşıp bırakmasın; sıra o bölümü atlar, dersi bitince bölüm sıraya girer. */
+  var BOLUM_ON_DERS = { edat: 'd09', dilbilgisi: 'd10', cloze: 'cz1', tamamlama: 'd15', ceviri_it: 'cv2', paragraf: 'pt1', ceviri_ti: 'cv3', bozan: 'ab1', okuma: 'd15' };
+  function bolumAcik(b, g) {
+    var on = BOLUM_ON_DERS[b];
+    if (!on || !DERSLER.some(function (x) { return x.id === on; })) return true;
+    var d = state.done[on];
+    return !!d && (g >= bugun() || d <= g);
+  }
+  function gununBolumu(g) {
+    var i = (Math.max(g, PLAN_BAS) - PLAN_BAS) % BOLUM_SIRA.length;
+    for (var k = 0; k < BOLUM_SIRA.length; k++) { var b = BOLUM_SIRA[(i + k) % BOLUM_SIRA.length]; if (bolumAcik(b, g)) return b; }
+    return 'kelime';
+  }
   function faz(g) {
     if (g > SINAV) return { ad: 'Sınav sonrası', no: 5 };
     if (g === SINAV) return { ad: 'Sınav günü', no: 4 };
@@ -2441,16 +2454,18 @@
     if (d) { dersCiz(kok, d); return; }
     var sonraki = siradaki(DERSLER);
     ekle(kok, h('div', { class: 'kutu' }, h('h2', null, 'Temel dersler'),
-      h('p', { class: 'kucuk' }, 'İngilizceyi hiç bilmeyen biri için, sırayla. Her ders birkaç dakika sürer ve üç kısa soruyla biter. ' + DERSLER.filter(function (x) { return state.done[x.id]; }).length + '/' + DERSLER.length + ' ders bitti.'),
+      h('p', { class: 'kucuk' }, 'İngilizceyi hiç bilmeyen biri için, sırayla. Her ders birkaç dakika sürer ve birkaç kısa soruyla biter; yanlış yaparsan soruları yeniden çözebilirsin. ' + DERSLER.filter(function (x) { return state.done[x.id]; }).length + '/' + DERSLER.length + ' ders bitti.'),
       h('ul', { class: 'okuma-liste' }, DERSLER.map(function (x, i) { return listeDugmesi(x, sonraki, (i + 1) + '. ders · ' + x.ozet, function () { dersAc(x.id); }); }))));
   }
   function dersCiz(kok, d) {
     var kutu = h('div', { class: 'kutu ders' }, h('h2', null, d.baslik), h('p', { class: 'ikincil' }, d.ozet));
+    /* Alıştırma düğmesi kısa sınamanın ardından gelir: önce 3-4 kolay soru, sonra sınav biçiminde 5 şıklı soru (kolaydan zora). */
+    var pratik = [];
     d.bloklar.forEach(function (b) {
       if (b[0] === 'b') ekle(kutu, h('h3', null, b[1]));
       else if (b[0] === 'o') ekle(kutu, h('div', { class: 'ornek-kutu' }, h('p', { lang: 'en' }, b[1], ' ', dinleDugmesi(b[1])), h('p', { class: 'ceviri' }, b[2])));
       else if (b[0] === 'u') ekle(kutu, h('p', { class: 'ders-not' }, b[1]));
-      else if (b[0] === 'a') { if ((BOLUM_AD[b[1]] || b[1] === 'baglac' || BAGLAC_GRUP[b[1]]) && tamsayi(b[2], 3, 10)) ekle(kutu, h('div', { class: 'adim-btn' }, h('button', { type: 'button', class: 'btn ana ders-alistirma', 'data-bolum': b[1], onclick: function () { bolumAlistirmaBaslat(b[1], b[2], false); } }, b[3]))); }
+      else if (b[0] === 'a') { if ((BOLUM_AD[b[1]] || b[1] === 'baglac' || BAGLAC_GRUP[b[1]]) && tamsayi(b[2], 3, 10)) pratik.push(b); }
       else if (b[0] === 'r') { if (/^[a-z0-9_-]+(\/[a-z0-9_-]+)*\.svg$/.test(b[1])) ekle(kutu, h('div', { class: 'resim' }, h('img', { src: 'resimler/' + b[1], alt: b[2], width: 360, height: 180 }))); }
       else ekle(kutu, h('p', null, b[1]));
     });
@@ -2464,10 +2479,22 @@
         ekle(sorular, kisaSoru(q, i, dersCevap, function () { if (hepsiMi()) bitir(d.id, 'd'); soruCiz(); }));
         if (dersCevap[i] !== undefined) ekle(sorular, h('p', { class: 'aciklama kucuk' }, q.a));
       });
+      var hepsiDogru = d.sorular.every(function (x, j) { return dersCevap[j] === x.d; });
+      if (hepsiMi()) {
+        ekle(sorular, sonucSatiri(d.sorular, dersCevap));
+        /* Yanlış varsa aynı soruları karışık sırayla yeniden sor: açıklamayı okuduktan hemen sonra geri getirme. */
+        if (!hepsiDogru) ekle(sorular, [h('p', { class: 'kucuk' }, 'Açıklamaları oku, sonra soruları bir kez daha çöz.'),
+          h('button', { type: 'button', class: 'btn', id: 'ders-yeniden', onclick: function () { dersCevap = {}; d.sorular.forEach(function (x) { delete x.sira; }); soruCiz(); } }, 'Soruları yeniden çöz')]);
+      }
+      if (pratik.length) {
+        ekle(sorular, h('h3', null, 'Sınavdaki gibi dene'));
+        if (!hepsiMi()) ekle(sorular, h('p', { class: 'kucuk ikincil' }, 'Önce yukarıdaki kısa soruları çöz, sonra 5 şıklı sorulara geç.'));
+        pratik.forEach(function (b) { ekle(sorular, h('div', { class: 'adim-btn' }, h('button', { type: 'button', class: (hepsiMi() ? 'btn ana' : 'btn') + ' ders-alistirma', 'data-bolum': b[1], onclick: function () { bolumAlistirmaBaslat(b[1], b[2], false); } }, b[3]))); });
+      }
       if (hepsiMi()) {
         var s = siradaki(DERSLER);
-        ekle(sorular, [sonucSatiri(d.sorular, dersCevap),
-          s ? h('button', { type: 'button', class: 'btn ana', id: 'ders-sonraki', onclick: function () { dersAc(s.id); } }, 'Sıradaki ders: ' + s.baslik) : h('p', null, 'Bütün dersleri bitirdin.')]);
+        ekle(sorular, [s ? h('button', { type: 'button', class: pratik.length ? 'btn' : 'btn ana', id: 'ders-sonraki', onclick: function () { dersAc(s.id); } }, 'Sıradaki ders: ' + s.baslik) : h('p', null, 'Bütün dersleri bitirdin.'),
+          h('button', { type: 'button', class: 'btn ince', id: 'ders-bugune', onclick: function () { acikDers = null; sekmeGit('bugun'); } }, 'Bugünün adımlarına dön')]);
       }
     }
     soruCiz();
