@@ -1,0 +1,294 @@
+{
+ "parcalar": {
+  "gc5": {
+   "tur": "cloze",
+   "metin": "Antibiotics are medicines that kill bacteria or stop them from multiplying. (201) ----, they have no effect on viruses, so they cannot cure a cold or the flu. Every time an antibiotic is used, most of the bacteria die, but a few may survive (202) ---- small changes in their genes. These survivors multiply and pass on their resistance. In recent decades, several common infections (203) ---- much harder to treat for this reason. Doctors therefore advise patients to take the full course of treatment (204) ---- they feel better after a few days. Scientists are also searching (205) ---- new drugs, but developing a single antibiotic can take more than ten years."
+  },
+  "gc6": {
+   "tur": "cloze",
+   "metin": "Most earthquakes occur along the edges of tectonic plates, (206) ---- huge pieces of the Earth's crust push against each other. When the stress becomes too great, the rock breaks suddenly and energy (207) ---- in the form of waves. Scientists cannot yet predict the exact time of an earthquake; (208) ----, they can identify the regions where strong earthquakes are most likely. In such regions, buildings must be designed to bend slightly (209) ---- collapsing. Japan, for example, requires new buildings to meet strict standards, and as a result, damage in recent earthquakes has been far smaller than it (210) ---- otherwise."
+  },
+  "gc7": {
+   "tur": "cloze",
+   "metin": "Every year, millions of tonnes of plastic waste reach the oceans. Large items such as bottles and bags are easy to see, (211) ---- the greater danger may come from microplastics, pieces smaller than five millimetres. These tiny particles are (212) ---- small that fish and other sea animals often mistake them for food. Once eaten, they can block the digestive system or release harmful chemicals into the body. Microplastics have now been found everywhere, (213) ---- the deepest ocean trenches to Arctic ice. Some researchers are developing bacteria that can break down plastic, (214) ---- others focus on reducing the amount of plastic that is produced in the first place. (215) ---- these efforts succeed, the amount of plastic in the sea is expected to double by 2050."
+  }
+ },
+ "sorular": [
+  {
+   "n": 201,
+   "b": "cloze",
+   "p": "gc5",
+   "k": "",
+   "s": [
+    "Therefore",
+    "Similarly",
+    "However",
+    "Because",
+    "Unless"
+   ],
+   "c": 2,
+   "a": "Bağlaç boşluğu: önceki cümleyi oku. Antibiyotik bakteriyi öldürür, ama virüse etki etmez: ters yön, noktadan sonra virgüllü geçiş kelimesi: However. Therefore sonuç, Similarly benzerlik bildirir; Because ve Unless iki cümleyi virgülsüz bağlar.",
+   "w": [
+    "however_conj",
+    "therefore_conj",
+    "similarly_conj",
+    "because_conj",
+    "unless_conj"
+   ]
+  },
+  {
+   "n": 202,
+   "b": "cloze",
+   "p": "gc5",
+   "k": "",
+   "s": [
+    "although",
+    "due to",
+    "so that",
+    "unless",
+    "whereas"
+   ],
+   "c": 1,
+   "a": "Boşluktan sonra yalnız isim öbeği var (small changes in their genes), fiil yok: isim alan sebep edatı due to = -den dolayı. although ve whereas zıtlık bildirir ve cümle ister; so that amaç, unless koşul bildirir ve ikisi de cümle ister.",
+   "w": [
+    "due-to_conj",
+    "although_conj",
+    "so-that_conj",
+    "unless_conj",
+    "whereas_conj"
+   ]
+  },
+  {
+   "n": 203,
+   "b": "cloze",
+   "p": "gc5",
+   "k": "",
+   "s": [
+    "will become",
+    "had become",
+    "would become",
+    "becomes",
+    "have become"
+   ],
+   "c": 4,
+   "a": "Zaman ipucu: In recent decades (son on yıllarda) geçmişten bugüne süren durumu gösterir: present perfect, have become. Özne çoğul (infections), bu yüzden becomes uymaz. will become gelecek, had become geçmişteki başka bir olaydan önceyi, would become varsayımı anlatır."
+  },
+  {
+   "n": 204,
+   "b": "cloze",
+   "p": "gc5",
+   "k": "",
+   "s": [
+    "because",
+    "even if",
+    "so that",
+    "unless",
+    "until"
+   ],
+   "c": 1,
+   "a": "Yön: ters (kendini iyi hissetse bile tedaviyi bitirmeli): even if = -se bile. because anlamı ters çevirir (iyi hissettiği için). unless (-mezse) ve until (-e kadar) tedaviyi erken bırakmayı anlatır, metnin önerisine terstir; so that amaç bildirir.",
+   "w": [
+    "even-if_conj",
+    "because_conj",
+    "so-that_conj",
+    "unless_conj",
+    "until_conj"
+   ]
+  },
+  {
+   "n": 205,
+   "b": "cloze",
+   "p": "gc5",
+   "k": "",
+   "s": [
+    "at",
+    "on",
+    "for",
+    "with",
+    "by"
+   ],
+   "c": 2,
+   "a": "Kalıp boşluğu: search for = aramak (bir şeyi bulmaya çalışmak). Türkçe düşünüp 'ilaç için arama' diye at ya da on seçmek sık hatadır; fiilin yanındaki edat ezberlenir. with ve by bu fiille bu anlamı vermez."
+  },
+  {
+   "n": 206,
+   "b": "cloze",
+   "p": "gc6",
+   "k": "",
+   "s": [
+    "which",
+    "when",
+    "whose",
+    "where",
+    "what"
+   ],
+   "c": 3,
+   "a": "İlgi zamiri boşluğu: önündeki isim bir yer (the edges of tectonic plates) ve arkadan tam bir cümle geliyor (pieces push against each other): where = -dığı yer. which arkasında öznesi ya da nesnesi eksik bir cümle ister; when zaman, whose sahiplik bildirir; what isimden sonra gelmez."
+  },
+  {
+   "n": 207,
+   "b": "cloze",
+   "p": "gc6",
+   "k": "",
+   "s": [
+    "releases",
+    "is released",
+    "release",
+    "has released",
+    "to release"
+   ],
+   "c": 1,
+   "a": "Etken mi edilgen mi: özne energy; enerji kendini salamaz, salınır: edilgen is released. Metin genel bir bilgiyi anlattığı için geniş zaman. releases ve has released etken çatıdır; release özneyle uyuşmaz; to release çekimli fiil değildir."
+  },
+  {
+   "n": 208,
+   "b": "cloze",
+   "p": "gc6",
+   "k": "",
+   "s": [
+    "therefore",
+    "moreover",
+    "nevertheless",
+    "otherwise",
+    "for example"
+   ],
+   "c": 2,
+   "a": "Bağlaç boşluğu: zamanı tahmin edemiyorlar, ama bölgeleri belirleyebiliyorlar: ters yön, nevertheless = yine de. therefore sonuç, moreover ekleme, otherwise koşul bildirir; for example arkadan bir örnek getirir, burada örnek yok.",
+   "w": [
+    "nevertheless_conj",
+    "therefore_conj",
+    "moreover_conj",
+    "otherwise_conj",
+    "for-example_conj"
+   ]
+  },
+  {
+   "n": 209,
+   "b": "cloze",
+   "p": "gc6",
+   "k": "",
+   "s": [
+    "despite",
+    "in order to",
+    "so that",
+    "rather than",
+    "because of"
+   ],
+   "c": 3,
+   "a": "Boşluktan sonra -ing (collapsing) var ve anlam 'çökmek yerine esnemek': rather than = -mek yerine. in order to fiil kökü ister (in order to collapse anlamı da bozar); so that cümle ister; despite ve because of isim ya da -ing alır ama anlamı bozar (çökmesine rağmen, çöktüğü için).",
+   "w": [
+    "rather-than_conj",
+    "despite_conj",
+    "in-order-to_conj",
+    "so-that_conj",
+    "because-of_conj"
+   ]
+  },
+  {
+   "n": 210,
+   "b": "cloze",
+   "p": "gc6",
+   "k": "",
+   "s": [
+    "will be",
+    "has been",
+    "had been",
+    "would have been",
+    "is being"
+   ],
+   "c": 3,
+   "a": "otherwise (aksi hâlde) olmamış bir durumu anlatır: kurallar olmasaydı hasar daha büyük olurdu. Gerçekleşmemiş geçmiş varsayımı: would have been. will be gelecek, has been ve had been gerçek olmuş durumları anlatır; is being şimdiki sürekli zamandır."
+  },
+  {
+   "n": 211,
+   "b": "cloze",
+   "p": "gc7",
+   "k": "",
+   "s": [
+    "so",
+    "because",
+    "unless",
+    "since",
+    "but"
+   ],
+   "c": 4,
+   "a": "Bağlaç boşluğu: büyük çöpler kolay görülür, ama asıl tehlike mikroplastiklerdir: ters yön, but = ama. so sonuç, because ve since sebep bildirir; unless olumsuz koşuldur."
+  },
+  {
+   "n": 212,
+   "b": "cloze",
+   "p": "gc7",
+   "k": "",
+   "s": [
+    "such",
+    "too",
+    "so",
+    "very",
+    "as"
+   ],
+   "c": 2,
+   "a": "Eş ipucu: boşluktan sonra sıfat (small) ve that var: so ... that = o kadar ... ki. such isimle kullanılır (such small pieces that). too ... that olmaz, too ... to olur; very ve as that ile eşleşmez.",
+   "w": [
+    "so-x-that_conj"
+   ]
+  },
+  {
+   "n": 213,
+   "b": "cloze",
+   "p": "gc7",
+   "k": "",
+   "s": [
+    "from",
+    "between",
+    "since",
+    "at",
+    "among"
+   ],
+   "c": 0,
+   "a": "Eş ipucu: boşluktan sonra 'the deepest ocean trenches to Arctic ice' var; to ile eşleşen from: from ... to = -den -e kadar. between and ile eşleşir; since zaman bildirir; at ve among to ile eşleşmez."
+  },
+  {
+   "n": 214,
+   "b": "cloze",
+   "p": "gc7",
+   "k": "",
+   "s": [
+    "so that",
+    "while",
+    "because",
+    "unless",
+    "as soon as"
+   ],
+   "c": 1,
+   "a": "Bağlaç boşluğu: bazı araştırmacılar bakteri geliştiriyor, öteki araştırmacılar başka bir şeye odaklanıyor: iki grubu karşılaştıran while = -iken, oysa. so that amaç, because sebep, unless koşul, as soon as zaman bildirir.",
+   "w": [
+    "while_conj",
+    "so-that_conj",
+    "because_conj",
+    "unless_conj",
+    "as-soon-as_conj"
+   ]
+  },
+  {
+   "n": 215,
+   "b": "cloze",
+   "p": "gc7",
+   "k": "",
+   "s": [
+    "If",
+    "Because",
+    "Although",
+    "Unless",
+    "Since"
+   ],
+   "c": 3,
+   "a": "Yön: olumsuz koşul (bu çabalar başarılı olmazsa plastik iki katına çıkacak): Unless = -mezse. If anlamı ters çevirir (başarılı olursa iki katına çıkar). Because ve Since sebep, Although zıtlık bildirir; metin iki katına çıkışı bir uyarı olarak verir.",
+   "w": [
+    "unless_conj",
+    "because_conj",
+    "although_conj",
+    "since_conj"
+   ]
+  }
+ ]
+}

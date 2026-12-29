@@ -573,7 +573,7 @@ function oturumBitir(s, notSec) {
   var czAl = s24.Y.alistirma();
   dogrula(czAl && czAl.sorular.length === 5 && czAl.sorular.every(function (x) { return x.q.b === 'cloze' && x.q.p === czAl.sorular[0].q.p && x.set.id === czAl.sorular[0].set.id; }), 'ders içinden aynı metnin 5 boşluğu açıldı');
   dogrula(s24.d.querySelector('#deneme .parca mark') && s24.d.querySelector('#deneme .parca mark').textContent === '(' + czAl.sorular[0].q.n + ') ----', 'metinde sorulan boşluk işaretli');
-  dogrula(Y_g1Cloze() === 20, 'günlük bankada 4 boşluklu metin (20 soru) var');
+  dogrula(Y_g1Cloze() === 35, 'günlük bankada 7 boşluklu metin (35 soru) var');
   dogrula(['zincir', 'sapma'].every(function (w) { return fs.existsSync(path.join(SITE, 'resimler', 'paragraf', w + '.svg')) && swMetin.indexOf("resimler/paragraf/") >= 0; }), 'paragraf resimleri var ve önbelleğe alınıyor');
   s24.Y.dersAc('ab1');
   var abDugme = s24.d.querySelector('#dersler .ders .ders-alistirma');
@@ -584,6 +584,18 @@ function oturumBitir(s, notSec) {
   var g1b = DENEMELER.filter(function (x) { return x.id === 'g1'; })[0].sorular;
   dogrula(g1b.filter(function (q) { return q.b === 'paragraf'; }).length === 6 && g1b.filter(function (q) { return q.b === 'bozan'; }).length === 6, 'günlük bankada 6 paragraf ve 6 anlamı bozan cümle sorusu var');
   dogrula(g1b.filter(function (q) { return q.b === 'ceviri_it'; }).length === 12 && g1b.filter(function (q) { return q.b === 'ceviri_ti'; }).length === 14, 'günlük bankada 12 İngilizce-Türkçe ve 14 Türkçe-İngilizce çeviri sorusu var');
+  // bağlaç alıştırması: bg8 içinden yalnız bağlaç soruları (zaman ya da ilgi zamiri sorusu karışmaz)
+  var g1bg = g1b.filter(function (q) { return q.b === 'dilbilgisi'; });
+  dogrula(g1bg.length === 15 && g1bg.every(function (q) { return s24.Y.baglacSorusu(q); }), 'günlük bankada 15 bağlaç sorusu var ve hepsi bağlaç sayılıyor');
+  var a1d = DENEMELER.filter(function (x) { return x.id === 'a1'; })[0].sorular.filter(function (q) { return q.b === 'dilbilgisi'; });
+  dogrula(!s24.Y.baglacSorusu(a1d.filter(function (q) { return q.n === 13; })[0]) && !s24.Y.baglacSorusu(a1d.filter(function (q) { return q.n === 17; })[0]) && s24.Y.baglacSorusu(a1d.filter(function (q) { return q.n === 15; })[0]), 'zaman ve ilgi zamiri soruları bağlaç sayılmıyor, bağlaç sorusu sayılıyor');
+  s24.Y.dersAc('bg8');
+  var bgAlD = s24.d.querySelector('#dersler .ders .ders-alistirma');
+  dogrula(bgAlD && bgAlD.getAttribute('data-bolum') === 'baglac', 'bağlaç yöntem dersinde alıştırma düğmesi var');
+  bgAlD.click();
+  var bgAl = s24.Y.alistirma();
+  dogrula(bgAl && bgAl.sorular.length === 5 && bgAl.sorular.every(function (x) { return s24.Y.baglacSorusu(x.q); }), 'ders içinden 5 bağlaç sorusu açıldı, hepsi bağlaç');
+  s24.Y.sekmeAc('dersler');
   function Y_g1Cloze() { return DENEMELER.filter(function (x) { return x.id === 'g1'; })[0].sorular.filter(function (q) { return q.b === 'cloze'; }).length; }
   s24.Y.sekmeAc('dersler');
 
@@ -731,6 +743,7 @@ function oturumBitir(s, notSec) {
   s30.bas('#adim-karma');
   var ka = s30.Y.alistirma(), kb = ka ? ka.sorular.map(function (x) { return x.q.b; }) : [];
   dogrula(ka && ka.sorular.length === 7 && ['dilbilgisi', 'ceviri_it', 'ceviri_ti', 'paragraf', 'bozan'].every(function (b) { return kb.indexOf(b) >= 0; }) && kb.filter(function (b) { return b === 'cloze'; }).length === 2, 'karışık alıştırma her türden soru getiriyor, boşluklu metinden 2 boşluk');
+  dogrula(ka.sorular.filter(function (x) { return x.q.b === 'dilbilgisi'; }).every(function (x) { return s30.Y.baglacSorusu(x.q); }), 'karışık alıştırmadaki bağlaç sorusu gerçekten bağlaç sorusu');
   var cz = ka.sorular.filter(function (x) { return x.q.b === 'cloze'; });
   dogrula(cz.length === 2 && cz[0].q.p === cz[1].q.p && cz[0].set.id === cz[1].set.id, 'iki boşluk aynı metinden');
   for (var k30 = 0; k30 < ka.sorular.length; k30++) {

@@ -1,0 +1,330 @@
+{
+ "parcalar": {},
+ "sorular": [
+  {
+   "n": 181,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "---- the new battery stores more energy, it takes much longer to charge.",
+   "s": [
+    "Although",
+    "Despite",
+    "Because of",
+    "Therefore",
+    "Unless"
+   ],
+   "c": 0,
+   "a": "Yön: ters (daha çok enerji ama daha uzun şarj). Yapı: arkada cümle var (the new battery stores): Although. Despite ve Because of isim ister; Because of üstelik sebep bildirir. Therefore sonuç bildirir ve cümle başında virgül ister; Unless olumsuz koşuldur.",
+   "w": [
+    "although_conj",
+    "despite_conj",
+    "because-of_conj",
+    "therefore_conj",
+    "unless_conj"
+   ]
+  },
+  {
+   "n": 182,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "Plants need sunlight to grow; ----, some fungi live in complete darkness.",
+   "s": [
+    "thus",
+    "moreover",
+    "however",
+    "likewise",
+    "since"
+   ],
+   "c": 2,
+   "a": "Yön: ters (bitkiler ışık ister, bazı mantarlar karanlıkta yaşar). Noktalı virgülden sonra virgüllü geçiş kelimesi: however. thus sonuç, moreover ekleme, likewise benzerlik bildirir; since cümle başında virgülle gelmez ve sebep bildirir.",
+   "w": [
+    "however_conj",
+    "thus_conj",
+    "moreover_conj",
+    "likewise_conj",
+    "since_conj"
+   ]
+  },
+  {
+   "n": 183,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "The flight was delayed ---- strong winds over the airport.",
+   "s": [
+    "because",
+    "due to",
+    "although",
+    "so that",
+    "whereas"
+   ],
+   "c": 1,
+   "a": "Yön: sebep (rüzgâr yüzünden gecikme). Yapı: arkada yalnız isim öbeği var (strong winds), fiil yok: due to. because aynı anlamdadır ama cümle ister (because the winds were strong). although ve whereas zıtlık, so that amaç bildirir.",
+   "w": [
+    "due-to_conj",
+    "because_conj",
+    "although_conj",
+    "so-that_conj",
+    "whereas_conj"
+   ]
+  },
+  {
+   "n": 184,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "Metal expands when it is heated; ----, small gaps are left between the rails of a railway.",
+   "s": [
+    "nevertheless",
+    "unless",
+    "whereas",
+    "therefore",
+    "in spite of"
+   ],
+   "c": 3,
+   "a": "Yön: sebep-sonuç (metal ısınınca genişler, bu yüzden raylar arasında boşluk bırakılır). Noktalı virgülden sonra virgüllü sonuç kelimesi: therefore. nevertheless ve whereas zıtlık bildirir; in spite of isim ister; unless olumsuz koşuldur.",
+   "w": [
+    "therefore_conj",
+    "nevertheless_conj",
+    "unless_conj",
+    "whereas_conj",
+    "in-spite-of_conj"
+   ]
+  },
+  {
+   "n": 185,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "The solution was ---- concentrated ---- it damaged the glass container.",
+   "s": [
+    "such / that",
+    "too / to",
+    "either / or",
+    "as / as",
+    "so / that"
+   ],
+   "c": 4,
+   "a": "Eş: ikinci boşluktan sonra cümle var (it damaged); sıfatın (concentrated) önünde so, arkasında that: o kadar derişikti ki. such isimle kullanılır (such a strong solution that). too ... to fiil kökü ister; either ... or iki seçenek, as ... as eşitlik karşılaştırmasıdır.",
+   "w": [
+    "so-x-that_conj",
+    "either-x-or_conj"
+   ]
+  },
+  {
+   "n": 186,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "Researchers covered the samples with foil ---- light would not affect the results.",
+   "s": [
+    "so that",
+    "in order to",
+    "because of",
+    "even though",
+    "such as"
+   ],
+   "c": 0,
+   "a": "Yön: amaç (ışık sonucu etkilemesin diye). Yapı: arkada özne ve fiil var (light would not affect): so that. in order to da amaç bildirir ama fiil kökü ister (in order to protect them). because of sebep ve isim, even though zıtlık, such as örnek bildirir.",
+   "w": [
+    "so-that_conj",
+    "in-order-to_conj",
+    "because-of_conj",
+    "even-though_conj",
+    "such-as_conj"
+   ]
+  },
+  {
+   "n": 187,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "The vaccine will not work properly ---- it is kept at a low temperature.",
+   "s": [
+    "if",
+    "whereas",
+    "as soon as",
+    "unless",
+    "so that"
+   ],
+   "c": 3,
+   "a": "Yön: olumsuz koşul (soğukta saklanmazsa işe yaramaz). unless = -mezse. if anlamı tersine çevirir: soğukta saklanırsa işe yaramaz olur. whereas zıtlık, as soon as zaman, so that amaç bildirir. Sık hata: unless zaten olumsuzdur, arkasından gelen fiil olumlu kalır.",
+   "w": [
+    "unless_conj",
+    "whereas_conj",
+    "as-soon-as_conj",
+    "so-that_conj"
+   ]
+  },
+  {
+   "n": 188,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "Wear gloves when you handle the acid; ----, it may burn your skin.",
+   "s": [
+    "moreover",
+    "otherwise",
+    "similarly",
+    "whereas",
+    "as long as"
+   ],
+   "c": 1,
+   "a": "Yön: koşul (eldiven takmazsan yakar). Noktalı virgülden sonra virgüllü otherwise = aksi hâlde. moreover ekleme, similarly benzerlik bildirir; whereas ve as long as cümle başında virgülle gelmez, iki cümleyi doğrudan bağlar.",
+   "w": [
+    "otherwise_conj",
+    "moreover_conj",
+    "similarly_conj",
+    "whereas_conj",
+    "as-long-as_conj"
+   ]
+  },
+  {
+   "n": 189,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "---- the firefighters arrived, the fire had already spread to the roof.",
+   "s": [
+    "Until",
+    "Unless",
+    "By the time",
+    "Whereas",
+    "So that"
+   ],
+   "c": 2,
+   "a": "Zaman ipucu: ana cümlede had spread (past perfect) ve already var; iş, öteki olaydan önce bitmiş: By the time = -dığında (çoktan). Until -e kadar demektir ve bu sırayı vermez. Unless koşul, Whereas zıtlık, So that amaç bildirir.",
+   "w": [
+    "by-the-time_conj",
+    "until_conj",
+    "unless_conj",
+    "whereas_conj",
+    "so-that_conj"
+   ]
+  },
+  {
+   "n": 190,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "The mixture must be stirred ---- all the salt has dissolved.",
+   "s": [
+    "unless",
+    "whereas",
+    "despite",
+    "so that",
+    "until"
+   ],
+   "c": 4,
+   "a": "Yön: zaman sınırı (tuz tamamen eriyene kadar karıştırılmalı): until = -e kadar. unless olumsuz koşul, whereas zıtlık bildirir; despite isim ister; so that amaç bildirir ve anlamı bozar (tuz erisin diye değil, eriyene kadar).",
+   "w": [
+    "until_conj",
+    "unless_conj",
+    "whereas_conj",
+    "despite_conj",
+    "so-that_conj"
+   ]
+  },
+  {
+   "n": 191,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "Electric cars produce no exhaust gases; ----, they are quieter than petrol cars.",
+   "s": [
+    "moreover",
+    "however",
+    "otherwise",
+    "therefore",
+    "whereas"
+   ],
+   "c": 0,
+   "a": "Yön: aynı yön, ekleme (egzoz yok, üstelik daha sessiz): moreover = ayrıca, üstelik. however zıtlık, otherwise koşul bildirir. therefore sonuç bildirir; ama sessizlik egzoz olmamasının sonucu değildir. whereas virgülle cümle başında gelmez.",
+   "w": [
+    "moreover_conj",
+    "however_conj",
+    "otherwise_conj",
+    "therefore_conj",
+    "whereas_conj"
+   ]
+  },
+  {
+   "n": 192,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "The new material is ---- lighter than steel ---- much more resistant to rust, which makes it ideal for bridges.",
+   "s": [
+    "either / or",
+    "not only / but also",
+    "neither / nor",
+    "whether / or",
+    "so / that"
+   ],
+   "c": 1,
+   "a": "Eş ve yön: iki iyi özellik birlikte var ve köprü için ideal yapıyor (ekleme): not only ... but also = yalnız ... değil, aynı zamanda. either ... or ikisinden biri, neither ... nor hiçbiri demektir. whether ... or belirsizlik, so ... that sonuç bildirir ve that'ten sonra cümle ister.",
+   "w": [
+    "not-only-x-but-also_conj",
+    "either-x-or_conj",
+    "neither-x-nor_conj",
+    "whether_conj",
+    "so-x-that_conj"
+   ]
+  },
+  {
+   "n": 193,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "Bats use sound to find their way in the dark; ----, dolphins locate fish by sending out clicks underwater.",
+   "s": [
+    "otherwise",
+    "nevertheless",
+    "unless",
+    "likewise",
+    "because of"
+   ],
+   "c": 3,
+   "a": "Yön: benzerlik (yarasa da yunus da sesle yön bulur): likewise = benzer şekilde. otherwise koşul, nevertheless zıtlık bildirir. unless cümle başında virgülle gelmez; because of isim ister ve sebep bildirir.",
+   "w": [
+    "likewise_conj",
+    "otherwise_conj",
+    "nevertheless_conj",
+    "unless_conj",
+    "because-of_conj"
+   ]
+  },
+  {
+   "n": 194,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "Scientists have not yet determined ---- the virus came from bats ---- from another animal.",
+   "s": [
+    "neither / nor",
+    "both / and",
+    "so / that",
+    "not only / but also",
+    "whether / or"
+   ],
+   "c": 4,
+   "a": "Eş ve yön: henüz belirlenmedi, yani iki ihtimalden hangisi olduğu belirsiz: whether ... or = -mi yoksa -mi. neither ... nor ikisinin de olmadığını, both ... and ve not only ... but also ikisinin birden olduğunu söyler; so ... that sonuç bildirir.",
+   "w": [
+    "whether_conj",
+    "neither-x-nor_conj",
+    "not-only-x-but-also_conj",
+    "so-x-that_conj"
+   ]
+  },
+  {
+   "n": 195,
+   "b": "dilbilgisi",
+   "p": null,
+   "k": "---- water expands when it freezes, pipes can burst in very cold weather.",
+   "s": [
+    "Unless",
+    "Despite",
+    "Since",
+    "So that",
+    "Whereas"
+   ],
+   "c": 2,
+   "a": "Yön: sebep (su donunca genişlediği için borular patlar). Yapı: arkada cümle var: Since = -dığı için. Despite isim ister ve zıtlık bildirir. Unless olumsuz koşul, So that amaç, Whereas zıtlık bildirir.",
+   "w": [
+    "since_conj",
+    "despite_conj",
+    "unless_conj",
+    "so-that_conj",
+    "whereas_conj"
+   ]
+  }
+ ]
+}

@@ -314,6 +314,7 @@ Cümlede neither, either, both, not only, so, such, whether varsa eşini ara (no
 ? "The sample was heated; ___, it changed colour." | consequently | whereas | in spite of | Isıtma sebep, renk değişimi sonuç; noktalı virgülden sonra: consequently.
 ? "___ the patients rested, they recovered faster." | Because | Due to | Unless | Aynı yön ve sebep; arkada cümle (the patients rested): Because. Due to isim ister; unless olumsuz koşul.
 ? "The results were ___ surprising that the team repeated the test." | so | such | either | Arkada sıfat (surprising) ve "that" var: so ... that.
+& baglac | 5 | Hemen dene: 5 bağlaç sorusu (yön, yapı, eş)
 
 @ders d11|which, who, that: ilgi cümleleri|"-an, -en" diye çevrilen parçalar.
 # İsmi anlatan ek cümle
