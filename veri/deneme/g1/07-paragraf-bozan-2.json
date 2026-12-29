@@ -1,0 +1,125 @@
+{
+ "parcalar": {},
+ "sorular": [
+  {
+   "n": 167,
+   "b": "paragraf",
+   "p": null,
+   "k": "Honeybees share information about food in a surprising way. When a worker bee finds a rich patch of flowers, it returns to the hive and performs a special movement known as the waggle dance. ---- A longer dance, for instance, means that the flowers are farther away. Other bees watch the dance closely and then fly directly to the food.",
+   "s": [
+    "Bees also produce wax, which they use to build the walls of the hive.",
+    "Bumblebees, however, do not live in large colonies like honeybees.",
+    "As a result, many farmers rent beehives to pollinate their fruit trees each spring.",
+    "The direction and length of this dance tell other bees where the flowers are.",
+    "Honey can stay fresh for a very long time because it contains little water."
+   ],
+   "c": 3,
+   "a": "Boşluktan sonraki cümle 'for instance' ile bir örnek veriyor: uzun dans, çiçeklerin uzakta olduğu demek. Örnekten önce genel fikir gelmeli: dansın yönü ve uzunluğu çiçeklerin yerini söyler. Balmumu ve bal arıyla ilgili görünür ama dansa bağlanmaz; bombus arısı başka hayvan; çiftçi cümlesi sonraki örneğe bağlanmaz."
+  },
+  {
+   "n": 168,
+   "b": "paragraf",
+   "p": null,
+   "k": "Lithium-ion batteries power most mobile phones and electric cars. ---- In freezing weather, the chemical reactions inside them slow down, so the battery holds less charge. Very high temperatures are also harmful, because they speed up reactions that slowly damage the battery. For this reason, electric cars use cooling and heating systems to keep their batteries at a moderate temperature.",
+   "s": [
+    "Their performance, however, depends strongly on temperature.",
+    "Lithium is mined mainly in South America and Australia.",
+    "Mobile phones have become much thinner over the last decade.",
+    "Moreover, recycling old batteries is still expensive and difficult in many countries.",
+    "Some scientists believe that sodium batteries could one day replace lithium ones."
+   ],
+   "c": 0,
+   "a": "Boşluktan sonraki bütün cümleler sıcaklığı anlatıyor: soğukta yavaşlama, sıcakta hasar, ısıtma ve soğutma. Boşlukta bu konuyu açan cümle gerekir: performans sıcaklığa bağlıdır. Lityum madeni, ince telefonlar, geri dönüşüm ve sodyum pil bataryayla ilgili görünür ama sıcaklık fikrini başlatmaz."
+  },
+  {
+   "n": 169,
+   "b": "paragraf",
+   "p": null,
+   "k": "Trees in cool climates grow quickly in spring and slowly in late summer. This pattern creates one light ring and one dark ring in the wood every year. By counting the rings, scientists can find the age of a tree. ---- Wide rings usually show years with plenty of rain, while narrow rings point to dry years.",
+   "s": [
+    "Some trees, such as the bristlecone pine, can live for nearly five thousand years.",
+    "Wood has been used as a building material for thousands of years.",
+    "As a result, cutting down old forests has been banned in many countries.",
+    "In contrast, the leaves of most trees in cool climates fall in autumn.",
+    "The rings also record information about past weather."
+   ],
+   "c": 4,
+   "a": "Önceki cümle halkalarla yaşı bulmayı, sonraki cümle geniş ve dar halkaların yağışlı ve kurak yılları gösterdiğini söylüyor. Aradaki köprü 'halkalar geçmiş hava durumunu da kaydeder' cümlesidir; 'also' yeni bir bilgi ekler. Uzun yaşayan çam, odun, ormanların korunması ve yapraklar ağaçla ilgili görünür ama yağış fikrine bağlanmaz."
+  },
+  {
+   "n": 170,
+   "b": "paragraf",
+   "p": null,
+   "k": "Only a small fraction of the water on Earth is fresh enough to drink. In some dry countries, people therefore remove salt from seawater, a process called desalination. ---- The most common method pushes seawater through very fine filters at high pressure, and this requires a great deal of electricity. In addition, the salty waste water that is left behind can harm marine life if it is returned to the sea.",
+   "s": [
+    "Rain water can also be collected from roofs and stored in tanks.",
+    "Although this process works well, it has two serious drawbacks.",
+    "Most of the fresh water on Earth is frozen in glaciers and ice sheets.",
+    "Seawater contains about thirty-five grams of salt in every litre.",
+    "For example, many hotels now ask their guests to use the same towels more than once."
+   ],
+   "c": 1,
+   "a": "Boşluktan sonra iki sorun sayılıyor: çok elektrik harcaması ve 'In addition' ile tuzlu atık suyun zararı. Boşlukta bu iki sorunu duyuran cümle gerekir: işe yarar ama iki ciddi sakıncası vardır. Yağmur suyu ve buzullar suyla ilgilidir ama tuz giderme yöntemini sürdürmez; tuz miktarı sorunları başlatmaz; otel örneği konudan sapar."
+  },
+  {
+   "n": 177,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) The human body can make vitamin D when the skin is exposed to sunlight. (II) Sunlight travels from the Sun to the Earth in about eight minutes. (III) In winter, however, people in northern countries receive too little sunlight to produce enough of the vitamin. (IV) For this reason, doctors often recommend foods such as oily fish and eggs, which are natural sources of vitamin D. (V) In some countries, milk and bread are also enriched with the vitamin.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 1,
+   "a": "Paragraf D vitamininin nasıl üretildiğini ve kışın eksikliğin nasıl giderildiğini anlatıyor. (II) de 'sunlight' kelimesini taşıyor ama ışığın Dünya'ya ulaşma süresinden söz eder, vitamini değil; aynı kelime konuyu sürdürmek demek değildir. (II) çıkarılınca (I)'den (III)'e akış bozulmaz."
+  },
+  {
+   "n": 178,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) Corals get most of their food from tiny algae that live inside their tissues. (II) When the sea becomes too warm, the corals push these algae out. (III) Without the algae, the corals lose their colour and turn white, a process known as bleaching. (IV) Many tourists visit coral reefs every year to go diving and snorkelling. (V) If the water cools down quickly, the algae can return; if not, the corals may starve and die.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 3,
+   "a": "Paragraf ısınan denizde mercanların alglerini kaybedip beyazlamasını ve sonucunu anlatıyor. (IV) mercan resiflerinden söz eder ama turizm konuyu sürdürmez. (V) 'the algae' ile (III)'e bağlanır; (IV) çıkarılınca akış düzelir."
+  },
+  {
+   "n": 179,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) Bread rises because of yeast, a tiny fungus that feeds on the sugars in flour. (II) As the yeast breaks down these sugars, it produces carbon dioxide gas. (III) The gas forms small bubbles that are trapped in the dough, making it expand. (IV) When the bread is baked, the heat kills the yeast and fixes the bubbles in place, which gives the bread its soft texture. (V) Wheat is one of the oldest crops and was first grown about ten thousand years ago.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 4,
+   "a": "Paragraf mayanın ekmeği nasıl kabarttığını adım adım anlatıyor: şeker, gaz, kabarcık, pişirme. (V) buğdaydan, yani unun kaynağından söz eder; konuya yakın görünse de kabarma sürecini sürdürmez. Son cümle olduğu için öğrenci çoğu zaman sonucu sanar; önce akışı (V)'siz oku."
+  },
+  {
+   "n": 180,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) Many birds travel thousands of kilometres between their summer and winter homes every year. (II) Scientists have long wondered how they find their way across oceans and deserts. (III) Some birds, such as parrots, can learn to copy human speech. (IV) Experiments suggest that birds can sense the Earth's magnetic field and use it like a compass. (V) They also use the position of the Sun and the stars to keep on course.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 2,
+   "a": "Paragraf göçmen kuşların yolunu nasıl bulduğunu anlatıyor: (II) soruyu sorar, (IV) ve (V) cevap verir. (III) de kuşlardan söz eder ama konuşma taklidi yön bulmayla ilgili değildir. (III) çıkarılınca (II)'deki sorudan (IV)'teki cevaba doğrudan geçilir."
+  }
+ ]
+}
