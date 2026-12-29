@@ -717,8 +717,45 @@ function oturumBitir(s, notSec) {
   dogrula(!s28.var_('.tanitim'), 'kartı olan kullanıcıya tanıtım çıkmıyor');
   [s27, s28].forEach(function (x) { x.Y.zamanlayiciDurdur(); });
 
+  // Günlük karışık alıştırma (çeviri, boşluklu metin, paragraf, anlamı bozan, bağlaç)
+  bolum('Günlük karışık alıştırma');
+  var s29 = ac({ saat: '2027-01-10T20:00' }); await bekle(); await bekle();
+  dogrula(!s29.var_('#adim-karma') && !/karışık alıştırma/.test(s29.metin('#bugun .adim-liste')), 'hiç ders bitmemişken karışık alıştırma adımı yok');
+  var g29 = s29.Y.gunNo(2027, 1, 9), bitenler = {};
+  ['bg1', 'cv2', 'cv3', 'cz1', 'pt1', 'ab1'].forEach(function (id) { bitenler[id] = g29; });
+  var kayit29 = JSON.stringify({ v: 1, cards: {}, done: bitenler });
+  var s30 = ac({ saat: '2027-01-10T20:00', depo: { 'yfk-v1': kayit29 } }); await bekle(); await bekle();
+  dogrula(s30.Y.gunPlani(s30.Y.bugun()).maddeler.some(function (m) { return m.tur === 'karma'; }), 'bugün derslerin (bg1, cv2...) kaydı yeniden açılışta korunuyor ve karışık adım geliyor');
+  dogrula(s30.var_('#adim-karma') && /7 soru/.test(s30.metin('#bugun .adim-liste')), 'Bugün ekranında 7 soruluk karışık alıştırma adımı var');
+  s30.bas('#adim-karma');
+  var ka = s30.Y.alistirma(), kb = ka ? ka.sorular.map(function (x) { return x.q.b; }) : [];
+  dogrula(ka && ka.sorular.length === 7 && ['dilbilgisi', 'ceviri_it', 'ceviri_ti', 'paragraf', 'bozan'].every(function (b) { return kb.indexOf(b) >= 0; }) && kb.filter(function (b) { return b === 'cloze'; }).length === 2, 'karışık alıştırma her türden soru getiriyor, boşluklu metinden 2 boşluk');
+  var cz = ka.sorular.filter(function (x) { return x.q.b === 'cloze'; });
+  dogrula(cz.length === 2 && cz[0].q.p === cz[1].q.p && cz[0].set.id === cz[1].set.id, 'iki boşluk aynı metinden');
+  for (var k30 = 0; k30 < ka.sorular.length; k30++) {
+    var dI = ka.sorular[k30].q.c, sI = ka.sorular[k30].q.b === 'ceviri_it' ? (dI + 1) % 5 : dI;
+    s30.d.querySelector('#deneme .secenek[data-i="' + sI + '"]').click();
+    s30.bas('#alistirma-sonraki');
+  }
+  dogrula(/Sonuç: 6\/7/.test(s30.metin('#deneme')) && s30.var_('#deneme .karma-ders [data-ders="cv2"]') && !s30.var_('#deneme .karma-ders [data-ders="cz1"]'), 'sonuçta yalnız yanlış yapılan türün dersine dönüş düğmesi var');
+  var kayit30 = JSON.parse(s30.w.localStorage.getItem('yfk-v1'));
+  dogrula(kayit30.tests.some(function (t) { return t.ty === 'gunkarma' && t.n === 7 && t.ok === 6; }), 'karışık alıştırma ayrı türle kaydedildi');
+  var md30 = s30.Y.gunDurumu(s30.Y.bugun()).plan.maddeler;
+  var yap30 = s30.Y.gunPlani(s30.Y.bugun()).maddeler.filter(function (m) { return m.tur === 'test' || m.tur === 'bolum'; }).length;
+  s30.bas('#bugune-don2');
+  dogrula(s30.var_('#bugun .adim-liste li.tamam') && !s30.var_('#adim-karma') && s30.var_('#adim-test') && s30.var_('#adim-bolum') && md30.length > yap30, 'karışık adım tamam; kelime testi ve bölüm alıştırması tamam sayılmadı');
+  // Yanlış yapılan çeviri sorusu ertesi gün önce gelir
+  var s31 = ac({ saat: '2027-01-11T20:00', depo: { 'yfk-v1': s30.w.localStorage.getItem('yfk-v1') } }); await bekle(); await bekle();
+  s31.bas('#adim-karma');
+  var cv31 = s31.Y.alistirma().sorular.filter(function (x) { return x.q.b === 'ceviri_it'; })[0], yan30 = ka.sorular.filter(function (x) { return x.q.b === 'ceviri_it'; })[0];
+  dogrula(cv31 && cv31.set.id === yan30.set.id && cv31.q.n === yan30.q.n, 'dün yanlış yapılan çeviri sorusu bugünkü karışık alıştırmada yeniden geliyor');
+  dogrula(Y.gunPlani(gn(2027, 1, 26)).maddeler.some(function (m) { return m.tur === 'ders'; }), 'Deneme 1 sonrası da ders kaldıkça günün dersi var (33 ders 28 güne sığmıyor)');
+  var yd31 = s31.Y.durumTemizle({ v: 1, cards: {}, done: { bg1: g29, cz3: g29 }, qw: ['g1:141', 'g1:176'] }, true, null);
+  dogrula(yd31 && yd31.done.bg1 === g29 && yd31.qw.length === 2, 'yedekte yeni ders kimlikleri (bg1, cz3) ve 101+ numaralı günlük sorular geçerli sayılıyor');
+  [s29, s30, s31].forEach(function (x) { x.Y.zamanlayiciDurdur(); });
+
   // 15. Çağrı hataları
-  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28].reduce(function (a, x) { return a.concat(x.hata); }, []);
+  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31].reduce(function (a, x) { return a.concat(x.hata); }, []);
   dogrula(toplamHata.length === 0, 'hiçbir sayfada JavaScript hatası yok: ' + toplamHata.slice(0, 3).join(' | '));
 
   console.log('\n' + gecen + ' kontrol geçti, ' + kalan + ' kontrol kaldı.');

@@ -170,7 +170,7 @@
       tamsayi(e.sn, 0, 86400) && typeof e.cv === 'string' && /^[A-E-]{80}$/.test(e.cv) ? { id: e.id, d: e.d, sn: e.sn, cv: e.cv } : null;
   }
   // Yanlış yapılan deneme/alıştırma sorusu: "d1:23"
-  function yanlisTemizle(x) { return typeof x === 'string' && /^[a-z0-9]{1,8}:[1-9][0-9]?$/.test(x) && parseInt(x.split(':')[1], 10) <= 80 ? x : null; }
+  function yanlisTemizle(x) { return typeof x === 'string' && /^[a-z0-9]{1,8}:[1-9][0-9]{0,2}$/.test(x) && parseInt(x.split(':')[1], 10) <= 999 ? x : null; }
   function ayarTemizle(s) {
     var o = Object.assign({}, VARSAYILAN);
     if (!s || typeof s !== 'object') return o;
@@ -216,7 +216,7 @@
     if (obj.done !== undefined) {
       if (!obj.done || typeof obj.done !== 'object' || Array.isArray(obj.done)) hata++;
       else Object.keys(obj.done).forEach(function (k) {
-        if (/^([odn][0-9]{2}|h[0-9]{2}-[0-9])$/.test(k) && tamsayi(obj.done[k], GMIN, GMAX)) d.done[k] = obj.done[k]; else hata++;
+        if (/^([a-z]{1,2}[0-9]{1,2}|h[0-9]{2}-[0-9])$/.test(k) && tamsayi(obj.done[k], GMIN, GMAX)) d.done[k] = obj.done[k]; else hata++;
       });
     }
     d.settings = ayarTemizle(obj.settings);
@@ -965,7 +965,7 @@
     }
     return sorular;
   }
-  var TEST_AD_EK = { kok: 'Kök testi', bolum: 'Bölüm alıştırması', deneme: 'Deneme sınavı' };
+  var TEST_AD_EK = { kok: 'Kök testi', bolum: 'Bölüm alıştırması', deneme: 'Deneme sınavı', gunkarma: 'Günlük karışık alıştırma' };
   function testlerCiz() {
     var kok = bosalt($('#testler'));
     if (test) { testSoruCiz(kok); return; }
@@ -1225,7 +1225,7 @@
     state.tests.forEach(function (t) { var o = testOzet[t.ty] = testOzet[t.ty] || { n: 0, ok: 0, adet: 0 }; o.n += t.n; o.ok += t.ok; o.adet++; });
     if (state.tests.length) {
       ekle(kok, h('div', { class: 'kutu' }, h('h2', null, 'Testler'), h('ul', { class: 'notlar' }, Object.keys(testOzet).map(function (ty) {
-        var o = testOzet[ty], ad = ty === 'karma' ? 'Karışık' : ty === 'kok' ? 'Ekler' : (TESTLER[ty] ? TESTLER[ty].ad : ty);
+        var o = testOzet[ty], ad = ty === 'karma' ? 'Karışık' : ty === 'kok' ? 'Ekler' : (TESTLER[ty] ? TESTLER[ty].ad : (TEST_AD_EK[ty] || ty));
         return h('li', null, ad + ': ' + o.adet + ' test, ' + yuzdeYaz(oran(o.ok, o.n)) + ' doğru');
       }))));
     }
@@ -1286,6 +1286,12 @@
   var BOLUM_AD = { kelime: 'Kelime (1–6)', edat: 'Edat (7–12)', dilbilgisi: 'Dilbilgisi ve bağlaç (13–20)', cloze: 'Boşluk doldurma metni (21–30)',
     tamamlama: 'Cümle tamamlama (31–41)', ceviri_it: 'İngilizceden Türkçeye çeviri (42–47)', ceviri_ti: 'Türkçeden İngilizceye çeviri (48–53)',
     paragraf: 'Paragraf tamamlama (54–59)', bozan: 'Anlamı bozan cümle (60–65)', okuma: 'Okuma parçaları (66–80)' };
+  /* Günlük karışık alıştırma: dersi bitirilmiş bölümlerden her gün az soru (az ve sık tekrar).
+     Dersi yapılmamış bölüm karışmaz; hiç bilmeyen öğrenci önce dersi görür, sonra o bölümden soru gelir. */
+  var KARMA = [{ b: 'dilbilgisi', ders: 'bg1', n: 1, ad: 'bağlaç' }, { b: 'ceviri_it', ders: 'cv2', n: 1, ad: 'İngilizceden çeviri' },
+    { b: 'ceviri_ti', ders: 'cv3', n: 1, ad: 'Türkçeden çeviri' }, { b: 'cloze', ders: 'cz1', n: 2, ad: 'boşluklu metin' },
+    { b: 'paragraf', ders: 'pt1', n: 1, ad: 'paragraf' }, { b: 'bozan', ders: 'ab1', n: 1, ad: 'anlamı bozan' }];
+  function karmaAcik(g) { return KARMA.filter(function (k) { var d = state.done[k.ders]; return !!d && (g >= bugun() || d <= g); }); }
   function gununBolumu(g) { var i = (Math.max(g, PLAN_BAS) - PLAN_BAS) % BOLUM_SIRA.length; return BOLUM_SIRA[i]; }
   function faz(g) {
     if (g > SINAV) return { ad: 'Sınav sonrası', no: 5 };
@@ -1302,7 +1308,8 @@
     if (g === SINAV - 1) return { faz: f, maddeler: [{ tur: 'tekrar', ad: 'Hafif tekrar: yalnız bugünkü kartlar' }, { tur: 'hafif', ad: 'Erken yat; yeni çalışma yok' }] };
     var bolumSayi = f.no >= 2 ? 10 : 5;
     m.push({ tur: 'tekrar', ad: 'Bugünkü tekrarlar' });
-    var dersGunu = g !== DENEME1_GUN && g !== DENEME2_GUN && g < DENEME1_GUN;
+    // Ders kalmışsa deneme günleri ve son iki hafta dışında her gün bir ders (33 ders Deneme 1'e kadar sığmıyor).
+    var dersGunu = g !== DENEME1_GUN && g !== DENEME2_GUN && g < YALNIZ_TEKRAR;
     if (g === DENEME1_GUN || g === DENEME2_GUN) {
       m.push({ tur: 'deneme', ad: (g === DENEME1_GUN ? 'Deneme 1' : 'Deneme 2') + ': 80 soru, 180 dakika', id: g === DENEME1_GUN ? 'd1' : 'd2' });
       return { faz: f, maddeler: m };
@@ -1326,10 +1333,12 @@
     if (g === bugun() && (bavulVakti().length || (state.daily[g] && state.daily[g].b))) m.push({ tur: 'bavul', ad: 'Bavulundaki kelimeler' });
     var b = gununBolumu(g);
     m.push({ tur: 'bolum', ad: 'Bölüm alıştırması: ' + BOLUM_AD[b] + ', ' + bolumSayi + ' soru', bolum: b, n: bolumSayi });
+    var ka = karmaAcik(g);
+    if (ka.length) m.push({ tur: 'karma', ad: 'Günlük karışık alıştırma: ' + ka.reduce(function (t, k) { return t + k.n; }, 0) + ' soru (' + ka.map(function (k) { return k.ad; }).join(', ') + ')' });
     return { faz: f, maddeler: m };
   }
   function gunTestleri(g, tip) {
-    return state.tests.filter(function (t) { return t.d === g && (tip === 'bolum' ? t.ty === 'bolum' : t.ty !== 'bolum' && t.ty !== 'deneme' && t.ty !== 'kok'); });
+    return state.tests.filter(function (t) { return t.d === g && (tip === 'bolum' ? t.ty === 'bolum' : tip === 'karma' ? t.ty === 'gunkarma' : t.ty !== 'bolum' && t.ty !== 'deneme' && t.ty !== 'kok' && t.ty !== 'gunkarma'); });
   }
   /* Bir madde o gün yapıldı mı? Bugün için canlı duruma, geçmiş günler için kayıtlara bakar. */
   function maddeYapildi(md, g, bugunMu) {
@@ -1339,6 +1348,7 @@
       case 'yeni': return bugunMu ? (yeniHakki(g) === 0 || !WORDS.some(function (w) { return !state.cards[w.id]; })) : gl.n > 0;
       case 'test': return gunTestleri(g, 'test').length > 0;
       case 'bolum': return gunTestleri(g, 'bolum').length > 0;
+      case 'karma': return gunTestleri(g, 'karma').length > 0;
       case 'deneme': return state.exams.some(function (e) { return e.d === g; });
       case 'inceleme': return !!(state.daily[g] && state.daily[g].i);
       case 'ders': return !!gl.d;
@@ -1378,6 +1388,7 @@
         else if (md.tur === 'parca') dugme = h('button', { type: 'button', class: 'btn', id: 'adim-parca', onclick: function () { var b = siradaki(bolumler()), s = siradaki(OKUMA.parcalar); if (b) bolumAc(b.id); else if (s) parcaAc(s.id); else { acikBolum = null; sekmeGit('hikaye'); } } }, 'Oku');
         else if (md.tur === 'bavul') dugme = h('button', { type: 'button', class: 'btn', id: 'adim-bavul', onclick: bavulBaslat }, 'Bana sor (' + bavulVakti().length + ')');
         else if (md.tur === 'bolum') dugme = h('button', { type: 'button', class: 'btn', id: 'adim-bolum', onclick: function () { bolumAlistirmaBaslat(md.bolum, md.n, true); } }, 'Alıştırmaya başla');
+        else if (md.tur === 'karma') dugme = h('button', { type: 'button', class: 'btn', id: 'adim-karma', onclick: function () { bolumAlistirmaBaslat('karma', 0, true); } }, 'Karışık alıştırmaya başla');
         else if (md.tur === 'deneme') dugme = h('button', { type: 'button', class: 'btn ana', id: 'adim-deneme', onclick: function () { denemeAc(md.id); } }, 'Denemeye git');
         else if (md.tur === 'inceleme') dugme = h('button', { type: 'button', class: 'btn', id: 'adim-inceleme', onclick: function () { gunluk(g).i = 1; kaydet(); denemeSonucAc(md.id); } }, 'İncele');
       }
@@ -1770,26 +1781,42 @@
   }
   function bolumAlistirmaBaslat(bolum, n, gunluk) {
     if (denemeDurum !== 'hazir') { bildir('Sorular henüz yüklenmedi.'); return; }
-    var hv = alistirmaHavuzu();
-    if (bolum === 'yanlis') hv = hv.filter(function (x) { return state.qw.indexOf(x.set.id + ':' + x.q.n) >= 0; });
-    else hv = hv.filter(function (x) { return x.q.b === bolum; });
-    if (!hv.length) { bildir('Bu bölümde soru yok.'); return; }
-    // Aynı metne bağlı sorular birlikte gelir; daha önce yanlış yapılanlar önce.
-    var gruplar = {}, sira = [];
-    hv.forEach(function (x) { var a = x.set.id + ':' + (x.q.p || ('s' + x.q.n)); if (!gruplar[a]) { gruplar[a] = []; sira.push(a); } gruplar[a].push(x); });
-    var yanlisMi = function (a) { return gruplar[a].some(function (x) { return state.qw.indexOf(x.set.id + ':' + x.q.n) >= 0; }); };
-    var karisik = karistir(sira), once = karisik.filter(yanlisMi), sonra = karisik.filter(function (a) { return !yanlisMi(a); });
-    var secilen = [];
-    once.concat(sonra).forEach(function (a) { if (secilen.length < n) secilen = secilen.concat(gruplar[a].sort(function (x, y) { return x.q.n - y.q.n; })); });
+    var hv = alistirmaHavuzu(), secilen = [];
+    if (bolum === 'karma') {
+      // Her açık bölümden k.n soru; metne bağlı bölümde (boşluklu metin) tek metnin k.n boşluğu, yanlış yapılan boşluk önce.
+      karmaAcik(bugun()).forEach(function (k) {
+        var grup = soruSec(hv.filter(function (x) { return x.q.b === k.b; }), 1);
+        grup.sort(function (x, y) { return yanlisVar(y) - yanlisVar(x) || x.q.n - y.q.n; });
+        secilen = secilen.concat(grup.slice(0, k.n).sort(function (x, y) { return x.q.n - y.q.n; }));
+      });
+      if (!secilen.length) { bildir('Önce bir bağlaç, çeviri ya da boşluklu metin dersini bitir.'); return; }
+    } else {
+      if (bolum === 'yanlis') hv = hv.filter(yanlisVar);
+      else hv = hv.filter(function (x) { return x.q.b === bolum; });
+      if (!hv.length) { bildir('Bu bölümde soru yok.'); return; }
+      secilen = soruSec(hv, n);
+    }
     alistirma = { sorular: secilen, i: 0, dogru: 0, cevap: null, gunluk: !!gunluk, kayitli: false, bolum: bolum };
     sinav = sinav || null; sonuc = null;
     if (aktif === 'deneme') denemeCiz(); else sekmeGit('deneme');
+  }
+  function yanlisVar(x) { return state.qw.indexOf(x.set.id + ':' + x.q.n) >= 0 ? 1 : 0; }
+  /* Havuzdan en az n soru seçer. Aynı metne bağlı sorular birlikte gelir; daha önce yanlış yapılanlar önce. */
+  function soruSec(hv, n) {
+    var gruplar = {}, sira = [];
+    hv.forEach(function (x) { var a = x.set.id + ':' + (x.q.p || ('s' + x.q.n)); if (!gruplar[a]) { gruplar[a] = []; sira.push(a); } gruplar[a].push(x); });
+    var yanlisMi = function (a) { return gruplar[a].some(yanlisVar); };
+    var karisik = karistir(sira), once = karisik.filter(yanlisMi), sonra = karisik.filter(function (a) { return !yanlisMi(a); });
+    var secilen = [];
+    once.concat(sonra).forEach(function (a) { if (secilen.length < n) secilen = secilen.concat(gruplar[a].sort(function (x, y) { return x.q.n - y.q.n; })); });
+    return secilen;
   }
   function alistirmaCevapla(i) {
     if (!alistirma || alistirma.cevap !== null) return;
     var x = alistirma.sorular[alistirma.i];
     alistirma.cevap = i;
     if (i === x.q.c) alistirma.dogru++;
+    else { alistirma.yanlisB = alistirma.yanlisB || {}; alistirma.yanlisB[x.q.b] = 1; }
     yanlisIsle(x.set.id, x.q.n, i === x.q.c); kaydet();
     denemeCiz();
   }
@@ -1813,18 +1840,27 @@
   function alistirmaSonu(kok) {
     var a = alistirma;
     if (!a.kayitli) {
-      state.tests.push({ d: bugun(), ty: 'bolum', n: a.sorular.length, ok: a.dogru });
+      state.tests.push({ d: bugun(), ty: a.bolum === 'karma' ? 'gunkarma' : 'bolum', n: a.sorular.length, ok: a.dogru });
       if (state.tests.length > 500) state.tests = state.tests.slice(-500);
       a.kayitli = true; kaydet();
     }
     ekle(kok, h('div', { class: 'kutu' }, h('h2', null, 'Sonuç: ' + a.dogru + '/' + a.sorular.length),
       h('p', null, 'Başarı: %' + Math.round(100 * a.dogru / a.sorular.length)),
       h('p', { class: 'kucuk ikincil' }, 'Yanlış yaptığın sorular “Yanlış yaptığım sorular” listesine eklendi; doğru çözünce listeden çıkar.'),
+      karmaDersOnerisi(a),
       h('div', { class: 'satir bosluk-ust' },
         h('button', { type: 'button', class: 'btn', id: 'alistirma-bitti', onclick: function () { alistirma = null; denemeCiz(); } }, 'Sorulara dön'),
         a.gunluk ? h('button', { type: 'button', class: 'btn ana', id: 'bugune-don2', onclick: function () { alistirma = null; sekmeGit('bugun'); } }, 'Bugünün adımlarına dön') : null)));
   }
 
+  /* Karışık alıştırmada yanlış yapılan bölümün dersine tek dokunuşla dönüş: yanlış, dersin hangi adımının unutulduğunu gösterir. */
+  function karmaDersOnerisi(a) {
+    if (a.bolum !== 'karma' || !a.yanlisB) return null;
+    var dersler = KARMA.filter(function (k) { return a.yanlisB[k.b]; }).map(function (k) { return DERSLER.filter(function (x) { return x.id === k.ders; })[0]; }).filter(Boolean);
+    if (!dersler.length) return null;
+    return h('div', { class: 'bosluk-ust karma-ders' }, h('p', { class: 'kucuk' }, 'Yanlış yaptığın türün dersine bir göz at (2 dakika):'),
+      h('div', { class: 'satir' }, dersler.map(function (x) { return h('button', { type: 'button', class: 'btn ince', 'data-ders': x.id, onclick: function () { alistirma = null; dersAc(x.id); } }, x.baslik); })));
+  }
   /* İlerleme sekmesi için deneme özeti */
   function denemeOzetKutusu() {
     var kayitlar = state.exams.filter(function (e) { return DENEMELER[e.id]; });
