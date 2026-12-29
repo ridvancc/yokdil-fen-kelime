@@ -1293,10 +1293,22 @@
     { b: 'paragraf', ders: 'pt1', n: 1, ad: 'paragraf' }, { b: 'bozan', ders: 'ab1', n: 1, ad: 'anlamı bozan' }];
   /* Bağlaç sorusu: dilbilgisi bölümünde doğru şıkkı listedeki bir bağlaç olan soru (ör. "so / that" = so-x-that).
      Zaman ya da ilgi zamiri sorusu bağlaç alıştırmasına karışmaz; öğrenci "bağlaç" başlığı altında yalnız bağlaç görür. */
-  function baglacSorusu(q) {
-    if (!q || q.b !== 'dilbilgisi' || !q.s || typeof q.s[q.c] !== 'string') return false;
+  function baglacKaydi(q) {
+    if (!q || q.b !== 'dilbilgisi' || !q.s || typeof q.s[q.c] !== 'string') return null;
     var k = q.s[q.c].toLowerCase().trim().replace(/\s*\/\s*/g, ' x ').replace(/\s+/g, '-');
-    return !!(BY_ID[k + '_conj'] || BY_ID[k.split('-x-')[0] + '_conj']);
+    return BY_ID[k + '_conj'] || BY_ID[k.split('-x-')[0] + '_conj'] || null;
+  }
+  function baglacSorusu(q) { return !!baglacKaydi(q); }
+  /* Grup alıştırması: bg1-bg7 her biri yalnız kendi grubunun sorularını açar. Hiç bilmeyen öğrenci bg1'i bitirince
+     henüz görmediği koşul ya da zaman bağlacıyla karşılaşmaz. Grup, doğru şıktaki bağlacın ilk işlevinden (fn[0]) gelir. */
+  var BAGLAC_GRUP = { baglac_zitlik: ['zıtlık', 'karşıtlık', 'düzeltme'], baglac_sebep: ['neden', 'sonuç'], baglac_amac: ['amaç'],
+    baglac_kosul: ['koşul', 'koşulsuzluk'], baglac_zaman: ['zaman'], baglac_ekleme: ['ekleme', 'örnekleme', 'açıklama', 'vurgu'],
+    baglac_benzer: ['benzerlik', 'seçenek', 'olumsuzluk', 'belirsizlik', 'yerine geçme'] };
+  function baglacGrubu(q) {
+    var w = baglacKaydi(q), f = w && w.fn && w.fn[0];
+    if (!f) return null;
+    for (var g in BAGLAC_GRUP) if (BAGLAC_GRUP[g].indexOf(f) >= 0) return g;
+    return null;
   }
   function karmaAcik(g) { return KARMA.filter(function (k) { var d = state.done[k.ders]; return !!d && (g >= bugun() || d <= g); }); }
   function gununBolumu(g) { var i = (Math.max(g, PLAN_BAS) - PLAN_BAS) % BOLUM_SIRA.length; return BOLUM_SIRA[i]; }
@@ -1802,6 +1814,7 @@
     } else {
       if (bolum === 'yanlis') hv = hv.filter(yanlisVar);
       else if (bolum === 'baglac') hv = hv.filter(function (x) { return baglacSorusu(x.q); });
+      else if (BAGLAC_GRUP[bolum]) hv = hv.filter(function (x) { return baglacGrubu(x.q) === bolum; });
       else hv = hv.filter(function (x) { return x.q.b === bolum; });
       if (!hv.length) { bildir('Bu bölümde soru yok.'); return; }
       secilen = soruSec(hv, n);
@@ -2437,7 +2450,7 @@
       if (b[0] === 'b') ekle(kutu, h('h3', null, b[1]));
       else if (b[0] === 'o') ekle(kutu, h('div', { class: 'ornek-kutu' }, h('p', { lang: 'en' }, b[1], ' ', dinleDugmesi(b[1])), h('p', { class: 'ceviri' }, b[2])));
       else if (b[0] === 'u') ekle(kutu, h('p', { class: 'ders-not' }, b[1]));
-      else if (b[0] === 'a') { if ((BOLUM_AD[b[1]] || b[1] === 'baglac') && tamsayi(b[2], 3, 10)) ekle(kutu, h('div', { class: 'adim-btn' }, h('button', { type: 'button', class: 'btn ana ders-alistirma', 'data-bolum': b[1], onclick: function () { bolumAlistirmaBaslat(b[1], b[2], false); } }, b[3]))); }
+      else if (b[0] === 'a') { if ((BOLUM_AD[b[1]] || b[1] === 'baglac' || BAGLAC_GRUP[b[1]]) && tamsayi(b[2], 3, 10)) ekle(kutu, h('div', { class: 'adim-btn' }, h('button', { type: 'button', class: 'btn ana ders-alistirma', 'data-bolum': b[1], onclick: function () { bolumAlistirmaBaslat(b[1], b[2], false); } }, b[3]))); }
       else if (b[0] === 'r') { if (/^[a-z0-9_-]+(\/[a-z0-9_-]+)*\.svg$/.test(b[1])) ekle(kutu, h('div', { class: 'resim' }, h('img', { src: 'resimler/' + b[1], alt: b[2], width: 360, height: 180 }))); }
       else ekle(kutu, h('p', null, b[1]));
     });
@@ -2569,7 +2582,7 @@
     TESTLER: TESTLER, soruUret: soruUret, kokSorulari: kokSorulari, yeniGrupSec: yeniGrupSec, vadesiGelenler: vadesiGelenler,
     notla: notla, yedekKodu: yedekKodu, yedekCoz: yedekCoz, birlestir: birlestir, okuma: function () { return OKUMA; }, bolumler: bolumler, bavulVakti: bavulVakti, dersler: function () { return DERSLER; }, dersAc: dersAc, durumTemizle: durumTemizle, yakin: yakin, cakisir: cakisir, sonYedek: sonYedek, yedekHatirlatma: yedekHatirlatma, cumleCeldiricileri: cumleCeldiricileri, ekOf: ekOf, tanitimGerekli: tanitimGerekli, yapiTuru: yapiTuru, anaIslev: anaIslev,
     bugun: bugun, gunNo: gunNo, sekmeAc: sekmeAc, gunPlani: gunPlani, gunDurumu: gunDurumu, denemeler: function () { return DENEMELER; },
-    sinav: function () { return sinav; }, alistirma: function () { return alistirma; }, setTemizle: setTemizle, denemeDogru: denemeDogru, zamanlayiciDurdur: zamanlayiciDurdur, oturum: function () { return oturum; }, test: function () { return test; }, baglacSorusu: baglacSorusu, PILOT: PILOT, KONTROL: KONTROL
+    sinav: function () { return sinav; }, alistirma: function () { return alistirma; }, setTemizle: setTemizle, denemeDogru: denemeDogru, zamanlayiciDurdur: zamanlayiciDurdur, oturum: function () { return oturum; }, test: function () { return test; }, baglacSorusu: baglacSorusu, baglacGrubu: baglacGrubu, PILOT: PILOT, KONTROL: KONTROL
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur); else kur();

@@ -20,7 +20,7 @@ def soru_coz(satir, yer):
     return p if len(p) >= 4 else hatalar.append(f'{yer}: soru eksik: {satir[:60]}')
 
 
-ALISTIRMA_BOLUM = {'baglac', 'kelime', 'edat', 'dilbilgisi', 'cloze', 'tamamlama', 'ceviri_it', 'ceviri_ti', 'paragraf', 'bozan', 'okuma'}
+ALISTIRMA_BOLUM = {'baglac', 'baglac_zitlik', 'baglac_sebep', 'baglac_amac', 'baglac_kosul', 'baglac_zaman', 'baglac_ekleme', 'baglac_benzer', 'kelime', 'edat', 'dilbilgisi', 'cloze', 'tamamlama', 'ceviri_it', 'ceviri_ti', 'paragraf', 'bozan', 'okuma'}
 
 
 def dersler():

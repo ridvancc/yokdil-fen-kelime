@@ -586,7 +586,9 @@ function oturumBitir(s, notSec) {
   dogrula(g1b.filter(function (q) { return q.b === 'ceviri_it'; }).length === 12 && g1b.filter(function (q) { return q.b === 'ceviri_ti'; }).length === 14, 'günlük bankada 12 İngilizce-Türkçe ve 14 Türkçe-İngilizce çeviri sorusu var');
   // bağlaç alıştırması: bg8 içinden yalnız bağlaç soruları (zaman ya da ilgi zamiri sorusu karışmaz)
   var g1bg = g1b.filter(function (q) { return q.b === 'dilbilgisi'; });
-  dogrula(g1bg.length === 15 && g1bg.every(function (q) { return s24.Y.baglacSorusu(q); }), 'günlük bankada 15 bağlaç sorusu var ve hepsi bağlaç sayılıyor');
+  dogrula(g1bg.length === 35 && g1bg.every(function (q) { return s24.Y.baglacSorusu(q); }), 'günlük bankada 35 bağlaç sorusu var ve hepsi bağlaç sayılıyor');
+  var grupSay = {}; g1bg.forEach(function (q) { var g = s24.Y.baglacGrubu(q); grupSay[g] = (grupSay[g] || 0) + 1; });
+  dogrula(['baglac_zitlik', 'baglac_sebep', 'baglac_amac', 'baglac_kosul', 'baglac_zaman', 'baglac_ekleme', 'baglac_benzer'].every(function (g) { return grupSay[g] === 5; }), 'günlük bankada her bağlaç grubundan 5 soru var');
   var a1d = DENEMELER.filter(function (x) { return x.id === 'a1'; })[0].sorular.filter(function (q) { return q.b === 'dilbilgisi'; });
   dogrula(!s24.Y.baglacSorusu(a1d.filter(function (q) { return q.n === 13; })[0]) && !s24.Y.baglacSorusu(a1d.filter(function (q) { return q.n === 17; })[0]) && s24.Y.baglacSorusu(a1d.filter(function (q) { return q.n === 15; })[0]), 'zaman ve ilgi zamiri soruları bağlaç sayılmıyor, bağlaç sorusu sayılıyor');
   s24.Y.dersAc('bg8');
@@ -595,6 +597,16 @@ function oturumBitir(s, notSec) {
   bgAlD.click();
   var bgAl = s24.Y.alistirma();
   dogrula(bgAl && bgAl.sorular.length === 5 && bgAl.sorular.every(function (x) { return s24.Y.baglacSorusu(x.q); }), 'ders içinden 5 bağlaç sorusu açıldı, hepsi bağlaç');
+  // bg1-bg7: her ders yalnız kendi grubunun sorularını açar (hiç bilmeyen öğrenci henüz görmediği grubu görmez)
+  [['bg1', 'baglac_zitlik'], ['bg2', 'baglac_sebep'], ['bg3', 'baglac_amac'], ['bg4', 'baglac_kosul'], ['bg5', 'baglac_zaman'], ['bg6', 'baglac_ekleme'], ['bg7', 'baglac_benzer']].forEach(function (x) {
+    s24.Y.dersAc(x[0]);
+    var dg = s24.d.querySelector('#dersler .ders .ders-alistirma');
+    dogrula(dg && dg.getAttribute('data-bolum') === x[1], x[0] + ' dersinin sonunda kendi grubunun alıştırma düğmesi var');
+    if (!dg) return;
+    dg.click();
+    var al = s24.Y.alistirma();
+    dogrula(al && al.sorular.length === 5 && al.sorular.every(function (y) { return s24.Y.baglacGrubu(y.q) === x[1]; }), x[0] + ' düğmesi 5 soru açtı, hepsi ' + x[1].replace('baglac_', '') + ' grubundan');
+  });
   s24.Y.sekmeAc('dersler');
   function Y_g1Cloze() { return DENEMELER.filter(function (x) { return x.id === 'g1'; })[0].sorular.filter(function (q) { return q.b === 'cloze'; }).length; }
   s24.Y.sekmeAc('dersler');
