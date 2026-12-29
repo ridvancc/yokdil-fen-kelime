@@ -583,6 +583,7 @@ function oturumBitir(s, notSec) {
   dogrula(abAl && abAl.sorular.length === 5 && abAl.sorular.every(function (x) { return x.q.b === 'bozan'; }), 'ders içinden 5 anlamı bozan cümle sorusu açıldı');
   var g1b = DENEMELER.filter(function (x) { return x.id === 'g1'; })[0].sorular;
   dogrula(g1b.filter(function (q) { return q.b === 'paragraf'; }).length === 6 && g1b.filter(function (q) { return q.b === 'bozan'; }).length === 6, 'günlük bankada 6 paragraf ve 6 anlamı bozan cümle sorusu var');
+  dogrula(g1b.filter(function (q) { return q.b === 'ceviri_it'; }).length === 12 && g1b.filter(function (q) { return q.b === 'ceviri_ti'; }).length === 14, 'günlük bankada 12 İngilizce-Türkçe ve 14 Türkçe-İngilizce çeviri sorusu var');
   function Y_g1Cloze() { return DENEMELER.filter(function (x) { return x.id === 'g1'; })[0].sorular.filter(function (q) { return q.b === 'cloze'; }).length; }
   s24.Y.sekmeAc('dersler');
 

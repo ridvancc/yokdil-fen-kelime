@@ -1,0 +1,155 @@
+{
+ "parcalar": {},
+ "sorular": [
+  {
+   "n": 109,
+   "b": "ceviri_it",
+   "p": null,
+   "k": "Although the drug reduced the symptoms, it did not cure the infection.",
+   "s": [
+    "İlaç belirtileri azaltmasına rağmen enfeksiyonu iyileştirmedi.",
+    "İlaç belirtileri azalttığı için enfeksiyonu da kısa sürede tamamen iyileştirdi.",
+    "İlaç enfeksiyonu iyileştirmese de belirtileri artırdı.",
+    "İlaç belirtileri azaltmadı ama enfeksiyonu iyileştirdi.",
+    "İlaç belirtileri azaltsaydı enfeksiyonu iyileştirebilirdi."
+   ],
+   "c": 0,
+   "a": "Although = -e rağmen (zıtlık); 'did not cure' = iyileştirmedi. B bağlaç tuzağı (için) ve olumsuzluk tuzağı; C 'artırdı' anlamı ters çevirir; D olumsuzluğu yanlış yere koyar; E koşul (-saydı) eklemiş."
+  },
+  {
+   "n": 110,
+   "b": "ceviri_it",
+   "p": null,
+   "k": "The samples must be stored at low temperatures so that the enzymes remain active.",
+   "s": [
+    "Enzimler aktif kaldığı için örnekler düşük sıcaklıkta saklanmıştır.",
+    "Örnekler düşük sıcaklıkta saklanırsa enzimler aktif kalmayabilir.",
+    "Enzimlerin aktif kalması için örnekler düşük sıcaklıkta saklanmalıdır.",
+    "Örnekler, enzimler aktif kalmadan önce düşük sıcaklıkta saklanmalıdır ve sonra ısıtılmalıdır.",
+    "Enzimler aktif olsa da örnekler düşük sıcaklıkta saklanabilir."
+   ],
+   "c": 2,
+   "a": "'must be stored' = saklanmalıdır (zorunluluk, edilgen); 'so that' = -mesi için (amaç). A amacı sebebe çevirir ve 'must' kaybolur; B koşul ve olumsuzluk tuzağı; D zaman tuzağı (önce) ve fazladan bilgi; E zıtlık bağlacı ve 'saklanabilir' kesinliği bozar."
+  },
+  {
+   "n": 111,
+   "b": "ceviri_it",
+   "p": null,
+   "k": "Fewer species were observed in the polluted lake than in the clean one.",
+   "s": [
+    "Kirli gölde temiz göle göre daha fazla tür gözlemlendi.",
+    "Kirli gölde, temiz göldekinden daha az tür gözlemlendi.",
+    "Temiz gölde kirli göle göre daha az tür gözlemlendi.",
+    "Kirli ve temiz göllerde gözlemlenen tür sayısı birbirine çok yakın, neredeyse aynıydı.",
+    "Kirli gölde hiç tür gözlemlenmedi, ama temiz gölde gözlemlendi."
+   ],
+   "c": 1,
+   "a": "Fewer ... than = -den daha az. A karşılaştırmanın yönünü ters çevirir (fazla); C gölleri yer değiştirir; D 'aynıydı' karşılaştırmayı siler; E 'hiç' kesinlik tuzağıdır."
+  },
+  {
+   "n": 112,
+   "b": "ceviri_it",
+   "p": null,
+   "k": "Unless the battery is charged regularly, its capacity decreases over time.",
+   "s": [
+    "Pil düzenli şarj edilse de kapasitesi zamanla azalır.",
+    "Pil düzenli şarj edilirse kapasitesi zamanla azalır.",
+    "Pilin kapasitesi zamanla azaldığı için düzenli şarj edilmelidir.",
+    "Pilin kapasitesi zamanla artar, çünkü düzenli olarak şarj edilmektedir ve bakımı yapılmaktadır.",
+    "Pil düzenli şarj edilmezse kapasitesi zamanla azalır."
+   ],
+   "c": 4,
+   "a": "Unless = -mezse (olumsuz koşul). B olumsuzluğu atlar, sık yapılan hatadır; A zıtlık bağlacı (-se de); C sebep bağlacı ve 'edilmelidir' eklemiş; D 'artar' anlamı ters çevirir."
+  },
+  {
+   "n": 129,
+   "b": "ceviri_ti",
+   "p": null,
+   "k": "Bu hastalık, bilim insanlarının daha önce düşündüğünden çok daha yaygındır.",
+   "s": [
+    "This disease is much more common than scientists had previously thought.",
+    "This disease is much less common than scientists had previously thought, according to new data.",
+    "Scientists previously thought that this disease was much more common than it is.",
+    "This disease was as common as scientists had previously thought.",
+    "Scientists will soon think that this disease is more common."
+   ],
+   "c": 0,
+   "a": "'-den çok daha yaygın' = much more common than; 'daha önce düşündüğü' = had previously thought. B karşılaştırma yönü ters (less); C anlamı ters kurar (sanılandan az); D 'as ... as' eşitlik yapar; E zaman tuzağı (will)."
+  },
+  {
+   "n": 130,
+   "b": "ceviri_ti",
+   "p": null,
+   "k": "Su ısıtıldığında, molekülleri daha hızlı hareket etmeye başlar.",
+   "s": [
+    "When water is heated, its molecules stop moving quickly.",
+    "When water heats the molecules, they begin to move faster.",
+    "Although water is heated, its molecules do not begin to move faster at all in most cases.",
+    "When water is heated, its molecules begin to move faster.",
+    "Before water was heated, its molecules had begun to move faster."
+   ],
+   "c": 3,
+   "a": "'ısıtıldığında' = when ... is heated (edilgen); 'başlar' = begin (genel bilgi, geniş zaman). A 'stop' anlamı bozar; B çatı tuzağı (su ısıtan olmuş); C bağlaç ve olumsuzluk tuzağı; E zaman tuzağı (before, had begun)."
+  },
+  {
+   "n": 131,
+   "b": "ceviri_ti",
+   "p": null,
+   "k": "Yeni yöntem sayesinde, test sonuçları iki gün yerine iki saatte elde edilebilmektedir.",
+   "s": [
+    "Despite the new method, test results can only be obtained in two days instead of two hours as before.",
+    "Thanks to the new method, test results could be obtained in two days instead of two hours.",
+    "The new method was developed because test results took two days.",
+    "Thanks to the new method, test results can be obtained in two hours instead of two days.",
+    "Without the new method, test results can be obtained in two hours."
+   ],
+   "c": 3,
+   "a": "'sayesinde' = thanks to; 'elde edilebilmektedir' = can be obtained (edilgen, yetenek). A bağlaç tuzağı (despite) ve süreleri ters çevirir; B süreleri yer değiştirir; C yeni bir sebep cümlesi kurar; E 'without' anlamı ters çevirir."
+  },
+  {
+   "n": 132,
+   "b": "ceviri_ti",
+   "p": null,
+   "k": "Kutuplardaki buzullar eridikçe, deniz seviyesi yükselmektedir.",
+   "s": [
+    "Although the glaciers at the poles are melting, sea level is not rising.",
+    "Sea level rose before the glaciers at the poles melted.",
+    "If the glaciers at the poles melted, sea level would rise slowly over many centuries.",
+    "Sea level is rising so that the glaciers at the poles melt.",
+    "As the glaciers at the poles melt, sea level is rising."
+   ],
+   "c": 4,
+   "a": "'-dikçe' = as (biri olurken öteki de olur). A zıtlık ve olumsuzluk tuzağı; B zaman tuzağı (before, geçmiş); C koşul tuzağı (if ... would) ve fazladan bilgi; D amaç bağlacı (so that) sebebi tersine çevirir."
+  },
+  {
+   "n": 133,
+   "b": "ceviri_ti",
+   "p": null,
+   "k": "Araştırmacılar, bu bakterinin antibiyotiklere karşı direnç geliştirip geliştirmediğini incelemektedir.",
+   "s": [
+    "Researchers have proven that this bacterium has developed resistance to antibiotics.",
+    "Researchers are examining whether this bacterium has developed resistance to antibiotics.",
+    "Researchers are examining how antibiotics developed resistance to this bacterium.",
+    "Researchers will examine whether antibiotics can be developed against this bacterium in the near future.",
+    "Researchers examined this bacterium because it had developed resistance to antibiotics."
+   ],
+   "c": 1,
+   "a": "'-ip -mediğini' = whether (-ip -mediği); 'incelemektedir' = are examining. A kesinlik tuzağı (have proven); C özneyi ters çevirir (direnci antibiyotik geliştirmiş); D zaman tuzağı (will) ve anlam değişir; E sebep bağlacı ve geçmiş zaman."
+  },
+  {
+   "n": 134,
+   "b": "ceviri_ti",
+   "p": null,
+   "k": "Ne sıcaklık ne de nem, bitkinin büyümesini etkilemedi.",
+   "s": [
+    "Both temperature and humidity affected the growth of the plant.",
+    "Either temperature or humidity affected the growth of the plant.",
+    "Neither temperature nor humidity affected the growth of the plant.",
+    "Temperature affected the growth of the plant, but humidity did not affect it in any of the experiments.",
+    "Not only temperature but also humidity affected the growth of the plant."
+   ],
+   "c": 2,
+   "a": "'ne ... ne de' = neither ... nor; fiil olumlu yazılır (affected), olumsuzluğu 'neither' taşır. A ve E ikisi de etkiledi der (olumsuzluk tuzağı); B 'ya ... ya da' demektir; D yalnız birini olumsuz yapar ve fazladan bilgi ekler."
+  }
+ ]
+}
