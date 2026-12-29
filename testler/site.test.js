@@ -551,7 +551,7 @@ function oturumBitir(s, notSec) {
   var bgResim = s24.d.querySelector('#dersler .ders .resim img');
   dogrula(bgResim && bgResim.getAttribute('src') === 'resimler/baglac/zitlik.svg' && /ters yöne|sola/.test(bgResim.getAttribute('alt')), 'zıtlık dersi çizimiyle ve açıklamasıyla açılıyor');
   // çeviri dersleri: 4 ders, d15 ile d16 arasında, resimler önbellekte, ders içinden alıştırma başlıyor
-  dogrula(DERSLER.map(function (x) { return x.id; }).join(',').indexOf('d15,cv1,cv2,cv3,cv4,d16') >= 0, 'çeviri dersleri uzun cümle dersinden sonra geliyor');
+  dogrula(DERSLER.map(function (x) { return x.id; }).join(',').indexOf('d15,cv1,cv2,cv3,cv4,cz1') >= 0, 'çeviri dersleri uzun cümle dersinden sonra geliyor');
   dogrula(['sira', 'adimlar'].every(function (w) { return fs.existsSync(path.join(SITE, 'resimler', 'ceviri', w + '.svg')) && swMetin.indexOf("'" + w + "'") >= 0; }) && swMetin.indexOf('data/denemeler/g1.json') >= 0, 'çeviri resimleri ve günlük bank önbelleğe alınıyor');
   s24.Y.dersAc('cv2');
   var cvDugme = s24.d.querySelector('#dersler .ders .ders-alistirma');
@@ -559,6 +559,22 @@ function oturumBitir(s, notSec) {
   cvDugme.click();
   var cvAl = s24.Y.alistirma();
   dogrula(cvAl && cvAl.sorular.length === 5 && cvAl.sorular.every(function (x) { return x.q.b === 'ceviri_it'; }) && !s24.d.querySelector('#deneme').hidden, 'ders içinden 5 İngilizce-Türkçe çeviri sorusu açıldı');
+  s24.Y.sekmeAc('dersler');
+  // boşluklu metin dersleri: çeviriden sonra, resimleri önbellekte, alıştırma bir metnin 5 boşluğunu açıyor
+  dogrula(DERSLER.map(function (x) { return x.id; }).join(',').indexOf('cv4,cz1,cz2,cz3,d16') >= 0, 'boşluklu metin dersleri çeviri derslerinden sonra geliyor');
+  dogrula(['turler', 'adimlar'].every(function (w) { return fs.existsSync(path.join(SITE, 'resimler', 'cloze', w + '.svg')) && swMetin.indexOf("resimler/cloze/") >= 0; }), 'boşluklu metin resimleri var ve önbelleğe alınıyor');
+  s24.Y.dersAc('cz1');
+  var czResim = s24.d.querySelector('#dersler .ders .resim img');
+  dogrula(czResim && czResim.getAttribute('src') === 'resimler/cloze/turler.svg' && czResim.getAttribute('alt'), 'ilk boşluklu metin dersi çizimiyle açılıyor');
+  s24.Y.dersAc('cz3');
+  var czDugme = s24.d.querySelector('#dersler .ders .ders-alistirma');
+  dogrula(czDugme && czDugme.getAttribute('data-bolum') === 'cloze', 'çözümlü örnek dersinde boşluklu metin alıştırması var');
+  czDugme.click();
+  var czAl = s24.Y.alistirma();
+  dogrula(czAl && czAl.sorular.length === 5 && czAl.sorular.every(function (x) { return x.q.b === 'cloze' && x.q.p === czAl.sorular[0].q.p && x.set.id === czAl.sorular[0].set.id; }), 'ders içinden aynı metnin 5 boşluğu açıldı');
+  dogrula(s24.d.querySelector('#deneme .parca mark') && s24.d.querySelector('#deneme .parca mark').textContent === '(' + czAl.sorular[0].q.n + ') ----', 'metinde sorulan boşluk işaretli');
+  dogrula(Y_g1Cloze() === 20, 'günlük bankada 4 boşluklu metin (20 soru) var');
+  function Y_g1Cloze() { return DENEMELER.filter(function (x) { return x.id === 'g1'; })[0].sorular.filter(function (q) { return q.b === 'cloze'; }).length; }
   s24.Y.sekmeAc('dersler');
 
   // hikâyeler

@@ -466,6 +466,65 @@ Tuzaklı şıklar şöyle olur: "Bütün bilim insanları..." (kesinlik), "...de
 & ceviri_it | 5 | Günlük alıştırma: İngilizce-Türkçe
 & ceviri_ti | 5 | Günlük alıştırma: Türkçe-İngilizce
 
+@ders cz1|Boşluklu metin 1: boşluğun türünü bul|Önce şıklara bak; şıklar boşluğun türünü söyler.
+# Tek fikir
+Boşluklu metinde (cloze) paragrafın hepsini çevirmen gerekmez. Önce şıklara bak: şıklar sana boşluğun türünü söyler. Sonra yalnız boşluğun hemen soluna ve sağına bak.
+= cloze/turler.svg | Boşluklu metinde 4 boşluk türü: bağlaç, edat, fiil biçimi, kelime; türü şıklar söyler
+# 4 tür boşluk
+1) Bağlaç: şıklar although, because, however gibi. İki fikrin ilişkisine bak: zıt mı, sebep mi? (Resimli bağlaç derslerindeki yön, yapı, eş.)
+2) Edat: şıklar through, of, despite gibi. Boşluğun yanındaki fiil ya da isim bir kalıp ister: depend on, due to.
+3) Fiil biçimi: şıklar aynı fiilin hâlleri (grow, growing, to grow, grown). Zaman ipucuna ve boşluktan önceki kelimeye bak.
+4) Kelime: şıklar aynı türden farklı kelimeler (reduce, emit, absorb). Cümlenin anlamına ve yanındaki kelimeyle kalıbına bak.
+> Sugars are produced (1) ---- photosynthesis. || Şekerler fotosentez yoluyla üretilir.
+Şıklar through, against, despite, beyond, toward ise hepsi edattır. Anlam "yoluyla": through.
+! Sık hata: However, therefore gibi geçiş boşluklarını yalnız kendi cümlesinde çözmeye çalışmak. Bu boşluklarda önceki cümleyi de oku.
+? Şıklar "grow / growing / to grow / grown / grows" ise boşluk hangi türden? | Fiil biçimi | Bağlaç | Edat | Şıklar aynı fiilin hâlleri; anlam değil yapı sorulur. Bağlaç ve edat şıkları birbirinden farklı kelimelerdir.
+? "Plants respond to light by (1) ---- toward it." Boşluğa ne gelir? | bending | bend | to bend | by bir edattır; edattan sonra fiil -ing alır. bend ve to bend edattan sonra gelmez.
+? "The first test failed. (1) ----, the team tried again." Boşluğa ne gelir? | However | Because | Despite | Yeni cümle başlıyor ve iki fikir zıt (başarısız oldu ama yine denedi). Because ve despite tek başına virgülle yeni cümle başlatmaz.
+& cloze | 5 | Hemen dene: 1 metin, 5 boşluk
+
+@ders cz2|Boşluklu metin 2: zaman ipuçları ve kelime boşluğu|Metindeki küçük kelimeler zamanı söyler.
+# Fiil biçimi: ipucunu ara
+Şıklar aynı fiilin zamanlarıysa cümlede mutlaka bir ipucu vardır. En sık 5 ipucu:
+1) in 1990, ago, last year: geçmiş (discovered). 2) since, for ten years, over the past decade: have/has + 3. hâl (have increased).
+3) by the time + geçmiş: had + 3. hâl (had melted). 4) Genel bilgi, hep doğru olan: geniş zaman (water boils). 5) by 2050, next decade: will (will rise).
+> Since 1980, global temperatures (1) ---- by about one degree. || 1980'den beri küresel sıcaklıklar yaklaşık bir derece arttı.
+since gördüysen have risen seç. rose (geçmiş) since ile gelmez.
+# Etken mi edilgen mi?
+Özne işi kendisi yapabiliyor mu? Bilim insanı ısıtır (heats), metal ısıtılır (is heated). Özne işi yapamıyorsa ve arkasında "by" varsa edilgen seç.
+> The samples (1) ---- in a cold room. || Örnekler soğuk bir odada saklandı.
+Örnekler kendini saklamaz: were stored.
+# Kelime boşluğu
+Şıklar farklı kelimelerse önce cümlenin yönüne bak: iyi bir şey mi anlatıyor, kötü bir şey mi? Sonra boşluğun yanındaki kelimeyle kalıbına bak.
+> Researchers carried out a series of experiments. || Araştırmacılar bir dizi deney yaptı.
+! Sık hata: Türkçe anlamı uyan ilk kelimeyi seçmek. Türkçede "deney yapmak" denir ama İngilizcede "make an experiment" değil "carry out / conduct an experiment" kullanılır. Önce kalıbı dene.
+? "By the time the rescue team arrived, the ice (1) ----." | had melted | melts | has melted | By the time + geçmiş: daha önce olan olay had + 3. hâl alır. melts geniş zaman, has melted bugüne bağlanır.
+? "Insulin (1) ---- by the pancreas." | is produced | produces | is producing | İnsülin kendini üretmez, pankreas üretir. Arkada "by" da var: edilgen, is produced.
+? "Scientists (1) ---- a study on sleep last year." | carried out | took | gave | "Çalışma yürütmek" İngilizcede carry out (ya da conduct) a study kalıbıdır; last year geçmiş ister. take ve give bu kalıpla kullanılmaz.
+& cloze | 5 | Hemen dene: 1 metin, 5 boşluk
+
+@ders cz3|Boşluklu metin 3: çözümlü örnek|Bir metin, 4 boşluk; her birini 4 adımda çözüyoruz.
+# 4 adım
+= cloze/adimlar.svg | Boşluklu metin dört adım: konu, şıkların türü, boşluğun solu ve sağı, yerine koyup okuma
+Her boşlukta aynı sırayı izle. Adım 4'ü atlama: seçtiğin kelimeyi yerine koyup cümleyi bir kez okumak çoğu hatayı yakalar.
+# (1) Edat boşluğu
+> Honeybees tell each other where food is (1) ---- a special movement called the waggle dance. || Bal arıları, sallanma dansı denen özel bir hareket aracılığıyla birbirine besinin yerini bildirir.
+Şıklar: through / despite / unless / although / instead. Sağda isim öbeği var (a special movement), o yüzden unless ve although elenir. Anlam "aracılığıyla": through.
+# (2) Fiil biçimi
+> The dance (2) ---- by an Austrian scientist in the 1940s. || Dans 1940'larda Avusturyalı bir bilim insanı tarafından çözüldü.
+Şıklar: decoded / was decoded / decodes / has decoded / will decode. "by ... scientist" edilgen ister, "in the 1940s" geçmiş ister: was decoded.
+# (3) Bağlaç boşluğu
+> The angle of the dance shows the direction; (3) ----, its length shows the distance. || Dansın açısı yönü gösterir; ayrıca uzunluğu da mesafeyi gösterir.
+Şıklar: however / therefore / moreover / otherwise / instead. İki bilgi aynı yönde, biri ötekine eklenir: moreover. however zıtlık, therefore sonuç bildirir.
+# (4) Kelime boşluğu
+> The dance plays a key (4) ---- in the survival of the colony. || Dans, kolonin hayatta kalmasında kilit bir rol oynar.
+Şıklar: role / duty / task / place / job. play a role bir kalıptır: role.
+! Sık hata: Metni baştan sona Türkçeye çevirmeye çalışmak. Çoğu boşluk, boşluğun iki yanındaki 3-4 kelimeyle çözülür; yalnız bağlaç boşluğunda önceki cümleyi oku.
+? Boşluktan sonra "a special movement" gibi bir isim öbeği geliyorsa hangi şık elenir? | although | through | despite | although arkasına cümle (özne ve fiil) ister; through ve despite isim öbeğiyle kullanılır.
+? Bir cümlede "in the 1940s" ve "by a scientist" varsa fiil hangi biçimde olur? | Geçmiş zaman edilgen (was decoded) | Geniş zaman etken (decodes) | Gelecek zaman (will decode) | Tarih geçmişi, "by" ise işi başkasının yaptığını, yani edilgeni gösterir.
+? "Water levels in the lake have fallen; (1) ----, farmers must use less water." Boşluğa ne gelir? | therefore | however | likewise | İlk cümle sebep, ikincisi onun sonucu: therefore. however zıtlık, likewise benzerlik bildirir.
+& cloze | 5 | Günlük alıştırma: boşluklu metin
+
 @ders d16|Sınav sorularında taktik|80 soru, 180 dakika, yanlış doğruyu götürmez.
 # Genel
 Boş bırakma. Puan = doğru sayısı × 1,25. Takıldığın soruyu işaretle, geç, sonra dön.

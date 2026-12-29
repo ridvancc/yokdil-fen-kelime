@@ -1,0 +1,322 @@
+{
+ "parcalar": {
+  "gc1": {
+   "tur": "cloze",
+   "metin": "When a vaccine is given, the immune system reacts as if a real infection had begun. Special white blood cells recognise the harmless parts of the pathogen and produce antibodies (141) ---- them. Most of these cells die once the threat has passed; (142) ----, a small group known as memory cells survives for years. If the same pathogen enters the body again, the memory cells (143) ---- it quickly and start a much faster response. This is why a vaccinated person usually develops only mild symptoms, (144) ---- they become ill at all. Some vaccines give weaker protection over time, so a booster dose is (145) ---- after several years."
+  },
+  "gc2": {
+   "tur": "cloze",
+   "metin": "Groundwater is water that fills the tiny spaces between grains of sand and the cracks in rock below the surface. It (146) ---- by rain and melting snow that slowly soak into the ground. In many dry regions, wells are the only reliable source of drinking water, (147) ---- the rivers there flow for only a few weeks a year. Pumping, however, can be faster than natural refilling. Over the past fifty years, water levels in some aquifers (148) ---- by more than thirty metres. When too much water is removed, the ground above may also sink, (149) ---- damages roads and buildings. To prevent this, several countries now limit how much water farmers can (150) ---- each year."
+  },
+  "gc3": {
+   "tur": "cloze",
+   "metin": "Sleep is not simply a period of rest for the brain. During deep sleep, the brain replays the events of the day and moves important information from short-term to long-term memory. In one well-known experiment, students learned a list of word pairs in the evening. Half of them slept normally, (151) ---- the other half were kept awake all night. The next day, the students who had slept remembered far more pairs. Lack of sleep also affects attention: after only one night without sleep, people react more slowly and make more errors, (152) ---- they feel alert. Scientists believe this happens (153) ---- waste products build up in the brain during waking hours and are cleared mainly during sleep. For this reason, staying up all night before an exam is likely to do more harm (154) ---- good. Experts recommend (155) ---- seven to nine hours each night."
+  },
+  "gc4": {
+   "tur": "cloze",
+   "metin": "Solar panels convert sunlight directly into electricity, but their output depends on more than the amount of sunshine. Heat, (156) ----, reduces their efficiency: a panel produces less power on a hot summer afternoon than on a cool, bright morning. Dust is another problem. In desert regions, a thin layer of sand can (157) ---- the electricity a panel produces by up to a quarter within a few weeks. Panels are therefore cleaned regularly, (158) ---- this requires large amounts of water, which is scarce in deserts. To solve this, engineers (159) ---- robots that brush the dust away without water. Such robots are already working at several large solar farms, and they are expected to become cheaper (160) ---- the technology improves."
+  }
+ },
+ "sorular": [
+  {
+   "n": 141,
+   "b": "cloze",
+   "p": "gc1",
+   "k": "",
+   "s": [
+    "despite",
+    "against",
+    "beside",
+    "upon",
+    "toward"
+   ],
+   "c": 1,
+   "a": "Edat boşluğu: antikor bir şeye 'karşı' üretilir, kalıp 'antibodies against'. despite 'rağmen' (zıtlık), beside 'yanında', upon 'üzerine', toward 'doğru' anlamı verir; hiçbiri cümleye uymaz."
+  },
+  {
+   "n": 142,
+   "b": "cloze",
+   "p": "gc1",
+   "k": "",
+   "s": [
+    "therefore",
+    "for example",
+    "similarly",
+    "however",
+    "otherwise"
+   ],
+   "c": 3,
+   "a": "Bağlaç boşluğu: önceki cümle 'hücrelerin çoğu ölür', sonraki 'küçük bir grup yıllarca yaşar' der; iki fikir zıt: however. therefore sonuç, for example örnek, similarly benzerlik, otherwise 'yoksa' anlamı verir."
+  },
+  {
+   "n": 143,
+   "b": "cloze",
+   "p": "gc1",
+   "k": "",
+   "s": [
+    "recognise",
+    "recognised",
+    "had recognised",
+    "were recognising",
+    "to recognise"
+   ],
+   "c": 0,
+   "a": "Fiil biçimi: 'If the pathogen enters' birinci tip koşuldur; ana cümle geniş zaman ister, ayrıca 'and start' de yalın: recognise. recognised ve had recognised geçmişe kayar, to recognise özneden sonra yüklem olamaz."
+  },
+  {
+   "n": 144,
+   "b": "cloze",
+   "p": "gc1",
+   "k": "",
+   "s": [
+    "unless",
+    "because",
+    "so that",
+    "whereas",
+    "if"
+   ],
+   "c": 4,
+   "a": "Bağlaç boşluğu: 'if they become ill at all' kalıbı 'hastalanırsa bile, hastalanacak olursa' anlamı verir. unless 'olmadıkça' anlamı tersine çevirir, because sebep, so that amaç, whereas karşılaştırma bildirir."
+  },
+  {
+   "n": 145,
+   "b": "cloze",
+   "p": "gc1",
+   "k": "",
+   "s": [
+    "prevented",
+    "ignored",
+    "recommended",
+    "rejected",
+    "discontinued"
+   ],
+   "c": 2,
+   "a": "Kelime boşluğu: koruma zamanla zayıflıyorsa birkaç yıl sonra ek doz 'önerilir'. prevented 'engellenir', ignored 'yok sayılır', rejected 'reddedilir', discontinued 'bırakılır' cümlenin mantığına (so = bu yüzden) ters düşer."
+  },
+  {
+   "n": 146,
+   "b": "cloze",
+   "p": "gc2",
+   "k": "",
+   "s": [
+    "is supplied",
+    "supplies",
+    "supplied",
+    "has supplied",
+    "supplying"
+   ],
+   "c": 0,
+   "a": "Fiil biçimi: yeraltı suyu kendini beslemez; arkadaki 'by rain' işi yapanı gösterir, demek ki edilgen. Genel bir bilgi olduğu için geniş zaman: is supplied. Diğer şıklar etkendir ya da yüklem olamaz (supplying)."
+  },
+  {
+   "n": 147,
+   "b": "cloze",
+   "p": "gc2",
+   "k": "",
+   "s": [
+    "although",
+    "unless",
+    "because",
+    "so that",
+    "until"
+   ],
+   "c": 2,
+   "a": "Bağlaç boşluğu: kuyuların tek güvenilir kaynak olmasının sebebi nehirlerin yılda yalnız birkaç hafta akmasıdır: because. although zıtlık, unless 'olmadıkça', so that amaç, until 'e kadar' anlamı verir."
+  },
+  {
+   "n": 148,
+   "b": "cloze",
+   "p": "gc2",
+   "k": "",
+   "s": [
+    "fall",
+    "had fallen",
+    "will fall",
+    "are falling",
+    "have fallen"
+   ],
+   "c": 4,
+   "a": "Fiil biçimi: 'Over the past fifty years' (son elli yılda) geçmişte başlayıp bugüne gelen süreyi gösterir: have fallen. fall genel bilgi, had fallen daha eski bir geçmiş, will fall gelecek, are falling şu an bildirir."
+  },
+  {
+   "n": 149,
+   "b": "cloze",
+   "p": "gc2",
+   "k": "",
+   "s": [
+    "what",
+    "which",
+    "who",
+    "where",
+    "whose"
+   ],
+   "c": 1,
+   "a": "Yapı boşluğu: virgülden sonra gelen 'which' önceki cümlenin tamamını (zeminin çökmesini) işaret eder: 'bu da yollara zarar verir'. who insan, where yer, whose sahiplik için kullanılır; what bu konumda ilgi zamiri olamaz."
+  },
+  {
+   "n": 150,
+   "b": "cloze",
+   "p": "gc2",
+   "k": "",
+   "s": [
+    "supply",
+    "dissolve",
+    "emit",
+    "extract",
+    "absorb"
+   ],
+   "c": 3,
+   "a": "Kelime boşluğu: yasa, çiftçilerin yerden ne kadar su 'çekebileceğini' sınırlar: extract. supply 'sağlamak', dissolve 'çözmek', emit 'salmak', absorb 'emmek' anlamındadır; metnin konusu fazla çekilen sudur."
+  },
+  {
+   "n": 151,
+   "b": "cloze",
+   "p": "gc3",
+   "k": "",
+   "s": [
+    "unless",
+    "so that",
+    "because",
+    "while",
+    "therefore"
+   ],
+   "c": 3,
+   "a": "Bağlaç boşluğu: yarısı uyudu, öbür yarısı uyutulmadı; iki grup karşılaştırılıyor: while (oysa, -iken). unless koşul, so that amaç, because sebep bildirir; therefore virgülle iki cümleyi bu biçimde bağlamaz."
+  },
+  {
+   "n": 152,
+   "b": "cloze",
+   "p": "gc3",
+   "k": "",
+   "s": [
+    "even though",
+    "so that",
+    "provided that",
+    "because of",
+    "in order to"
+   ],
+   "c": 0,
+   "a": "Bağlaç boşluğu: insanlar kendini uyanık hissettiği hâlde daha çok hata yapar; zıtlık: even though. so that ve in order to amaç, provided that koşul bildirir; because of arkasına cümle değil isim alır."
+  },
+  {
+   "n": 153,
+   "b": "cloze",
+   "p": "gc3",
+   "k": "",
+   "s": [
+    "although",
+    "because",
+    "despite",
+    "unless",
+    "so"
+   ],
+   "c": 1,
+   "a": "Bağlaç boşluğu: 'this happens ----' sonrası olayın sebebini açıklar: because. although zıtlık bildirir; despite arkasına cümle almaz; unless koşul; so ise sonucu verir, sebebi değil."
+  },
+  {
+   "n": 154,
+   "b": "cloze",
+   "p": "gc3",
+   "k": "",
+   "s": [
+    "then",
+    "as",
+    "than",
+    "from",
+    "to"
+   ],
+   "c": 2,
+   "a": "Kalıp boşluğu: 'do more harm than good' (yararından çok zararı olmak) karşılaştırma kalıbıdır; more ile than gelir. then 'sonra' demektir ve sık karıştırılır; as, from, to karşılaştırmada more ile kullanılmaz."
+  },
+  {
+   "n": 155,
+   "b": "cloze",
+   "p": "gc3",
+   "k": "",
+   "s": [
+    "sleep",
+    "to sleep",
+    "slept",
+    "to sleeping",
+    "sleeping"
+   ],
+   "c": 4,
+   "a": "Fiil biçimi: recommend fiilinden sonra ikinci fiil -ing alır: recommend sleeping. to sleep ve sleep bu kalıpta kullanılmaz; slept geçmiş zamandır; 'to sleeping' hiçbir kalıba uymaz."
+  },
+  {
+   "n": 156,
+   "b": "cloze",
+   "p": "gc4",
+   "k": "",
+   "s": [
+    "in contrast",
+    "otherwise",
+    "instead",
+    "therefore",
+    "for example"
+   ],
+   "c": 4,
+   "a": "Bağlaç boşluğu: önceki cümle 'verim yalnız güneşe bağlı değil' der; ısı bunun bir örneğidir: for example. in contrast zıtlık, otherwise 'yoksa', instead 'onun yerine', therefore sonuç bildirir."
+  },
+  {
+   "n": 157,
+   "b": "cloze",
+   "p": "gc4",
+   "k": "",
+   "s": [
+    "increase",
+    "reduce",
+    "generate",
+    "convert",
+    "store"
+   ],
+   "c": 1,
+   "a": "Kelime boşluğu: toz bir sorundur (Dust is another problem), bu yüzden üretilen elektriği dörtte bire kadar 'azaltır': reduce. increase tersini söyler; generate, convert, store 'üretmek, dönüştürmek, depolamak' anlamıyla sorunu anlatmaz."
+  },
+  {
+   "n": 158,
+   "b": "cloze",
+   "p": "gc4",
+   "k": "",
+   "s": [
+    "although",
+    "because",
+    "so that",
+    "unless",
+    "provided that"
+   ],
+   "c": 0,
+   "a": "Bağlaç boşluğu: paneller düzenli temizlenir ama bu çok su ister ve çölde su azdır; zıtlık: although. because sebep, so that amaç, unless ve provided that koşul bildirir."
+  },
+  {
+   "n": 159,
+   "b": "cloze",
+   "p": "gc4",
+   "k": "",
+   "s": [
+    "had developed",
+    "were developed",
+    "have developed",
+    "develops",
+    "to develop"
+   ],
+   "c": 2,
+   "a": "Fiil biçimi: mühendisler robotları geliştirdi ve robotlar şu anda çalışıyor; sonucu bugüne uzanan eylem: have developed. had developed daha eski geçmiş, were developed edilgendir ama 'robots' nesnesi var; develops tekil özne ister; to develop yüklem olamaz."
+  },
+  {
+   "n": 160,
+   "b": "cloze",
+   "p": "gc4",
+   "k": "",
+   "s": [
+    "unless",
+    "despite",
+    "whereas",
+    "as",
+    "so that"
+   ],
+   "c": 3,
+   "a": "Bağlaç boşluğu: teknoloji geliştikçe robotlar ucuzlayacak; 'as' burada 'arttıkça, -dıkça' anlamında zaman ve oran bildirir. unless koşul, whereas karşılaştırma, so that amaç bildirir; despite arkasına cümle almaz."
+  }
+ ]
+}
