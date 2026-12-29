@@ -20,6 +20,9 @@ def soru_coz(satir, yer):
     return p if len(p) >= 4 else hatalar.append(f'{yer}: soru eksik: {satir[:60]}')
 
 
+ALISTIRMA_BOLUM = {'kelime', 'edat', 'dilbilgisi', 'cloze', 'tamamlama', 'ceviri_it', 'ceviri_ti', 'paragraf', 'bozan', 'okuma'}
+
+
 def dersler():
     liste, d = [], None
     for no, s in enumerate(satirlar('dersler.txt'), 1):
@@ -49,6 +52,13 @@ def dersler():
                 hatalar.append(f'{yer}: resmin açıklaması (alt metni) yok')
             else:
                 d['bloklar'].append(['r', yol, alt])
+        elif s.startswith('& '):
+            # Alıştırma düğmesi: "& bölüm | soru sayısı | düğme yazısı"
+            parca = [x.strip() for x in s[2:].split('|')]
+            if len(parca) != 3 or parca[0] not in ALISTIRMA_BOLUM or not parca[1].isdigit() or not 3 <= int(parca[1]) <= 10 or not parca[2]:
+                hatalar.append(f'{yer}: alıştırma satırı "& bölüm | 3-10 | yazı" biçiminde olmalı')
+            else:
+                d['bloklar'].append(['a', parca[0], int(parca[1]), parca[2]])
         elif s.startswith('? '):
             p = soru_coz(s, yer)
             if p:

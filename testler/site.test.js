@@ -364,7 +364,11 @@ function oturumBitir(s, notSec) {
   bolum('Çalışma planı ve Bugünün adımları');
   var s18 = ac({ saat: '2026-12-27T20:00' }); await bekle(); await bekle();
   var Y = s18.Y, gn = Y.gunNo;
-  dogrula(Object.keys(Y.denemeler()).sort().join(',') === 'a1,d1,d2', 'üç soru seti yüklendi (a1, d1, d2)');
+  dogrula(Object.keys(Y.denemeler()).sort().join(',') === 'a1,d1,d2,g1', 'dört soru seti yüklendi (a1, d1, d2, g1)');
+  dogrula(Y.denemeler().g1.tur === 'alistirma' && Y.denemeler().g1.sorular.length === DENEMELER.filter(function (x) { return x.id === 'g1'; })[0].sorular.length, 'günlük alıştırma bankası bütün sorularıyla yüklendi');
+  var serbestSoru = { n: 101, b: 'ceviri_it', p: null, k: 'The cell divides.', s: ['Hücre bölünür.', 'Hücre bölündü.', 'Hücreler bölünür.', 'Hücre bölünecek.', 'Hücre bölünmez.'], c: 0, a: 'divides geniş zaman: bölünür.' };
+  dogrula(Y.setTemizle({ id: 'g9', ad: 'x', tur: 'alistirma', sorular: [serbestSoru] }).sorular.length === 1, "alıştırma bankasında 81'den büyük numara kabul ediliyor");
+  dogrula(Y.setTemizle({ id: 'g9', ad: 'x', tur: 'deneme', sorular: [serbestSoru] }) === null, "denemede 81'den büyük numara reddediliyor");
   dogrula(Y.denemeler().d1.sorular.length === 80 && Y.denemeler().d2.sorular.length === 80, 'iki tam deneme 80 soru');
   var tur = function (g) { return Y.gunPlani(g).maddeler.map(function (m) { return m.tur; }).join(','); };
   dogrula(Y.gunPlani(gn(2027, 1, 24)).maddeler.some(function (m) { return m.tur === 'deneme' && m.id === 'd1'; }), '24 Ocak Deneme 1 günü');
@@ -546,6 +550,16 @@ function oturumBitir(s, notSec) {
   if (bgDugme) bgDugme.click();
   var bgResim = s24.d.querySelector('#dersler .ders .resim img');
   dogrula(bgResim && bgResim.getAttribute('src') === 'resimler/baglac/zitlik.svg' && /ters yöne|sola/.test(bgResim.getAttribute('alt')), 'zıtlık dersi çizimiyle ve açıklamasıyla açılıyor');
+  // çeviri dersleri: 4 ders, d15 ile d16 arasında, resimler önbellekte, ders içinden alıştırma başlıyor
+  dogrula(DERSLER.map(function (x) { return x.id; }).join(',').indexOf('d15,cv1,cv2,cv3,cv4,d16') >= 0, 'çeviri dersleri uzun cümle dersinden sonra geliyor');
+  dogrula(['sira', 'adimlar'].every(function (w) { return fs.existsSync(path.join(SITE, 'resimler', 'ceviri', w + '.svg')) && swMetin.indexOf("'" + w + "'") >= 0; }) && swMetin.indexOf('data/denemeler/g1.json') >= 0, 'çeviri resimleri ve günlük bank önbelleğe alınıyor');
+  s24.Y.dersAc('cv2');
+  var cvDugme = s24.d.querySelector('#dersler .ders .ders-alistirma');
+  dogrula(cvDugme && cvDugme.getAttribute('data-bolum') === 'ceviri_it', 'çeviri dersinde alıştırma düğmesi var');
+  cvDugme.click();
+  var cvAl = s24.Y.alistirma();
+  dogrula(cvAl && cvAl.sorular.length === 5 && cvAl.sorular.every(function (x) { return x.q.b === 'ceviri_it'; }) && !s24.d.querySelector('#deneme').hidden, 'ders içinden 5 İngilizce-Türkçe çeviri sorusu açıldı');
+  s24.Y.sekmeAc('dersler');
 
   // hikâyeler
   s24.Y.sekmeAc('bugun');

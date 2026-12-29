@@ -19,6 +19,7 @@ BOLUM_NO = {}
 for ad, a, b in BOLUMLER:
     for n in range(a, b + 1):
         BOLUM_NO[n] = ad
+BOLUM_ADLARI = {ad for ad, _, _ in BOLUMLER}
 ROMA = ['I', 'II', 'III', 'IV', 'V']
 YASAK = re.compile(r'[<>]')
 
@@ -41,19 +42,31 @@ def denetle(klasor):
             parcalar[pid] = p
         sorular += d.get('sorular') or []
     kelimeler = {w['id'] for w in json.loads((KOK / 'site/data/kelimeler.json').read_text(encoding='utf-8'))}
+    # Serbest alıştırma bankası (meta "serbest": true): soru sayısı ve sırası serbest,
+    # numaralar 81-999 arası, bölüm "b" alanından okunur. Diğer bütün kalite kuralları aynıdır.
+    serbest = bool(meta.get('serbest'))
+    if serbest and meta.get('tur') != 'alistirma':
+        hatalar.append('serbest yalnız alıştırma bankasında olur')
     gorulen = collections.Counter(s.get('n') for s in sorular)
-    for n in range(1, 81):
-        if gorulen[n] != 1:
-            hatalar.append(f'soru {n}: {gorulen[n]} kez var (1 olmalı)')
+    if serbest:
+        for n, adet in gorulen.items():
+            if adet != 1:
+                hatalar.append(f'soru {n}: {adet} kez var (1 olmalı)')
+    else:
+        for n in range(1, 81):
+            if gorulen[n] != 1:
+                hatalar.append(f'soru {n}: {gorulen[n]} kez var (1 olmalı)')
+    alt, ust = (81, 999) if serbest else (1, 80)
     for n in gorulen:
-        if not isinstance(n, int) or not 1 <= n <= 80:
+        if not isinstance(n, int) or not alt <= n <= ust:
             hatalar.append(f'geçersiz soru numarası: {n!r}')
+    bolum_bul = (lambda s: s.get('b') if s.get('b') in BOLUM_ADLARI else None) if serbest else (lambda s: BOLUM_NO.get(s.get('n')))
     sorular = sorted((s for s in sorular if isinstance(s.get('n'), int)), key=lambda s: s['n'])
     kullanilan = set()
     for s in sorular:
         n = s['n']; yer = f'soru {n}'
-        if s.get('b') != BOLUM_NO.get(n):
-            hatalar.append(f'{yer}: bölüm {s.get("b")!r}, olması gereken {BOLUM_NO.get(n)!r}')
+        if s.get('b') != bolum_bul(s):
+            hatalar.append(f'{yer}: bölüm {s.get("b")!r}, olması gereken {bolum_bul(s)!r}')
         sec = s.get('s')
         if not (isinstance(sec, list) and len(sec) == 5 and all(isinstance(x, str) and x.strip() for x in sec)):
             hatalar.append(f'{yer}: 5 dolu seçenek yok'); continue
@@ -71,7 +84,7 @@ def denetle(klasor):
             if w not in kelimeler:
                 hatalar.append(f'{yer}: listede olmayan kelime kimliği {w}')
             kullanilan.add(w)
-        b = BOLUM_NO.get(n); p = s.get('p')
+        b = bolum_bul(s); p = s.get('p')
         if b in ('cloze', 'okuma'):
             if p not in parcalar:
                 hatalar.append(f'{yer}: parça {p!r} yok'); continue
@@ -108,14 +121,16 @@ def denetle(klasor):
         if p['tur'] == 'okuma' and not 150 <= kelime_say <= 330:
             uyarilar.append(f'parça {pid}: {kelime_say} kelime (okuma için 150-330 beklenir)')
     harfler = collections.Counter(s.get('c') for s in sorular)
+    toplam = len(sorular)
+    alt_h, ust_h = (12, 20) if not serbest else (int(toplam * 0.12), -(-toplam * 28 // 100))
     for i, h in enumerate('ABCDE'):
-        if not 12 <= harfler[i] <= 20:
-            hatalar.append(f'cevap anahtarı dengesiz: {h} {harfler[i]} kez (12-20 olmalı)')
+        if not alt_h <= harfler[i] <= ust_h:
+            hatalar.append(f'cevap anahtarı dengesiz: {h} {harfler[i]} kez ({alt_h}-{ust_h} olmalı)')
     # Doğru seçenek tek başına en uzun olmamalı: aksi hâlde soru, okumadan
     # "en uzun şıkkı seç" taktiğiyle çözülür. Bozan sorularında şıklar I-V'dir.
     en_uzun = collections.Counter(); bolum_say = collections.Counter()
     for s in sorular:
-        b = BOLUM_NO.get(s['n']); sec = s.get('s')
+        b = bolum_bul(s); sec = s.get('s')
         if b == 'bozan' or not isinstance(sec, list) or len(sec) != 5 or not isinstance(s.get('c'), int):
             continue
         bolum_say[b] += 1

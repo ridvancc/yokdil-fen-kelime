@@ -1,6 +1,7 @@
 # Sıfırdan temel dil bilgisi dersleri. Biçim:
 # @ders kimlik|başlık|kısa özet
-# "# " alt başlık, "> İngilizce || Türkçe" örnek, "! " dikkat notu, "= baglac/x.svg | resmin açıklaması" resim, düz satır anlatım,
+# "# " alt başlık, "> İngilizce || Türkçe" örnek, "! " dikkat notu, "= baglac/x.svg | resmin açıklaması" resim,
+# "& ceviri_it | 5 | düğme yazısı" o bölümden alıştırma düğmesi, düz satır anlatım,
 # "? soru | doğru cevap | yanlış | yanlış | açıklama" (şıklar ekranda karıştırılır).
 
 @ders d01|Cümlenin iskeleti: özne ve fiil|İngilizcede fiil ortada durur.
@@ -392,6 +393,78 @@ Parçala: The heat (that is trapped by greenhouse gases) + warms + the surface o
 ? "The rise in sea level caused by melting ice threatens many cities." cümlesinin ana fiili? | threatens | caused | melting | "caused by melting ice" ara parçadır; asıl fiil threatens.
 ? Aynı cümlenin ana öznesi hangisi? | The rise in sea level | melting ice | many cities | Fiilin yaptığını yapan: deniz seviyesindeki yükselme.
 ? Bilmediğin bir kelime çıkarsa ilk ne yapmalısın? | fiili ve özneyi bulup devam etmek | cümleyi bırakmak | her kelimeyi tek tek çevirmek | İskeleti bulunca bilinmeyen kelimenin anlamı çoğu zaman tahmin edilir.
+
+@ders cv1|Çeviri 1: önce yüklem ve zaman|Çeviri sorusunun yarısı yüklemle çözülür.
+= ceviri/sira.svg | Üstte İngilizce sıra: Bacteria, produced, the gas. Altta Türkçe sıra: Bakteriler, gazı, üretti. Yüklem sona kayıyor.
+# Tek fikir
+Çeviri sorusunda beş şık çoğu zaman aynı kelimeleri kullanır; farkı yüklem ve zaman yapar. Önce İngilizce cümlenin ana fiilini bul, sonra zamanını Türkçe ekle eşle.
+# En sık zaman eşlemeleri
+produces = üretir (genel gerçek). is producing = üretiyor. produced = üretti. will produce = üretecek.
+has produced = üretmiştir (sonucu bugün de geçerli). had produced = üretmişti (geçmişteki başka bir olaydan önce).
+is produced = üretilir, was produced = üretildi (edilgen: -il, -in eki).
+can / may / might = -ebilir (olasılık). must = -malı, -meli. should = -meli (öneri).
+> Coral reefs have lost half of their area since 1950. || Mercan resifleri 1950'den beri alanlarının yarısını kaybetmiştir.
+> The samples were stored at low temperature. || Örnekler düşük sıcaklıkta saklandı.
+> This drug may reduce the risk of stroke. || Bu ilaç inme riskini azaltabilir.
+! Sık hata: may, might ve can "-ebilir" demektir. Şık "azaltır" diye kesin konuşuyorsa yanlıştır; olasılık kesinliğe dönmez.
+? "Researchers have identified a new species." doğru çeviri hangisi? | Araştırmacılar yeni bir tür tespit etmiştir. | Araştırmacılar yeni bir tür tespit edecek. | Yeni bir tür araştırmacıları tespit etti. | have identified = tespit etmiştir. "Edecek" will olurdu; üçüncü şıkta özne ile nesne yer değiştirmiş.
+? "The bridge was built in 1890." doğru çeviri hangisi? | Köprü 1890'da inşa edildi. | Köprü 1890'da inşa etti. | Köprü 1890'dan beri inşa ediliyor. | was built edilgen ve geçmiş: inşa edildi. "İnşa etti" etken; "ediliyor" şimdiki zaman.
+? "Warmer oceans might affect fish migration." doğru çeviri hangisi? | Daha sıcak okyanuslar balık göçünü etkileyebilir. | Daha sıcak okyanuslar balık göçünü etkiler. | Daha sıcak okyanuslar balık göçünü etkilemelidir. | might zayıf olasılıktır: etkileyebilir. "Etkiler" kesin hüküm, "-meli" zorunluluk.
+& ceviri_it | 5 | Hemen dene: 5 çeviri sorusu
+
+@ders cv2|Çeviri 2: İngilizceden Türkçeye 4 adım|Yüklem, bağlaç, eleme, ayrıntı.
+= ceviri/adimlar.svg | Dört numaralı kutu: 1 yüklemi ve zamanını bul, 2 bağlacı bul, 3 şıklarda yüklemi tutmayanları ele, 4 kalan iki şıkta ayrıntıya bak.
+# 1. adım: yüklem ve zaman
+Ana fiili bul ve Türkçe karşılığını aklında tut. Şıklarda bu yüklemi taşımayanların üstünü çiz.
+# 2. adım: bağlaç
+Cümle iki parçalıysa aradaki bağlaç anlamı belirler: although = -masına rağmen, because = -dığı için, unless = -medikçe, if = -sa, while ve whereas = -iken, so that = -sın diye.
+# 3. adım: ele
+Yüklemi ya da bağlacı tutmayan şıklar gider. Çoğu zaman iki şık kalır.
+# 4. adım: ayrıntı
+Kalan iki şıkta küçük kelimelere bak: only (yalnızca), even (bile), most (çoğu), some (bazı), not (değil), more than (daha fazla), sayılar ve yıllar.
+# Çözülmüş örnek
+> Although the vaccine was tested on thousands of people, its long-term effects are still unknown. || Aşı binlerce kişide denenmiş olmasına rağmen uzun vadeli etkileri hâlâ bilinmiyor.
+Yüklem: are unknown = bilinmiyor (şimdi). Bağlaç: although = rağmen. "Bilinmiyordu" diyen şık zaman hatası, "denendiği için" diyen şık bağlaç hatası, "bazı etkileri" diyen şık ayrıntı hatasıdır.
+! Sık hata: Kulağa en güzel gelen Türkçeyi seçmek. Güzel Türkçe değil, aynı anlam aranır: yüklem, bağlaç ve küçük kelimeler birebir tutmalı.
+? "Unless the soil is watered, the seeds will not germinate." doğru çeviri hangisi? | Toprak sulanmadıkça tohumlar çimlenmeyecek. | Toprak sulandığı için tohumlar çimlenmeyecek. | Toprak sulansa bile tohumlar çimlenmeyecek. | unless = -medikçe. "Sulandığı için" because, "sulansa bile" even if karşılığıdır.
+? "Only a few patients responded to the treatment." doğru çeviri hangisi? | Tedaviye yalnızca birkaç hasta yanıt verdi. | Tedaviye birçok hasta yanıt verdi. | Hastaların hiçbiri tedaviye yanıt vermedi. | only a few = yalnızca birkaç. "Birçok" many, "hiçbiri" none demektir.
+? "While some metals rust easily, gold does not." doğru çeviri hangisi? | Bazı metaller kolayca paslanırken altın paslanmaz. | Bazı metaller kolayca paslandığı için altın paslanmaz. | Altın gibi bazı metaller kolayca paslanmaz. | while burada zıtlık bildirir: -iken. "-dığı için" sebeptir; üçüncü şık anlamı değiştirir.
+& ceviri_it | 5 | Hemen dene: 5 İngilizce-Türkçe çeviri
+
+@ders cv3|Çeviri 3: Türkçeden İngilizceye|Türkçe cümleyi sondan başlayarak oku.
+= ceviri/sira.svg | Türkçede yüklem sonda durur: Bakteriler gazı üretti. İngilizcede ortaya gelir: Bacteria produced the gas.
+# Tek fikir
+Türkçede yüklem en sondadır. Önce son kelimeye bak: zaman, olumsuzluk ve edilgenlik orada saklıdır. Sonra yan cümlenin ekini bul ve İngilizce karşılığını şıklarda ara.
+# Türkçe ek, İngilizce bağlaç
+-masına rağmen = although (isimle despite). -dığı için = because, since (isimle due to). -dıkça = as, as long as. -medikçe = unless. -sa = if. -mek için = to, in order to.
+-dığında = when. -ır -maz = as soon as. -ene kadar = until. -an, -en, -dığı = which, who, that.
+# Edilgen ve karşılaştırma
+-ılır, -ıldı, -ılmıştır = is, was, has been + 3. hâl. "daha ... -den" = more ... than ya da -er than. "en" = the most. "ne kadar ... o kadar" = the more ..., the more ...
+> This method has been used since the 1980s. || Bu yöntem 1980'lerden beri kullanılmaktadır.
+> The warmer the air is, the faster the ice melts. || Hava ne kadar sıcak olursa buz o kadar hızlı erir.
+# Çözülmüş örnek
+> As long as the patients take the drug regularly, the symptoms decrease. || Hastalar ilacı düzenli aldıkça belirtiler azalır.
+Yüklem: azalır = decrease (geniş zaman). Ek: -dıkça = as long as. "decreased" diyen şık zaman hatası, "unless" diyen şık ters anlam, "although" diyen şık bağlaç hatasıdır.
+! Sık hata: "-dıkça" ile "-medikçe"yi karıştırmak. as long as = -dıkça (olumlu koşul), unless = -medikçe (olumsuz koşul).
+? "Deney tekrarlanmalıdır." doğru çeviri hangisi? | The experiment should be repeated. | The experiment should repeat. | The experiment was repeated. | -ılmalı edilgen ve öneridir: should be repeated. "should repeat" etken; "was repeated" geçmiş.
+? "Toprak ısındıkça bakteriler çoğalır." doğru çeviri hangisi? | As the soil warms, bacteria multiply. | Although the soil warms, bacteria multiply. | Unless the soil warms, bacteria multiply. | -dıkça burada "gittikçe" anlamındadır: as. although zıtlık, unless olumsuz koşul.
+? "Bu gezegen Dünya'dan daha büyüktür." doğru çeviri hangisi? | This planet is larger than the Earth. | This planet is the largest of the Earth. | This planet is as large as the Earth. | daha ... -den = -er than. "the largest" en büyük, "as large as" kadar büyük demektir.
+& ceviri_ti | 5 | Hemen dene: 5 Türkçe-İngilizce çeviri
+
+@ders cv4|Çeviri 4: çeldirici tuzakları|Yanlış şıklar hep aynı 6 hileyi kullanır.
+# Tek fikir
+Yanlış şıklar rastgele yazılmaz. Çoğu, doğru cümlenin tek bir parçası değiştirilerek yazılır. Hangi parçanın değiştiğini görürsen o şıkkı saniyede elersin.
+# 6 tuzak
+1) Zaman: "artmıştır" yerine "artacaktır". 2) Etken-edilgen: "üretti" yerine "üretildi". 3) Olumsuzluk: "-ır" yerine "-maz".
+4) Kesinlik: "-ebilir" yerine kesin hüküm; "bazı" yerine "bütün". 5) Karşılaştırma yönü: "daha az" yerine "daha fazla". 6) Bağlaç: "rağmen" yerine "için".
+> Most scientists agree that the climate is changing. || Bilim insanlarının çoğu iklimin değiştiği konusunda hemfikirdir.
+Tuzaklı şıklar şöyle olur: "Bütün bilim insanları..." (kesinlik), "...değişeceği konusunda..." (zaman), "...değişmediği konusunda..." (olumsuzluk).
+! Sık hata: Bir şıkta fazladan bir bilgi varsa (ör. "son yıllarda", "özellikle") o şık yanlıştır. Çeviri bilgi eklemez, bilgi çıkarmaz.
+? "Fewer birds were seen this year than last year." doğru çeviri hangisi? | Bu yıl geçen yıldan daha az kuş görüldü. | Bu yıl geçen yıldan daha fazla kuş görüldü. | Bu yıl geçen yıl kadar kuş görüldü. | fewer ... than = daha az. Diğer iki şık karşılaştırmanın yönünü değiştiriyor.
+? "The virus can spread through water." cümlesi "Virüs su yoluyla yayılır." diye çevrilmiş. Hangi tuzak? | Kesinlik | Zaman | Etken-edilgen | can = -ebilir. Şık olasılığı kesin hükme çevirmiş; zaman ve çatı aynı kalmış.
+? "The results were not published." doğru çeviri hangisi? | Sonuçlar yayımlanmadı. | Sonuçlar yayımlandı. | Sonuçları yayımlamadılar mı? | were not published olumsuz, edilgen ve geçmiştir. İkinci şık olumsuzluğu kaldırmış, üçüncüsü soru cümlesine çevirmiş.
+& ceviri_it | 5 | Günlük alıştırma: İngilizce-Türkçe
+& ceviri_ti | 5 | Günlük alıştırma: Türkçe-İngilizce
 
 @ders d16|Sınav sorularında taktik|80 soru, 180 dakika, yanlış doğruyu götürmez.
 # Genel

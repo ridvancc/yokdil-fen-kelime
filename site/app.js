@@ -1482,7 +1482,9 @@
     Object.keys(p).forEach(function (k) { var x = p[k]; if (SET_RE.test(k) && x && metinMi(x.metin, 8000)) parcalar[k] = { metin: x.metin }; });
     var sorular = [], gorulen = {};
     (Array.isArray(s.sorular) ? s.sorular : []).forEach(function (q) {
-      if (!q || !tamsayi(q.n, 1, 80) || gorulen[q.n] || !BOLUM_ARALIK[q.b] || q.n < BOLUM_ARALIK[q.b][0] || q.n > BOLUM_ARALIK[q.b][1]) return;
+      // Denemede numara bölümü belirler (1-80). Alıştırma bankasında 81'den sonraki numaralar serbesttir; bölüm "b" alanından okunur.
+      var serbest = s.tur === 'alistirma' && tamsayi(q && q.n, 81, 999);
+      if (!q || !(serbest || tamsayi(q.n, 1, 80)) || gorulen[q.n] || !BOLUM_ARALIK[q.b] || (!serbest && (q.n < BOLUM_ARALIK[q.b][0] || q.n > BOLUM_ARALIK[q.b][1]))) return;
       if (!metinMi(q.k, 5000) || !Array.isArray(q.s) || q.s.length !== 5 || !q.s.every(function (o) { return metinMi(o, 800) && o.length; })) return;
       if (!tamsayi(q.c, 0, 4) || !metinMi(q.a, 4000)) return;
       var pid = q.p === null || q.p === undefined ? null : q.p;
@@ -2389,6 +2391,7 @@
       if (b[0] === 'b') ekle(kutu, h('h3', null, b[1]));
       else if (b[0] === 'o') ekle(kutu, h('div', { class: 'ornek-kutu' }, h('p', { lang: 'en' }, b[1], ' ', dinleDugmesi(b[1])), h('p', { class: 'ceviri' }, b[2])));
       else if (b[0] === 'u') ekle(kutu, h('p', { class: 'ders-not' }, b[1]));
+      else if (b[0] === 'a') { if (BOLUM_AD[b[1]] && tamsayi(b[2], 3, 10)) ekle(kutu, h('div', { class: 'adim-btn' }, h('button', { type: 'button', class: 'btn ana ders-alistirma', 'data-bolum': b[1], onclick: function () { bolumAlistirmaBaslat(b[1], b[2], false); } }, b[3]))); }
       else if (b[0] === 'r') { if (/^[a-z0-9_-]+(\/[a-z0-9_-]+)*\.svg$/.test(b[1])) ekle(kutu, h('div', { class: 'resim' }, h('img', { src: 'resimler/' + b[1], alt: b[2], width: 360, height: 180 }))); }
       else ekle(kutu, h('p', null, b[1]));
     });
@@ -2518,7 +2521,7 @@
   window.YFK = {
     durum: function () { return state; }, kelimeler: function () { return WORDS; }, kokler: function () { return ROOTS; },
     TESTLER: TESTLER, soruUret: soruUret, kokSorulari: kokSorulari, yeniGrupSec: yeniGrupSec, vadesiGelenler: vadesiGelenler,
-    notla: notla, yedekKodu: yedekKodu, yedekCoz: yedekCoz, birlestir: birlestir, okuma: function () { return OKUMA; }, bolumler: bolumler, bavulVakti: bavulVakti, dersler: function () { return DERSLER; }, durumTemizle: durumTemizle, yakin: yakin, cakisir: cakisir, sonYedek: sonYedek, yedekHatirlatma: yedekHatirlatma, cumleCeldiricileri: cumleCeldiricileri, ekOf: ekOf, tanitimGerekli: tanitimGerekli, yapiTuru: yapiTuru, anaIslev: anaIslev,
+    notla: notla, yedekKodu: yedekKodu, yedekCoz: yedekCoz, birlestir: birlestir, okuma: function () { return OKUMA; }, bolumler: bolumler, bavulVakti: bavulVakti, dersler: function () { return DERSLER; }, dersAc: dersAc, durumTemizle: durumTemizle, yakin: yakin, cakisir: cakisir, sonYedek: sonYedek, yedekHatirlatma: yedekHatirlatma, cumleCeldiricileri: cumleCeldiricileri, ekOf: ekOf, tanitimGerekli: tanitimGerekli, yapiTuru: yapiTuru, anaIslev: anaIslev,
     bugun: bugun, gunNo: gunNo, sekmeAc: sekmeAc, gunPlani: gunPlani, gunDurumu: gunDurumu, denemeler: function () { return DENEMELER; },
     sinav: function () { return sinav; }, alistirma: function () { return alistirma; }, setTemizle: setTemizle, denemeDogru: denemeDogru, zamanlayiciDurdur: zamanlayiciDurdur, oturum: function () { return oturum; }, test: function () { return test; }, PILOT: PILOT, KONTROL: KONTROL
   };
