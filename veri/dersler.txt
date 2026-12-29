@@ -525,6 +525,38 @@ Her boşlukta aynı sırayı izle. Adım 4'ü atlama: seçtiğin kelimeyi yerine
 ? "Water levels in the lake have fallen; (1) ----, farmers must use less water." Boşluğa ne gelir? | therefore | however | likewise | İlk cümle sebep, ikincisi onun sonucu: therefore. however zıtlık, likewise benzerlik bildirir.
 & cloze | 5 | Günlük alıştırma: boşluklu metin
 
+@ders pt1|Paragraf tamamlama: iki komşuya bak|Boşluğa gelen cümle hem öncekine hem sonrakine bağlanır.
+# Tek fikir
+Paragrafta bir cümle eksik. Doğru cümle yalnız konuya uymakla kalmaz; boşluktan önceki cümleyi sürdürür ve sonraki cümleyi hazırlar. İki yana da uymayan şık yanlıştır.
+= paragraf/zincir.svg | Paragraf tamamlama: boşluk hem önceki hem sonraki cümleye bağlanmalı
+# 3 adım
+1) Boşluktan sonraki cümleyi oku. This, these, such, however, as a result gibi kelimeler geriye işaret eder: boşlukta ne olması gerektiğini söyler.
+2) Boşluktan önceki cümleyi oku: konu ne, hangi yönde gidiyor?
+3) Şıkları dene: konudan sapan, öncekiyle çelişen ya da sonrakiyle bağlanmayan şıkları ele.
+> These pores open only at night. || Bu gözenekler yalnız gece açılır.
+"These pores" diyorsa boşluktaki cümle gözeneklerden (pores) ilk kez söz etmelidir.
+! Sık hata: Konuya uyan ilk şıkkı seçmek. Çeldiricilerin çoğu konuyla ilgilidir (aynı kelimeleri taşır) ama sonraki cümleye bağlanmaz.
+? Boşluktan sonra "This process is called erosion." geliyorsa boşlukta ne olmalı? | Bir süreci anlatan cümle | Erozyonun tanımını yapan bir soru | Konudan bağımsız bir örnek | "This process" geriye işaret eder: boşlukta bir süreç anlatılmış olmalı ki ona "bu süreç" denebilsin.
+? Boşluktan sonraki cümle "However, ..." ile başlıyorsa boşluktaki cümle ne yapar? | Sonrakine zıt bir fikir verir | Sonrakiyle aynı fikri tekrarlar | Sonrakinin sebebini verir | However zıtlık bildirir; önceki cümle (boşluk) ters yönde bir fikir söylemeli.
+? Bir şık konuyla ilgili ama önceki cümleyle çelişiyorsa ne yaparsın? | Elerim | Seçerim, çünkü konu aynı | Sona bırakırım | Doğru cümle akışı bozmaz; öncekiyle çelişen cümle paragrafa giremez.
+& paragraf | 5 | Hemen dene: 5 paragraf sorusu
+
+@ders ab1|Anlamı bozan cümle: yoldan çıkanı bul|Beş cümleden biri konuya benzer ama başka şeyden söz eder.
+# Tek fikir
+Paragrafın beş cümlesi aynı konuyu adım adım anlatır. Biri konuya benzeyen bir kelime taşır ama başka bir şeyden söz eder. O cümleyi çıkarınca paragraf daha akıcı olur.
+= paragraf/sapma.svg | Anlamı bozan cümle: beş cümleden biri aynı çizgiden çıkıp başka konuya gider
+# 3 adım
+1) (I) numaralı cümleyi oku: konu çoğu zaman oradadır.
+2) Her cümlede sor: bu cümle konuyu bir adım ileri götürüyor mu?
+3) Şüphelendiğin cümleyi çıkar, öncesini ve sonrasını birlikte oku. Akış düzeliyorsa doğru cümleyi buldun.
+> (I) Dolphins rest one half of the brain at a time. (III) Dolphins live in all oceans. || (I) Yunuslar beynin bir yarısını dinlendirir. (III) Yunuslar bütün okyanuslarda yaşar.
+Konu yunusların uykusu. (III) de yunuslardan söz eder ama uykudan değil, yaşadıkları yerden: yoldan çıkan cümle.
+! Sık hata: Aynı kelimeyi (dolphins) taşıyan cümleyi doğru saymak. Bakılacak şey kelime değil, cümlenin konuyu sürdürüp sürdürmediğidir.
+? Paragraf kahvenin uykuyu nasıl etkilediğini anlatıyor. Hangisi anlamı bozar? | Coffee is grown mainly in tropical countries. | Caffeine blocks the chemical that makes us sleepy. | Its effect can last for several hours. | Kahve geçiyor ama konu uyku değil, kahvenin yetiştiği yer. Öbür iki cümle uykuya etkiyi sürdürüyor.
+? Şüphelendiğin cümleyi bulunca ne yaparsın? | Onu çıkarıp öncesiyle sonrasını birlikte okurum | Hemen işaretleyip geçerim | Paragrafı baştan çeviririm | Çıkardığında akış düzeliyorsa doğru cümledir; bu kontrol birkaç saniye sürer.
+? Paragrafın konusu çoğu zaman nerededir? | İlk cümlede | Son cümlede | Ortadaki cümlede | YÖKDİL paragraflarında ilk cümle konuyu verir; anlamı bozan cümle çok nadiren (I) olur.
+& bozan | 5 | Hemen dene: 5 anlamı bozan cümle sorusu
+
 @ders d16|Sınav sorularında taktik|80 soru, 180 dakika, yanlış doğruyu götürmez.
 # Genel
 Boş bırakma. Puan = doğru sayısı × 1,25. Takıldığın soruyu işaretle, geç, sonra dön.

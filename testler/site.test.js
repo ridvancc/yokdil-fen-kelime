@@ -561,7 +561,7 @@ function oturumBitir(s, notSec) {
   dogrula(cvAl && cvAl.sorular.length === 5 && cvAl.sorular.every(function (x) { return x.q.b === 'ceviri_it'; }) && !s24.d.querySelector('#deneme').hidden, 'ders içinden 5 İngilizce-Türkçe çeviri sorusu açıldı');
   s24.Y.sekmeAc('dersler');
   // boşluklu metin dersleri: çeviriden sonra, resimleri önbellekte, alıştırma bir metnin 5 boşluğunu açıyor
-  dogrula(DERSLER.map(function (x) { return x.id; }).join(',').indexOf('cv4,cz1,cz2,cz3,d16') >= 0, 'boşluklu metin dersleri çeviri derslerinden sonra geliyor');
+  dogrula(DERSLER.map(function (x) { return x.id; }).join(',').indexOf('cv4,cz1,cz2,cz3,pt1,ab1,d16') >= 0, 'boşluklu metin, paragraf ve anlamı bozan cümle dersleri çeviri derslerinden sonra geliyor');
   dogrula(['turler', 'adimlar'].every(function (w) { return fs.existsSync(path.join(SITE, 'resimler', 'cloze', w + '.svg')) && swMetin.indexOf("resimler/cloze/") >= 0; }), 'boşluklu metin resimleri var ve önbelleğe alınıyor');
   s24.Y.dersAc('cz1');
   var czResim = s24.d.querySelector('#dersler .ders .resim img');
@@ -574,6 +574,15 @@ function oturumBitir(s, notSec) {
   dogrula(czAl && czAl.sorular.length === 5 && czAl.sorular.every(function (x) { return x.q.b === 'cloze' && x.q.p === czAl.sorular[0].q.p && x.set.id === czAl.sorular[0].set.id; }), 'ders içinden aynı metnin 5 boşluğu açıldı');
   dogrula(s24.d.querySelector('#deneme .parca mark') && s24.d.querySelector('#deneme .parca mark').textContent === '(' + czAl.sorular[0].q.n + ') ----', 'metinde sorulan boşluk işaretli');
   dogrula(Y_g1Cloze() === 20, 'günlük bankada 4 boşluklu metin (20 soru) var');
+  dogrula(['zincir', 'sapma'].every(function (w) { return fs.existsSync(path.join(SITE, 'resimler', 'paragraf', w + '.svg')) && swMetin.indexOf("resimler/paragraf/") >= 0; }), 'paragraf resimleri var ve önbelleğe alınıyor');
+  s24.Y.dersAc('ab1');
+  var abDugme = s24.d.querySelector('#dersler .ders .ders-alistirma');
+  dogrula(abDugme && abDugme.getAttribute('data-bolum') === 'bozan' && s24.d.querySelector('#dersler .ders .resim img').getAttribute('src') === 'resimler/paragraf/sapma.svg', 'anlamı bozan cümle dersi resimli ve alıştırma düğmeli');
+  abDugme.click();
+  var abAl = s24.Y.alistirma();
+  dogrula(abAl && abAl.sorular.length === 5 && abAl.sorular.every(function (x) { return x.q.b === 'bozan'; }), 'ders içinden 5 anlamı bozan cümle sorusu açıldı');
+  var g1b = DENEMELER.filter(function (x) { return x.id === 'g1'; })[0].sorular;
+  dogrula(g1b.filter(function (q) { return q.b === 'paragraf'; }).length === 6 && g1b.filter(function (q) { return q.b === 'bozan'; }).length === 6, 'günlük bankada 6 paragraf ve 6 anlamı bozan cümle sorusu var');
   function Y_g1Cloze() { return DENEMELER.filter(function (x) { return x.id === 'g1'; })[0].sorular.filter(function (q) { return q.b === 'cloze'; }).length; }
   s24.Y.sekmeAc('dersler');
 

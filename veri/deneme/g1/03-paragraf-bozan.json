@@ -1,0 +1,185 @@
+{
+ "parcalar": {},
+ "sorular": [
+  {
+   "n": 161,
+   "b": "paragraf",
+   "p": null,
+   "k": "Octopuses are among the most intelligent invertebrates. They can open jars, escape from tanks and recognise individual people. ---- Two-thirds of their nerve cells are located in their arms rather than in the brain. As a result, each arm can taste, touch and even make simple decisions on its own.",
+   "s": [
+    "Octopuses usually live alone and rarely meet others of their species.",
+    "Surprisingly, much of this intelligence is not found in the head.",
+    "Squid and cuttlefish, by contrast, live in large groups near the surface.",
+    "For this reason, octopuses are often kept as pets in home aquariums.",
+    "Most octopuses live for only one or two years and die soon after breeding."
+   ],
+   "c": 1,
+   "a": "Boşluktan sonraki cümle sinir hücrelerinin çoğunun beyinde değil kollarda olduğunu söylüyor; boşlukta 'bu zekânın çoğu başta değil' fikri gelmeli. Yalnız yaşama ve kısa ömür konudan sapar; mürekkep balıkları başka hayvan; evcil hayvan cümlesi sonraki cümleye bağlanmaz."
+  },
+  {
+   "n": 162,
+   "b": "paragraf",
+   "p": null,
+   "k": "Antibiotics have saved millions of lives since they were introduced in the 1940s. ---- When a bacterium survives a dose by chance, it passes its resistance on to its offspring. Over many generations, entire populations of bacteria can become impossible to treat with common drugs.",
+   "s": [
+    "Penicillin was discovered by accident in a laboratory in London.",
+    "Viruses, unlike bacteria, are not affected by antibiotics at all.",
+    "Many antibiotics are produced by fungi that live in the soil.",
+    "However, their overuse has helped bacteria develop resistance to them.",
+    "Therefore, doctors no longer need to prescribe them for serious infections."
+   ],
+   "c": 3,
+   "a": "Önceki cümle antibiyotiklerin yararını, sonraki cümle direncin nasıl yayıldığını anlatıyor; boşlukta 'ama aşırı kullanım dirence yol açtı' diyen zıtlık cümlesi gerekir. Penisilinin bulunuşu ve mantarlar konudan sapar; virüs cümlesi dirence bağlanmaz; 'Therefore' cümlesi mantıksızdır."
+  },
+  {
+   "n": 163,
+   "b": "paragraf",
+   "p": null,
+   "k": "The Moon has no atmosphere to protect it. ---- Without air to spread heat, the side facing the Sun can reach 120 degrees Celsius, while the dark side falls below minus 170 degrees. Future bases on the Moon will therefore need strong insulation to keep astronauts safe.",
+   "s": [
+    "This means that its surface temperature changes enormously between day and night.",
+    "The first astronauts landed on the Moon in 1969 and collected nearly twenty-two kilograms of rock.",
+    "The Moon moves about four centimetres away from Earth every year.",
+    "In contrast, the Earth's oceans store large amounts of heat.",
+    "For example, the Moon takes about 27 days to orbit the Earth."
+   ],
+   "c": 0,
+   "a": "Sonraki cümle gündüz 120, gece eksi 170 derece diyor; boşluk 'bu yüzden sıcaklık gece ile gündüz arasında çok değişir' fikrini vermeli. 1969 inişi, Ay'ın uzaklaşması ve yörünge süresi konudan sapar; okyanus cümlesi sonraki cümleye bağlanmaz."
+  },
+  {
+   "n": 164,
+   "b": "paragraf",
+   "p": null,
+   "k": "Many desert plants have developed clever ways to save water. Cacti, for instance, have no real leaves; their sharp spines lose far less water than broad leaves would. ---- These pores open only at night, when the air is cooler and more humid, so very little water evaporates while the plant takes in carbon dioxide.",
+   "s": [
+    "Rainforest plants, on the other hand, have very large leaves to catch the light.",
+    "Some deserts receive less than two centimetres of rain a year.",
+    "Spines also protect cacti from animals that would eat them.",
+    "As a result, cacti are able to grow only in very wet climates near rivers and lakes all year round.",
+    "In addition, they keep the tiny pores on their stems closed during the hot day."
+   ],
+   "c": 4,
+   "a": "Sonraki cümle 'These pores' diye başlıyor; gözeneklerden ilk kez boşlukta söz edilmeli. Doğru şık gözenekleri tanıtır ve su tasarrufu konusunu sürdürür. Yağmur ormanı ve dikenlerin koruması konudan sapar; yağış miktarı gözeneklere bağlanmaz; son şık önceki cümleyle çelişir."
+  },
+  {
+   "n": 165,
+   "b": "paragraf",
+   "p": null,
+   "k": "Recycling aluminium is one of the most effective ways to save energy. Producing new aluminium from ore requires huge amounts of electricity. ---- In addition, aluminium can be recycled again and again without losing its quality, so a drink can may return to the shelf within about two months.",
+   "s": [
+    "Aluminium ore, called bauxite, is mostly mined in tropical countries.",
+    "Glass and paper are also collected for recycling in many cities.",
+    "Recycling it, by contrast, uses only about five percent of that energy.",
+    "Because of this, most countries have stopped using aluminium for packaging.",
+    "Plastic bottles, however, can take hundreds of years to break down in nature."
+   ],
+   "c": 2,
+   "a": "Önceki cümle yeni alüminyum üretiminin çok enerji istediğini söylüyor; boşluk 'geri dönüşüm ise bunun yalnız yüzde beşini kullanır' diye karşılaştırmayı tamamlamalı, 'In addition' da ikinci bir avantaj ekler. Boksit, cam-kâğıt ve plastik konudan sapar; ambalaj cümlesi paragrafın yönüne ters düşer."
+  },
+  {
+   "n": 166,
+   "b": "paragraf",
+   "p": null,
+   "k": "Sound travels through air as a wave of tiny pressure changes. ---- In water, molecules are packed much more closely together, so the wave passes from one molecule to the next more quickly. This is why whales can communicate with each other over hundreds of kilometres.",
+   "s": [
+    "Light, on the other hand, can travel through empty space.",
+    "Many people believe that fish cannot hear any sounds at all.",
+    "For example, thunder is heard a few seconds after lightning is seen in the sky.",
+    "However, it moves more than four times faster in water than in air.",
+    "Therefore, whales prefer to stay close to the surface where the air is."
+   ],
+   "c": 3,
+   "a": "Sonraki cümle sudaki moleküllerin sıklığını, yani sesin suda neden daha hızlı gittiğini açıklıyor; boşlukta 'ses suda havadakinden hızlı gider' bilgisi olmalı. Işık ve balıkların duyması konudan sapar; gök gürültüsü örneği suya bağlanmaz; balinaların yüzeyde kalması sonraki cümleyle çelişir."
+  },
+  {
+   "n": 171,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) Earthquakes occur when stress that has built up along a fault is suddenly released. (II) The energy travels through the ground as seismic waves, which are recorded by instruments called seismometers. (III) By comparing the arrival times of these waves at different stations, scientists can locate the origin of the earthquake. (IV) They can also estimate its size from the height of the recorded waves. (V) Volcanic soils are often very fertile, which is why many farms are found near volcanoes.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 4,
+   "a": "Paragraf depremin nasıl oluştuğunu ve sismik dalgalarla yerinin ve büyüklüğünün nasıl bulunduğunu anlatıyor. (V) volkanik toprağın verimliliğinden söz eder; yer bilimiyle ilgili görünse de konuyu sürdürmez. (IV) 'also' ile (III)'e yeni bir ölçüm ekler."
+  },
+  {
+   "n": 172,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) Dolphins cannot fall completely asleep as humans do, because they must come to the surface to breathe. (II) Instead, they rest one half of the brain at a time while the other half stays awake. (III) Dolphins are found in all the world's oceans and in some large rivers. (IV) The awake half controls breathing and watches for danger. (V) After about two hours, the two halves switch roles.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 2,
+   "a": "Konu yunusların nasıl uyuduğu. (III) yine yunuslardan söz eder ama uykudan değil, yaşadıkları yerden; aynı kelimeyi taşıması onu doğru yapmaz. (IV) 'the awake half' ile (II)'deki uyanık yarıyı sürdürür."
+  },
+  {
+   "n": 173,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) Tea is the most widely drunk beverage in the world after water. (II) Caffeine keeps us awake by blocking a brain chemical called adenosine. (III) Adenosine builds up during the day and makes us feel tired. (IV) When caffeine attaches to the places where adenosine normally binds, the brain no longer receives the signal to rest. (V) This is why a cup of coffee late in the evening can make it difficult to fall asleep.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 0,
+   "a": "Paragraf kafeinin adenozini engelleyerek uykuyu nasıl kaçırdığını anlatıyor. (I) çayın dünyada ne kadar içildiğinden söz eder; kafeinin etkisini anlatmaz. Burada konu (II) ile başlar; anlamı bozan cümle nadiren de olsa (I) olabilir."
+  },
+  {
+   "n": 174,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) A rainbow appears when sunlight passes through raindrops in the air. (II) As the light enters a drop, it bends and splits into its different colours. (III) The light then reflects off the back of the drop and leaves it at a slightly different angle for each colour. (IV) Heavy rain can cause floods that damage roads and homes. (V) For this reason, an observer standing with the Sun behind them sees the colours arranged in a curved band.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 3,
+   "a": "Paragraf gökkuşağının ışığın damlada kırılıp yansımasıyla nasıl oluştuğunu anlatıyor. (IV) yağmur kelimesini taşır ama selden söz eder. (V) 'For this reason' ile (III)'teki farklı açılara bağlanır; (IV) arada kalınca bu bağ kopar."
+  },
+  {
+   "n": 175,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) Most plastic in the ocean does not disappear; it slowly breaks into smaller and smaller pieces. (II) Glass bottles can be melted down and reused many times. (III) Sunlight and waves make the plastic brittle, so it cracks into fragments called microplastics. (IV) These particles are so small that fish and other animals mistake them for food. (V) In this way, plastic can enter the food chain and eventually reach humans.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 1,
+   "a": "Konu okyanustaki plastiğin parçalanıp mikroplastiğe dönüşmesi ve besin zincirine girmesi. (II) cam şişelerin geri dönüşümünden söz eder; atık konusuna benzer ama plastiğin yolculuğunu sürdürmez. (III) 'the plastic' ile (I)'e doğrudan bağlanır."
+  },
+  {
+   "n": 176,
+   "b": "bozan",
+   "p": null,
+   "k": "(I) Mars is often called the Red Planet because of its colour. (II) The red colour comes from iron oxide, the same compound that forms rust on Earth. (III) Jupiter, the largest planet, has a storm that has lasted for centuries. (IV) This fine reddish dust covers much of the surface and is lifted into the atmosphere by strong winds. (V) As a result, even the Martian sky often looks pink or orange rather than blue.",
+   "s": [
+    "I",
+    "II",
+    "III",
+    "IV",
+    "V"
+   ],
+   "c": 2,
+   "a": "Paragraf Mars'ın kırmızı renginin nereden geldiğini anlatıyor. (III) başka bir gezegenden, Jüpiter'deki fırtınadan söz eder. (IV) 'This fine reddish dust' ile (II)'deki demir oksite bağlanır; (III) arada bu bağı koparır."
+  }
+ ]
+}
