@@ -643,6 +643,8 @@ function oturumBitir(s, notSec) {
   dogrula(Array.prototype.every.call(s24.d.querySelectorAll('#hikaye .cumle-tr'), function (p) { return !p.hidden; }), 'ikinci yarıda Türkçe de açık');
   hepsiniDogru('#son-sorular', b1.sorular.slice(3));
   dogrula(/Sonuç: 3\/3/.test(s24.metin('#son-sorular')) && s24.Y.durum().done['h01-1'] > 0 && /Cevabın geçtiği cümle/.test(s24.metin('#son-sorular')), 'bölüm bitti, kanıt cümlesi gösterildi');
+  // Plan günde 2 ders önerdiği için ikinci dersi de bitmiş say.
+  var ikinci24 = s24.Y.dersler().filter(function (x) { return !s24.Y.durum().done[x.id]; })[0]; s24.Y.durum().done[ikinci24.id] = s24.Y.bugun();
   s24.Y.sekmeAc('bugun');
   dogrula(!s24.d.body.classList.contains('tam-ekran'), 'başka ekranda tam ekran kapandı');
   dogrula(!s24.var_('#adim-ders') && !s24.var_('#adim-parca') && s24.d.querySelectorAll('#bugun .adim-liste li.tamam').length === 3, 'ders ve okuma adımı tamamlandı');
@@ -805,9 +807,22 @@ function oturumBitir(s, notSec) {
   var gunler32 = []; for (var h32 = s32.Y.bugun(); h32 < s32.Y.bugun() + 10; h32++) gunler32.push(bolumGun(s32, h32));
   dogrula(gunler32.indexOf('ceviri_it') >= 0 && gunler32.indexOf('cloze') < 0 && gunler32.indexOf('paragraf') < 0, 'dersi biten bölüm sıraya girdi, dersi görülmeyenler girmedi: ' + gunler32.join(','));
   s32.Y.zamanlayiciDurdur();
+  // Ders sırası Deneme 1'e yetişmiyorsa günde 2 ders önerilir, yetişince 1'e döner.
+  var s33 = ac({ saat: '2026-12-29T20:00' }); await bekle(); await bekle();
+  var dersMd = function (S, g) { return S.Y.gunPlani(g).maddeler.filter(function (x) { return x.tur === 'ders'; })[0]; };
+  var m33 = dersMd(s33, s33.Y.bugun());
+  dogrula(m33 && m33.hedef === 2 && /bugün 2 ders \(0\/2\)/.test(m33.ad) && /bugün 2 ders/.test(s33.metin('#bugun')), '33 ders 26 güne sığmıyor: Bugün 2 ders öneriyor: ' + (m33 && m33.ad));
+  s33.bas('#adim-ders'); s33.Y.durum().done.d01 = s33.Y.bugun(); s33.Y.durum().daily[s33.Y.bugun()] = Object.assign(s33.Y.durum().daily[s33.Y.bugun()] || {}, { d: 1 });
+  s33.Y.sekmeAc('bugun');
+  dogrula(s33.var_('#adim-ders') && /\(1\/2\)/.test(s33.metin('#bugun')), 'bir ders bitince adım açık kalıyor (1/2) ve ikinci ders düğmesi var');
+  s33.Y.durum().done.d02 = s33.Y.bugun(); s33.Y.sekmeAc('bugun');
+  dogrula(!s33.var_('#adim-ders'), 'iki ders bitince ders adımı tamam');
+  s33.Y.dersler().slice(0, 10).forEach(function (x) { s33.Y.durum().done[x.id] = s33.Y.bugun() - 1; });
+  dogrula(dersMd(s33, s33.Y.bugun() + 1).hedef === 1, 'dersler yetişince ertesi gün yeniden 1 ders');
+  s33.Y.zamanlayiciDurdur();
 
   // 15. Çağrı hataları
-  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31, s32].reduce(function (a, x) { return a.concat(x.hata); }, []);
+  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31, s32, s33].reduce(function (a, x) { return a.concat(x.hata); }, []);
   dogrula(toplamHata.length === 0, 'hiçbir sayfada JavaScript hatası yok: ' + toplamHata.slice(0, 3).join(' | '));
 
   console.log('\n' + gecen + ' kontrol geçti, ' + kalan + ' kontrol kaldı.');

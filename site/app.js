@@ -1333,6 +1333,12 @@
     return { ad: 'Temel', no: 1 };
   }
   /* Bir günün planı: maddeler sırayla yapılır. tur: tekrar, yeni, test, bolum, deneme, inceleme, hafif, sinav */
+  /* Kalan ders Deneme 1'e kadarki günlerden fazlaysa günde 2 ders önerilir; dersler yetişince yeniden 1 olur. */
+  function gunDersHedefi(g) {
+    if (g >= DENEME1_GUN) return 1;
+    var kalan = DERSLER.filter(function (x) { return !state.done[x.id] || state.done[x.id] >= g; }).length;
+    return kalan > DENEME1_GUN - g ? 2 : 1;
+  }
   function gunPlani(g) {
     var f = faz(g), m = [];
     if (g > SINAV) return { faz: f, maddeler: [] };
@@ -1351,8 +1357,11 @@
     }
     // Temel dönemde her gün sıradaki ders; o günden önce hepsi bittiyse madde kalkar.
     if (dersGunu && DERSLER.some(function (x) { return !state.done[x.id] || state.done[x.id] >= g; })) {
-      var sd = g === bugun() ? siradaki(DERSLER) : null;
-      m.push({ tur: 'ders', ad: sd ? 'Temel ders: ' + sd.baslik : 'Bir temel ders' });
+      var sd = g === bugun() ? siradaki(DERSLER) : null, dh = gunDersHedefi(g);
+      var dy = DERSLER.filter(function (x) { return state.done[x.id] === g; }).length;
+      m.push({ tur: 'ders', hedef: dh, ad: dh > 1
+        ? 'Temel dersler: bugün ' + dh + ' ders (' + Math.min(dy, dh) + '/' + dh + ')' + (sd ? ', sıradaki: ' + sd.baslik : '')
+        : (sd ? 'Temel ders: ' + sd.baslik : 'Bir temel ders') });
     }
     if (g < YALNIZ_TEKRAR) m.push({ tur: 'yeni', ad: state.settings.newPerDay + ' yeni kelime' });
     if (haftaGunu(g) === 0) m.push({ tur: 'test', ad: 'Haftalık karışık kelime testi (20 soru)', n: 20, kaynak: 'calisilan' });
@@ -1383,7 +1392,9 @@
       case 'karma': return gunTestleri(g, 'karma').length > 0;
       case 'deneme': return state.exams.some(function (e) { return e.d === g; });
       case 'inceleme': return !!(state.daily[g] && state.daily[g].i);
-      case 'ders': return !!gl.d;
+      case 'ders':
+        if (!bugunMu || !md.hedef || md.hedef < 2) return !!gl.d;
+        return DERSLER.filter(function (x) { return state.done[x.id] === g; }).length >= md.hedef || !siradaki(DERSLER);
       case 'bavul': return !!gl.b && !(bugunMu && bavulVakti().length);
       case 'parca': return !!gl.o;
       default: return false;
@@ -1458,7 +1469,7 @@
     var bilgi = h('div', { class: 'kutu' }, h('h2', null, 'Sınava kadar çalışma planı'),
       h('p', { class: 'kucuk' }, 'Her gün aynı sıra: önce o günün tekrarları, sonra temel ders (ilk haftalarda), yeni kelime, kısa bir test, bir hikâye bölümü ve bir bölüm alıştırması. Toplam 60–90 dakika. Aşağıdaki günlerde tekrar yazılmadı; her gün vardır.'),
       h('ul', { class: 'notlar' },
-        h('li', null, h('b', null, 'Temel (' + tarihYaz(PLAN_BAS) + '–' + tarihYaz(DENEME1_GUN - 1) + '): '), 'günde bir temel ders, ' + state.settings.newPerDay + ' yeni kelime, bir hikâye bölümü, 5 soruluk bölüm alıştırması.'),
+        h('li', null, h('b', null, 'Temel (' + tarihYaz(PLAN_BAS) + '–' + tarihYaz(DENEME1_GUN - 1) + '): '), 'günde bir temel ders (dersler Deneme 1’e yetişmiyorsa iki), ' + state.settings.newPerDay + ' yeni kelime, bir hikâye bölümü, 5 soruluk bölüm alıştırması.'),
         h('li', null, h('b', null, tarihYaz(DENEME1_GUN) + ' Pazar: '), 'Deneme 1 (80 soru, 180 dakika). Ertesi gün yanlışları incele.'),
         h('li', null, h('b', null, 'Pekiştirme (' + tarihYaz(DENEME1_GUN + 1) + '–' + tarihYaz(YALNIZ_TEKRAR - 1) + '): '), 'yeni kelime sürer, bölüm alıştırması 10 soruya çıkar.'),
         h('li', null, h('b', null, 'Son iki hafta (' + tarihYaz(YALNIZ_TEKRAR) + '–' + tarihYaz(SINAV - 1) + '): '), 'yeni kelime yok; tekrar, unuttuğun kelimeler ve bölüm alıştırması. ' + tarihYaz(DENEME2_GUN) + ' Pazar Deneme 2.'),
