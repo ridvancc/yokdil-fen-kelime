@@ -5,19 +5,19 @@
    "n": 13,
    "b": "dilbilgisi",
    "p": null,
-   "k": "By the time the Hubble Space Telescope was launched in 1990, astronomers ---- for several decades about the benefits of observing the universe from above the atmosphere.",
+   "k": "By the time the Higgs boson was finally detected in 2012, physicists ---- for nearly half a century for experimental evidence of its existence.",
    "s": [
-    "had been arguing",
-    "have been arguing",
-    "were arguing",
-    "argue",
-    "will have argued"
+    "had been waiting",
+    "have been waiting",
+    "were waiting",
+    "wait",
+    "will have waited"
    ],
    "c": 0,
-   "a": "'By the time' + geçmiş zaman (was launched) ve 'for several decades' süresi, o andan önce süregelen eylemi gösterir: past perfect continuous 'had been arguing'. 'Have been arguing' şimdiye bağlanır, geçmişteki bir ana uymaz; 'will have argued' geleceğe aittir.",
+   "a": "'By the time' + geçmiş zaman (was detected) ve 'for nearly half a century' süresi, o andan önce süregelen eylemi gösterir: past perfect continuous 'had been waiting'. 'Have been waiting' şimdiye bağlanır, geçmişteki bir ana uymaz; 'will have waited' geleceğe aittir.",
    "w": [
     "by-the-time_conj",
-    "atmosphere_term"
+    "detect_v"
    ]
   },
   {

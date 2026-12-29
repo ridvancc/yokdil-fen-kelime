@@ -26,20 +26,19 @@
    "n": 43,
    "b": "ceviri_it",
    "p": null,
-   "k": "It was not until the invention of the electron microscope that scientists were able to observe the internal structure of viruses directly.",
+   "k": "It was not until the development of X-ray crystallography that scientists were able to determine the three-dimensional structure of proteins.",
    "s": [
-    "Elektron mikroskobu icat edilmeden önce de bilim insanları virüslerin iç yapısını dolaylı yollarla gözlemleyebiliyordu.",
-    "Bilim insanları elektron mikroskobunu, virüslerin iç yapısını doğrudan gözlemleyebilmek amacıyla icat etmişlerdir.",
-    "Elektron mikroskobunun icadından sonra bile bilim insanları virüslerin iç yapısını doğrudan gözlemleyemediler.",
-    "Bilim insanlarının virüslerin dış yapısını doğrudan gözlemlemesi, elektron mikroskobunun icadından çok önce mümkün olmuştu.",
-    "Bilim insanlarının virüslerin iç yapısını doğrudan gözlemleyebilmesi ancak elektron mikroskobunun icadıyla mümkün oldu."
+    "X ışını kristalografisi geliştirilmeden önce de bilim insanları proteinlerin üç boyutlu yapısını başka yollarla belirleyebiliyordu.",
+    "Bilim insanları X ışını kristalografisini, proteinlerin üç boyutlu yapısını belirleyebilmek amacıyla geliştirmişlerdir.",
+    "X ışını kristalografisinin geliştirilmesinden sonra bile bilim insanları proteinlerin üç boyutlu yapısını belirleyemediler.",
+    "Bilim insanlarının proteinlerin kimyasal bileşimini belirlemesi, X ışını kristalografisinin geliştirilmesinden çok önce mümkün olmuştu.",
+    "Bilim insanlarının proteinlerin üç boyutlu yapısını belirleyebilmesi ancak X ışını kristalografisinin geliştirilmesiyle mümkün oldu."
    ],
    "c": 4,
-   "a": "'It was not until X that Y' yapısı 'Y ancak X ile mümkün oldu' anlamına gelir. Diğer seçenekler cümlede olmayan bir amaç ('icat etmek amacıyla'), dolaylı gözlem ya da 'dış yapı' bilgisi ekler ya da olumsuzluğu tersine çevirir.",
+   "a": "'It was not until X that Y' yapısı 'Y ancak X ile mümkün oldu' anlamına gelir. Diğer seçenekler başka yolları, bir amacı ('belirleyebilmek amacıyla') ya da 'kimyasal bileşim' bilgisini ekler veya olumsuzluğu tersine çevirir.",
    "w": [
-    "observe_v",
-    "structure_n",
-    "virus_term"
+    "determine_v",
+    "structure_n"
    ]
   },
   {
@@ -235,16 +234,16 @@
    "n": 53,
    "b": "ceviri_ti",
    "p": null,
-   "k": "Kuantum bilgisayarlar belirli problemleri klasik bilgisayarlardan çok daha hızlı çözebilir; ancak hatalara son derece duyarlı olmaları, pratik kullanımlarını hâlâ sınırlamaktadır.",
+   "k": "Biyobozunur plastikler doğada geleneksel plastiklerden çok daha hızlı parçalanabilir; ancak üretim maliyetlerinin yüksek olması, yaygın kullanımlarını hâlâ sınırlamaktadır.",
    "s": [
-    "Since quantum computers are extremely sensitive to errors, they can solve certain problems much faster than classical computers.",
-    "Quantum computers can solve certain problems much faster than classical computers; however, the fact that they are extremely sensitive to errors still limits their practical use.",
-    "Quantum computers can solve all problems much faster than classical computers, and their sensitivity to errors no longer limits their practical use.",
-    "Although classical computers are extremely sensitive to errors, they can still solve certain problems faster than quantum computers.",
-    "Quantum computers, which are far less sensitive to errors than classical ones, have already replaced them in practical use."
+    "Since biodegradable plastics are expensive to produce, they can break down in nature much faster than conventional plastics.",
+    "Biodegradable plastics can break down in nature much faster than conventional plastics; however, their high production cost still limits their widespread use.",
+    "All biodegradable plastics can break down in nature far faster than conventional plastics, and their high production cost no longer limits their widespread use anywhere in the world.",
+    "Although conventional plastics are expensive to produce, they can still break down in nature faster than biodegradable plastics.",
+    "Biodegradable plastics, which are far cheaper to produce than conventional ones, have already replaced them in everyday use."
    ],
    "c": 1,
-   "a": "'Belirli problemleri' 'certain problems', 'ancak' 'however', 'hâlâ sınırlamaktadır' 'still limits' ile karşılanır. 'Since' hataya duyarlılığı hızın nedeni yapar, 'all problems' ve 'no longer' niceleyiciyi ve olumsuzluğu değiştirir; son iki seçenek karşılaştırmayı tersine çevirir.",
+   "a": "'Ancak' 'however', 'hâlâ sınırlamaktadır' 'still limits', 'üretim maliyetlerinin yüksek olması' 'their high production cost' ile karşılanır. 'Since' maliyeti hızlı parçalanmanın nedeni yapar, 'all' ve 'no longer' niceleyiciyi ve olumsuzluğu değiştirir; son iki seçenek karşılaştırmayı tersine çevirir.",
    "w": [
     "however_conj",
     "limit_v",

@@ -23,19 +23,18 @@
    "n": 14,
    "b": "dilbilgisi",
    "p": null,
-   "k": "If the Earth's axis ---- not tilted relative to its orbit, the planet ---- distinct seasons as we know them.",
+   "k": "If water ---- denser when it froze, ice ---- to the bottom of lakes instead of floating on the surface.",
    "s": [
-    "had been / will not experience",
-    "were / would not experience",
-    "is / would not have experienced",
-    "was being / does not experience",
-    "has been / had not experienced"
+    "had become / will sink",
+    "became / would sink",
+    "becomes / would have sunk",
+    "was becoming / sinks",
+    "has become / had sunk"
    ],
    "c": 1,
-   "a": "Bugün için gerçek dışı bir durum anlatılıyor (eksen aslında eğik); ikinci tip koşul 'were / would not experience' ister. 'Had been / will' ve 'is / would not have experienced' koşul kalıplarını karıştırır.",
+   "a": "Gerçeğe aykırı genel bir durum anlatılıyor (su donunca aslında yoğunluğu azalır); ikinci tip koşul 'became / would sink' ister. 'Had become / will' ve 'becomes / would have sunk' koşul kalıplarını karıştırır.",
    "w": [
-    "distinct_adj",
-    "orbit_term"
+    "dense_adj"
    ]
   },
   {
