@@ -315,6 +315,31 @@ function oturumBitir(s, notSec) {
   dogrula(kontroller.length > 0 && kontroller.every(function (id) { return !gorulenResim[id]; }), 'resimsiz kelimelerde çizim yok');
   var resimYollari = Array.prototype.map.call(s12.d.querySelectorAll('img'), function (x) { return x.getAttribute('src'); });
   dogrula(s12.Y.PILOT.every(function (id) { var ww = s12.Y.kelimeler().find(function (x) { return x.id === id; }); return fs.existsSync(path.join(SITE, 'resimler', ww.w + '.svg')); }), '20 resim dosyasının hepsi yerinde');
+  // sık kelimelerin resimleri: dosyalar yerinde ve önbellekte, deneme gruplarıyla çakışmıyor, kart arkasında görünüyor, ayarla kapanıyor
+  var swYazi = fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8');
+  var resimliler = s12.Y.RESIMLI.map(function (id) { return s12.Y.kelimeler().find(function (x) { return x.id === id; }); });
+  dogrula(resimliler.length >= 40 && resimliler.every(function (ww) { return ww && fs.existsSync(path.join(SITE, 'resimler', 'kelime', ww.w + '.svg')) && swYazi.indexOf("'" + ww.w + "'") >= 0; }),
+    s12.Y.RESIMLI.length + ' sık kelimenin hepsi listede, resim dosyası var ve önbelleğe alınıyor');
+  dogrula(s12.Y.RESIMLI.every(function (id) { return s12.Y.KONTROL.indexOf(id) < 0 && s12.Y.PILOT.indexOf(id) < 0; }), 'sık kelime resimleri denemenin iki grubuna dokunmuyor');
+  var cizim = fs.readFileSync(path.join(__dirname, '..', 'araclar', 'kelime_resim_ciz.py'), 'utf8');
+  dogrula(s12.Y.RESIMLI.every(function (id) { return cizim.indexOf("('" + id + "'") >= 0; }), 'çizim aracı ile uygulamadaki liste aynı');
+  dogrula(resimliler.every(function (ww) { var t = fs.readFileSync(path.join(SITE, 'resimler', 'kelime', ww.w + '.svg'), 'utf8'); return /^<svg [^>]*viewBox="0 0 240 120"/.test(t) && /aria-label="[^"]+"/.test(t) && !/<script|href=|<image/i.test(t); }), 'sık kelime resimleri aynı boyda, açıklamalı, dış bağlantısız');
+  var s12b = ac(); await bekle();
+  s12b.Y.sekmeAc('kartlar');
+  var suz = s12b.d.querySelectorAll('#kartlar select')[0]; suz.value = 'resimli'; suz.dispatchEvent(new s12b.w.Event('change'));
+  dogrula(/^6\d kelime$/.test(s12b.d.querySelector('#kartlar .kutu p.kucuk').textContent), 'Resimli süzgeci deneme ve sık kelime resimlerini birlikte listeliyor: ' + s12b.d.querySelector('#kartlar .kutu p.kucuk').textContent);
+  var uretBtn = Array.prototype.filter.call(s12b.d.querySelectorAll('#kart-liste button'), function (b) { return b.querySelector('.w').textContent === 'produce'; })[0];
+  uretBtn.click();
+  var uretImg = s12b.d.querySelector('#modal .resim img');
+  dogrula(uretImg && uretImg.getAttribute('src') === 'resimler/kelime/produce.svg', 'sık kelimenin kartında çizim görünüyor');
+  s12b.bas('#modal-kapat');
+  var sozlesme = Array.prototype.filter.call(s12b.d.querySelectorAll('#kart-liste button'), function (b) { return b.querySelector('.w').textContent === 'release'; });
+  dogrula(sozlesme.length === 0, 'denemenin resimsiz kelimesi (release) Resimli süzgecine girmiyor');
+  s12b.Y.durum().settings.kelimeResim = false;
+  uretBtn = Array.prototype.filter.call(s12b.d.querySelectorAll('#kart-liste button'), function (b) { return b.querySelector('.w').textContent === 'produce'; })[0];
+  uretBtn.click();
+  dogrula(!s12b.d.querySelector('#modal .resim img'), 'ayar kapanınca sık kelime resmi gizleniyor');
+  s12b.bas('#modal-kapat');
 
   // 11. Olgun kartta kendi cümlen
   bolum('Oturmuş kartta kendi cümleni yaz');
@@ -822,7 +847,7 @@ function oturumBitir(s, notSec) {
   s33.Y.zamanlayiciDurdur();
 
   // 15. Çağrı hataları
-  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31, s32, s33].reduce(function (a, x) { return a.concat(x.hata); }, []);
+  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s12b, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31, s32, s33].reduce(function (a, x) { return a.concat(x.hata); }, []);
   dogrula(toplamHata.length === 0, 'hiçbir sayfada JavaScript hatası yok: ' + toplamHata.slice(0, 3).join(' | '));
 
   console.log('\n' + gecen + ' kontrol geçti, ' + kalan + ' kontrol kaldı.');

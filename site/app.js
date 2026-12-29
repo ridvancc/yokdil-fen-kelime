@@ -66,6 +66,15 @@
     'corrosion_term', 'gravity_term', 'conductor_term', 'nevertheless_conj', 'thus_conj', 'conversely_conj'];
   var PILOT_SET = {}; PILOT.forEach(function (id) { PILOT_SET[id] = 1; });
   var KONTROL_SET = {}; KONTROL.forEach(function (id) { KONTROL_SET[id] = 1; });
+  // Soru bankalarında en sık geçen, resme uygun kelimeler (araclar/kelime_resim_ciz.py çizer, resimler/kelime/).
+  // Denemenin karşılaştırma grubu (KONTROL) bilerek dışarıda: o 20 kelime resimsiz kalmalı.
+  var RESIMLI = ['produce_v', 'store_v', 'reduce_v', 'atmosphere_term', 'resist_v', 'protect_v', 'cell_term', 'convert_v',
+    'gradual_adj', 'harmful_adj', 'detect_v', 'expose_v', 'survive_v', 'virus_term', 'measure_v', 'increase_v',
+    'replace_v', 'molecule_term', 'gene_term', 'scarce_adj', 'source_n', 'sample_n', 'particle_term', 'pressure_term',
+    'remove_v', 'steady_adj', 'react_v', 'limit_v', 'prevent_v', 'spread_v', 'consume_v', 'glacier_term',
+    'abrupt_adj', 'compound_term', 'habitat_term', 'eliminate_v', 'separate_v', 'bacterium_term', 'vaccine_term', 'combine_v',
+    'fragment_term', 'extinct_term', 'exceed_v'];
+  var RESIMLI_SET = {}; RESIMLI.forEach(function (id) { if (!KONTROL_SET[id] && !PILOT_SET[id]) RESIMLI_SET[id] = 1; });
 
   var TUR_AD = { v: 'fiil', adj: 'sıfat', adv: 'zarf', n: 'isim', conj: 'bağlaç', prep: 'edat kalıbı', phr: 'deyimsel fiil', term: 'bilim terimi' };
   var KAT_AD = { fiil: 'Fiiller', sifat: 'Sıfatlar', isim: 'İsimler', zarf: 'Zarflar', baglac: 'Bağlaçlar', edat: 'Edat kalıpları', phrasal: 'Deyimsel fiiller', terim: 'Bilim terimleri' };
@@ -131,7 +140,7 @@
 
   // ---------- Kayıt durumu ----------
   var ANAHTAR = 'yfk-v1';
-  var VARSAYILAN = { newPerDay: 15, retention: 0.9, firstNextDay: true, eveningHint: true, pilot: true,
+  var VARSAYILAN = { newPerDay: 15, retention: 0.9, firstNextDay: true, eveningHint: true, pilot: true, kelimeResim: true,
     reviewOnly: true, sentencePrompt: true, voice: 'en-GB' };
   var GMIN = 15000, GMAX = 80000; // makul gün numarası aralığı (2011–2189)
   var state, F, depoYok = false, yuklemeRaporu = { atlanan: 0, bozuk: false };
@@ -176,7 +185,7 @@
     if (!s || typeof s !== 'object') return o;
     if (tamsayi(s.newPerDay, 0, 60)) o.newPerDay = s.newPerDay;
     if ([0.85, 0.9, 0.95].indexOf(s.retention) >= 0) o.retention = s.retention;
-    ['firstNextDay', 'eveningHint', 'pilot', 'reviewOnly', 'sentencePrompt'].forEach(function (k) { if (typeof s[k] === 'boolean') o[k] = s[k]; });
+    ['firstNextDay', 'eveningHint', 'pilot', 'kelimeResim', 'reviewOnly', 'sentencePrompt'].forEach(function (k) { if (typeof s[k] === 'boolean') o[k] = s[k]; });
     if (s.voice === 'en-GB' || s.voice === 'en-US') o.voice = s.voice;
     return o;
   }
@@ -471,6 +480,8 @@
                                  : h('div', { class: 'benzer' }, h('b', null, 'Türkçedeki benzeri: '), w.tk));
     if (PILOT_SET[w.id] && state.settings.pilot) {
       parcalar.push(h('div', { class: 'resim' }, h('img', { src: 'resimler/' + w.w + '.svg', alt: w.w + ' için açıklayıcı çizim', width: 360, height: 180, loading: 'lazy' })));
+    } else if (RESIMLI_SET[w.id] && state.settings.kelimeResim) {
+      parcalar.push(h('div', { class: 'resim' }, h('img', { src: 'resimler/kelime/' + w.w + '.svg', alt: w.w + ' için açıklayıcı çizim', width: 360, height: 180, loading: 'lazy' })));
     }
     if (w.syn.length) parcalar.push(alan('Eş anlamlılar', h('span', { lang: 'en' }, w.syn.join(', '))));
     parcalar.push(alan('Örnek', [ornekCumle(w), h('p', { class: 'ceviri' }, w.extr)]));
@@ -726,7 +737,7 @@
     var kok = bosalt($('#kartlar'));
     var ara = h('input', { type: 'search', placeholder: 'İngilizce veya Türkçe ara…', 'aria-label': 'Kelime ara', value: kartFiltre.q });
     var durum = h('select', { class: 'secim', 'aria-label': 'Duruma göre süz' });
-    [['hepsi', 'Hepsi'], ['yeni', 'Görülmemiş'], ['tekrar', 'Öğreniliyor'], ['olgun', 'Oturmuş (21+ gün)'], ['zor', 'Zor kelimeler'], ['vade', 'Bugün tekrarı olanlar'], ['pilot', 'Resim denemesi'], ['ff', 'Yanlış dostlar'], ['not', 'Notu olanlar']]
+    [['hepsi', 'Hepsi'], ['yeni', 'Görülmemiş'], ['tekrar', 'Öğreniliyor'], ['olgun', 'Oturmuş (21+ gün)'], ['zor', 'Zor kelimeler'], ['vade', 'Bugün tekrarı olanlar'], ['pilot', 'Resim denemesi'], ['resimli', 'Resimli'], ['ff', 'Yanlış dostlar'], ['not', 'Notu olanlar']]
       .forEach(function (x) { ekle(durum, h('option', { value: x[0] }, x[1])); });
     durum.value = kartFiltre.durum;
     var kat = h('select', { class: 'secim', 'aria-label': 'Türe göre süz' }, h('option', { value: 'hepsi' }, 'Bütün türler'));
@@ -743,6 +754,7 @@
         var k = state.cards[w.id], d = kartFiltre.durum;
         if (d === 'vade' && !(k && k.due <= g)) return false;
         if (d === 'pilot' && !(PILOT_SET[w.id] || KONTROL_SET[w.id])) return false;
+        if (d === 'resimli' && !(PILOT_SET[w.id] || RESIMLI_SET[w.id])) return false;
         if (d === 'ff' && !w.ff) return false;
         if (d === 'not' && !(k && (k.n || k.ss))) return false;
         if (['yeni', 'tekrar', 'olgun', 'zor'].indexOf(d) >= 0 && kartDurumu(w) !== d) return false;
@@ -1218,7 +1230,7 @@
         : 'İki grup arasında belirgin bir fark yok (' + (fark >= 0 ? '+' : '') + fark + ' puan). Resim çizmeye zaman harcamaya değmeyebilir.';
     }
     ekle(kok, h('div', { class: 'kutu' }, h('h2', null, 'Resim denemesi'),
-      h('p', { class: 'kucuk ikincil' }, '20 kelimenin kart arkasında çizim var, onlara denk 20 kelimede yok. İki grup aynı günlerde öğretilir.'),
+      h('p', { class: 'kucuk ikincil' }, '20 kelimenin kart arkasında çizim var, onlara denk 20 kelimede yok. İki grup aynı günlerde öğretilir. Sık kelimelere eklenen resimler bu iki gruba dokunmaz.'),
       h('div', { class: 'tablo-kap' }, pt), h('p', { class: 'kucuk' }, yorum)));
 
     var testOzet = {};
@@ -1272,6 +1284,7 @@
       ayarSatiri('İlk tekrar ertesi gün', anahtar('firstNextDay'), 'Yeni kelimenin ilk tekrarı bir gece uykudan sonra gelir.'),
       ayarSatiri('Akşam önerisi', anahtar('eveningHint'), 'Gündüz yeni kelimeye başlarken akşamı hatırlatır.'),
       ayarSatiri('Resim denemesi', anahtar('pilot'), 'Kapatırsan resimler gizlenir ve deneme kelimeleri öne alınmaz.'),
+      ayarSatiri('Sık kelimelerin resimleri', anahtar('kelimeResim'), 'Sınavda sık çıkan ' + Object.keys(RESIMLI_SET).length + ' kelimenin kart arkasında çizim gösterir. Denemenin resimsiz 20 kelimesi resimsiz kalır.'),
       ayarSatiri('Son 2 hafta yalnız tekrar', anahtar('reviewOnly'), tarihYaz(YALNIZ_TEKRAR, true) + ' gününden sonra yeni kelime verilmez.'),
       ayarSatiri('Kendi cümleni yaz', anahtar('sentencePrompt'), 'Oturmuş kelimelerde arada bir kendi cümleni yazman istenir.'),
       ayarSatiri('Telaffuz', ses, null), silKap);
@@ -2620,7 +2633,7 @@
     TESTLER: TESTLER, soruUret: soruUret, kokSorulari: kokSorulari, yeniGrupSec: yeniGrupSec, vadesiGelenler: vadesiGelenler,
     notla: notla, yedekKodu: yedekKodu, yedekCoz: yedekCoz, birlestir: birlestir, okuma: function () { return OKUMA; }, bolumler: bolumler, bavulVakti: bavulVakti, dersler: function () { return DERSLER; }, dersAc: dersAc, durumTemizle: durumTemizle, yakin: yakin, cakisir: cakisir, sonYedek: sonYedek, yedekHatirlatma: yedekHatirlatma, cumleCeldiricileri: cumleCeldiricileri, ekOf: ekOf, tanitimGerekli: tanitimGerekli, yapiTuru: yapiTuru, anaIslev: anaIslev,
     bugun: bugun, gunNo: gunNo, sekmeAc: sekmeAc, gunPlani: gunPlani, gunDurumu: gunDurumu, denemeler: function () { return DENEMELER; },
-    sinav: function () { return sinav; }, alistirma: function () { return alistirma; }, setTemizle: setTemizle, denemeDogru: denemeDogru, zamanlayiciDurdur: zamanlayiciDurdur, oturum: function () { return oturum; }, test: function () { return test; }, baglacSorusu: baglacSorusu, baglacGrubu: baglacGrubu, PILOT: PILOT, KONTROL: KONTROL
+    sinav: function () { return sinav; }, alistirma: function () { return alistirma; }, setTemizle: setTemizle, denemeDogru: denemeDogru, zamanlayiciDurdur: zamanlayiciDurdur, oturum: function () { return oturum; }, test: function () { return test; }, baglacSorusu: baglacSorusu, baglacGrubu: baglacGrubu, PILOT: PILOT, KONTROL: KONTROL, RESIMLI: RESIMLI
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur); else kur();

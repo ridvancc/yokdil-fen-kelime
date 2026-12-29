@@ -26,6 +26,7 @@ Ayrıntılı sürüm: Claude Doc "YÖKDİL Fen kelime öğretme yöntemi ve site
 - Karar: kodla çizilmiş SVG, kartın arka yüzünde, cevap denendikten sonra; testler resimsiz. 2. gün 20 kelimelik deneme ve resimsiz 20 kelimeyle karşılaştırma.
 - Deneme kelimeleri: expand, shrink, accumulate, fluctuate, decline, absorb, emit, penetrate, dissolve, evaporate, erosion, photosynthesis, catalyst, wavelength, velocity, insulate, orbit, however, therefore, whereas.
 - resimler/: 3 örnek SVG (expand, fluctuate, however), her biri 0,5–1,2 KB.
+- 29 Ara: sık kelimelere 43 resim daha (resimler/kelime/). Seçim: kelimenin (ve ailesinin) 4 soru bankasındaki 384 soru/parçadan kaçında geçtiği; bağlaç, edat ve deyimsel fiil dışarıda (bağlaçların resimli dersi var), soyut kelimeler dışarıda. Denemenin resimsiz 20 kelimesine (KONTROL) resim eklenmedi; onların eş anlamlısı olan degrade/concentrate/deplete de atlandı.
 
 ## Kalıcı hafıza teknikleri (27 Ara ek araştırma)
 - Temel değişmedi: hatırlama + aralıklı tekrar (Dunlosky ve diğ. 2013: en yüksek sınıf).
