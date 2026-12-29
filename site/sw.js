@@ -6,7 +6,8 @@
 var SURUM = 'yfk-v1-2026-12-29b';
 var RESIMLER = ['expand', 'shrink', 'accumulate', 'fluctuate', 'decline', 'absorb', 'emit', 'penetrate', 'dissolve', 'evaporate',
   'erosion', 'photosynthesis', 'catalyst', 'wavelength', 'velocity', 'insulate', 'orbit', 'however', 'therefore', 'whereas']
-  .map(function (w) { return 'resimler/' + w + '.svg'; });
+  .map(function (w) { return 'resimler/' + w + '.svg'; })
+  .concat(['zitlik', 'sebep', 'amac', 'kosul', 'zaman', 'ekleme', 'benzer'].map(function (w) { return 'resimler/baglac/' + w + '.svg'; }));
 var ONCEDEN = ['./', 'index.html', 'style.css', 'app.js', 'fsrs.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
   'data/kelimeler.json', 'data/kokler.json', 'data/okuma.json', 'data/dersler.json', 'data/denemeler.json', 'data/denemeler/a1.json', 'data/denemeler/d1.json',
   'data/denemeler/d2.json'].concat(RESIMLER, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return 'resimler/hikaye/h' + (n < 10 ? '0' : '') + n + '.svg'; }));

@@ -41,6 +41,14 @@ def dersler():
             d['bloklar'].append(['o', en, tr])
         elif s.startswith('! '):
             d['bloklar'].append(['u', s[2:]])
+        elif s.startswith('= '):
+            yol, _, alt = [x.strip() for x in s[2:].partition('|')]
+            if not re.fullmatch(r'[a-z0-9_-]+(/[a-z0-9_-]+)*\.svg', yol) or not (KOK / 'site' / 'resimler' / yol).is_file():
+                hatalar.append(f'{yer}: resim yok ya da adı geçersiz: {yol}')
+            elif not alt:
+                hatalar.append(f'{yer}: resmin açıklaması (alt metni) yok')
+            else:
+                d['bloklar'].append(['r', yol, alt])
         elif s.startswith('? '):
             p = soru_coz(s, yer)
             if p:

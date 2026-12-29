@@ -2389,6 +2389,7 @@
       if (b[0] === 'b') ekle(kutu, h('h3', null, b[1]));
       else if (b[0] === 'o') ekle(kutu, h('div', { class: 'ornek-kutu' }, h('p', { lang: 'en' }, b[1], ' ', dinleDugmesi(b[1])), h('p', { class: 'ceviri' }, b[2])));
       else if (b[0] === 'u') ekle(kutu, h('p', { class: 'ders-not' }, b[1]));
+      else if (b[0] === 'r') { if (/^[a-z0-9_-]+(\/[a-z0-9_-]+)*\.svg$/.test(b[1])) ekle(kutu, h('div', { class: 'resim' }, h('img', { src: 'resimler/' + b[1], alt: b[2], width: 360, height: 180 }))); }
       else ekle(kutu, h('p', null, b[1]));
     });
     ekle(kok, [h('button', { type: 'button', class: 'btn ince geri', id: 'ders-geri', onclick: function () { acikDers = null; derslerCiz(); window.scrollTo(0, 0); } }, '← Ders listesi'), kutu]);

@@ -1,6 +1,6 @@
 # Sıfırdan temel dil bilgisi dersleri. Biçim:
 # @ders kimlik|başlık|kısa özet
-# "# " alt başlık, "> İngilizce || Türkçe" örnek, "! " dikkat notu, düz satır anlatım,
+# "# " alt başlık, "> İngilizce || Türkçe" örnek, "! " dikkat notu, "= baglac/x.svg | resmin açıklaması" resim, düz satır anlatım,
 # "? soru | doğru cevap | yanlış | yanlış | açıklama" (şıklar ekranda karıştırılır).
 
 @ders d01|Cümlenin iskeleti: özne ve fiil|İngilizcede fiil ortada durur.
@@ -173,6 +173,146 @@ if = eğer; unless = -medikçe; when = -ince; before = -meden önce; after = -di
 ? "___ it was cold, the plants survived." (-e rağmen) | Although | Because | Therefore | Zıtlık ve ardından cümle: although.
 ? "therefore" ne anlatır? | sonuç | zıtlık | örnek | therefore: bu yüzden.
 ? "Unless we act, the species will disappear." ne demek? | Harekete geçmezsek tür yok olacak. | Harekete geçersek tür yok olacak. | Tür yok olsa da harekete geçeceğiz. | unless: -medikçe / -mezsek.
+
+@ders bg1|Resimli bağlaç 1: zıtlık|İki fikir ters yöne gidiyorsa: although, however, despite...
+= baglac/zitlik.svg | Mavi ok sağa gidiyor: Hava çok soğuktu. Kırmızı ok sola gidiyor: ama bitki yaşadı.
+# Tek fikir
+Birinci cümleden bir şey beklersin; ikinci cümle tersini söyler. Bu bir zıtlıktır. Türkçede "ama, -e rağmen, oysa".
+# En sık üçü
+> Although the water was cold, the fish survived. || Su soğuk olmasına rağmen balık hayatta kaldı.
+> Despite the cold water, the fish survived. || Soğuk suya rağmen balık hayatta kaldı.
+> The water was cold. However, the fish survived. || Su soğuktu. Ancak balık hayatta kaldı.
+# Arkasına ne gelir?
+although, even though, though + CÜMLE (özne ve fiil var: the water was cold).
+despite, in spite of + İSİM (fiil yok: the cold water).
+however, nevertheless: nokta veya noktalı virgülden sonra yeni cümleyi başlatır, arkasından virgül gelir.
+# Karşılaştıran zıtlık: whereas, while
+İki şeyi yan yana koyup farkını gösterir: "oysa, -iken".
+> Metals conduct heat, whereas plastics do not. || Metaller ısıyı iletir, oysa plastikler iletmez.
+! Sık hata: "despite it was cold" yanlıştır. Arkada cümle varsa although; "despite the fact that it was cold" de doğrudur.
+? "___ the heavy rain, the experiment continued." | Despite | Although | However | Arkada yalnız isim var (the heavy rain), fiil yok. İsim alan zıtlık: despite. Although cümle ister; however iki cümleyi ayrı başlatır.
+? "___ the sample was small, the results were clear." | Although | Despite | Therefore | Arkada cümle var (the sample was small). Despite isim ister; therefore sonuç bildirir, burada zıtlık var.
+? "Birds have feathers, ___ bats have fur." | whereas | because | so that | İki canlı karşılaştırılıyor ve farklı: whereas (oysa). because sebep, so that amaç bildirir.
+? "The theory was popular. ___, it was wrong." | However | Although | In spite of | Önce nokta var, yeni cümle başlıyor ve arkada virgül var: However. Although ve in spite of bir cümlenin içine bağlanır.
+
+@ders bg2|Resimli bağlaç 2: sebep ve sonuç|Biri ötekini devirir: because, due to, therefore...
+= baglac/sebep.svg | Üç domino taşı: kırmızı sebep taşı sarıyı, sarı da yeşil sonuç taşını deviriyor.
+# Tek fikir
+Sebep ilk taştır, sonuç son taş. Bağlaç sana hangisinin sebep olduğunu söyler.
+# Sebebin önüne gelenler
+because, since, as + CÜMLE: "-dığı için".
+due to, owing to, because of + İSİM: "... yüzünden, nedeniyle".
+> The ice melted because the temperature rose. || Sıcaklık arttığı için buz eridi.
+> The ice melted due to the high temperature. || Buz yüksek sıcaklık nedeniyle eridi.
+# Sonucun önüne gelenler
+therefore, thus, consequently, as a result, hence: "bu yüzden, sonuç olarak". Genelde nokta ya da noktalı virgülden sonra gelir.
+> The soil was dry; therefore, the seeds did not grow. || Toprak kuruydu; bu yüzden tohumlar büyümedi.
+# so ... that, such ... that
+"o kadar ... ki". so + sıfat; such + (a) sıfat + isim.
+> The gas was so light that it rose quickly. || Gaz o kadar hafifti ki hızla yükseldi.
+> It was such a strong storm that trees fell. || O kadar güçlü bir fırtınaydı ki ağaçlar devrildi.
+! Sık hata: since ve as bazen "-den beri" (zaman) anlamına da gelir. "since 1990" isimdir ve zamandır; "since it was dark" cümledir ve çoğu zaman sebeptir.
+? "The flight was cancelled ___ the storm." | due to | because | therefore | Arkada yalnız isim var (the storm): due to. because cümle ister; therefore sonucu başlatır.
+? "Water expands when it freezes; ___, pipes can burst in winter." | therefore | although | owing to | Birinci kısım sebep, ikinci kısım sonuç: therefore. although zıtlık; owing to isim ister.
+? "The metal was ___ hot that nobody could touch it." | so | such | because | Arkada yalnız sıfat var (hot): so ... that. such arkada isim ister (such a hot metal).
+
+@ders bg3|Resimli bağlaç 3: amaç|Bir şeyi bir hedef için yaparız: in order to, so that
+= baglac/amac.svg | Yapılan iş kutusundan hedef tahtasının ortasına giden ok.
+# Tek fikir
+Amaç "ne için?" sorusunun cevabıdır. Türkçede "-mek için, -sin diye".
+# İki yol
+in order to / so as to / to + FİİLİN YALIN HÂLİ.
+so that + CÜMLE (çoğunlukla can, could, will, would ile).
+> Scientists cooled the sample in order to slow the reaction. || Bilim insanları tepkimeyi yavaşlatmak için örneği soğuttu.
+> They cooled the sample so that the reaction would slow down. || Tepkime yavaşlasın diye örneği soğuttular.
+# Olumsuz amaç
+in order not to + fiil; so that ... not / won't.
+> Wear gloves in order not to touch the acid. || Asite dokunmamak için eldiven tak.
+! Sık hata: "so that" ile "so ... that" farklıdır. so that = -sin diye (amaç); so hot that = o kadar sıcak ki (sonuç).
+? "Engineers tested the bridge ___ find its weak points." | in order to | so that | due to | Arkada yalın fiil var (find): in order to. so that cümle, due to isim ister.
+? "We covered the plants ___ they would not freeze." | so that | in order to | despite | Arkada cümle var (they would not freeze): so that. in order to yalın fiil ister; despite zıtlık bildirir.
+? "so that" ne anlatır? | amaç | zıtlık | zaman | so that: -sin diye, amaç.
+
+@ders bg4|Resimli bağlaç 4: koşul|Şalter kapanırsa lamba yanar: if, unless, provided that
+= baglac/kosul.svg | Açık bir şalter ve ona bağlı bir lamba; şalter kapanınca lamba yanar.
+# Tek fikir
+Koşul gerçekleşirse sonuç olur. Türkçede "-se, -sa".
+> If you heat ice, it melts. || Buzu ısıtırsan erir.
+# unless = if ... not
+unless "-mezse, -medikçe" demektir. Kendi içinde olumsuzdur; arkasına ayrıca not koyma.
+> Plants die unless they get water. || Bitkiler su almazsa ölür.
+# provided that, as long as
+"-mesi şartıyla, -diği sürece". Koşulun şart olduğunu vurgular.
+> The cells survive as long as they have oxygen. || Hücreler oksijenleri olduğu sürece yaşar.
+# otherwise
+"aksi hâlde". İkinci cümlenin başına gelir ve "öyle olmazsa" demektir.
+> Store the samples in the dark; otherwise, they will break down. || Örnekleri karanlıkta sakla; aksi hâlde bozulurlar.
+! Sık hata: if veya unless olan kısımda will kullanılmaz. "If it will rain" değil, "If it rains" doğrudur.
+? "The battery works ___ it is kept dry." (kuru tutulduğu sürece) | as long as | unless | although | Şart anlatılıyor, olumlu: as long as. unless olumsuz koşul olurdu; although zıtlık.
+? "___ the patient takes the medicine, the infection will spread." (almazsa) | Unless | If | Since | "almazsa" olumsuz koşul: Unless. If olumlu olurdu; since sebep.
+? "Close the lid; ___, the gas will escape." | otherwise | provided that | moreover | "aksi hâlde" anlamı lazım: otherwise. provided that şart koyar; moreover ekleme yapar.
+
+@ders bg5|Resimli bağlaç 5: zaman|Olayları çizgiye diz: when, until, as soon as, by the time
+= baglac/zaman.svg | Bir zaman çizgisi: olay B kırmızı nokta; until B'ye kadar süren mavi çubuk; as soon as B'nin hemen sonrasında sarı nokta; by the time B'den önce yeşil nokta.
+# Tek fikir
+Zaman bağlaçları iki olayın hangi sırayla olduğunu söyler.
+# Beş bağlaç
+when = -dığında; as soon as = -ır -mez; until = -e kadar; by the time = -dığında (öbürü çoktan olmuştur); once = bir kez -ınca, -dıktan sonra.
+> The water boils when it reaches 100 °C. || Su 100 dereceye ulaştığında kaynar.
+> Stir the mixture until it turns blue. || Karışımı maviye dönene kadar karıştır.
+> As soon as the light hits the leaf, photosynthesis starts. || Işık yaprağa çarpar çarpmaz fotosentez başlar.
+> By the time the rescue team arrived, the ice had melted. || Kurtarma ekibi geldiğinde buz çoktan erimişti.
+! Sık hata: by the time ile önceki olay genelde "had + 3. hâl" (geçmiş) ya da "will have + 3. hâl" (gelecek) ile gelir. Zaman bağlacının olduğu kısımda will kullanılmaz.
+? "Keep the sample in the fridge ___ the test begins." | until | as soon as | whereas | "test başlayana kadar" anlamı: until. as soon as "başlar başlamaz" olurdu; whereas karşılaştırır.
+? "___ the doctors arrived, the patient had already recovered." | By the time | Until | Unless | Fiil "had recovered" (çoktan iyileşmişti): By the time. Until süreyi, unless koşulu anlatır.
+? "Hangisi doğru?" | When the ice melts, the level rises. | When the ice will melt, the level rises. | When the ice melt, the level will rises. | Zaman bağlacının olduğu kısımda will gelmez ve tekil özne fiile -s ekler.
+
+@ders bg6|Resimli bağlaç 6: ekleme|Aynı yöne bir fikir daha: moreover, in addition, not only... but also
+= baglac/ekleme.svg | Üst üste konmuş üç yeşil blok: fikir 1, artı fikir 2, artı fikir 3.
+# Tek fikir
+Yeni cümle öncekine ters değil, aynı yöne bir bilgi daha ekliyor. Türkçede "ayrıca, üstelik".
+> Solar energy is clean. Moreover, it is cheap. || Güneş enerjisi temizdir. Üstelik ucuzdur.
+> In addition, it reduces air pollution. || Ayrıca hava kirliliğini azaltır.
+# İsim alanlar
+in addition to, besides, as well as + İSİM ya da -ing.
+> In addition to light, plants need water. || Bitkilerin ışığa ek olarak suya ihtiyacı vardır.
+# not only A but also B
+"yalnız A değil, B de". İkisi birlikte gelir.
+> The virus affects not only humans but also animals. || Virüs yalnız insanları değil hayvanları da etkiler.
+! Sık hata: Boşluğun önündeki ve arkasındaki cümleler aynı yöne gidiyorsa ekleme; ters gidiyorsa zıtlık bağlacı seç. Önce yönü bul, sonra kelimeyi.
+? "The method is fast. ___, it is very accurate." | Furthermore | However | Unless | İki olumlu bilgi aynı yönde: Furthermore. However zıtlık, unless koşul.
+? "___ measuring the heat, they recorded the pressure." | In addition to | Moreover | Although | Arkada -ing var (measuring): In addition to. Moreover yeni cümle başlatır; although cümle ister ve zıtlıktır.
+? "The drug is not only safe ___ effective." | but also | and also | or | not only ile hep but also gelir.
+
+@ders bg7|Resimli bağlaç 7: benzerlik ve seçenek|likewise, either... or, neither... nor, whether... or
+= baglac/benzer.svg | Solda eşit iki daire; sağda ikiye ayrılan yol (A ve B); altta iki kırmızı çarpı.
+# Benzerlik
+likewise, similarly = "benzer şekilde". İkinci cümle birincinin bir benzerini söyler.
+> Bees carry pollen. Similarly, some birds spread seeds. || Arılar polen taşır. Benzer şekilde bazı kuşlar tohum yayar.
+# Çift bağlaçlar: ikisi birlikte gelir
+either A or B = ya A ya B (biri). neither A nor B = ne A ne B (hiçbiri). both A and B = hem A hem B. whether A or B = A olsun B olsun.
+> The sample is either water or alcohol. || Örnek ya sudur ya alkol.
+> Neither the gas nor the liquid was toxic. || Ne gaz ne de sıvı zehirliydi.
+> Whether it is hot or cold, the robot works. || Sıcak olsun soğuk olsun robot çalışır.
+! Sık hata: eşleri karıştırma. either-or, neither-nor, both-and, not only-but also, whether-or. Sınavda bir eşi görürsen öbürünü ara.
+? "___ the rats nor the mice reacted to the drug." | Neither | Either | Both | Arkada nor var: neither ... nor.
+? "You can use ___ glass or plastic tubes." | either | neither | both | Arkada or var ve "biri" anlamı: either ... or. both and ile gelir.
+? "Cats hunt at night. ___, owls are active in the dark." | Likewise | Otherwise | Although | İki benzer bilgi: Likewise. Otherwise "aksi hâlde", although zıtlık.
+
+@ders bg8|Bağlaç sorusunu 3 adımda çöz|Yön, yapı, eş: her bağlaç sorusunda aynı sıra.
+# 1. adım: yön
+Boşluğun iki yanındaki fikirleri Türkçe kısaca söyle. Aynı yön mü (ekleme), ters mi (zıtlık), biri ötekinin sebebi mi, amacı mı, koşulu mu, zamanı mı?
+# 2. adım: yapı
+Boşluğun arkasına bak. Özne + fiil varsa CÜMLE alan bağlaç (although, because, so that, unless, until). Yalnız isim varsa İSİM alan (despite, due to, in addition to). Nokta ya da noktalı virgülden sonra virgülle başlıyorsa geçiş kelimesi (however, therefore, moreover, otherwise).
+# 3. adım: eş
+Cümlede neither, either, both, not only, so, such, whether varsa eşini ara (nor, or, and, but also, that).
+> Despite the high cost, the project continued. || Yüksek maliyete rağmen proje sürdü. (ters yön, arkada isim: despite)
+> The project continued although it was expensive. || Pahalı olmasına rağmen proje sürdü. (ters yön, arkada cümle: although)
+! Şıklarda anlamı aynı iki bağlaç görürsen (although ve despite gibi), farkı hep 2. adımdadır: cümle mi, isim mi?
+? "___ its small size, the device stores a lot of data." | Despite | Although | Because of | Ters yön (küçük ama çok veri), arkada isim (its small size): Despite. Although cümle ister; because of sebep bildirir.
+? "The sample was heated; ___, it changed colour." | consequently | whereas | in spite of | Isıtma sebep, renk değişimi sonuç; noktalı virgülden sonra: consequently.
+? "___ the patients rested, they recovered faster." | Because | Due to | Unless | Aynı yön ve sebep; arkada cümle (the patients rested): Because. Due to isim ister; unless olumsuz koşul.
+? "The results were ___ surprising that the team repeated the test." | so | such | either | Arkada sıfat (surprising) ve "that" var: so ... that.
 
 @ders d11|which, who, that: ilgi cümleleri|"-an, -en" diye çevrilen parçalar.
 # İsmi anlatan ek cümle

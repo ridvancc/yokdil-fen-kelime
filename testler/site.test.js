@@ -515,7 +515,7 @@ function oturumBitir(s, notSec) {
   // 16. Okuma parçaları ve temel dersler
   bolum('Okuma parçaları ve temel dersler');
   var s24 = ac({ saat: '2026-12-28T20:00' }); await bekle(); await bekle();
-  dogrula(s24.Y.okuma().parcalar.length === 20 && s24.Y.dersler().length === 16, '20 parça, 16 ders yüklendi');
+  dogrula(s24.Y.okuma().parcalar.length === 20 && s24.Y.dersler().length === DERSLER.length && DERSLER.length >= 24, '20 parça, ' + DERSLER.length + ' ders yüklendi');
   dogrula(s24.var_('#adim-ders') && s24.var_('#adim-parca') && /Cümlenin iskeleti/.test(s24.metin('#bugun')), 'Bugün ekranında ders ve parça adımı var');
   var sozluk = s24.Y.okuma().sozluk, eksik24 = [];
   s24.Y.okuma().parcalar.forEach(function (m) { m.paragraflar.forEach(function (p) { p.forEach(function (c) {
@@ -533,6 +533,19 @@ function oturumBitir(s, notSec) {
   hepsiniDogru('#ders-sorular', s24.Y.dersler()[0].sorular);
   dogrula(/Sonuç: 3\/3/.test(s24.metin('#ders-sorular')) && s24.Y.durum().done.d01 > 0, 'ders bitti olarak kaydedildi');
   dogrula(s24.var_('#ders-sonraki'), 'sıradaki ders düğmesi çıktı');
+  // resimli bağlaç dersleri: her birinde çizim var, dosyası var, çevrimdışı önbellekte de var
+  var swMetin = fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8');
+  var resimli = DERSLER.filter(function (x) { return /^bg[1-7]$/.test(x.id); });
+  dogrula(resimli.length === 7 && resimli.every(function (x) {
+    var r = x.bloklar.filter(function (b) { return b[0] === 'r'; });
+    return r.length && r.every(function (b) { return fs.existsSync(path.join(SITE, 'resimler', b[1])) && b[2] && swMetin.indexOf("'" + b[1].split('/')[1].replace('.svg', '') + "'") >= 0; });
+  }), '7 resimli bağlaç dersinin çizimleri var ve önbelleğe alınıyor');
+  dogrula(DERSLER.map(function (x) { return x.id; }).join(',').indexOf('d10,bg1,bg2,bg3,bg4,bg5,bg6,bg7,bg8,d11') >= 0, 'bağlaç dersleri genel bağlaç dersinin hemen ardından geliyor');
+  s24.Y.sekmeAc('dersler'); s24.d.querySelector('#ders-geri') && s24.bas('#ders-geri');
+  var bgDugme = Array.prototype.filter.call(s24.d.querySelectorAll('#dersler .okuma-liste button'), function (b) { return /Resimli bağlaç 1/.test(b.textContent); })[0];
+  if (bgDugme) bgDugme.click();
+  var bgResim = s24.d.querySelector('#dersler .ders .resim img');
+  dogrula(bgResim && bgResim.getAttribute('src') === 'resimler/baglac/zitlik.svg' && /ters yöne|sola/.test(bgResim.getAttribute('alt')), 'zıtlık dersi çizimiyle ve açıklamasıyla açılıyor');
 
   // hikâyeler
   s24.Y.sekmeAc('bugun');
