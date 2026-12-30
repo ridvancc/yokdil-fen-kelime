@@ -171,7 +171,7 @@
   // ---------- Kayıt durumu ----------
   var ANAHTAR = 'yfk-v1';
   var VARSAYILAN = { newPerDay: 15, retention: 0.9, firstNextDay: true, eveningHint: true, pilot: true, kelimeResim: true,
-    reviewOnly: true, sentencePrompt: true, voice: 'en-GB' };
+    reviewOnly: true, sentencePrompt: true, yazarak: true, voice: 'en-GB' };
   var GMIN = 15000, GMAX = 80000; // makul gün numarası aralığı (2011–2189)
   var state, F, depoYok = false, yuklemeRaporu = { atlanan: 0, bozuk: false };
 
@@ -215,7 +215,7 @@
     if (!s || typeof s !== 'object') return o;
     if (tamsayi(s.newPerDay, 0, 60)) o.newPerDay = s.newPerDay;
     if ([0.85, 0.9, 0.95].indexOf(s.retention) >= 0) o.retention = s.retention;
-    ['firstNextDay', 'eveningHint', 'pilot', 'kelimeResim', 'reviewOnly', 'sentencePrompt'].forEach(function (k) { if (typeof s[k] === 'boolean') o[k] = s[k]; });
+    ['firstNextDay', 'eveningHint', 'pilot', 'kelimeResim', 'reviewOnly', 'sentencePrompt', 'yazarak'].forEach(function (k) { if (typeof s[k] === 'boolean') o[k] = s[k]; });
     if (s.voice === 'en-GB' || s.voice === 'en-US') o.voice = s.voice;
     return o;
   }
@@ -429,6 +429,66 @@
   }
   function olgun(k) { return k && k.st === 2 && k.s >= 21; }
 
+  /* ---------- Yazarak hatırlama (Türkçe anlam → İngilizce kelimeyi yaz) ----------
+     Üretime dönük hatırlama, kendi puanından daha güçlü bir ölçüm. İlk karşılaşmada yazdırılmaz (Barcroft 2006):
+     yalnız en az iki kez görülmüş, düzenli tekrardaki kartlarda, ikide bir gelir. Doğru/yanlış kararını site verir. */
+  function yazimNormal(s) { return kucuk(String(s)).replace(/[’‘`´]/g, "'").replace(/[^a-z' -]/g, '').replace(/-/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function yazimBicimleri(w) {
+    var b = yazimNormal(basKelime(w.w)), set = {};
+    set[b] = 1;
+    [[/ise(s|d|r)?$/, 'ize$1'], [/ize(s|d|r)?$/, 'ise$1'], [/yse$/, 'yze'], [/yze$/, 'yse'], [/our/, 'or'], [/isation$/, 'ization'], [/ization$/, 'isation']].forEach(function (r) {
+      var x = b.replace(r[0], r[1]); if (x !== b) set[x] = 1;
+    });
+    if (b === 'favourable') set.favorable = 1;
+    return Object.keys(set);
+  }
+  // Damerau–Levenshtein (bitişik harf yer değiştirmesi 1 hata)
+  function harfFarki(a, b) {
+    var m = a.length, n = b.length, d = [], i, j;
+    for (i = 0; i <= m; i++) { d[i] = [i]; }
+    for (j = 0; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) {
+      var c = a[i - 1] === b[j - 1] ? 0 : 1;
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+    return d[m][n];
+  }
+  /* Yazılan cevabı değerlendir. tip: dogru | yazim (küçük yazım hatası) | es (başka bir doğru kelime) | yanlis | bos.
+     ust: bu cevapla verilebilecek en yüksek not (FSRS 1–4). */
+  function yazimDegerlendir(w, girdi) {
+    var g = yazimNormal(girdi);
+    if (!g) return { tip: 'bos', ust: 1 };
+    var bicim = yazimBicimleri(w);
+    if (bicim.indexOf(g) >= 0) return { tip: 'dogru', ust: 4 };
+    var enAz = Math.min.apply(null, bicim.map(function (b) { return harfFarki(g, b); }));
+    var hosgoru = bicim[0].length >= 10 ? 2 : (bicim[0].length >= 5 ? 1 : 0);
+    if (enAz <= hosgoru) return { tip: 'yazim', ust: 2, fark: enAz };
+    var es = w.syn.map(function (x) { return yazimNormal(synTaban(x)); }).indexOf(g) >= 0 ||
+      (BY_W[g] || []).some(function (x) { return x.id !== w.id && yakin(x, w); });
+    if (es) return { tip: 'es', ust: 2 };
+    return { tip: 'yanlis', ust: 1 };
+  }
+  function yazarakMi(w, k) {
+    if (!state.settings.yazarak || !w || !k) return false;
+    if (k.st !== 2 || k.reps < 2 || k.reps % 2 !== 0) return false;
+    if (w.cat === 'baglac' || w.cat === 'edat' || /\.\.\.|\//.test(w.w)) return false;
+    return yazimNormal(basKelime(w.w)).length >= 2;
+  }
+  function gizliCumle(w) {
+    var p = h('p', { class: 'ornek', lang: 'en' });
+    if (w.gap) ekle(p, [w.ex.slice(0, w.gap[0]), h('span', { class: 'bosluk-yer', 'aria-label': 'boşluk' }, '_____'), w.ex.slice(w.gap[1])]);
+    else return null;
+    return p;
+  }
+  // Günün yazarak hatırlama sayısı, testler listesinde "yazma" kaydı olarak tutulur (eski yedek biçimi aynı kalır).
+  function yazmaKaydet(gun, dogru) {
+    var son = state.tests[state.tests.length - 1];
+    if (!son || son.d !== gun || son.ty !== 'yazma' || son.n >= 500) { son = { d: gun, ty: 'yazma', n: 0, ok: 0 }; state.tests.push(son); }
+    son.n++; if (dogru) son.ok++;
+    if (state.tests.length > 500) state.tests = state.tests.slice(-500);
+  }
+
   /* Bir kartı notla. g: 1 Tekrar, 2 Zor, 3 İyi, 4 Kolay. Kartın bugünkü oturumda kalıp kalmayacağını döndürür. */
   function notla(id, g, gun) {
     var k = state.cards[id], once = k ? Object.assign({}, k) : null;
@@ -637,7 +697,7 @@
     if (tur === 'tekrar') kuyruk = vadesiGelenler(g).map(function (id) { return { id: id, asama: 'hatirla' }; });
     else kuyruk = yeniGrupSec(yeniHakki(g), g).map(function (w) { return { id: w.id, asama: 'tanis' }; });
     if (!kuyruk.length) { bugunCiz(); return; }
-    oturum = { tur: tur, gun: g, kuyruk: kuyruk, toplam: kuyruk.length, bitti: 0, cevrildi: false, ipucuAcik: false, geriAl: null, olgunSayac: 0 };
+    oturum = { tur: tur, gun: g, kuyruk: kuyruk, toplam: kuyruk.length, bitti: 0, cevrildi: false, ipucuAcik: false, geriAl: null, olgunSayac: 0, yazSonuc: null, yazGirdi: '', yazIpucu: false };
     bugunCiz();
     window.scrollTo(0, 0);
   }
@@ -671,8 +731,11 @@
     else ekle(etiketler, h('span', { class: 'etiket tekrar' }, 'Tekrar'));
     if (k && k.lz) ekle(etiketler, h('span', { class: 'etiket zor' }, 'Zor kelime'));
     ekle(kart, etiketler);
-    ekle(kart, h('div', { class: 'kart-on' }, h('div', { class: 'kelime', id: 'kart-kelime', lang: 'en' }, w.w, sesDugmesi(w)), h('span', { class: 'tur' }, TUR_AD[w.pos])));
-    if (o.asama === 'tanis') {
+    var yazMod = o.asama === 'hatirla' && yazarakMi(w, k);
+    if (yazMod && !oturum.cevrildi) ekle(kart, yazmaSorusu(w));
+    else ekle(kart, h('div', { class: 'kart-on' }, h('div', { class: 'kelime', id: 'kart-kelime', lang: 'en' }, w.w, sesDugmesi(w)), h('span', { class: 'tur' }, TUR_AD[w.pos])));
+    if (yazMod && !oturum.cevrildi) { /* soru yukarıda */ }
+    else if (o.asama === 'tanis') {
       var tahmin = ipucuVar(w) && !oturum.cevrildi;
       if (tahmin) {
         ekle(kart, h('div', { class: 'ipucu' }, h('b', null, 'Önce tahmin et. '), 'İpucu: ',
@@ -690,11 +753,15 @@
       ekle(kart, h('p', { class: 'cok-kucuk', style: null }, 'Anlamını aklından söyle, sonra çevir.'));
       ekle(kart, h('button', { type: 'button', class: 'btn ana goster-btn', id: 'goster', onclick: function () { oturum.cevrildi = true; bugunCiz(); } }, 'Cevabı göster'));
     } else {
+      var ys = yazMod ? oturum.yazSonuc : null;
+      if (ys) ekle(kart, yazmaSonucKutusu(w, ys));
       ekle(kart, kartArka(w));
       if (olgun(k) && state.settings.sentencePrompt && oturum.olgunSayac % 4 === 0) ekle(kart, cumleKutusu(w));
       var dugmeler = h('div', { class: 'notlar-btn', role: 'group', 'aria-label': 'Ne kadar iyi hatırladın?' });
       [[1, 'Tekrar', 'unuttum'], [2, 'Zor', ''], [3, 'İyi', ''], [4, 'Kolay', '']].forEach(function (d) {
-        ekle(dugmeler, h('button', { type: 'button', class: 'not-btn g' + d[0], 'data-not': d[0], onclick: function () { notVer(d[0]); } },
+        var kapali = ys && d[0] > ys.ust, oner = ys && d[0] === Math.min(ys.ust, 3);
+        ekle(dugmeler, h('button', { type: 'button', class: 'not-btn g' + d[0] + (oner ? ' onerilen' : ''), 'data-not': d[0], disabled: kapali ? true : null,
+          'aria-disabled': kapali ? 'true' : null, onclick: function () { notVer(d[0]); } },
           d[1], h('small', null, d[0] === 1 ? 'bugün tekrar' : onizleme(w.id, d[0], oturum.gun))));
       });
       ekle(kart, dugmeler);
@@ -707,6 +774,52 @@
     }
     ekle(alanKart, kart);
     ekle(kok, alanKart);
+  }
+  function yazmaSorusu(w) {
+    var kok = h('div', { class: 'yazma' });
+    ekle(kok, h('p', { class: 'cok-kucuk ikincil' }, 'Yazarak hatırla: Türkçesi verilen kelimenin İngilizcesini yaz.'));
+    ekle(kok, h('div', { class: 'kart-on' }, h('p', { class: 'anlam yazma-anlam', id: 'yazma-anlam' }, w.tr), h('span', { class: 'tur' }, TUR_AD[w.pos])));
+    var gc = gizliCumle(w); if (gc) ekle(kok, gc);
+    var bas = yazimNormal(basKelime(w.w));
+    var ipucu = oturum.yazIpucu ? h('p', { class: 'kucuk', id: 'yazma-ipucu' }, 'İlk harf: ', h('b', { lang: 'en' }, bas.charAt(0)), ' · ' + bas.replace(/ /g, '').length + ' harf' + (/ /.test(bas) ? ', ' + bas.split(' ').length + ' kelime' : '')) : null;
+    var uyari = oturum.yazUyari ? h('p', { class: 'kucuk yazma-uyari', id: 'yazma-uyari', role: 'status' }, oturum.yazUyari) : null;
+    var girdi = h('input', { type: 'text', id: 'yazma-girdi', class: 'yazma-girdi', lang: 'en', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false',
+      enterkeyhint: 'done', maxlength: 60, 'aria-labelledby': 'yazma-anlam', placeholder: 'İngilizcesi…' });
+    girdi.value = oturum.yazGirdi || '';
+    girdi.addEventListener('input', function () { oturum.yazGirdi = girdi.value; });
+    var form = h('form', { class: 'yazma-form', onsubmit: function (e) { e.preventDefault(); yazmaKontrol(w, girdi.value); } },
+      girdi, h('button', { type: 'submit', class: 'btn ana', id: 'yazma-kontrol' }, 'Kontrol et'));
+    ekle(kok, [uyari, form, ipucu]);
+    ekle(kok, h('div', { class: 'satir' },
+      oturum.yazIpucu ? null : h('button', { type: 'button', class: 'btn ince', id: 'yazma-harf', onclick: function () { oturum.yazIpucu = true; bugunCiz(); } }, 'İlk harfi göster'),
+      h('button', { type: 'button', class: 'btn ince', id: 'yazma-bilmiyorum', onclick: function () { yazmaKontrol(w, ''); } }, 'Bilmiyorum')));
+    ekle(kok, h('p', { class: 'cok-kucuk ikincil' }, 'Küçük bir yazım hatası “Zor” sayılır; ilk harfe bakarsan en çok “Zor” verebilirsin.'));
+    setTimeout(function () { var x = document.getElementById('yazma-girdi'); if (x && document.activeElement !== x) try { x.focus({ preventScroll: true }); } catch (e) { /* geç */ } }, 0);
+    return kok;
+  }
+  function yazmaKontrol(w, girdi) {
+    if (!oturum || oturum.cevrildi) return;
+    var r = yazimDegerlendir(w, girdi);
+    if (r.tip === 'es' && !oturum.yazUyari) {
+      // eş anlamlı yazdıysa bir kez daha dener; ilk harf açılır
+      oturum.yazUyari = '“' + String(girdi).trim() + '” da uyan bir kelime, ama bu kartın kelimesi başka. Bir kez daha dene.';
+      oturum.yazIpucu = true; oturum.yazGirdi = ''; bugunCiz(); return;
+    }
+    if (oturum.yazUyari && r.ust > 2) r.ust = 2; // ikinci denemede en çok Zor
+    if (oturum.yazIpucu && r.ust > 2) r.ust = 2;
+    r.girdi = String(girdi).trim().slice(0, 60);
+    oturum.yazSonuc = r; oturum.yazUyari = ''; oturum.cevrildi = true;
+    bugunCiz();
+    konus(w.w);
+    var b = document.querySelector('.not-btn.onerilen'); if (b) try { b.focus({ preventScroll: true }); } catch (e) { /* geç */ }
+  }
+  function yazmaSonucKutusu(w, r) {
+    var metin = { dogru: 'Doğru yazdın.', yazim: 'Neredeyse: küçük bir yazım hatası var.', es: 'Uyan bir kelime yazdın ama bu kartınki başka.', yanlis: 'Yanlış.', bos: 'Bilemedin.' }[r.tip];
+    var not = r.ust === 1 ? 'Bu kart bugün yeniden gelecek: yalnız “Tekrar” seçilebilir.' : (r.ust === 2 ? 'En çok “Zor” seçebilirsin.' : 'Ne kadar çabuk bulduğuna göre İyi ya da Kolay seç.');
+    return h('div', { class: 'yazma-sonuc ' + (r.ust >= 2 && r.tip !== 'es' ? 'dogru' : 'yanlis'), role: 'status', id: 'yazma-sonuc' },
+      h('p', null, h('b', null, metin), r.girdi ? [' Senin yazdığın: ', h('span', { lang: 'en', class: 'yazilan' }, r.girdi), '.'] : null),
+      r.tip !== 'dogru' ? h('p', null, 'Doğrusu: ', h('b', { lang: 'en' }, basKelime(w.w))) : null,
+      h('p', { class: 'cok-kucuk' }, not));
   }
   function cumleKutusu(w) {
     var k = state.cards[w.id];
@@ -721,14 +834,19 @@
   function notVer(g) {
     if (!oturum || !oturum.cevrildi) return;
     var o = oturum.kuyruk[0]; if (!o || o.asama !== 'hatirla') return;
+    var ys = yazarakMi(BY_ID[o.id], state.cards[o.id]) ? oturum.yazSonuc : null;
+    if (ys && g > ys.ust) return;
+    var onceTestUzunluk = state.tests.length, onceTestSon = state.tests.length ? Object.assign({}, state.tests[state.tests.length - 1]) : null;
     var onceKuyruk = oturum.kuyruk.slice(), onceBitti = oturum.bitti, onceLog = state.log.length;
     var onceGun = Object.assign({}, gunluk(oturum.gun));
     var k0 = state.cards[o.id];
     if (olgun(k0)) oturum.olgunSayac++;
     var sonuc = notla(o.id, g, oturum.gun);
+    if (ys) yazmaKaydet(oturum.gun, ys.ust >= 2 && ys.tip !== 'es');
+    oturum.yazSonuc = null; oturum.yazGirdi = ''; oturum.yazIpucu = false; oturum.yazUyari = '';
     oturum.kuyruk.shift();
     if (sonuc.kalir) kuyrugaEkle({ id: o.id, asama: 'hatirla' }, 4); else oturum.bitti++;
-    oturum.geriAl = { id: o.id, once: sonuc.once, kuyruk: onceKuyruk, bitti: onceBitti, log: onceLog, gun: onceGun };
+    oturum.geriAl = { id: o.id, once: sonuc.once, kuyruk: onceKuyruk, bitti: onceBitti, log: onceLog, gun: onceGun, yaz: ys, tl: onceTestUzunluk, ts: onceTestSon };
     oturum.cevrildi = false;
     kaydet();
     var k = state.cards[o.id];
@@ -740,6 +858,7 @@
     if (u.once) state.cards[u.id] = u.once; else delete state.cards[u.id];
     state.log.length = Math.min(state.log.length, u.log);
     state.daily[oturum.gun] = u.gun;
+    if (u.yaz) { state.tests.length = Math.min(state.tests.length, u.tl); if (u.ts && state.tests.length) state.tests[state.tests.length - 1] = u.ts; oturum.yazSonuc = u.yaz; }
     oturum.kuyruk = u.kuyruk; oturum.bitti = u.bitti; oturum.geriAl = null; oturum.cevrildi = true;
     kaydet(); bugunCiz();
   }
@@ -1007,7 +1126,7 @@
     }
     return sorular;
   }
-  var TEST_AD_EK = { kok: 'Kök testi', bolum: 'Bölüm alıştırması', deneme: 'Deneme sınavı', gunkarma: 'Günlük karışık alıştırma' };
+  var TEST_AD_EK = { yazma: 'Yazarak hatırlama (kart tekrarı)', kok: 'Kök testi', bolum: 'Bölüm alıştırması', deneme: 'Deneme sınavı', gunkarma: 'Günlük karışık alıştırma' };
   function testlerCiz() {
     var kok = bosalt($('#testler'));
     if (test) { testSoruCiz(kok); return; }
@@ -1317,6 +1436,7 @@
       ayarSatiri('Sık kelimelerin resimleri', anahtar('kelimeResim'), 'Sınavda sık çıkan ' + Object.keys(RESIMLI_SET).length + ' kelimenin kart arkasında çizim gösterir. Denemenin resimsiz 20 kelimesi resimsiz kalır.'),
       ayarSatiri('Son 2 hafta yalnız tekrar', anahtar('reviewOnly'), tarihYaz(YALNIZ_TEKRAR, true) + ' gününden sonra yeni kelime verilmez.'),
       ayarSatiri('Kendi cümleni yaz', anahtar('sentencePrompt'), 'Oturmuş kelimelerde arada bir kendi cümleni yazman istenir.'),
+      ayarSatiri('Yazarak hatırlama', anahtar('yazarak'), 'Daha önce görülmüş kelimelerin tekrarlarında, ikide bir, Türkçe anlamı görüp İngilizcesini yazarsın. Doğru mu yanlış mı sen değil site karar verir.'),
       ayarSatiri('Telaffuz', ses, null), silKap);
   }
 
@@ -1994,7 +2114,8 @@
         h('li', null, 'Önce “Bugün” bölümündeki tekrarları bitir. Tekrarlar yeni kelimeden önemlidir.'),
         h('li', null, 'Sonra yeni kelimeleri öğren. Yeni kelime önce bir kez tanıtılır, birkaç kart sonra senden hatırlaman istenir.'),
         h('li', null, 'Cevabı görmeden önce anlamını gerçekten aklından söyle. Sadece bakıp geçmek işe yaramaz.'),
-        h('li', null, 'Notu dürüst ver: unuttuysan “Tekrar”. Program aralıkları buna göre kurar.')),
+        h('li', null, 'Notu dürüst ver: unuttuysan “Tekrar”. Program aralıkları buna göre kurar.'),
+        h('li', null, 'Bazı tekrarlarda Türkçe anlamı görüp İngilizcesini yazarsın. Burada doğru mu yanlış mı sen değil site karar verir: yanlışsa yalnız “Tekrar”, küçük yazım hatasında en çok “Zor” seçilebilir. Ayarlardan kapatılabilir.')),
       h('h3', null, 'Plan ve denemeler'),
       h('ul', null,
         h('li', null, '“Bugün” ekranındaki adımları sırayla yap; Plan sekmesi sınava kadar her günü gösterir.'),
@@ -2663,7 +2784,7 @@
     TESTLER: TESTLER, soruUret: soruUret, kokSorulari: kokSorulari, yeniGrupSec: yeniGrupSec, vadesiGelenler: vadesiGelenler,
     notla: notla, yedekKodu: yedekKodu, yedekCoz: yedekCoz, birlestir: birlestir, okuma: function () { return OKUMA; }, bolumler: bolumler, bavulVakti: bavulVakti, dersler: function () { return DERSLER; }, dersAc: dersAc, durumTemizle: durumTemizle, yakin: yakin, cakisir: cakisir, sonYedek: sonYedek, yedekHatirlatma: yedekHatirlatma, cumleCeldiricileri: cumleCeldiricileri, ekOf: ekOf, tanitimGerekli: tanitimGerekli, yapiTuru: yapiTuru, anaIslev: anaIslev,
     bugun: bugun, gunNo: gunNo, sekmeAc: sekmeAc, gunPlani: gunPlani, gunDurumu: gunDurumu, denemeler: function () { return DENEMELER; },
-    sinav: function () { return sinav; }, alistirma: function () { return alistirma; }, setTemizle: setTemizle, denemeDogru: denemeDogru, zamanlayiciDurdur: zamanlayiciDurdur, oturum: function () { return oturum; }, test: function () { return test; }, baglacSorusu: baglacSorusu, baglacGrubu: baglacGrubu, PILOT: PILOT, KONTROL: KONTROL, RESIMLI: RESIMLI
+    sinav: function () { return sinav; }, alistirma: function () { return alistirma; }, setTemizle: setTemizle, denemeDogru: denemeDogru, zamanlayiciDurdur: zamanlayiciDurdur, oturum: function () { return oturum; }, test: function () { return test; }, baglacSorusu: baglacSorusu, baglacGrubu: baglacGrubu, PILOT: PILOT, KONTROL: KONTROL, RESIMLI: RESIMLI, yazimDegerlendir: yazimDegerlendir, yazarakMi: yazarakMi, harfFarki: harfFarki
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur); else kur();

@@ -352,3 +352,18 @@ img.kapak { object-fit: cover; }
 .not-yardim summary { cursor: pointer; color: var(--ana); }
 .not-yardim ul { margin: 6px 0; padding-left: 18px; }
 .not-yardim p { margin: 4px 0 0; }
+
+/* Yazarak hatırlama */
+.yazma .yazma-anlam { font-size: 20px; font-weight: 700; margin: 4px 0; }
+.yazma-form { display: flex; gap: 8px; margin: 10px 0 6px; }
+.yazma-girdi { flex: 1; min-width: 0; min-height: 48px; border: 2px solid var(--cizgi); border-radius: 10px; padding: 10px 12px; font-size: 18px; background: #fff; }
+.yazma-girdi:focus { border-color: var(--ana); outline: none; }
+.yazma-uyari { background: var(--dikkat-acik); border-radius: 8px; padding: 6px 10px; }
+.bosluk-yer { letter-spacing: 1px; color: var(--soluk); }
+.yazma-sonuc { border-radius: 10px; padding: 8px 12px; margin: 8px 0; border: 1px solid var(--cizgi); }
+.yazma-sonuc p { margin: 4px 0; }
+.yazma-sonuc.dogru { background: var(--iyi-acik); border-color: #86efac; }
+.yazma-sonuc.yanlis { background: var(--kotu-acik); border-color: #fca5a5; }
+.not-btn.onerilen { box-shadow: 0 0 0 3px var(--ana-acik); border-width: 2px; }
+.not-btn:disabled { opacity: .35; cursor: not-allowed; }
+@media (max-width: 420px) { .yazma-form { flex-direction: column; } .yazma-form .btn { min-height: 48px; } }

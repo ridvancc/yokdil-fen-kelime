@@ -47,11 +47,20 @@ function oturumBitir(s, notSec) {
   while (s.Y.oturum() && s.Y.oturum().kuyruk.length && adim++ < 2000) {
     var o = s.Y.oturum().kuyruk[0];
     if (o.asama === 'tanis') { if (s.var_('#goster')) s.bas('#goster'); s.bas('#tamam'); continue; }
-    if (s.var_('#goster')) s.bas('#goster');
     var g = notSec(o.id, s.Y.durum().cards[o.id]);
+    if (s.var_('#yazma-girdi')) yazarakCevapla(s, o.id, g > 1);
+    else if (s.var_('#goster')) s.bas('#goster');
     s.bas('.not-btn.g' + g);
   }
   return adim;
+}
+/* Yazarak hatırlama kartında: dogru ise kelimeyi yazıp gönder, değilse "Bilmiyorum". */
+function yazarakCevapla(s, id, dogru, metin) {
+  var w = s.Y.kelimeler().find(function (x) { return x.id === id; });
+  if (!dogru) { s.bas('#yazma-bilmiyorum'); return; }
+  var g = s.d.querySelector('#yazma-girdi');
+  g.value = metin !== undefined ? metin : w.w.split(' (')[0];
+  s.d.querySelector('.yazma-form').dispatchEvent(new s.w.Event('submit', { cancelable: true, bubbles: true }));
 }
 
 (async function () {
@@ -112,6 +121,7 @@ function oturumBitir(s, notSec) {
   // 4. Geri al
   bolum('Geri al');
   var s3 = ac({ saat: '2026-12-28T09:00', depo: { 'yfk-v1': kayit1 } }); await bekle();
+  s3.Y.durum().settings.yazarak = false; // bu bölüm kendi puanlı kartı dener
   s3.bas('#tekrar-basla'); s3.bas('#goster');
   var id3 = s3.Y.oturum().kuyruk[0].id, once3 = JSON.stringify(s3.Y.durum().cards[id3]), logOnce = s3.Y.durum().log.length;
   s3.bas('.not-btn.g4');
@@ -383,6 +393,7 @@ function oturumBitir(s, notSec) {
   var olgunDurum = JSON.parse(kayit1);
   Object.keys(olgunDurum.cards).forEach(function (id) { var c = olgunDurum.cards[id]; c.s = 40; c.due = c.last + 1; });
   var s13 = ac({ saat: '2026-12-28T09:00', depo: { 'yfk-v1': JSON.stringify(olgunDurum) } }); await bekle();
+  s13.Y.durum().settings.yazarak = false; // bu bölüm kendi puanlı kartı dener
   s13.bas('#tekrar-basla'); s13.bas('#goster');
   dogrula(s13.var_('.cumle-kutu'), 'ilk oturmuş kartta cümle kutusu çıktı');
   var cta = s13.d.querySelector('.cumle-kutu textarea'); cta.value = 'Heat makes metals expand.';
@@ -883,8 +894,83 @@ function oturumBitir(s, notSec) {
   dogrula(dersMd(s33, s33.Y.bugun() + 1).hedef === 1, 'dersler yetişince ertesi gün yeniden 1 ders');
   s33.Y.zamanlayiciDurdur();
 
+  // 16. Yazarak hatırlama (30 Ara): Türkçe anlam → İngilizce yaz, kararı site verir
+  bolum('Yazarak hatırlama');
+  var s34 = ac({ saat: '2026-12-28T09:00' }); await bekle();
+  var Y34 = s34.Y, d34 = Y34.gunNo(2026, 12, 28);
+  var enh = Y34.kelimeler().find(function (x) { return x.id === 'enhance_v'; });
+  dogrula(Y34.yazimDegerlendir(enh, 'enhance').tip === 'dogru' && Y34.yazimDegerlendir(enh, '  Enhance ').ust === 4, 'doğru yazım: büyük harf ve boşluk önemsiz, en çok Kolay');
+  dogrula(Y34.yazimDegerlendir(enh, 'enhanse').tip === 'yazim' && Y34.yazimDegerlendir(enh, 'enhanse').ust === 2, '1 harf yanlış: yazım hatası, en çok Zor');
+  dogrula(Y34.yazimDegerlendir(enh, 'ehnance').tip === 'yazim', 'bitişik iki harfin yeri değişmesi 1 hata sayılır');
+  dogrula(Y34.yazimDegerlendir(enh, 'enhnse').tip === 'yanlis', '2 hata 7 harfli kelimede yanlış');
+  dogrula(Y34.yazimDegerlendir(enh, 'improve').tip === 'es', 'eş anlamlısını yazmak ayrı tutuluyor');
+  dogrula(Y34.yazimDegerlendir(enh, '').tip === 'bos' && Y34.yazimDegerlendir(enh, 'xyz').ust === 1, 'boş ve yanlış cevap yalnız Tekrar');
+  var anl = Y34.kelimeler().find(function (x) { return x.w === 'analyse'; });
+  dogrula(!anl || (Y34.yazimDegerlendir(anl, 'analyze').tip === 'dogru' && Y34.yazimDegerlendir(anl, 'analyse').tip === 'dogru'), 'İngiliz ve Amerikan yazımı ikisi de doğru');
+  var kisa = Y34.kelimeler().find(function (x) { return x.w === 'rate'; });
+  dogrula(!kisa || Y34.yazimDegerlendir(kisa, 'rata').tip === 'yanlis', '4 harfli kelimede yazım hatasına tolerans yok');
+  dogrula(Y34.harfFarki('abcd', 'abdc') === 1 && Y34.harfFarki('kitten', 'sitting') === 3, 'harf farkı hesabı');
+  var kart34 = { st: 2, d: 5, s: 4, last: d34 - 4, due: d34, first: d34 - 6, reps: 2, lapses: 0 };
+  dogrula(Y34.yazarakMi(enh, kart34) && !Y34.yazarakMi(enh, Object.assign({}, kart34, { reps: 3 })) && !Y34.yazarakMi(enh, Object.assign({}, kart34, { st: 1 })), 'yalnız düzenli tekrardaki, iki kez görülmüş kartta, ikide bir');
+  var bag = Y34.kelimeler().find(function (x) { return x.cat === 'baglac'; });
+  dogrula(!Y34.yazarakMi(bag, kart34) && !Y34.yazarakMi(enh, null), 'bağlaçlar ve hiç görülmemiş kart yazdırılmıyor');
+  // arayüz: yanlış cevap
+  var dur34 = { v: 1, cards: { enhance_v: kart34, evaporate_v: Object.assign({}, kart34, { reps: 3, s: 40 }) }, settings: {}, log: [], tests: [] };
+  var s35 = ac({ saat: '2026-12-28T09:00', depo: { 'yfk-v1': JSON.stringify(dur34) } }); await bekle();
+  s35.bas('#tekrar-basla');
+  dogrula(s35.var_('#yazma-girdi') && !s35.var_('#kart-kelime') && !s35.var_('#goster'), 'yazma kartında İngilizce kelime ve “Cevabı göster” yok');
+  dogrula(s35.metin('#bugun').indexOf('enhance') < 0 && /artırmak/.test(s35.metin('#yazma-anlam')), 'soruda Türkçe anlam var, cevap görünmüyor (örnek cümlede boşluk)');
+  var tus = new s35.w.KeyboardEvent('keydown', { key: '3', bubbles: true }); s35.d.querySelector('#yazma-girdi').dispatchEvent(tus);
+  dogrula(s35.Y.durum().cards.enhance_v.reps === 2, 'yazarken 1–4 tuşları not vermiyor');
+  yazarakCevapla(s35, 'enhance_v', true, 'increase');
+  dogrula(s35.var_('#yazma-uyari') && s35.var_('#yazma-girdi') && s35.var_('#yazma-ipucu'), 'eş anlamlı yazınca bir kez daha deneme hakkı, ilk harf açılıyor');
+  yazarakCevapla(s35, 'enhance_v', true, 'enhace');
+  dogrula(s35.var_('#yazma-sonuc') && s35.var_('#kart-kelime'), 'kontrol sonrası sonuç ve kartın arkası görünüyor');
+  dogrula(!s35.d.querySelector('.not-btn.g2').disabled && s35.d.querySelector('.not-btn.g3').disabled && s35.d.querySelector('.not-btn.g4').disabled, 'ikinci denemede yazım hatası: en çok Zor');
+  s35.d.querySelector('.not-btn.g3').click();
+  dogrula(s35.Y.durum().cards.enhance_v.reps === 2, 'kapalı düğme not vermedi');
+  var tus3 = new s35.w.KeyboardEvent('keydown', { key: '4', bubbles: true }); s35.d.body.dispatchEvent(tus3);
+  dogrula(s35.Y.durum().cards.enhance_v.reps === 2, 'klavyeden de üst sınırın üstü verilemiyor');
+  s35.bas('.not-btn.g2');
+  var yz = s35.Y.durum().tests.filter(function (t) { return t.ty === 'yazma'; });
+  dogrula(s35.Y.durum().cards.enhance_v.reps === 3 && yz.length === 1 && yz[0].n === 1 && yz[0].ok === 1, 'Zor notu karta gitti, günün yazma kaydı 1/1');
+  s35.bas('#geri-al');
+  dogrula(s35.Y.durum().tests.filter(function (t) { return t.ty === 'yazma'; }).length === 0 && s35.Y.durum().cards.enhance_v.reps === 2 && s35.var_('#yazma-sonuc'), 'geri al yazma kaydını da geri aldı');
+  // "Bilmiyorum": yalnız Tekrar, kart bugün yeniden gelir
+  var s36 = ac({ saat: '2026-12-28T09:00', depo: { 'yfk-v1': JSON.stringify(dur34) } }); await bekle();
+  s36.bas('#tekrar-basla'); s36.bas('#yazma-bilmiyorum');
+  dogrula(['g2', 'g3', 'g4'].every(function (c) { return s36.d.querySelector('.not-btn.' + c).disabled; }) && !s36.d.querySelector('.not-btn.g1').disabled && s36.d.querySelector('.not-btn.g1').classList.contains('onerilen'), 'bilmeyince yalnız Tekrar açık');
+  s36.bas('.not-btn.g1');
+  var k36 = s36.Y.durum().cards.enhance_v;
+  dogrula(k36.lapses === 1 && k36.st === 3 && s36.Y.oturum().kuyruk.some(function (x) { return x.id === 'enhance_v'; }), 'unutuldu sayıldı, kart yeniden öğrenmeye girdi');
+  s36.bas('#goster'); s36.bas('.not-btn.g3'); // aradaki kart
+  dogrula(s36.Y.oturum().kuyruk[0].id === 'enhance_v' && s36.var_('#goster') && !s36.var_('#yazma-girdi'), 'yeniden öğrenilen kart yazdırılmıyor (kendi puanı)');
+  // doğru cevap: İyi önerilir, Kolay açık
+  var s37 = ac({ saat: '2026-12-28T09:00', depo: { 'yfk-v1': JSON.stringify(dur34) } }); await bekle();
+  s37.bas('#tekrar-basla'); yazarakCevapla(s37, 'enhance_v', true);
+  dogrula(!s37.d.querySelector('.not-btn.g4').disabled && s37.d.querySelector('.not-btn.g3').classList.contains('onerilen') && /Doğru yazdın/.test(s37.metin('#yazma-sonuc')), 'doğru cevapta İyi önerilir, Kolay seçilebilir');
+  s37.bas('.not-btn.g3');
+  dogrula(s37.Y.durum().cards.enhance_v.due > s37.Y.bugun() && s37.Y.oturum().kuyruk.every(function (x) { return x.id !== 'enhance_v'; }), 'doğru cevap kartı ileri attı');
+  // ilk harf ipucu: doğru olsa da en çok Zor
+  var s38 = ac({ saat: '2026-12-28T09:00', depo: { 'yfk-v1': JSON.stringify(dur34) } }); await bekle();
+  s38.bas('#tekrar-basla'); s38.bas('#yazma-harf');
+  dogrula(/İlk harf: e/.test(s38.metin('#yazma-ipucu')), 'ilk harf ve harf sayısı gösterildi');
+  yazarakCevapla(s38, 'enhance_v', true);
+  dogrula(s38.d.querySelector('.not-btn.g3').disabled && !s38.d.querySelector('.not-btn.g2').disabled, 'ipucuyla doğru: en çok Zor');
+  // ayar kapalı: eski kendi puanlı kart
+  var dur39 = JSON.parse(JSON.stringify(dur34)); dur39.settings = { yazarak: false };
+  var s39 = ac({ saat: '2026-12-28T09:00', depo: { 'yfk-v1': JSON.stringify(dur39) } }); await bekle();
+  s39.bas('#tekrar-basla');
+  dogrula(s39.var_('#goster') && !s39.var_('#yazma-girdi'), 'ayar kapalıyken yazdırma yok');
+  // yedek uyumu: ayarsız eski yedek → açık; yazma kaydı katı yüklemede geçerli
+  var eski = Y34.durumTemizle({ cards: {}, settings: { newPerDay: 12 }, tests: [{ d: d34, ty: 'yazma', n: 3, ok: 2 }] }, true);
+  dogrula(eski && eski.settings.yazarak === true && eski.settings.newPerDay === 12 && eski.tests.length === 1, 'eski yedek yükleniyor, yazarak hatırlama varsayılan açık, yazma kaydı korunuyor');
+  dogrula(Y34.durumTemizle({ settings: { yazarak: false } }, true).settings.yazarak === false, 'kapalı ayar yedekten geri geliyor');
+  s37.Y.sekmeAc('testler');
+  dogrula(/Yazarak hatırlama \(kart tekrarı\), 1\/1 doğru/.test(s37.metin('#testler')), 'Son testlerde günün yazma sonucu görünüyor');
+
   // 15. Çağrı hataları
-  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s12b, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31, s32, s33].reduce(function (a, x) { return a.concat(x.hata); }, []);
+  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s12b, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31, s32, s33, s34, s35, s36, s37, s38, s39].reduce(function (a, x) { return a.concat(x.hata); }, []);
   dogrula(toplamHata.length === 0, 'hiçbir sayfada JavaScript hatası yok: ' + toplamHata.slice(0, 3).join(' | '));
 
   console.log('\n' + gecen + ' kontrol geçti, ' + kalan + ' kontrol kaldı.');
