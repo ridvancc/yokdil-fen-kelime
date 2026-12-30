@@ -407,3 +407,31 @@ img.kapak { object-fit: cover; }
 /* Arayüz 4: denemede Önceki/Sonraki sonrası sorunun başı yapışkan çubukların altında kalmasın. */
 #deneme { scroll-margin-top: 104px; }
 @media (max-width: 700px) { #deneme { scroll-margin-top: calc(52px + max(8px, env(safe-area-inset-top))); } }
+
+/* Resimle öğren (31 Ara): eşleştirme, dinle-seç, resimden hatırlama. Resim zemini beyaz kalır (çizimler beyaz zemine göre). */
+.resimle-davet h2 { margin: 0 0 2px; font-size: 17px; }
+.resimle-davet p { margin: 0; }
+.ro-davet-metin { font-size: 14.5px; }
+.resimle-davet .satir.ara { flex-wrap: nowrap; }
+.resimle-davet .btn { flex: 0 0 auto; }
+.ro-esle { display: grid; grid-template-columns: 3fr 2fr; gap: 10px; align-items: start; margin-top: 8px; }
+.ro-resimler { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ro-kelimeler { display: flex; flex-direction: column; gap: 8px; }
+.ro-kelimeler .btn { min-height: 48px; justify-content: center; font-size: 16px; }
+.ro-secmeli { display: grid; grid-template-columns: 1fr 1fr; margin-top: 8px; }
+.ro-dort { margin-top: 8px; }
+.ro-resim { display: flex; flex-direction: column; align-items: center; gap: 2px; border: 2px solid var(--cizgi); border-radius: 10px;
+  background: #fff; padding: 4px; cursor: pointer; min-height: 48px; font: inherit; color: #0f172a; }
+.ro-resim img { width: 100%; height: auto; display: block; }
+.ro-ad { font-weight: 600; font-size: 14px; }
+.ro-resim.secili, .ro-kelime.secili { border-color: var(--ana); box-shadow: 0 0 0 3px var(--ana-acik); }
+.ro-resim.eslesti, .ro-kelime.eslesti { border-color: var(--iyi); box-shadow: 0 0 0 2px var(--iyi-acik); opacity: .85; cursor: default; }
+.ro-resim.yanlis, .ro-kelime.yanlis { border-color: var(--kotu); box-shadow: 0 0 0 3px var(--kotu-acik); }
+.ro-liste li.dogru span { color: var(--iyi); }
+.ro-liste li.yanlis span { color: var(--kotu); }
+.resimle .anlam { text-align: center; }
+@media (max-width: 560px) {
+  .ro-esle { grid-template-columns: 1fr; }
+  .ro-kelimeler:not(.ro-secmeli) { display: grid; grid-template-columns: 1fr 1fr; }
+  .resimle-davet .satir.ara { flex-wrap: wrap; }
+}

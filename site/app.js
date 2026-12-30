@@ -705,6 +705,9 @@
       h('div', { class: 'sayi' }, h('b', null, String(olgunSay)), h('span', null, 'oturmuş (21+ gün)')),
       h('div', { class: 'sayi' }, h('b', null, ort === null ? '–' : ort.toFixed(1).replace('.', ',')), h('span', null, 'deneme ortalaması'))));
     ekle(kok, adimlarKutusu(g, vade, yeni));
+    if (resimliHavuz().length >= 2) ekle(kok, h('div', { class: 'kutu resimle-davet' }, h('div', { class: 'satir ara' },
+      h('div', null, h('h2', null, 'Resimle öğren'), h('p', { class: 'kucuk ikincil' }, 'Resim, ses ve yazıyla kısa tur: en çok 8 kelime, 5 dakika.')),
+      h('button', { type: 'button', class: 'btn', id: 'resimle-bugun', onclick: function () { sekmeGit('resimle'); } }, '🖼 Başla'))));
     var yh = yedekHatirlatma(); if (yh) ekle(kok, yh);
     if (depoYok) uyariGoster('Tarayıcı bu sitede kayıt tutmaya izin vermiyor (gizli sekme olabilir). Çalışabilirsin ama ilerleme kaydedilmez.', true);
   }
@@ -943,9 +946,270 @@
     ara.addEventListener('input', function () { clearTimeout(zaman); kartFiltre.goster = 60; zaman = setTimeout(yenile, 150); });
     durum.addEventListener('change', function () { kartFiltre.goster = 60; yenile(); });
     kat.addEventListener('change', function () { kartFiltre.goster = 60; yenile(); });
+    ekle(kok, h('div', { class: 'kutu resimle-davet' }, h('div', { class: 'satir ara' },
+      h('p', { class: 'ro-davet-metin' }, h('b', null, 'Resimle öğren: '), 'resmi gör, dinle, eşleştir, resimden yaz.'),
+      h('button', { type: 'button', class: 'btn', id: 'kartlar-resimle', onclick: function () { sekmeGit('resimle'); } }, '🖼 Resimle öğren'))));
     ekle(kok, h('div', { class: 'kutu' }, h('h2', null, 'Bütün kelimeler'), h('div', { class: 'arama tek' }, ara), h('div', { class: 'arama iki' }, durum, kat), sayac));
     ekle(kok, liste); ekle(kok, daha);
     yenile();
+  }
+
+  // ---------- Resimle öğren (31 Ara) ----------
+  /* Kısa tur: 1) tanışma (resim + kelime + ses + Türkçe + örnek), 2) eşleştirme (en çok 4 resim–4 kelime) ve sesi dinleyip resmi seçme,
+     3) hatırlama (yalnız resim, İngilizcesini yaz; bağlaç/edat kalıbında 4 seçenekten seç). En çok 8 kelime; 5 dakika dolunca
+     kalan tanışma ve eşleştirme atlanır, tanışılan kelimelerin hatırlamasına geçilir. Denemenin PILOT/KONTROL kelimeleri girmez
+     (RESIMLI_SET onları dışarıda tutar).
+     FSRS: tanışma ve eşleştirme karta yazılmaz. Hatırlamada yanlış/bilmiyorum → Tekrar (kart bugünkü tekrara gelir; oturmuş
+     kartta unutma sayılır). Doğru → kart yeni ya da vadesi gelmişse not: tam doğru İyi, küçük yazım hatası, ikinci deneme ya da
+     seçmeli cevap Zor. Vadesi gelmemiş kartın aralığı doğru cevapla uzatılmaz (aynı gün yığma tekrar kararlılığı şişirmesin). */
+  var RO_SURE = 300000, RO_EN_COK = 8, roBoyut = 6;
+  var ro = null;
+  function resimSrc(w) { return 'resimler/kelime/' + resimAd(w) + '.svg'; }
+  function resimliHavuz() { return WORDS.filter(function (w) { return RESIMLI_SET[w.id]; }); }
+  function resimleSec(n, g) {
+    n = Math.max(1, Math.min(RO_EN_COK, n));
+    var havuz = resimliHavuz(), secilen = [], sira = {};
+    RESIMLI.forEach(function (id, i) { sira[id] = i; });
+    function uyar(w) {
+      return secilen.length < n && secilen.indexOf(w) < 0 &&
+        !secilen.some(function (x) { return yakin(x, w) || basKelime(x.w) === basKelime(w.w); });
+    }
+    function kk(w) { return state.cards[w.id]; }
+    // 1) vadesi gelmiş resimli kartlar (en çok yarısı): zor kelime ve kararlılığı düşük olan önce
+    havuz.filter(function (w) { return kk(w) && kk(w).due <= g; })
+      .sort(function (a, b) { return (kk(b).lz ? 1 : 0) - (kk(a).lz ? 1 : 0) || kk(a).s - kk(b).s; })
+      .forEach(function (w) { if (secilen.length < Math.ceil(n / 2) && uyar(w)) secilen.push(w); });
+    // 2) hiç görülmemiş resimli kelimeler, sınavda sık olan önce
+    havuz.filter(function (w) { return !kk(w); }).sort(function (a, b) { return sira[a.id] - sira[b.id]; })
+      .forEach(function (w) { if (uyar(w)) secilen.push(w); });
+    // 3) yetmezse öğrenilmekte olanlar, kararlılığı düşük önce
+    havuz.filter(function (w) { return kk(w); }).sort(function (a, b) { return kk(a).s - kk(b).s; })
+      .forEach(function (w) { if (uyar(w)) secilen.push(w); });
+    return secilen;
+  }
+  function roGruplar(ids) { // 4'ten büyük listeyi eşit gruplara böl (6 → 3+3, 7 → 4+3, 8 → 4+4)
+    var adet = Math.ceil(ids.length / 4), gr = [], bas = 0;
+    for (var i = 0; i < adet; i++) { var boy = Math.ceil((ids.length - bas) / (adet - i)); gr.push(ids.slice(bas, bas + boy)); bas += boy; }
+    return gr;
+  }
+  function resimleBaslat(n) {
+    var g = bugun(), sec_ = resimleSec(n || roBoyut, g);
+    if (sec_.length < 2) { ro = null; resimleCiz(); return; }
+    var ids = sec_.map(function (w) { return w.id; }), adimlar = [];
+    ids.forEach(function (id) { adimlar.push({ t: 'tanis', id: id }); });
+    roGruplar(karistir(ids)).forEach(function (gr) { adimlar.push({ t: 'esle', ids: gr, resim: karistir(gr), kelime: karistir(gr) }); });
+    if (sesVar()) karistir(ids).forEach(function (id) { adimlar.push({ t: 'dinle', id: id, secenek: roSecenek(id, ids) }); });
+    karistir(ids).forEach(function (id) { adimlar.push({ t: 'hatirla', id: id, secenek: roSecenek(id, ids) }); });
+    ro = { gun: g, bas: Date.now(), ids: ids, adimlar: adimlar, i: 0, tanisilan: {}, hata: {}, sonuc: {}, secili: null, eslesen: {}, yanlis: null,
+      cevap: null, girdi: '', uyari: '', ipucu: false, kesildi: false, kayit: null };
+    resimleCiz();
+    window.scrollTo(0, 0);
+  }
+  // 4 seçenek: hedef + oturumdaki diğer kelimeler, yetmezse havuzdan (hedefe yakın anlamlı olmayan)
+  function roSecenek(id, ids) {
+    var w = BY_ID[id], liste = [id];
+    karistir(ids).concat(karistir(resimliHavuz().map(function (x) { return x.id; }))).forEach(function (x) {
+      if (liste.length >= 4 || liste.indexOf(x) >= 0) return;
+      var y = BY_ID[x];
+      if (!y || yakin(y, w) || basKelime(y.w) === basKelime(w.w) || cakisir(y, w)) return;
+      liste.push(x);
+    });
+    return karistir(liste);
+  }
+  function roSureDoldu() { return Date.now() - ro.bas > RO_SURE; }
+  function roIlerle() {
+    ro.i++; ro.secili = null; ro.eslesen = {}; ro.yanlis = null; ro.cevap = null; ro.girdi = ''; ro.uyari = ''; ro.ipucu = false;
+    // süre dolduysa: tanışma/eşleştirme/dinleme atlanır; yalnız tanışılan kelimelerin hatırlaması kalır
+    if (!ro.kesildi && roSureDoldu() && ro.adimlar[ro.i] && ro.adimlar[ro.i].t !== 'hatirla') {
+      ro.kesildi = true;
+      ro.adimlar = ro.adimlar.slice(0, ro.i).concat(ro.adimlar.slice(ro.i).filter(function (a) { return a.t === 'hatirla' && ro.tanisilan[a.id]; }));
+    }
+    resimleCiz();
+  }
+  function roNot(w, r) { // r: { tip, ust }; FSRS'e yansıt, ölçüm kaydına yaz
+    var g = ro.gun, k = state.cards[w.id], not = r.ust >= 3 ? 3 : r.ust, etki;
+    var bildi = r.tip === 'dogru' || r.tip === 'yazim' || r.tip === 'secdogru';
+    if (!bildi) not = 1;
+    if (not === 1) { notla(w.id, 1, g); etki = 'one'; }
+    else if (!k || k.due <= g) { notla(w.id, not, g); etki = k ? 'not' : 'yeni'; }
+    else etki = 'erken';
+    var son = ro.kayit;
+    if (!son || state.tests.indexOf(son) < 0 || son.n >= 500) { son = ro.kayit = { d: g, ty: 'resimogren', n: 0, ok: 0 }; state.tests.push(son); }
+    son.n++; if (bildi) son.ok++;
+    if (state.tests.length > 500) state.tests = state.tests.slice(-500);
+    ro.sonuc[w.id] = { tip: r.tip, bildi: bildi, etki: etki, girdi: r.girdi || '' };
+    kaydet();
+  }
+  function roResim(w, alt) { return h('div', { class: 'resim' }, h('img', { src: resimSrc(w), alt: alt, width: 360, height: 180 })); }
+  function resimleCiz() {
+    var kok = bosalt($('#resimle'));
+    if (!ro || ro.gun !== bugun()) { ro = null; resimleGiris(kok); return; }
+    var a = ro.adimlar[ro.i];
+    if (!a) { resimleSon(kok); return; }
+    var toplam = ro.adimlar.length, kalanSn = Math.max(0, Math.round((RO_SURE - (Date.now() - ro.bas)) / 1000));
+    var asamaAd = { tanis: '1. Tanış', esle: '2. Eşleştir', dinle: '2. Dinle ve seç', hatirla: '3. Hatırla' }[a.t];
+    var cubuk = h('div', { class: 'ilerleme-cubuk' }, h('div'));
+    cubuk.firstChild.style.width = Math.round(100 * ro.i / toplam) + '%';
+    var kutu = h('div', { class: 'kutu resimle', 'data-asama': a.t });
+    ekle(kutu, h('div', { class: 'satir ara' },
+      h('span', { class: 'kucuk ikincil', id: 'ro-durum' }, asamaAd + ' · adım ' + (ro.i + 1) + '/' + toplam + (kalanSn > 0 ? ' · ' + Math.ceil(kalanSn / 60) + ' dk içinde' : ' · süre doldu')),
+      h('button', { type: 'button', class: 'btn ince', id: 'ro-bitir', onclick: function () { ro.adimlar = ro.adimlar.slice(0, ro.i); resimleCiz(); } }, 'Bitir')));
+    ekle(kutu, cubuk);
+    if (a.t === 'tanis') roTanis(kutu, BY_ID[a.id]);
+    else if (a.t === 'esle') roEsle(kutu, a);
+    else if (a.t === 'dinle') roDinle(kutu, a);
+    else roHatirla(kutu, a);
+    ekle(kok, kutu);
+  }
+  function resimleGiris(kok) {
+    var havuz = resimliHavuz(), g = bugun();
+    var vade = havuz.filter(function (w) { var k = state.cards[w.id]; return k && k.due <= g; }).length;
+    var yeni = havuz.filter(function (w) { return !state.cards[w.id]; }).length;
+    var kutu = h('div', { class: 'kutu' }, h('h2', null, 'Resimle öğren'),
+      h('p', null, 'Kısa bir tur: önce kelimeyi resmiyle, sesiyle ve Türkçesiyle tanırsın, sonra resimlerle eşleştirirsin, en sonda yalnız resme bakıp İngilizcesini yazarsın. Bir tur en çok 8 kelime ve 5 dakika.'),
+      h('p', { class: 'kucuk ikincil' }, havuz.length + ' kelimenin resmi var: ' + yeni + ' tanesini hiç görmedin, ' + vade + ' tanesinin bugün tekrarı var. Tura önce bugünkü resimli tekrarlar, sonra sınavda sık geçen yeni kelimeler girer.'));
+    if (havuz.length < 2) { ekle(kutu, h('p', null, 'Resimli kelime yok. Ayarlardan resimleri açabilirsin.')); ekle(kok, kutu); return; }
+    var boy = h('select', { class: 'secim', id: 'ro-boyut', 'aria-label': 'Turdaki kelime sayısı' });
+    [4, 6, 8].forEach(function (n) { ekle(boy, h('option', { value: n }, n + ' kelime')); });
+    boy.value = String(roBoyut);
+    boy.addEventListener('change', function () { roBoyut = parseInt(boy.value, 10) || 6; });
+    ekle(kutu, h('div', { class: 'satir' }, boy, h('button', { type: 'button', class: 'btn ana', id: 'ro-basla', onclick: function () { resimleBaslat(roBoyut); } }, 'Tura başla')));
+    ekle(kutu, h('p', { class: 'cok-kucuk' }, 'Tanışma ve eşleştirme kartının tekrar zamanını değiştirmez. Son adımda bilemediğin kelime bugünkü tekrara eklenir; bildiğin yeni kelime ertesi gün tekrar gelir. Denemenin 40 kelimesi bu tura girmez.'));
+    ekle(kok, kutu);
+  }
+  function roTanis(kutu, w) {
+    ro.tanisilan[w.id] = 1;
+    ekle(kutu, roResim(w, TUR_AD[w.pos] + ': ' + w.tr));
+    ekle(kutu, h('div', { class: 'kart-on' }, h('div', { class: 'kelime', id: 'ro-kelime', lang: 'en' }, w.w, sesDugmesi(w)), h('span', { class: 'tur' }, TUR_AD[w.pos])));
+    ekle(kutu, h('p', { class: 'anlam', id: 'ro-anlam' }, w.tr));
+    ekle(kutu, [ornekCumle(w), h('p', { class: 'ceviri' }, w.extr)]);
+    ekle(kutu, h('p', { class: 'cok-kucuk' }, 'Resme bak, kelimeyi dinle ve bir kez yüksek sesle söyle.'));
+    ekle(kutu, h('button', { type: 'button', class: 'btn ana goster-btn', id: 'ro-devam', onclick: roIlerle }, 'Sonraki'));
+    setTimeout(function () { if (ro && ro.adimlar[ro.i] && ro.adimlar[ro.i].id === w.id && ro.adimlar[ro.i].t === 'tanis') konus(w.w); }, 0);
+  }
+  function roEsle(kutu, a) {
+    var bitti = a.ids.every(function (id) { return ro.eslesen[id]; });
+    ekle(kutu, h('p', { class: 'kucuk', id: 'ro-yonerge' }, bitti ? 'Hepsi eşleşti.' : 'Bir resme, sonra onun kelimesine dokun (ya da önce kelimeye).'));
+    var izgara = h('div', { class: 'ro-esle' });
+    var resimler = h('div', { class: 'ro-resimler', role: 'group', 'aria-label': 'Resimler' });
+    a.resim.forEach(function (id, i) {
+      var w = BY_ID[id], sec_ = ro.secili === 'r:' + id, ok = ro.eslesen[id], yan = ro.yanlis && ro.yanlis.indexOf('r:' + id) >= 0;
+      ekle(resimler, h('button', { type: 'button', class: 'ro-resim' + (sec_ ? ' secili' : '') + (ok ? ' eslesti' : '') + (yan ? ' yanlis' : ''), 'data-id': id,
+        'aria-pressed': sec_ ? 'true' : 'false', disabled: ok ? true : null, 'aria-label': ok ? 'Resim ' + (i + 1) + ': ' + basKelime(w.w) : 'Resim ' + (i + 1),
+        onclick: function () { roEsleSec('r:' + id, a); } }, h('img', { src: resimSrc(w), alt: '', width: 180, height: 90 }), ok ? h('span', { class: 'ro-ad', lang: 'en' }, basKelime(w.w)) : null));
+    });
+    var kelimeler = h('div', { class: 'ro-kelimeler', role: 'group', 'aria-label': 'Kelimeler' });
+    a.kelime.forEach(function (id) {
+      var w = BY_ID[id], sec_ = ro.secili === 'k:' + id, ok = ro.eslesen[id], yan = ro.yanlis && ro.yanlis.indexOf('k:' + id) >= 0;
+      ekle(kelimeler, h('button', { type: 'button', class: 'btn ro-kelime' + (sec_ ? ' secili' : '') + (ok ? ' eslesti' : '') + (yan ? ' yanlis' : ''), 'data-id': id,
+        'aria-pressed': sec_ ? 'true' : 'false', disabled: ok ? true : null, lang: 'en', onclick: function () { roEsleSec('k:' + id, a); } }, basKelime(w.w)));
+    });
+    ekle(izgara, [resimler, kelimeler]);
+    ekle(kutu, izgara);
+    if (ro.yanlis) ekle(kutu, h('p', { class: 'kucuk yazma-uyari', role: 'status', id: 'ro-esle-yanlis' }, 'Bu ikisi eşleşmiyor, bir daha dene.'));
+    if (bitti) ekle(kutu, h('button', { type: 'button', class: 'btn ana goster-btn', id: 'ro-devam', onclick: roIlerle }, 'Sonraki'));
+  }
+  function roEsleSec(anahtar, a) {
+    ro.yanlis = null;
+    var onceki = ro.secili;
+    if (!onceki || onceki.charAt(0) === anahtar.charAt(0)) { ro.secili = onceki === anahtar ? null : anahtar; resimleCiz(); return; }
+    var x = onceki.slice(2), y = anahtar.slice(2);
+    ro.secili = null;
+    if (x === y) { ro.eslesen[x] = 1; konus(BY_ID[x].w); }
+    else {
+      ro.yanlis = [onceki, anahtar];
+      var rid = onceki.charAt(0) === 'r' ? x : y; ro.hata[rid] = (ro.hata[rid] || 0) + 1;
+    }
+    resimleCiz();
+  }
+  function roDinle(kutu, a) {
+    var w = BY_ID[a.id];
+    ekle(kutu, h('p', { class: 'kucuk', id: 'ro-yonerge' }, 'Dinle ve doğru resmi seç.'));
+    ekle(kutu, h('div', { class: 'satir' }, h('button', { type: 'button', class: 'btn', id: 'ro-dinle', onclick: function () { konus(w.w); } }, '🔊 Yeniden dinle')));
+    var grup = h('div', { class: 'ro-resimler ro-dort', role: 'group', 'aria-label': 'Resimler' });
+    a.secenek.forEach(function (id, i) {
+      var y = BY_ID[id], cevapli = ro.cevap !== null, dogru = id === a.id, secildi = ro.cevap === id;
+      ekle(grup, h('button', { type: 'button', class: 'ro-resim' + (cevapli && dogru ? ' eslesti' : '') + (cevapli && secildi && !dogru ? ' yanlis' : ''), 'data-id': id,
+        disabled: cevapli ? true : null, 'aria-label': cevapli ? 'Resim ' + (i + 1) + ': ' + basKelime(y.w) : 'Resim ' + (i + 1),
+        onclick: function () { if (ro.cevap !== null) return; ro.cevap = id; if (id !== a.id) ro.hata[a.id] = (ro.hata[a.id] || 0) + 1; resimleCiz(); } },
+        h('img', { src: resimSrc(y), alt: '', width: 180, height: 90 }), cevapli ? h('span', { class: 'ro-ad', lang: 'en' }, basKelime(y.w)) : null));
+    });
+    ekle(kutu, grup);
+    if (ro.cevap !== null) {
+      var d = ro.cevap === a.id;
+      ekle(kutu, h('div', { class: 'yazma-sonuc ' + (d ? 'dogru' : 'yanlis'), role: 'status', id: 'ro-sonuc' },
+        h('p', null, h('b', null, d ? 'Doğru. ' : 'Yanlış. '), h('span', { lang: 'en' }, basKelime(w.w)), ': ' + w.tr)));
+      ekle(kutu, h('button', { type: 'button', class: 'btn ana goster-btn', id: 'ro-devam', onclick: roIlerle }, 'Sonraki'));
+    } else setTimeout(function () { if (ro && ro.adimlar[ro.i] === a && ro.cevap === null) konus(w.w); }, 0);
+  }
+  function roHatirla(kutu, a) {
+    var w = BY_ID[a.id], sonuc = ro.sonuc[a.id];
+    ekle(kutu, roResim(w, 'Kelimesi sorulan çizim'));
+    var yaz = yazilabilir(w);
+    if (!sonuc) {
+      if (yaz) {
+        var bas = yazimNormal(basKelime(w.w));
+        ekle(kutu, h('p', { class: 'soru-cumle', id: 'ro-soru' }, 'Bu çizim hangi ' + TUR_AD[w.pos] + '? İngilizcesini yaz.'));
+        if (ro.uyari) ekle(kutu, h('p', { class: 'kucuk yazma-uyari', role: 'status', id: 'ro-uyari' }, ro.uyari));
+        var girdi = h('input', { type: 'text', id: 'ro-girdi', class: 'yazma-girdi', lang: 'en', autocomplete: 'off', autocapitalize: 'off', autocorrect: 'off', spellcheck: 'false',
+          enterkeyhint: 'done', maxlength: 60, 'aria-labelledby': 'ro-soru', placeholder: 'İngilizcesi…' });
+        girdi.value = ro.girdi || '';
+        girdi.addEventListener('input', function () { ro.girdi = girdi.value; });
+        ekle(kutu, h('form', { class: 'yazma-form', id: 'ro-form', onsubmit: function (e) { e.preventDefault(); roYazKontrol(w, girdi.value); } },
+          girdi, h('button', { type: 'submit', class: 'btn ana', id: 'ro-kontrol' }, 'Kontrol et')));
+        if (ro.ipucu) ekle(kutu, h('p', { class: 'kucuk', id: 'ro-ipucu' }, 'İlk harf: ', h('b', { lang: 'en' }, bas.charAt(0)), ' · ' + bas.replace(/ /g, '').length + ' harf'));
+        ekle(kutu, h('div', { class: 'satir' }, h('button', { type: 'button', class: 'btn ince', id: 'ro-bilmiyorum', onclick: function () { roYazKontrol(w, ''); } }, 'Bilmiyorum')));
+        setTimeout(function () { var x = document.getElementById('ro-girdi'); if (x && document.activeElement !== x) try { x.focus({ preventScroll: true }); } catch (e) { /* geç */ } }, 0);
+      } else {
+        ekle(kutu, h('p', { class: 'soru-cumle', id: 'ro-soru' }, 'Bu çizim hangi ' + TUR_AD[w.pos] + '? Seç.'));
+        var sg = h('div', { class: 'ro-kelimeler ro-secmeli', role: 'group', 'aria-labelledby': 'ro-soru' });
+        a.secenek.forEach(function (id) {
+          ekle(sg, h('button', { type: 'button', class: 'btn ro-kelime', 'data-id': id, lang: 'en', onclick: function () {
+            roNot(w, { tip: id === a.id ? 'secdogru' : 'secyanlis', ust: id === a.id ? 2 : 1, girdi: basKelime(BY_ID[id].w) }); resimleCiz(); konus(w.w);
+          } }, basKelime(BY_ID[id].w)));
+        });
+        ekle(kutu, sg);
+        ekle(kutu, h('div', { class: 'satir' }, h('button', { type: 'button', class: 'btn ince', id: 'ro-bilmiyorum', onclick: function () { roNot(w, { tip: 'bos', ust: 1 }); resimleCiz(); konus(w.w); } }, 'Bilmiyorum')));
+      }
+      return;
+    }
+    var metin = { dogru: 'Doğru yazdın.', yazim: 'Doğru, küçük bir yazım hatasıyla.', secdogru: 'Doğru.', secyanlis: 'Yanlış.', es: 'Uyan bir kelime, ama bu çizimin kelimesi başka.', yanlis: 'Yanlış.', bos: 'Bilemedin.' }[sonuc.tip];
+    var etki = { one: 'Bu kelime bugünkü tekrarına eklendi.', yeni: 'Kartı açıldı; ilk tekrarı ' + (state.settings.firstNextDay ? 'yarın.' : 'birkaç gün sonra.'), not: 'Kartın tekrar zamanı buna göre kuruldu.', erken: 'Kartın tekrarı zaten ileride; zamanı değişmedi.' }[sonuc.etki];
+    ekle(kutu, h('div', { class: 'yazma-sonuc ' + (sonuc.bildi ? 'dogru' : 'yanlis'), role: 'status', id: 'ro-sonuc' },
+      h('p', null, h('b', null, metin), sonuc.girdi && sonuc.tip !== 'dogru' ? [' Senin cevabın: ', h('span', { lang: 'en', class: 'yazilan' }, sonuc.girdi), '.'] : null),
+      h('p', null, h('b', { lang: 'en' }, basKelime(w.w)), ' ', sesDugmesi(w), ': ' + w.tr),
+      h('p', { class: 'cok-kucuk' }, etki)));
+    ekle(kutu, h('button', { type: 'button', class: 'btn ana goster-btn', id: 'ro-devam', onclick: roIlerle }, 'Sonraki'));
+  }
+  function roYazKontrol(w, girdi) {
+    if (!ro || ro.sonuc[w.id]) return;
+    var r = yazimDegerlendir(w, girdi);
+    if (r.tip === 'es' && !ro.uyari) { // eş anlamlı yazdıysa bir kez daha; ilk harf açılır
+      ro.uyari = '“' + String(girdi).trim().slice(0, 60) + '” da uyan bir kelime, ama bu çizimin kelimesi başka. Bir kez daha dene.';
+      ro.ipucu = true; ro.girdi = ''; resimleCiz(); return;
+    }
+    if (ro.uyari && r.ust > 2) r.ust = 2; // ikinci denemede en çok Zor
+    r.girdi = String(girdi).trim().slice(0, 60);
+    roNot(w, r);
+    resimleCiz();
+    konus(w.w);
+    var b = document.getElementById('ro-devam'); if (b) try { b.focus({ preventScroll: true }); } catch (e) { /* geç */ }
+  }
+  function resimleSon(kok) {
+    var ids = ro.ids.filter(function (id) { return ro.sonuc[id]; }), bildi = ids.filter(function (id) { return ro.sonuc[id].bildi; });
+    var dk = Math.max(1, Math.round((Date.now() - ro.bas) / 60000));
+    var kutu = h('div', { class: 'kutu', id: 'ro-ozet' }, h('h2', null, 'Tur bitti'),
+      h('p', null, ids.length ? 'Resimden ' + ids.length + ' kelimenin ' + bildi.length + ' tanesini hatırladın (' + dk + ' dk).' : 'Hatırlama adımına gelmeden bitirdin; kartlarda bir şey değişmedi.'),
+      ro.kesildi ? h('p', { class: 'kucuk ikincil' }, '5 dakika dolduğu için kalan tanışma ve eşleştirme atlandı.') : null);
+    if (ids.length) ekle(kutu, h('ul', { class: 'notlar ro-liste' }, ids.map(function (id) {
+      var w = BY_ID[id], s = ro.sonuc[id];
+      return h('li', { class: s.bildi ? 'dogru' : 'yanlis' }, h('span', { 'aria-hidden': 'true' }, s.bildi ? '✓ ' : '✗ '), h('b', { lang: 'en' }, basKelime(w.w)), ' · ' + w.tr + (s.bildi ? '' : ' (bugünkü tekrarda)'));
+    })));
+    ekle(kutu, h('div', { class: 'satir' },
+      h('button', { type: 'button', class: 'btn ana', id: 'ro-yeni-tur', onclick: function () { resimleBaslat(roBoyut); } }, 'Yeni tur'),
+      vadesiGelenler(bugun()).length ? h('button', { type: 'button', class: 'btn', id: 'ro-tekrar', onclick: function () { ro = null; sekmeGit('bugun'); oturumBaslat('tekrar'); } }, 'Tekrarlara geç') : null,
+      h('button', { type: 'button', class: 'btn ince', id: 'ro-kapat', onclick: function () { ro = null; resimleCiz(); } }, 'Kapat')));
+    ekle(kok, kutu);
   }
 
   // ---------- Testler (YÖKDİL tarzı 5 seçenek) ----------
@@ -1176,7 +1440,7 @@
     }
     return sorular;
   }
-  var TEST_AD_EK = { dagarcik: 'Kelime dağarcığı tahmini', yazma: 'Yazarak hatırlama (kart tekrarı)', kok: 'Kök testi', bolum: 'Bölüm alıştırması', deneme: 'Deneme sınavı', gunkarma: 'Günlük karışık alıştırma' };
+  var TEST_AD_EK = { dagarcik: 'Kelime dağarcığı tahmini', yazma: 'Yazarak hatırlama (kart tekrarı)', kok: 'Kök testi', bolum: 'Bölüm alıştırması', deneme: 'Deneme sınavı', gunkarma: 'Günlük karışık alıştırma', resimogren: 'Resimle öğren (resimden hatırlama)' };
   function testlerCiz() {
     var kok = bosalt($('#testler'));
     if (test) { testSoruCiz(kok); return; }
@@ -1664,7 +1928,7 @@
     ekle(kok, ayarlar());
   }
   /* Ölçülen bilgi (30 Ara 19:00): kendi puanın yanında sitenin karar verdiği yazılı/sesli ölçümler, son 30 gün. */
-  var OLCUM_TURLER = [['yazma', 'Yazarak hatırlama (kart tekrarı)'], ['yoklama', 'Habersiz yoklama'], ['dinle', 'Dinle-yaz'], ['resim', 'Resimden kelime'], ['soyle', 'Sesli telaffuz']];
+  var OLCUM_TURLER = [['yazma', 'Yazarak hatırlama (kart tekrarı)'], ['yoklama', 'Habersiz yoklama'], ['dinle', 'Dinle-yaz'], ['resim', 'Resimden kelime'], ['resimogren', 'Resimle öğren (hatırlama)'], ['soyle', 'Sesli telaffuz']];
   function olcumKutusu(g, kendiOran, kendiN) {
     var kutu = h('div', { class: 'kutu', id: 'olcum' }, h('h2', null, 'Ölçülen bilgi (son 30 gün)'));
     var satirlar = [];
@@ -1844,7 +2108,7 @@
     return state.tests.filter(function (t) { return t.d === g && (tip === 'bolum' ? t.ty === 'bolum' : tip === 'karma' ? t.ty === 'gunkarma' : !GUN_TEST_DISI[t.ty]); });
   }
   // Kelime testi adımını tamamlamayan kayıtlar: kendi adımı olanlar, kart tekrarındaki yazma ve dağarcık tahmini.
-  var GUN_TEST_DISI = { bolum: 1, deneme: 1, kok: 1, gunkarma: 1, yazma: 1, yoklama: 1, dagarcik: 1 };
+  var GUN_TEST_DISI = { bolum: 1, deneme: 1, kok: 1, gunkarma: 1, yazma: 1, yoklama: 1, dagarcik: 1, resimogren: 1 };
   /* Habersiz yoklama: 2–7 gün önce ilk kez görülen, bugün tekrarı olmayan kelimeler (gün tohumuyla karışık, en çok 5). */
   var YOKLAMA_EN_AZ = 3, YOKLAMA_EN_COK = 5;
   function gunKaristir(dizi, g) {
@@ -2441,7 +2705,8 @@
       h('h3', null, 'Resim ve ses'),
       h('ul', null,
         h('li', null, 'Resimli kartta önce resme bak ve anlamı resimden çıkarmaya çalış; resim, kelimenin anlattığı olayı veya önce/sonra değişimini gösterir. Resim yalnız yardımcıdır, kelimeyi resimsiz de hatırlamaya çalış.'),
-        h('li', null, '🔊 ile kelimeyi dinle ve yüksek sesle tekrar et. Söylemek ve yazmak, yalnız tanımaktan daha kalıcıdır.')),
+        h('li', null, '🔊 ile kelimeyi dinle ve yüksek sesle tekrar et. Söylemek ve yazmak, yalnız tanımaktan daha kalıcıdır.'),
+        h('li', null, '“Resimle öğren” (Kartlar > 🖼 Resimle, Bugün’de de düğmesi var) kısa bir turdur: kelimeyi resmi, sesi, Türkçesi ve örnek cümlesiyle tanırsın; sonra resimleri kelimelerle eşleştirir, sesi dinleyip doğru resmi seçersin; en sonda yalnız resme bakıp İngilizcesini yazarsın. Bir tur en çok 8 kelime ve 5 dakikadır. Yalnız son adım kartı etkiler: bilemediğin kelime bugünkü tekrara eklenir, bildiğin yeni kelimenin ilk tekrarı ertesi gün gelir.')),
       h('h3', null, 'Site bildiğini nasıl ölçer?'),
       h('ul', null,
         h('li', null, 'Bazı tekrarlarda Türkçe anlamı görüp İngilizcesini yazarsın. Burada doğru mu yanlış mı sen değil site karar verir: yanlışsa yalnız “Tekrar”, küçük yazım hatasında en çok “Zor” seçilebilir. Ayarlardan kapatılabilir.'),
@@ -3132,8 +3397,8 @@
   }
 
   // ---------- Sekmeler ----------
-  var SEKMELER = { bugun: bugunCiz, plan: planCiz, kartlar: kartlarCiz, kokler: koklerCiz, testler: testlerCiz, deneme: denemeCiz, ilerleme: ilerlemeCiz, bavul: bavulCiz, hikaye: hikayeCiz, haber: haberCiz, okuma: okumaCiz, dersler: derslerCiz };
-  var UST_SEKME = { bavul: 'kartlar', kokler: 'kartlar', deneme: 'testler', dersler: 'hikaye', okuma: 'hikaye', haber: 'hikaye' }; // alt görünümün alt çubuktaki karşılığı
+  var SEKMELER = { bugun: bugunCiz, plan: planCiz, kartlar: kartlarCiz, resimle: resimleCiz, kokler: koklerCiz, testler: testlerCiz, deneme: denemeCiz, ilerleme: ilerlemeCiz, bavul: bavulCiz, hikaye: hikayeCiz, haber: haberCiz, okuma: okumaCiz, dersler: derslerCiz };
+  var UST_SEKME = { bavul: 'kartlar', kokler: 'kartlar', resimle: 'kartlar', deneme: 'testler', dersler: 'hikaye', okuma: 'hikaye', haber: 'hikaye' }; // alt görünümün alt çubuktaki karşılığı
   var aktif = 'bugun';
   function sekmeAc(ad, odakla) {
     if (!SEKMELER[ad]) ad = 'bugun';
@@ -3239,7 +3504,8 @@
     TESTLER: TESTLER, soruUret: soruUret, kokSorulari: kokSorulari, yeniGrupSec: yeniGrupSec, vadesiGelenler: vadesiGelenler,
     notla: notla, yedekKodu: yedekKodu, yedekCoz: yedekCoz, birlestir: birlestir, okuma: function () { return OKUMA; }, bolumler: bolumler, bavulVakti: bavulVakti, dersler: function () { return DERSLER; }, dersAc: dersAc, durumTemizle: durumTemizle, yakin: yakin, cakisir: cakisir, sonYedek: sonYedek, yedekHatirlatma: yedekHatirlatma, cumleCeldiricileri: cumleCeldiricileri, ekOf: ekOf, tanitimGerekli: tanitimGerekli, yapiTuru: yapiTuru, anaIslev: anaIslev,
     bugun: bugun, gunNo: gunNo, sekmeAc: sekmeAc, gunPlani: gunPlani, gunDurumu: gunDurumu, denemeler: function () { return DENEMELER; },
-    sinav: function () { return sinav; }, alistirma: function () { return alistirma; }, setTemizle: setTemizle, denemeDogru: denemeDogru, zamanlayiciDurdur: zamanlayiciDurdur, oturum: function () { return oturum; }, test: function () { return test; }, baglacSorusu: baglacSorusu, baglacGrubu: baglacGrubu, PILOT: PILOT, KONTROL: KONTROL, RESIMLI: RESIMLI, resimAd: resimAd, yazimDegerlendir: yazimDegerlendir, yazarakMi: yazarakMi, harfFarki: harfFarki, yazilabilir: yazilabilir, dagarcik: function () { return dagarcik; }, dagarcikHesap: dagarcikHesap, DG_UYDURMA: DG_UYDURMA, yoklamaAdaylari: yoklamaAdaylari, soyleUyar: soyleUyar, tanimaVar: tanimaVar, kalipBul: kalipBul, secimGoster: secimGoster
+    sinav: function () { return sinav; }, alistirma: function () { return alistirma; }, setTemizle: setTemizle, denemeDogru: denemeDogru, zamanlayiciDurdur: zamanlayiciDurdur, oturum: function () { return oturum; }, test: function () { return test; }, baglacSorusu: baglacSorusu, baglacGrubu: baglacGrubu, PILOT: PILOT, KONTROL: KONTROL, RESIMLI: RESIMLI, resimAd: resimAd, yazimDegerlendir: yazimDegerlendir, yazarakMi: yazarakMi, harfFarki: harfFarki, yazilabilir: yazilabilir, dagarcik: function () { return dagarcik; }, dagarcikHesap: dagarcikHesap, DG_UYDURMA: DG_UYDURMA, yoklamaAdaylari: yoklamaAdaylari, soyleUyar: soyleUyar, tanimaVar: tanimaVar, kalipBul: kalipBul, secimGoster: secimGoster,
+    resimleSec: resimleSec, resimleBaslat: resimleBaslat, ro: function () { return ro; }, RO_SURE: RO_SURE, roGruplar: roGruplar
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur); else kur();

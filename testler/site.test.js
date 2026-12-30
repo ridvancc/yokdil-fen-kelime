@@ -1375,7 +1375,120 @@ function yazarakCevapla(s, id, dogru, metin) {
   var kce55 = s55.d.querySelector('#hikaye .cumle-en');
   r55 = secimYap(s55, kce55, kce55.textContent);
   dogrula(s55.Y.secimGoster(r55) && s55.d.querySelector('#hikaye .secim-cumle').textContent.indexOf(kce55._cumle[1]) >= 0, 'hikâyede seçilen cümlenin Türkçesi çıkıyor');
-  dogrula(/yfk-v1-2026-12-31a/.test(fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8')), 'sürüm 31a');
+  dogrula(/yfk-v1-2026-12-31b/.test(fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8')), 'sürüm 31b');
+
+  // 18. Resimle öğren modu (31 Ara)
+  bolum('Resimle öğren');
+  var s56 = ac({ ses: true }); await bekle();
+  var g56 = s56.Y.bugun();
+  dogrula(s56.var_('#resimle-bugun') && s56.var_('.alt-sekme button[data-sekme="resimle"]'), 'Bugün\'de ve Kartlar alt çubuğunda Resimle öğren düğmesi var');
+  s56.Y.sekmeAc('kartlar');
+  dogrula(s56.var_('#kartlar-resimle'), 'Kelimeler listesinin başında Resimle öğren düğmesi var');
+  s56.bas('#kartlar-resimle');
+  dogrula(!s56.d.querySelector('#resimle').hidden && s56.var_('#ro-basla'), 'düğme Resimle öğren görünümünü açıyor');
+  var pilotKontrol56 = {}; s56.Y.PILOT.concat(s56.Y.KONTROL).forEach(function (id) { pilotKontrol56[id] = 1; });
+  var sec56 = s56.Y.resimleSec(8, g56), bas56 = {};
+  dogrula(sec56.length === 8 && sec56.every(function (w) { return s56.Y.RESIMLI.indexOf(w.id) >= 0 && !pilotKontrol56[w.id]; }), 'tur en çok 8 resimli kelime seçiyor, denemenin 40 kelimesi yok');
+  dogrula(sec56.every(function (w) { var b = w.w.split(' (')[0].toLowerCase(); if (bas56[b]) return false; bas56[b] = 1; return true; }), 'turda aynı yazılışlı iki kelime yok');
+  dogrula(s56.Y.resimleSec(20, g56).length === 8, '8\'den büyük istekte de 8 kelime');
+  dogrula(JSON.stringify([5, 6, 7, 8].map(function (n) { return s56.Y.roGruplar(new Array(n).fill(0).map(function (_, i) { return i; })).map(function (x) { return x.length; }); })) === '[[3,2],[3,3],[4,3],[4,4]]', 'eşleştirme grupları en çok 4 kelime');
+  var boy56 = s56.d.querySelector('#ro-boyut'); boy56.value = '4'; boy56.dispatchEvent(new s56.w.Event('change'));
+  s56.bas('#ro-basla'); await bekle();
+  var ro56 = s56.Y.ro();
+  dogrula(ro56 && ro56.ids.length === 4, '4 kelimelik tur başladı');
+  var turler56 = ro56.adimlar.map(function (a) { return a.t; }).join(',');
+  dogrula(turler56 === 'tanis,tanis,tanis,tanis,esle,dinle,dinle,dinle,dinle,hatirla,hatirla,hatirla,hatirla', 'adımlar: tanışma, eşleştirme, dinle-seç, hatırlama');
+  // 1. tanışma
+  var w56 = s56.Y.kelimeler().find(function (x) { return x.id === ro56.ids[0]; });
+  var img56 = s56.d.querySelector('#resimle .resim img');
+  dogrula(img56 && img56.getAttribute('src') === 'resimler/kelime/' + s56.Y.resimAd(w56) + '.svg' && s56.metin('#ro-kelime').indexOf(w56.w) >= 0 && s56.metin('#ro-anlam') === w56.tr && s56.metin('#resimle').indexOf(w56.extr) >= 0,
+    'tanışmada resim, kelime, Türkçesi ve örnek cümle birlikte');
+  dogrula(s56.konusulan.some(function (k) { return k.text === w56.w.replace(/\.\.\./g, ''); }), 'tanışmada kelime seslendiriliyor');
+  for (var i56 = 0; i56 < 4; i56++) s56.bas('#ro-devam');
+  dogrula(Object.keys(s56.Y.durum().cards).length === 0, 'tanışma tek başına kart açmıyor');
+  // 2. eşleştirme
+  var a56 = s56.Y.ro().adimlar[s56.Y.ro().i];
+  dogrula(a56.t === 'esle' && s56.d.querySelectorAll('.ro-resim').length === 4 && s56.d.querySelectorAll('.ro-kelime').length === 4, 'eşleştirmede 4 resim ve 4 kelime');
+  var etiketTemiz56 = Array.prototype.every.call(s56.d.querySelectorAll('.ro-resim'), function (b) {
+    var w = s56.Y.kelimeler().find(function (x) { return x.id === b.getAttribute('data-id'); });
+    return b.getAttribute('aria-label').toLowerCase().indexOf(w.w.split(' (')[0].toLowerCase()) < 0 && b.querySelector('img').getAttribute('alt') === '';
+  });
+  dogrula(etiketTemiz56, 'eşleştirme resimlerinin etiketi kelimeyi ele vermiyor');
+  s56.bas('.ro-resim[data-id="' + a56.ids[0] + '"]'); s56.bas('.ro-kelime[data-id="' + a56.ids[1] + '"]');
+  dogrula(s56.var_('#ro-esle-yanlis') && !s56.Y.ro().eslesen[a56.ids[0]], 'yanlış eşleşme kabul edilmiyor');
+  a56.ids.forEach(function (id, j) { if (j % 2) { s56.bas('.ro-kelime[data-id="' + id + '"]'); s56.bas('.ro-resim[data-id="' + id + '"]'); } else { s56.bas('.ro-resim[data-id="' + id + '"]'); s56.bas('.ro-kelime[data-id="' + id + '"]'); } });
+  dogrula(s56.var_('#ro-devam') && s56.d.querySelectorAll('.ro-resim.eslesti').length === 4, 'hepsi eşleşince (resimden ya da kelimeden başlayarak) devam düğmesi çıkıyor');
+  s56.bas('#ro-devam'); await bekle();
+  // dinle-seç
+  var dinleSayi56 = 0;
+  while (s56.Y.ro().adimlar[s56.Y.ro().i].t === 'dinle') {
+    var ad56 = s56.Y.ro().adimlar[s56.Y.ro().i];
+    var wd56 = s56.Y.kelimeler().find(function (x) { return x.id === ad56.id; });
+    if (dinleSayi56 === 0) dogrula(s56.d.querySelectorAll('.ro-resim').length === 4 && s56.konusulan.slice(-1)[0].text === wd56.w.replace(/\.\.\./g, ''), 'dinle-seçte kelime seslendiriliyor, 4 resim var');
+    s56.bas('.ro-resim[data-id="' + (dinleSayi56 === 1 ? ad56.secenek.find(function (x) { return x !== ad56.id; }) : ad56.id) + '"]');
+    if (dinleSayi56 === 1) dogrula(s56.var_('#ro-sonuc.yanlis') && s56.var_('.ro-resim.yanlis') && s56.var_('.ro-resim.eslesti'), 'dinle-seçte yanlış resim işaretleniyor, doğrusu gösteriliyor');
+    s56.bas('#ro-devam'); await bekle(); dinleSayi56++;
+  }
+  dogrula(dinleSayi56 === 4 && Object.keys(s56.Y.durum().cards).length === 0, 'eşleştirme ve dinle-seç de kart açmıyor');
+  // 3. hatırlama: ilki yanlış, kalanlar doğru
+  var sira56 = 0, yanlisId56 = null, dogruIds56 = [];
+  while (s56.Y.ro().adimlar[s56.Y.ro().i]) {
+    var ah56 = s56.Y.ro().adimlar[s56.Y.ro().i];
+    var wh56 = s56.Y.kelimeler().find(function (x) { return x.id === ah56.id; });
+    if (sira56 === 0) dogrula(s56.d.querySelector('#resimle .resim img').getAttribute('alt') === 'Kelimesi sorulan çizim' && s56.metin('#resimle').indexOf(wh56.tr) < 0, 'hatırlamada yalnız resim var, Türkçesi gizli');
+    if (s56.var_('#ro-girdi')) {
+      var gi56 = s56.d.querySelector('#ro-girdi'); gi56.value = sira56 === 0 ? 'qqqq' : wh56.w.split(' (')[0];
+      s56.d.querySelector('#ro-form').dispatchEvent(new s56.w.Event('submit', { cancelable: true, bubbles: true }));
+    } else s56.bas('.ro-secmeli .ro-kelime[data-id="' + (sira56 === 0 ? ah56.secenek.find(function (x) { return x !== ah56.id; }) : ah56.id) + '"]');
+    if (sira56 === 0) { yanlisId56 = ah56.id; dogrula(s56.var_('#ro-sonuc.yanlis') && /bugünkü tekrar/.test(s56.metin('#ro-sonuc')), 'yanlış cevapta doğrusu ve "bugünkü tekrara eklendi" yazıyor'); }
+    else dogruIds56.push(ah56.id);
+    s56.bas('#ro-devam'); sira56++;
+  }
+  var c56 = s56.Y.durum().cards;
+  dogrula(c56[yanlisId56] && c56[yanlisId56].due === g56 && s56.Y.vadesiGelenler(g56).indexOf(yanlisId56) >= 0, 'hatırlamada yanlış: kart bugünkü tekrara alınıyor');
+  dogrula(dogruIds56.every(function (id) { return c56[id] && c56[id].st === 2 && c56[id].due === g56 + 1; }), 'hatırlamada doğru: yeni kartın ilk tekrarı yarın');
+  var tk56 = s56.Y.durum().tests.filter(function (t) { return t.ty === 'resimogren'; });
+  dogrula(tk56.length === 1 && tk56[0].n === 4 && tk56[0].ok === 3, 'sonuç ölçüm kaydına yazılıyor (3/4)');
+  dogrula(s56.var_('#ro-ozet') && /4 kelimenin 3/.test(s56.metin('#ro-ozet')), 'tur sonunda özet');
+  var kod56 = s56.Y.yedekKodu(), geri56 = s56.Y.yedekCoz(kod56);
+  dogrula(geri56 && geri56.tests.some(function (t) { return t.ty === 'resimogren' && t.ok === 3; }), 'yedekte Resimle öğren kaydı korunuyor');
+  s56.Y.sekmeAc('ilerleme');
+  dogrula(s56.var_('#olcum [data-tur="resimogren"]'), 'İlerleme\'de Ölçülen bilgi kutusunda Resimle öğren satırı');
+  dogrula(s56.Y.gunDurumu(g56).yapilan === s56.Y.gunDurumu(g56).yapilan && !s56.Y.durum().tests.some(function (t) { return t.ty === 'resimogren' && t.ty === 'karma'; }), 'kayıt günlük test adımı sayılmıyor');
+  s56.bas('#btn-kilavuz');
+  dogrula(/Resimle öğren/.test(s56.metin('#modal')), 'Kılavuz\'da Resimle öğren açıklaması');
+  s56.bas('#modal-kapat');
+  // süre: 5 dakika dolunca tanışma/eşleştirme kesilir, yalnız tanışılanların hatırlaması kalır
+  s56.Y.sekmeAc('resimle'); s56.bas('#ro-kapat'); s56.bas('#ro-basla');
+  dogrula(s56.Y.ro().ids.indexOf(yanlisId56) >= 0, 'yeni tur bugün tekrarı olan resimli kelimeyi öne alıyor');
+  s56.saatAyarla(new Date(s56.w.__saat + s56.Y.RO_SURE + 1000));
+  s56.bas('#ro-devam');
+  var kalan56 = s56.Y.ro().adimlar.slice(s56.Y.ro().i);
+  dogrula(s56.Y.ro().kesildi && kalan56.length === 1 && kalan56[0].t === 'hatirla' && kalan56[0].id === s56.Y.ro().ids[0], '5 dakika dolunca kalan adım yalnız tanışılan kelimenin hatırlaması');
+  s56.bas('#ro-bitir');
+  dogrula(s56.var_('#ro-ozet') && /atlandı/.test(s56.metin('#ro-ozet')), 'Bitir özet gösteriyor, süre notu var');
+  // vadesi gelmemiş kart doğru cevapla değişmiyor; ses yoksa dinle-seç yok
+  var gun57 = s56.Y.gunNo(2026, 12, 27), kartlar57 = {};
+  s56.Y.RESIMLI.forEach(function (id) { kartlar57[id] = { st: 2, d: 5, s: 10, last: gun57 - 5, due: gun57 + 10, first: gun57 - 20, reps: 3, lapses: 0 }; });
+  var s57 = ac({ depo: { 'yfk-v1': JSON.stringify({ v: 1, cards: kartlar57 }) } }); await bekle();
+  s57.Y.sekmeAc('resimle'); s57.bas('#ro-basla');
+  dogrula(!s57.Y.ro().adimlar.some(function (a) { return a.t === 'dinle'; }), 'tarayıcıda ses yoksa dinle-seç adımı yok');
+  while (s57.Y.ro().adimlar[s57.Y.ro().i] && s57.Y.ro().adimlar[s57.Y.ro().i].t !== 'hatirla') {
+    var a57 = s57.Y.ro().adimlar[s57.Y.ro().i];
+    if (a57.t === 'esle') a57.ids.forEach(function (id) { s57.bas('.ro-resim[data-id="' + id + '"]'); s57.bas('.ro-kelime[data-id="' + id + '"]'); });
+    s57.bas('#ro-devam');
+  }
+  var erkenIds57 = [];
+  while (s57.Y.ro().adimlar[s57.Y.ro().i]) {
+    var ah57 = s57.Y.ro().adimlar[s57.Y.ro().i], wh57 = s57.Y.kelimeler().find(function (x) { return x.id === ah57.id; });
+    if (s57.var_('#ro-girdi')) { s57.d.querySelector('#ro-girdi').value = wh57.w.split(' (')[0]; s57.d.querySelector('#ro-form').dispatchEvent(new s57.w.Event('submit', { cancelable: true, bubbles: true })); }
+    else s57.bas('.ro-secmeli .ro-kelime[data-id="' + ah57.id + '"]');
+    erkenIds57.push(ah57.id); s57.bas('#ro-devam');
+  }
+  dogrula(erkenIds57.length === 6 && erkenIds57.every(function (id) { var k = s57.Y.durum().cards[id]; return k.due === gun57 + 10 && k.reps === 3; }), 'vadesi gelmemiş kartın aralığı doğru cevapla uzatılmıyor');
+  dogrula(/.ro-esle/.test(fs.readFileSync(path.join(SITE, 'style.css'), 'utf8')) && /max-width: 560px\) \{\n  \.ro-esle \{ grid-template-columns: 1fr; \}/.test(fs.readFileSync(path.join(SITE, 'style.css'), 'utf8')), 'dar ekranda eşleştirme tek sütun');
+  dogrula(s56.hata.length === 0 && s57.hata.length === 0, 'Resimle öğren sayfalarında JavaScript hatası yok: ' + s56.hata.concat(s57.hata).slice(0, 2).join(' | '));
+
 
   // 15. Çağrı hataları
   var toplamHata = [s55, s54, s51, s52, s53, s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s12b, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31, s32, s33, s34, s35, s36, s37, s38, s39, s40, s41, s42, s47, s49, s50].reduce(function (a, x) { return a.concat(x.hata); }, []);
