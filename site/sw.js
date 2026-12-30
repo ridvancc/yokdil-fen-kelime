@@ -3,7 +3,7 @@
  * Kelime verisi ve sayfa: önce ağ, olmazsa önbellek (liste güncellenince hemen gelsin).
  * Diğer dosyalar: önce önbellek. Yalnız GET, aynı köken ve başarılı yanıtlar önbelleğe girer. */
 'use strict';
-var SURUM = 'yfk-v1-2026-12-31b';
+var SURUM = 'yfk-v1-2026-12-31c';
 var RESIMLER = ['expand', 'shrink', 'accumulate', 'fluctuate', 'decline', 'absorb', 'emit', 'penetrate', 'dissolve', 'evaporate',
   'erosion', 'photosynthesis', 'catalyst', 'wavelength', 'velocity', 'insulate', 'orbit', 'however', 'therefore', 'whereas']
   .map(function (w) { return 'resimler/' + w + '.svg'; })
@@ -21,7 +21,8 @@ var RESIMLER = ['expand', 'shrink', 'accumulate', 'fluctuate', 'decline', 'absor
     'finding', 'increasingly', 'eventually', 'entirely', 'suitable', 'evident', 'estimate', 'deliberately', 'refute', 'nearly', 'lack', 'identify', 'exhaust', 'element', 'risk', 'remarkable', 'previous', 'postpone', 'phenomenon', 'favourable', 'essential', 'degrade', 'constant', 'comparable', 'barely', 'attribute', 'trigger', 'transparent', 'toxic', 'recycle',
     'accordingly', 'significant', 'relatively', 'role', 'analyse', 'adopt', 'verify', 'vary', 'threat', 'substantial', 'solvent', 'soluble', 'scale', 'recover', 'readily', 'purpose', 'proportion', 'predator', 'persist', 'nutrient', 'merely', 'mechanism', 'investigate', 'hypothesis', 'humid', 'extensive', 'enable', 'abundant', 'assess', 'exploit',
     'apply', 'tolerate', 'tendency', 'temporary', 'symptom', 'stable', 'restore', 'regulate', 'property', 'prone', 'primary', 'preserve', 'variable', 'support', 'obstacle', 'hinder', 'negligible', 'fragile', 'durable', 'identical', 'distribute', 'isolate', 'indicate', 'mitigate', 'metabolism', 'ecosystem', 'hazardous', 'exception', 'potential', 'precaution',
-    'as', 'because', 'unless', 'although', 'so-that', 'since', 'such-as', 'despite', 'until', 'once', 'while', 'emission', 'yet', 'considerable', 'obtain', 'whether', 'rather-than', 'rapidly', 'as-a-result', 'otherwise', 'moreover', 'provided-that', 'even-though', 'minute', 'in-order-to', 'instead', 'because-of', 'according-to', 'largely', 'gradually'].map(function (w) { return 'resimler/kelime/' + w + '.svg'; }));
+    'as', 'because', 'unless', 'although', 'so-that', 'since', 'such-as', 'despite', 'until', 'once', 'while', 'emission', 'yet', 'considerable', 'obtain', 'whether', 'rather-than', 'rapidly', 'as-a-result', 'otherwise', 'moreover', 'provided-that', 'even-though', 'minute', 'in-order-to', 'instead', 'because-of', 'according-to', 'largely', 'gradually',
+    'for-example', 'as-long-as', 'steadily', 'origin', 'confirm', 'similarly', 'in-addition', 'for-instance', 'previously', 'examine', 'even-if', 'delay', 'abruptly', 'throughout', 'likewise', 'consequently', 'break-down', 'transform', 'as-soon-as', 'approach', 'accuracy', 'scarcely', 'prolong', 'monitor', 'in-spite-of', 'virtually', 'precise', 'on-the-other-hand', 'on-behalf-of', 'due-to'].map(function (w) { return 'resimler/kelime/' + w + '.svg'; }));
 var ONCEDEN = ['./', 'index.html', 'style.css', 'app.js', 'fsrs.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
   'data/kelimeler.json', 'data/kokler.json', 'data/okuma.json', 'data/dersler.json', 'data/denemeler.json', 'data/denemeler/a1.json', 'data/denemeler/d1.json',
   'data/denemeler/d2.json', 'data/denemeler/g1.json'].concat(RESIMLER, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return 'resimler/hikaye/h' + (n < 10 ? '0' : '') + n + '.svg'; }));

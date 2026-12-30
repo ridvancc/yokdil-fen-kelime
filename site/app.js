@@ -108,7 +108,12 @@
     'as_conj', 'because_conj', 'unless_conj', 'although_conj', 'so-that_conj', 'since_conj', 'such-as_conj', 'despite_conj',
     'until_conj', 'once_conj', 'while_conj', 'emission_n', 'yet_conj', 'considerable_adj', 'obtain_v', 'whether_conj',
     'rather-than_conj', 'rapidly_adv', 'as-a-result_conj', 'otherwise_conj', 'moreover_conj', 'provided-that_conj', 'even-though_conj', 'minute_adj',
-    'in-order-to_conj', 'instead_conj', 'because-of_conj', 'according-to_prep', 'largely_adv', 'gradually_adv'];
+    'in-order-to_conj', 'instead_conj', 'because-of_conj', 'according-to_prep', 'largely_adv', 'gradually_adv',
+    // 31 Ara 02:08: sık kelimeler (sıklık sırasıyla)
+    'for-example_conj', 'as-long-as_conj', 'steadily_adv', 'origin_n', 'confirm_v', 'similarly_conj', 'in-addition_conj', 'for-instance_conj',
+    'previously_adv', 'examine_v', 'even-if_conj', 'delay_v', 'abruptly_adv', 'throughout_prep', 'likewise_conj', 'consequently_conj',
+    'break-down_phr', 'transform_v', 'as-soon-as_conj', 'approach_n', 'accuracy_n', 'scarcely_adv', 'prolong_v', 'monitor_v',
+    'in-spite-of_conj', 'virtually_adv', 'precise_adj', 'on-the-other-hand_conj', 'on-behalf-of_prep', 'due-to_conj'];
   var RESIMLI_SET = {}; RESIMLI.forEach(function (id) { if (!KONTROL_SET[id] && !PILOT_SET[id]) RESIMLI_SET[id] = 1; });
   // Kelime resminin dosya adı kimlikten gelir (so-that_conj → so-that.svg): boşluklu kelimelerde de geçerli bir ad olur.
   function resimAd(w) { return w.id.replace(/_[a-z]+$/, ''); }
