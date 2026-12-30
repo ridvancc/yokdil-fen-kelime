@@ -371,3 +371,21 @@ img.kapak { object-fit: cover; }
 .soru-kelime { font-size: 1.6rem; font-weight: 600; margin: 10px 0 6px; overflow-wrap: anywhere; }
 .buyuk { font-size: 1.15rem; }
 .satir.ikili > .btn { flex: 1 1 0; min-height: 48px; }
+/* Telefon arayüzü (30 Ara 18:00): dokunma alanları en az 40–44 px, kısa test türü ızgarası, iOS'ta odakta yakınlaşmayan yazı boyu */
+@media (max-width: 560px) {
+  .test-secim { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .test-secim .btn { padding: 10px 12px; min-height: 48px; }
+  .test-secim .btn:not(.ana) small { display: none; }
+  .test-secim .btn.ana { grid-column: 1 / -1; }
+}
+@media (max-width: 700px) {
+  .ust-btn { min-height: 40px; min-width: 40px; }
+  .ses { min-height: 40px; min-width: 44px; }
+  .btn.ince { min-height: 40px; }
+  .alt-sekme button { min-height: 40px; }
+  button.cip, .kelime-cip { min-height: 40px; padding-top: 6px; padding-bottom: 6px; }
+  .harita-btn { min-height: 38px; }
+  .kapat { width: 44px; height: 44px; }
+  .modal textarea.kod, .not-kutu textarea, .cumle-kutu textarea { font-size: 16px; }
+  .alt-sekme[data-ust="testler"] button { font-size: 13.5px; line-height: 1.2; }
+}

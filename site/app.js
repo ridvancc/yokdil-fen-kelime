@@ -1174,7 +1174,7 @@
     if (test) { testSoruCiz(kok); return; }
     if (dagarcik) { dagarcikCiz(kok); return; }
     var kutu = h('div', { class: 'kutu' }, h('h2', null, 'Test çöz'),
-      h('p', { class: 'kucuk ikincil' }, 'Çoğu türde 5 seçenek var; Dinle-yaz ve Resimden kelime türlerinde cevabı sen yazarsın. Cevaptan hemen sonra açıklama gelir. Test, aralıklı tekrarın yerine geçmez; onu tamamlar.'));
+      h('p', { class: 'kucuk ikincil' }, 'Bir tür seç, sonra Testi başlat. Çoğu türde 5 seçenek var; Dinle-yaz ve Resimden kelimede cevabı yazarsın, Sesli telaffuzda söylersin. Cevaptan hemen sonra açıklama gelir.'));
     var tipKutu = h('div', { class: 'test-secim', role: 'radiogroup', 'aria-label': 'Test türü' });
     if ((testSecim.ty === 'dinle' && !sesVar()) || (testSecim.ty === 'soyle' && !tanimaVar())) testSecim.ty = 'karma';
     TEST_SIRA.forEach(function (t) {
@@ -1196,7 +1196,17 @@
     ekle(kutu, h('div', { class: 'satir bosluk-ust' }, kaynak, sayi));
     ekle(kutu, h('p', { class: 'kucuk ikincil' }, 'Bu seçimle soru sorulabilecek kelime: ' + hv.kelimeler.length));
     if (hv.kelimeler.length < 5) {
-      ekle(kutu, h('p', { class: 'kucuk' }, testSecim.kaynak === 'hepsi' ? 'Bu türde yeterli soru yok.' : 'Bu kaynakta yeterli kelime yok. Önce birkaç kelime çalış ya da “Bütün liste”yi seç.'));
+      ekle(kutu, h('p', { class: 'kucuk' }, testSecim.kaynak === 'hepsi' ? 'Bu türde yeterli soru yok.' : 'Bu kaynakta yeterli kelime yok. Önce birkaç kelime çalış ya da bütün listeden çöz.'));
+      // Yeni gelen kullanıcı burada takılmasın: tek dokunuşla bütün listeden başlat (30 Ara 18:00).
+      if (testSecim.kaynak !== 'hepsi' && testHavuzu(testSecim.ty, 'hepsi').kelimeler.length >= 5) {
+        ekle(kutu, h('button', { type: 'button', class: 'btn ana bosluk-ust', id: 'test-hepsi', onclick: function () {
+          testSecim.kaynak = 'hepsi';
+          var sorular = soruUret(testSecim.ty, 'hepsi', testSecim.n);
+          if (!sorular.length) { bildir('Soru üretilemedi.'); return; }
+          test = { ty: testSecim.ty, sorular: sorular, i: 0, dogru: 0, yanlislar: [], cevap: null };
+          testlerCiz();
+        } }, 'Bütün listeden başlat'));
+      }
     } else {
       ekle(kutu, h('button', { type: 'button', class: 'btn ana bosluk-ust', id: 'test-basla', onclick: function () {
         var sorular = soruUret(testSecim.ty, testSecim.kaynak, testSecim.n);
@@ -1425,8 +1435,12 @@
   }
   /* Tanınan seçeneklerden biri kelimeyle (küçük yazım farkıyla) uyuşuyorsa doğru. */
   function soyleUyar(w, alt) {
+    // Tanınan cümlenin içinde kelime kadar uzun her ardışık parça denenir; "carry out" gibi çok kelimeli ifadeler de bulunur (30 Ara 18:00).
+    var uzun = basKelime(w.w).trim().split(/\s+/).length;
     return alt.some(function (a) {
-      return a.split(/\s+/).concat([a]).some(function (p) { var r = yazimDegerlendir(w, p.replace(/[.,!?]/g, '')); return r.tip === 'dogru' || r.tip === 'yazim'; });
+      var p = a.replace(/[.,!?]/g, ' ').trim().split(/\s+/), adaylar = [a.replace(/[.,!?]/g, '')];
+      for (var n = 1; n <= uzun; n++) for (var i = 0; i + n <= p.length; i++) adaylar.push(p.slice(i, i + n).join(' '));
+      return adaylar.some(function (x) { var r = yazimDegerlendir(w, x); return r.tip === 'dogru' || r.tip === 'yazim'; });
     });
   }
   function soyleDegerlendir(s, alt) {

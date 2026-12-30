@@ -1159,8 +1159,59 @@ function yazarakCevapla(s, id, dogru, metin) {
   s42.bas('#dagarcik-kapat'); s42.bas('#dagarcik-basla'); s42.bas('#dagarcik-birak');
   dogrula(!s42.Y.dagarcik() && s42.var_('#test-basla'), 'dağarcık tahmini yarıda bırakılabiliyor');
 
+  // 19. Telefon arayüzü ve ilk gelen kullanıcı (30 Ara 18:00)
+  bolum('Telefon arayüzü: dokunma alanları, kısa test türü ızgarası, yeni kullanıcı testi, çok kelimeli telaffuz');
+  var CSS = fs.readFileSync(path.join(SITE, 'style.css'), 'utf8');
+  function medyaKurallari(enCok) { // @media (max-width: N) blokları, N <= enCok; { seçici: { özellik: değer } }
+    var out = {}, re = /@media \(max-width: (\d+)px\) \{/g, m;
+    while ((m = re.exec(CSS))) {
+      if (parseInt(m[1], 10) > enCok) continue;
+      var i = re.lastIndex, der = 1, bas = i;
+      while (der && i < CSS.length) { if (CSS[i] === '{') der++; else if (CSS[i] === '}') der--; i++; }
+      CSS.slice(bas, i - 1).replace(/([^{}]+)\{([^{}]*)\}/g, function (_, sec, govde) {
+        sec.split(',').forEach(function (x) { x = x.trim(); out[x] = out[x] || {};
+          govde.split(';').forEach(function (d) { var k = d.split(':'); if (k.length > 1) out[x][k[0].trim()] = k.slice(1).join(':').trim(); }); });
+      });
+    }
+    return out;
+  }
+  var tel = medyaKurallari(700);
+  function enAz(sec, oz) { var v = tel[sec] && tel[sec][oz]; return v ? parseFloat(v) : 0; }
+  ['.ust-btn', '.ses', '.btn.ince', '.alt-sekme button', 'button.cip', '.kelime-cip'].forEach(function (x) {
+    dogrula(enAz(x, 'min-height') >= 40, 'telefonda ' + x + ' en az 40 px yüksek');
+  });
+  dogrula(enAz('.kapat', 'height') >= 44 && enAz('.kapat', 'width') >= 44, 'telefonda pencere kapatma düğmesi 44 px');
+  dogrula(enAz('.modal textarea.kod', 'font-size') >= 16, 'telefonda yedek kodu kutusu 16 px (iOS odakta yakınlaştırmasın)');
+  var dar = medyaKurallari(560);
+  dogrula(dar['.test-secim'] && /repeat\(2/.test(dar['.test-secim']['grid-template-columns']) && dar['.test-secim .btn:not(.ana) small'] && dar['.test-secim .btn:not(.ana) small'].display === 'none' && dar['.test-secim .btn.ana']['grid-column'] === '1 / -1',
+    'dar ekranda test türleri iki sütun, yalnız seçili türün açıklaması görünüyor');
+  // 375 px ve 1280 px: her sekme hatasız açılıyor, her denetimin adı var
+  [375, 1280].forEach(function (gen) {
+    var sg = ac({ saat: '2026-12-30T18:00', ses: true });
+    sg.w.innerWidth = gen;
+    ['bugun', 'plan', 'kartlar', 'bavul', 'kokler', 'hikaye', 'haber', 'okuma', 'dersler', 'testler', 'deneme', 'ilerleme'].forEach(function (t) { sg.Y.sekmeAc(t); });
+    var adsiz = [].filter.call(sg.d.querySelectorAll('main button, main input, main select, main textarea'), function (b) {
+      return !(b.getAttribute('aria-label') || b.textContent || '').trim() && !(b.id && sg.d.querySelector('label[for="' + b.id + '"]')) && !b.closest('label');
+    });
+    dogrula(sg.hata.length === 0 && adsiz.length === 0, gen + ' px: bütün sekmeler hatasız açılıyor, adsız düğme yok' + (adsiz[0] ? ': ' + adsiz[0].outerHTML.slice(0, 80) : ''));
+  });
+  // İlk gelen kullanıcı Sorular'da takılmıyor: tek dokunuşla bütün listeden başlıyor
+  var s49 = ac({ saat: '2026-12-30T18:00' }); await bekle();
+  s49.Y.sekmeAc('testler');
+  dogrula(!s49.var_('#test-basla') && s49.var_('#test-hepsi'), 'hiç kelime çalışılmamışsa “Bütün listeden başlat” çıkıyor');
+  dogrula(/Bir tür seç, sonra Testi başlat/.test(s49.metin('#testler')), 'Sorular ekranı ne yapılacağını ilk cümlede söylüyor');
+  s49.bas('[data-tur="anlam"]'); s49.bas('#test-hepsi');
+  dogrula(s49.Y.test() && s49.Y.test().ty === 'anlam' && s49.Y.test().sorular.length === 10 && s49.d.querySelectorAll('.secenek').length === 5, 'Bütün listeden başlat seçili türde 10 soruluk test açıyor');
+  dogrula(s49.Y.durum().cards && Object.keys(s49.Y.durum().cards).length === 0, 'bu kısayol kart oluşturmuyor');
+  // Çok kelimeli ifadeler cümle içinde söylenince de tanınıyor; ifadenin yalnız ilk kelimesi yetmiyor
+  var Y49 = s49.Y, ifadeler = Y49.kelimeler().filter(function (w) { return Y49.yazilabilir(w) && / /.test(w.w.split(' (')[0]); });
+  dogrula(ifadeler.length >= 20 && ifadeler.every(function (w) { var b = w.w.split(' (')[0].toLowerCase(); return Y49.soyleUyar(w, ['I said ' + b + ' today']); }), 'telaffuzda çok kelimeli ifadeler cümle içinde tanınıyor (' + ifadeler.length + ' ifade)');
+  dogrula(ifadeler.every(function (w) { return !Y49.soyleUyar(w, [w.w.split(' ')[0] + ' something']); }), 'ifadenin yalnız ilk kelimesi doğru sayılmıyor');
+  var exp49 = Y49.kelimeler().filter(function (w) { return w.w === 'expand'; })[0];
+  dogrula(exp49 && Y49.soyleUyar(exp49, ['metals expand.']) && !Y49.soyleUyar(exp49, ['explain']), 'tek kelimede eski kural aynı');
+
   // 15. Çağrı hataları
-  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s12b, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31, s32, s33, s34, s35, s36, s37, s38, s39, s40, s41, s42, s47].reduce(function (a, x) { return a.concat(x.hata); }, []);
+  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s12b, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31, s32, s33, s34, s35, s36, s37, s38, s39, s40, s41, s42, s47, s49].reduce(function (a, x) { return a.concat(x.hata); }, []);
   dogrula(toplamHata.length === 0, 'hiçbir sayfada JavaScript hatası yok: ' + toplamHata.slice(0, 3).join(' | '));
 
   console.log('\n' + gecen + ' kontrol geçti, ' + kalan + ' kontrol kaldı.');
