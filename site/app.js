@@ -73,7 +73,12 @@
     'replace_v', 'molecule_term', 'gene_term', 'scarce_adj', 'source_n', 'sample_n', 'particle_term', 'pressure_term',
     'remove_v', 'steady_adj', 'react_v', 'limit_v', 'prevent_v', 'spread_v', 'consume_v', 'glacier_term',
     'abrupt_adj', 'compound_term', 'habitat_term', 'eliminate_v', 'separate_v', 'bacterium_term', 'vaccine_term', 'combine_v',
-    'fragment_term', 'extinct_term', 'exceed_v'];
+    'fragment_term', 'extinct_term', 'exceed_v',
+    // 30 Ara: soru bankalarında en sık geçen 30 kelime daha (süreç, ilişki, derece)
+    'rate_n', 'severe_adj', 'species_term', 'cause_v', 'amount_n', 'organism_term', 'effect_n', 'process_n', 'dependent_adj',
+    'structure_n', 'rare_adj', 'require_v', 'solution_n', 'observe_v', 'generate_v', 'respond_v', 'efficient_adj',
+    'infection_term', 'current_term', 'climate_term', 'accurate_adj', 'pollution_n', 'predict_v', 'frequency_n',
+    'dense_adj', 'mainly_adv', 'partly_adv', 'solely_adv', 'acid_term', 'capacity_n'];
   var RESIMLI_SET = {}; RESIMLI.forEach(function (id) { if (!KONTROL_SET[id] && !PILOT_SET[id]) RESIMLI_SET[id] = 1; });
 
   var TUR_AD = { v: 'fiil', adj: 'sıfat', adv: 'zarf', n: 'isim', conj: 'bağlaç', prep: 'edat kalıbı', phr: 'deyimsel fiil', term: 'bilim terimi' };
