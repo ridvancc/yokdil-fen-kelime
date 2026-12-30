@@ -31,9 +31,14 @@ function ac(opt) {
   w.scrollTo = function () {};
   w.TextEncoder = TextEncoder; w.TextDecoder = TextDecoder; // tarayıcılarda var, jsdom'da yok
   Object.keys(opt.depo || {}).forEach(function (k) { w.localStorage.setItem(k, opt.depo[k]); });
+  var konusulan = [];
+  if (opt.ses) { // tarayıcı sesi taklidi: söylenenler kaydedilir
+    w.SpeechSynthesisUtterance = function (t) { this.text = t; };
+    w.speechSynthesis = { speak: function (u) { konusulan.push({ text: u.text, rate: u.rate }); }, cancel: function () {} };
+  }
   w.YFK_VERI = { kelimeler: opt.kelimeler || KELIMELER, kokler: KOKLER, denemeler: opt.denemeler || DENEMELER, okuma: OKUMA, dersler: DERSLER };
   w.eval(FSRS_JS); w.eval(APP_JS);
-  return { dom: dom, w: w, d: w.document, hata: hataListe, Y: w.YFK,
+  return { dom: dom, w: w, d: w.document, hata: hataListe, Y: w.YFK, konusulan: konusulan,
     bas: function (sec) { var el = w.document.querySelector(sec); if (!el) throw new Error('yok: ' + sec); el.click(); return el; },
     var_: function (sec) { return !!w.document.querySelector(sec); },
     metin: function (sec) { var el = w.document.querySelector(sec || 'body'); return el ? el.textContent : ''; },
@@ -212,6 +217,7 @@ function yazarakCevapla(s, id, dogru, metin) {
   bolum('Bütün test türleri, bütün uygun kelimeler (her biri 4 kez)');
   var Y = s.Y, T = Y.TESTLER, W = Y.kelimeler(), sorun = 0, uretilen = 0, uretilemeyen = {};
   Object.keys(T).forEach(function (tur) {
+    if (T[tur].yazili) return; // yazılı türlerin seçeneği yok; ayrı bölümde denenir
     W.forEach(function (w) {
       if (!T[tur].uygun(w)) return;
       for (var n = 0; n < 4; n++) {
@@ -969,8 +975,96 @@ function yazarakCevapla(s, id, dogru, metin) {
   s37.Y.sekmeAc('testler');
   dogrula(/Yazarak hatırlama \(kart tekrarı\), 1\/1 doğru/.test(s37.metin('#testler')), 'Son testlerde günün yazma sonucu görünüyor');
 
+  // 17. Testlerde yazarak cevaplı türler (30 Ara): Dinle-yaz ve Resimden kelime
+  bolum('Dinle-yaz ve Resimden kelime');
+  function yaziliGonder(sx, metin) {
+    sx.d.querySelector('#yazili-girdi').value = metin;
+    sx.d.querySelector('#yazili-form').dispatchEvent(new sx.w.Event('submit', { cancelable: true, bubbles: true }));
+  }
+  function testSec(sx, tur, kaynak) {
+    sx.Y.sekmeAc('testler'); sx.bas('[data-tur="' + tur + '"]');
+    var ks = sx.d.querySelector('select[aria-label="Soru kaynağı"]'); ks.value = kaynak; ks.dispatchEvent(new sx.w.Event('change'));
+  }
+  function cevapKelime(sx) { return sx.Y.test().sorular[sx.Y.test().i].w; }
+  var s40 = ac({ saat: '2026-12-28T09:00' }); await bekle();
+  var Y40 = s40.Y, T40 = Y40.TESTLER, K40 = Y40.kelimeler();
+  s40.Y.sekmeAc('testler');
+  dogrula(!s40.var_('[data-tur="dinle"]') && s40.var_('[data-tur="resim"]'), 'tarayıcıda ses yoksa Dinle-yaz görünmüyor, Resimden kelime görünüyor');
+  dogrula(K40.every(function (w) { return !T40.dinle.uygun(w); }), 'ses yokken hiçbir kelime dinle-yaza uygun değil');
+  var resimUygun = K40.filter(function (w) { return T40.resim.uygun(w); });
+  dogrula(resimUygun.length >= 150 && resimUygun.every(function (w) { return Y40.RESIMLI.indexOf(w.id) >= 0 && Y40.PILOT.indexOf(w.id) < 0 && Y40.KONTROL.indexOf(w.id) < 0; }),
+    'resim testi yalnız sık kelime resimlerinden (denemenin iki grubu yok): ' + resimUygun.length);
+  dogrula(resimUygun.every(function (w) { return fs.existsSync(path.join(SITE, 'resimler', 'kelime', w.w + '.svg')); }), 'resim testindeki her kelimenin çizimi var');
+  dogrula(!K40.some(function (w) { return w.cat === 'baglac' && Y40.yazilabilir(w); }), 'bağlaçlar yazdırılmıyor');
+  var karma40 = Y40.soruUret('karma', 'hepsi', 40);
+  dogrula(karma40.length === 40 && karma40.every(function (q) { return q.ty !== 'dinle' && q.ty !== 'resim' && q.o; }), 'karışık test seçenekli kalıyor, yazılı türler girmiyor');
+  testSec(s40, 'resim', 'calisilan');
+  dogrula(!s40.var_('#test-basla'), 'hiç kelime çalışılmamışsa resim testi başlamıyor');
+  testSec(s40, 'resim', 'hepsi'); s40.bas('#test-basla');
+  var img40 = s40.d.querySelector('#testler .resim img'), w40 = cevapKelime(s40);
+  dogrula(img40 && /resimler\/kelime\/.+\.svg$/.test(img40.getAttribute('src')) && img40.getAttribute('alt').toLowerCase().indexOf(w40.w.toLowerCase()) < 0, 'soru çizimi gösteriyor, alt yazısı cevabı vermiyor');
+  dogrula(s40.var_('#yazili-girdi') && !s40.var_('.secenek') && s40.metin('#testler').indexOf(w40.tr) < 0, 'seçenek yok, Türkçe anlam soruda yazılı değil');
+  s40.d.body.dispatchEvent(new s40.w.KeyboardEvent('keydown', { key: 'a', bubbles: true }));
+  dogrula(s40.Y.test().cevap === null && s40.hata.length === 0, 'a–e tuşları yazılı soruda cevap vermiyor');
+  yaziliGonder(s40, w40.w.split(' (')[0].toUpperCase());
+  dogrula(s40.var_('#yazili-sonuc.dogru') && s40.Y.test().dogru === 1 && s40.metin('#yazili-sonuc').indexOf(w40.tr) >= 0, 'doğru yazınca doğru sayıldı, anlamı gösterildi');
+  s40.bas('#sonraki');
+  var w41 = cevapKelime(s40), b41 = w41.w.split(' (')[0];
+  var typo = b41.length >= 5 ? b41.slice(0, 2) + (b41.charAt(2) === 'x' ? 'y' : 'x') + b41.slice(3) : b41;
+  yaziliGonder(s40, typo);
+  dogrula(s40.Y.test().dogru === 2 && (b41.length < 5 || /yazım hatası/.test(s40.metin('#yazili-sonuc'))), 'resimde küçük yazım hatası doğru sayılıyor, belirtiliyor');
+  s40.bas('#sonraki'); s40.bas('#yazili-bilmiyorum');
+  dogrula(s40.var_('#yazili-sonuc.yanlis') && s40.Y.test().dogru === 2 && s40.Y.test().yanlislar.length === 1, 'Bilmiyorum yanlış sayıldı');
+  s40.bas('#sonraki'); s40.bas('#yazili-harf');
+  var w43 = cevapKelime(s40);
+  dogrula(s40.metin('#yazili-ipucu').indexOf('İlk harf: ' + w43.w.charAt(0).toLowerCase()) === 0, 'ilk harf ipucu açılıyor');
+  yaziliGonder(s40, w43.w.split(' (')[0]);
+  dogrula(s40.Y.test().dogru === 2 && /ilk harf yardımıyla/.test(s40.metin('#yazili-sonuc')), 'ipucuyla bulunan doğru sayılmıyor');
+  // eş anlamlı: bir deneme hakkı daha
+  var esW = resimUygun.find(function (w) { return w.syn.some(function (x) { return Y40.yazimDegerlendir(w, x.split(' (')[0]).tip === 'es'; }); });
+  s40.bas('#sonraki');
+  if (esW) {
+    var q = T40.resim.kur(esW); q.ty = 'resim'; s40.Y.test().sorular[s40.Y.test().i] = q; s40.Y.sekmeAc('testler');
+    yaziliGonder(s40, esW.syn.find(function (x) { return Y40.yazimDegerlendir(esW, x.split(' (')[0]).tip === 'es'; }).split(' (')[0]);
+    dogrula(s40.var_('#yazili-uyari') && s40.var_('#yazili-girdi') && s40.var_('#yazili-ipucu') && s40.Y.test().cevap === null, 'eş anlamlı yazınca bir kez daha deneme hakkı, ilk harf açılıyor');
+  } else dogrula(false, 'eş anlamlısı olan resimli kelime bulunamadı');
+  yaziliGonder(s40, 'qqqq');
+  while (s40.Y.test() && s40.Y.test().i < s40.Y.test().sorular.length) {
+    if (s40.var_('#yazili-girdi')) s40.bas('#yazili-bilmiyorum');
+    s40.bas('#sonraki');
+  }
+  var kay40 = s40.Y.durum().tests.filter(function (t) { return t.ty === 'resim'; });
+  dogrula(kay40.length === 1 && kay40[0].n === 10 && kay40[0].ok === 2, 'test kaydı: resim 2/10');
+  s40.bas('#yeni-test');
+  dogrula(/Resimden kelime, 2\/10 doğru/.test(s40.metin('#testler')), 'Son testlerde Resimden kelime görünüyor');
+  var yd40 = Y40.durumTemizle({ tests: [{ d: d34, ty: 'dinle', n: 10, ok: 7 }, { d: d34, ty: 'resim', n: 10, ok: 5 }] }, true);
+  dogrula(yd40 && yd40.tests.length === 2, 'yeni test kayıtları yedekten geri yükleniyor');
+  // Dinle-yaz, ses olan tarayıcıda
+  var s41 = ac({ saat: '2026-12-28T09:00', ses: true }); await bekle();
+  s41.Y.sekmeAc('testler');
+  dogrula(s41.var_('[data-tur="dinle"]'), 'ses varsa Dinle-yaz görünüyor');
+  testSec(s41, 'dinle', 'hepsi'); s41.bas('#test-basla');
+  var w44 = cevapKelime(s41), b44 = w44.w.split(' (')[0].toLowerCase();
+  dogrula(s41.konusulan.length === 1 && s41.konusulan[0].text === b44, 'soru açılınca kelime kendiliğinden söyleniyor');
+  dogrula(s41.metin('#testler').toLowerCase().indexOf(b44) < 0 && s41.metin('#testler').indexOf(w44.tr) < 0, 'dinle-yazda kelime ve anlamı yazılı değil');
+  s41.bas('#dinle-yavas');
+  dogrula(s41.konusulan.length === 2 && s41.konusulan[1].rate === 0.6, 'yavaş dinle düşük hızla söylüyor');
+  s41.d.querySelector('#yazili-girdi').value = 'ab'; s41.d.querySelector('#yazili-girdi').dispatchEvent(new s41.w.Event('input'));
+  s41.bas('#dinle-tekrar');
+  dogrula(s41.konusulan.length === 3 && s41.d.querySelector('#yazili-girdi').value === 'ab', 'yeniden dinle yazılanı silmiyor');
+  yaziliGonder(s41, b44);
+  dogrula(s41.Y.test().dogru === 1 && s41.var_('#yazili-sonuc.dogru') && s41.metin('#yazili-sonuc').indexOf(w44.tr) >= 0, 'dinle-yazda doğru yazım doğru sayıldı, anlam sonra gösterildi');
+  s41.bas('#sonraki');
+  var w45 = cevapKelime(s41), b45 = w45.w.split(' (')[0];
+  var t45 = Y40.yazimDegerlendir(w45, b45.slice(0, 2) + (b45.charAt(2) === 'x' ? 'y' : 'x') + b45.slice(3));
+  yaziliGonder(s41, b45.slice(0, 2) + (b45.charAt(2) === 'x' ? 'y' : 'x') + b45.slice(3));
+  dogrula(s41.Y.test().dogru === 1 && (t45.tip !== 'yazim' || /yazım hatası/.test(s41.metin('#yazili-sonuc'))), 'dinle-yazda yazım hatası doğru sayılmıyor');
+  dogrula(s41.Y.durum().cards && Object.keys(s41.Y.durum().cards).length === 0, 'yazılı testler kartlara (FSRS) not vermiyor');
+  s41.Y.sekmeAc('bugun'); s41.Y.sekmeAc('testler');
+  dogrula(s41.var_('#yazili-sonuc') && s41.hata.length === 0, 'sekme değişince soru yerinde kalıyor');
+
   // 15. Çağrı hataları
-  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s12b, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31, s32, s33, s34, s35, s36, s37, s38, s39].reduce(function (a, x) { return a.concat(x.hata); }, []);
+  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s12b, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31, s32, s33, s34, s35, s36, s37, s38, s39, s40, s41].reduce(function (a, x) { return a.concat(x.hata); }, []);
   dogrula(toplamHata.length === 0, 'hiçbir sayfada JavaScript hatası yok: ' + toplamHata.slice(0, 3).join(' | '));
 
   console.log('\n' + gecen + ' kontrol geçti, ' + kalan + ' kontrol kaldı.');
