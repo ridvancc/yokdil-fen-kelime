@@ -88,7 +88,12 @@
     'resistant_adj', 'effective_adj', 'rarely_adv', 'method_n', 'allow_v', 'infer_v', 'originate_v', 'alter_v',
     'affect_v', 'determine_v', 'conventional_adj', 'consequence_n', 'capable_adj', 'reliable_adj', 'roughly_adv', 'impact_n',
     'evidence_n', 'device_n', 'contribute_v', 'concentrate_v', 'withstand_v', 'deplete_v', 'pathogen_term', 'improve_v',
-    'factor_n', 'alternative_n', 'tissue_term', 'synthetic_adj', 'drawback_n', 'conserve_v'];
+    'factor_n', 'alternative_n', 'tissue_term', 'synthetic_adj', 'drawback_n', 'conserve_v',
+    // 30 Ara 12:00: 30 kelime daha (bulgu, zaman, derece, tehlike)
+    'finding_n', 'increasingly_adv', 'eventually_adv', 'entirely_adv', 'suitable_adj', 'evident_adj', 'estimate_v', 'deliberately_adv',
+    'refute_v', 'nearly_adv', 'lack_n', 'identify_v', 'exhaust_v', 'element_term', 'risk_n', 'remarkable_adj',
+    'previous_adj', 'postpone_v', 'phenomenon_n', 'favourable_adj', 'essential_adj', 'degrade_v', 'constant_adj', 'comparable_adj',
+    'barely_adv', 'attribute_v', 'trigger_v', 'transparent_adj', 'toxic_adj', 'recycle_v'];
   var RESIMLI_SET = {}; RESIMLI.forEach(function (id) { if (!KONTROL_SET[id] && !PILOT_SET[id]) RESIMLI_SET[id] = 1; });
 
   var TUR_AD = { v: 'fiil', adj: 'sıfat', adv: 'zarf', n: 'isim', conj: 'bağlaç', prep: 'edat kalıbı', phr: 'deyimsel fiil', term: 'bilim terimi' };
