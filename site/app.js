@@ -1599,6 +1599,7 @@
       h('div', { class: 'sayi' }, h('b', null, yuzdeYaz(hatirlama)), h('span', null, 'son 30 gün hatırlama')),
       h('div', { class: 'sayi' }, h('b', null, String(zor)), h('span', null, 'zor kelime'))));
     ekle(kok, denemeOzetKutusu());
+    ekle(kok, olcumKutusu(g, hatirlama, son30.length));
     if (son30.length) ekle(kok, h('p', { class: 'cok-kucuk' }, 'Hedef hatırlama oranı %' + Math.round(state.settings.retention * 100) + '. Gerçek oran bunun çok altındaysa günlük yeni kelime sayısını azalt.'));
 
     var ileri = [], etk = [];
@@ -1648,10 +1649,34 @@
     if (state.tests.length) {
       ekle(kok, h('div', { class: 'kutu' }, h('h2', null, 'Testler'), h('ul', { class: 'notlar' }, Object.keys(testOzet).map(function (ty) {
         var o = testOzet[ty], ad = ty === 'karma' ? 'Karışık' : ty === 'kok' ? 'Ekler' : (TESTLER[ty] ? TESTLER[ty].ad : (TEST_AD_EK[ty] || ty));
+        if (ty === 'dagarcik') return h('li', null, ad + ': ' + o.adet + ' kez, son tahmin yukarıda');
         return h('li', null, ad + ': ' + o.adet + ' test, ' + yuzdeYaz(oran(o.ok, o.n)) + ' doğru');
       }))));
     }
     ekle(kok, ayarlar());
+  }
+  /* Ölçülen bilgi (30 Ara 19:00): kendi puanın yanında sitenin karar verdiği yazılı/sesli ölçümler, son 30 gün. */
+  var OLCUM_TURLER = [['yazma', 'Yazarak hatırlama (kart tekrarı)'], ['yoklama', 'Habersiz yoklama'], ['dinle', 'Dinle-yaz'], ['resim', 'Resimden kelime'], ['soyle', 'Sesli telaffuz']];
+  function olcumKutusu(g, kendiOran, kendiN) {
+    var kutu = h('div', { class: 'kutu', id: 'olcum' }, h('h2', null, 'Ölçülen bilgi (son 30 gün)'));
+    var satirlar = [];
+    OLCUM_TURLER.forEach(function (x) {
+      var n = 0, ok = 0;
+      state.tests.forEach(function (t) { if (t.ty === x[0] && t.d > g - 30) { n += t.n; ok += t.ok; } });
+      if (n) satirlar.push(h('tr', { 'data-tur': x[0] }, h('td', null, x[1]), h('td', null, yuzdeYaz(oran(ok, n)) + ' (' + ok + '/' + n + ')')));
+    });
+    var dg = state.tests.filter(function (t) { return t.ty === 'dagarcik'; }).slice(-1)[0];
+    if (!satirlar.length && !dg) {
+      ekle(kutu, h('p', { class: 'kucuk ikincil' }, 'Burada kelimeyi gerçekten bilip bilmediğin görünür: kart tekrarında yazarak hatırlama, Sorular\'daki dinle-yaz, resimden kelime, sesli telaffuz ve Bugün\'deki habersiz yoklama. Kararı site verir, kendi puanın değil.'));
+      return kutu;
+    }
+    if (satirlar.length) {
+      var tb = h('tbody', null, kendiN ? h('tr', { class: 'kendi' }, h('td', null, 'Kendi puanınla hatırlama'), h('td', null, yuzdeYaz(kendiOran) + ' (' + kendiN + ')')) : null, satirlar);
+      ekle(kutu, h('div', { class: 'tablo-kap' }, h('table', { class: 'bolum-tablo' }, h('thead', null, h('tr', null, h('th', null, 'Ölçüm'), h('th', null, 'Doğru'))), tb)));
+    }
+    if (dg) { var N = dagarcikHavuzu().length; ekle(kutu, h('p', { class: 'kucuk', id: 'olcum-dagarcik' }, 'Son dağarcık tahmini (' + tarihYaz(dg.d) + '): ' + N + ' kelimeden yaklaşık ' + Math.round(N * dg.ok / 100) + '.')); }
+    ekle(kutu, h('p', { class: 'cok-kucuk' }, 'Yazarak sonuç kendi puanından çok düşükse kartlarda kendine fazla iyi not veriyor olabilirsin.'));
+    return kutu;
   }
   function ayarSatiri(etiket, kontrol, aciklama) {
     var id = 'ayar-' + Math.random().toString(36).slice(2, 8);
@@ -2406,6 +2431,7 @@
         h('li', null, 'Notu dürüst ver: unuttuysan “Tekrar”. Program aralıkları buna göre kurar.'),
         h('li', null, 'Bazı tekrarlarda Türkçe anlamı görüp İngilizcesini yazarsın. Burada doğru mu yanlış mı sen değil site karar verir: yanlışsa yalnız “Tekrar”, küçük yazım hatasında en çok “Zor” seçilebilir. Ayarlardan kapatılabilir.'),
         h('li', null, 'Testler sekmesinde “Dinle-yaz” (kelimeyi dinleyip yazarsın; tarayıcında ses varsa görünür) ve “Resimden kelime” (çizime bakıp İngilizcesini yazarsın) türleri var. Tarayıcın konuşmayı tanıyorsa “Sesli telaffuz” da çıkar: kelimeyi dinler, kendin söylersin. Bunlar kartların tekrar zamanını değiştirmez.'),
+        h('li', null, 'İlerleme’deki “Ölçülen bilgi” kutusu, sitenin doğru/yanlış kararı verdiği yazılı ve sesli ölçümleri kendi puanınla hatırlama oranının yanında gösterir.'),
         h('li', null, 'Bugün’de bazen “Habersiz yoklama” adımı çıkar: birkaç gün önce öğrendiğin kelimelerden birkaçının İngilizcesini yazarsın. Testler’deki “Kaç kelime biliyorum?” listenin ne kadarını bildiğini tahmin eder.')),
       h('h3', null, 'Plan ve denemeler'),
       h('ul', null,

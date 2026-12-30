@@ -1210,8 +1210,26 @@ function yazarakCevapla(s, id, dogru, metin) {
   var exp49 = Y49.kelimeler().filter(function (w) { return w.w === 'expand'; })[0];
   dogrula(exp49 && Y49.soyleUyar(exp49, ['metals expand.']) && !Y49.soyleUyar(exp49, ['explain']), 'tek kelimede eski kural aynı');
 
+  bolum('Arayüz 2: İlerleme’de ölçülen bilgi, alt sekmeler dar ekranda sığıyor, sınav çubuğu çentikli telefonda');
+  var s50 = ac({ saat: '2026-12-30T19:00' }); await bekle();
+  s50.Y.sekmeAc('ilerleme');
+  dogrula(s50.var_('#olcum') && /Kararı site verir/.test(s50.metin('#olcum')) && !s50.var_('#olcum table'), 'yeni kullanıcıda ölçüm kutusu ne göstereceğini anlatıyor, boş tablo yok');
+  var g50 = s50.Y.bugun(), T50 = s50.Y.durum().tests;
+  T50.push({ d: g50, ty: 'yazma', n: 10, ok: 6 }, { d: g50 - 1, ty: 'yazma', n: 10, ok: 8 }, { d: g50 - 40, ty: 'yazma', n: 10, ok: 0 },
+    { d: g50, ty: 'dinle', n: 10, ok: 5 }, { d: g50, ty: 'anlam', n: 10, ok: 9 }, { d: g50 - 2, ty: 'dagarcik', n: 100, ok: 40 }, { d: g50, ty: 'dagarcik', n: 100, ok: 50 });
+  s50.Y.sekmeAc('plan'); s50.Y.sekmeAc('ilerleme');
+  var yz50 = s50.d.querySelector('#olcum tr[data-tur="yazma"]'), dn50 = s50.d.querySelector('#olcum tr[data-tur="dinle"]');
+  dogrula(yz50 && /%70 \(14\/20\)/.test(yz50.textContent), 'yazarak hatırlama son 30 günü topluyor (40 gün önceki sayılmıyor): ' + (yz50 && yz50.textContent));
+  dogrula(dn50 && /%50/.test(dn50.textContent) && !s50.d.querySelector('#olcum tr[data-tur="anlam"]') && !s50.d.querySelector('#olcum tr[data-tur="resim"]'), 'seçenekli testler ve hiç çözülmeyen türler ölçüm tablosunda yok');
+  var N50 = s50.Y.kelimeler().filter(function (w) { return !/\.\.\.|\//.test(w.w); }).length;
+  dogrula(new RegExp('yaklaşık ' + Math.round(N50 * 0.5) + '\\.').test(s50.metin('#olcum-dagarcik')), 'son dağarcık tahmini kelime sayısıyla gösteriliyor');
+  dogrula(!/dağarcığı tahmini: 2 test, %/.test(s50.metin('#ilerleme')), 'dağarcık tahmini Testler listesinde “% doğru” diye ortalanmıyor');
+  dogrula(s50.hata.length === 0, 'ölçüm kutusu hatasız');
+  dogrula(/@media \(max-width: 430px\) \{\s*\.alt-sekme \{[^}]*\}\s*\.alt-sekme button \{[^}]*min-width: 0[^}]*font-size: 13px/.test(CSS), 'dar ekranda alt sekme düğmeleri küçülebiliyor (Okuma’nın 4 düğmesi 375 px’e sığar)');
+  dogrula(/\.sinav-ust \{ top: calc\(52px \+ max\(8px, env\(safe-area-inset-top\)\)\)/.test(CSS), 'deneme süre çubuğu çentikli telefonda başlığın altında kalmıyor');
+
   // 15. Çağrı hataları
-  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s12b, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31, s32, s33, s34, s35, s36, s37, s38, s39, s40, s41, s42, s47, s49].reduce(function (a, x) { return a.concat(x.hata); }, []);
+  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s12b, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31, s32, s33, s34, s35, s36, s37, s38, s39, s40, s41, s42, s47, s49, s50].reduce(function (a, x) { return a.concat(x.hata); }, []);
   dogrula(toplamHata.length === 0, 'hiçbir sayfada JavaScript hatası yok: ' + toplamHata.slice(0, 3).join(' | '));
 
   console.log('\n' + gecen + ' kontrol geçti, ' + kalan + ' kontrol kaldı.');
