@@ -78,7 +78,12 @@
     'rate_n', 'severe_adj', 'species_term', 'cause_v', 'amount_n', 'organism_term', 'effect_n', 'process_n', 'dependent_adj',
     'structure_n', 'rare_adj', 'require_v', 'solution_n', 'observe_v', 'generate_v', 'respond_v', 'efficient_adj',
     'infection_term', 'current_term', 'climate_term', 'accurate_adj', 'pollution_n', 'predict_v', 'frequency_n',
-    'dense_adj', 'mainly_adv', 'partly_adv', 'solely_adv', 'acid_term', 'capacity_n'];
+    'dense_adj', 'mainly_adv', 'partly_adv', 'solely_adv', 'acid_term', 'capacity_n',
+    // 30 Ara 10:00: 30 kelime daha (yapı, derece, süreç, var/yok)
+    'consist_v', 'component_n', 'vulnerable_adj', 'considerably_adv', 'slightly_adv', 'transmit_v', 'rigid_adj', 'porous_adj',
+    'extend_v', 'evolve_v', 'enzyme_term', 'distinguish_v', 'widespread_adj', 'alloy_term', 'renewable_adj', 'permanent_adj',
+    'resemble_v', 'presence_n', 'absence_n', 'rapid_adj', 'protein_term', 'immune_adj', 'fertile_adj', 'microscopic_adj',
+    'magnitude_n', 'range_n', 'pattern_n', 'variety_n', 'reveal_v', 'excessive_adj'];
   var RESIMLI_SET = {}; RESIMLI.forEach(function (id) { if (!KONTROL_SET[id] && !PILOT_SET[id]) RESIMLI_SET[id] = 1; });
 
   var TUR_AD = { v: 'fiil', adj: 'sıfat', adv: 'zarf', n: 'isim', conj: 'bağlaç', prep: 'edat kalıbı', phr: 'deyimsel fiil', term: 'bilim terimi' };

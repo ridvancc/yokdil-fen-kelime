@@ -3,7 +3,7 @@
  * Kelime verisi ve sayfa: önce ağ, olmazsa önbellek (liste güncellenince hemen gelsin).
  * Diğer dosyalar: önce önbellek. Yalnız GET, aynı köken ve başarılı yanıtlar önbelleğe girer. */
 'use strict';
-var SURUM = 'yfk-v1-2026-12-30a';
+var SURUM = 'yfk-v1-2026-12-30b';
 var RESIMLER = ['expand', 'shrink', 'accumulate', 'fluctuate', 'decline', 'absorb', 'emit', 'penetrate', 'dissolve', 'evaporate',
   'erosion', 'photosynthesis', 'catalyst', 'wavelength', 'velocity', 'insulate', 'orbit', 'however', 'therefore', 'whereas']
   .map(function (w) { return 'resimler/' + w + '.svg'; })
@@ -15,7 +15,8 @@ var RESIMLER = ['expand', 'shrink', 'accumulate', 'fluctuate', 'decline', 'absor
     'expose', 'survive', 'virus', 'measure', 'increase', 'replace', 'molecule', 'gene', 'scarce', 'source', 'sample', 'particle',
     'pressure', 'remove', 'steady', 'react', 'limit', 'prevent', 'spread', 'consume', 'glacier', 'abrupt', 'compound', 'habitat',
     'eliminate', 'separate', 'bacterium', 'vaccine', 'combine', 'fragment', 'extinct', 'exceed',
-    'rate', 'severe', 'species', 'cause', 'amount', 'organism', 'effect', 'process', 'dependent', 'structure', 'rare', 'require', 'solution', 'observe', 'generate', 'respond', 'efficient', 'infection', 'current', 'climate', 'accurate', 'pollution', 'predict', 'frequency', 'dense', 'mainly', 'partly', 'solely', 'acid', 'capacity'].map(function (w) { return 'resimler/kelime/' + w + '.svg'; }));
+    'rate', 'severe', 'species', 'cause', 'amount', 'organism', 'effect', 'process', 'dependent', 'structure', 'rare', 'require', 'solution', 'observe', 'generate', 'respond', 'efficient', 'infection', 'current', 'climate', 'accurate', 'pollution', 'predict', 'frequency', 'dense', 'mainly', 'partly', 'solely', 'acid', 'capacity',
+    'consist', 'component', 'vulnerable', 'considerably', 'slightly', 'transmit', 'rigid', 'porous', 'extend', 'evolve', 'enzyme', 'distinguish', 'widespread', 'alloy', 'renewable', 'permanent', 'resemble', 'presence', 'absence', 'rapid', 'protein', 'immune', 'fertile', 'microscopic', 'magnitude', 'range', 'pattern', 'variety', 'reveal', 'excessive'].map(function (w) { return 'resimler/kelime/' + w + '.svg'; }));
 var ONCEDEN = ['./', 'index.html', 'style.css', 'app.js', 'fsrs.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
   'data/kelimeler.json', 'data/kokler.json', 'data/okuma.json', 'data/dersler.json', 'data/denemeler.json', 'data/denemeler/a1.json', 'data/denemeler/d1.json',
   'data/denemeler/d2.json', 'data/denemeler/g1.json'].concat(RESIMLER, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return 'resimler/hikaye/h' + (n < 10 ? '0' : '') + n + '.svg'; }));

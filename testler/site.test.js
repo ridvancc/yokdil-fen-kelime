@@ -326,6 +326,12 @@ function oturumBitir(s, notSec) {
   dogrula(resimliler.every(function (ww) { var t = fs.readFileSync(path.join(SITE, 'resimler', 'kelime', ww.w + '.svg'), 'utf8'); return /^<svg [^>]*viewBox="0 0 240 120"/.test(t) && /aria-label="[^"]+"/.test(t) && !/<script|href=|<image/i.test(t); }), 'sık kelime resimleri aynı boyda, açıklamalı, dış bağlantısız');
   var dosyalar = fs.readdirSync(path.join(SITE, 'resimler', 'kelime')).filter(function (f) { return /\.svg$/.test(f); });
   dogrula(dosyalar.length === resimliler.length && dosyalar.every(function (f) { return resimliler.some(function (ww) { return ww.w + '.svg' === f; }); }), 'resimler/kelime klasöründe listede olmayan resim yok (' + dosyalar.length + ')');
+  var etiketCakisan = resimliler.filter(function (ww) {
+    var t = fs.readFileSync(path.join(SITE, 'resimler', 'kelime', ww.w + '.svg'), 'utf8');
+    var ys = []; t.replace(/<text x="[^"]*" y="([\d.]+)"[^>]*>([^<]*)/g, function (m, y, ic) { if (ic.trim()) ys.push(+y); return m; });
+    return ys.pop() !== 114 || ys.some(function (y) { return y > 100; });
+  }).map(function (ww) { return ww.w; });
+  dogrula(etiketCakisan.length === 0, 'resimlerin içindeki yazılar alttaki Türkçe etiketin üstüne binmiyor' + (etiketCakisan.length ? ': ' + etiketCakisan.join(', ') : ''));
   var adlar = {}; resimliler.forEach(function (ww) { adlar[ww.w] = (adlar[ww.w] || 0) + 1; });
   dogrula(Object.keys(adlar).every(function (k) { return adlar[k] === 1; }), 'iki resimli kelime aynı dosya adını paylaşmıyor');
   dogrula(s12.Y.KONTROL.every(function (id) { var ww = s12.Y.kelimeler().find(function (x) { return x.id === id; }); return !fs.existsSync(path.join(SITE, 'resimler', 'kelime', ww.w + '.svg')) && !fs.existsSync(path.join(SITE, 'resimler', ww.w + '.svg')); }), 'denemenin resimsiz 20 kelimesinin hiçbir yerde resmi yok');
