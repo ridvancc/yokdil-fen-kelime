@@ -292,10 +292,15 @@ h3.ilk { margin-top: 0; }
 .okuma-en { margin: 0; font-size: 19px; line-height: 1.9; }
 .bitisik { white-space: nowrap; }
 .cumle-tr { margin: 8px 0 0; color: var(--ikincil); font-size: 15.5px; border-left: 3px solid var(--ana-acik); padding-left: 10px; }
-.sozcuk { background: none; border: 0; border-bottom: 1px dotted #94a3b8; padding: 0; line-height: 1.5; }
+.sozcuk { background: none; border: 0; border-bottom: 1px dotted #94a3b8; padding: 0; line-height: 1.5; cursor: pointer; }
 .sozcuk:hover, .sozcuk:focus-visible { background: #fde68a; }
 .sozcuk-panel { position: fixed; left: 8px; right: 8px; bottom: 12px; z-index: 40; max-width: 640px; margin: 0 auto; background: #fff; border: 2px solid var(--ana); border-radius: var(--r); box-shadow: 0 6px 24px rgba(15, 23, 42, .22); padding: 10px 14px; }
 .sozcuk-panel[hidden] { display: none; }
+.sozcuk-panel { max-height: 55vh; overflow-y: auto; }
+.okuma-en { -webkit-user-select: text; user-select: text; }
+.secim-kalip, .secim-kelimeler, .secim-cumle { margin: 8px 0 0; border-top: 1px solid var(--cizgi); padding-top: 8px; }
+.secim-satir { margin: 4px 0; }
+.secim-kelimeler p, .secim-cumle p { margin: 4px 0; }
 .sozcuk-ic { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .sozcuk-anlam { font-size: 17px; }
 .sozcuk-cumle { margin: 8px 0 0; border-top: 1px solid var(--cizgi); padding-top: 8px; }

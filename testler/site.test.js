@@ -1276,8 +1276,98 @@ function yazarakCevapla(s, id, dogru, metin) {
   dogrula(/\.modal-ust \{ position: sticky; top: 0;[^}]*background: #fff/.test(CSS54), 'uzun pencerede kapatma düğmesi üstte sabit kalıyor');
   dogrula(/#deneme \{ scroll-margin-top: 104px; \}/.test(CSS54) && /@media \(max-width: 700px\) \{ #deneme \{ scroll-margin-top: calc\(52px \+ max\(8px, env\(safe-area-inset-top\)\)\); \} \}/.test(CSS54), 'denemede Sonraki’den sonra sorunun başı yapışkan çubukların altında kalmıyor (geniş ve dar ekran)');
 
+  // 14e. Seçince çeviri: okuma metninde seçilen cümle ya da kalıp (30 Ara)
+  bolum('Okuma metninde seçince çeviri');
+  var s55 = ac({ ses: true }); await bekle(); await bekle();
+  var kb55 = function (m) { return s55.Y.kalipBul(m).map(function (w) { return w.w; }); };
+  dogrula(kb55('They carried out the test').indexOf('carry out') >= 0, 'çekimli kalıp bulunuyor: carried out → carry out');
+  dogrula(kb55('the gas is responsible for it').indexOf('be responsible for') >= 0 && kb55('responsible for').indexOf('be responsible for') >= 0, '"be" ile başlayan kalıp is ile ve be olmadan da bulunuyor');
+  dogrula(kb55('not only the heat but also the light').indexOf('not only ... but also') >= 0, 'araya kelime giren kalıp bulunuyor: not only ... but also');
+  dogrula(kb55('in contrast to the old one').indexOf('in contrast to') >= 0 && kb55('in contrast to the old one').indexOf('in contrast') < 0, 'uzun kalıp bulununca içindeki kısa kalıp ayrıca yazılmıyor');
+  dogrula(kb55('get off').length === 0 && kb55('carry').length === 0, 'listede olmayan kalıp ve tek kelime kalıp sayılmıyor');
+  // metin içinde bir alt dizgiyi seç
+  function secimYap(st, kok, alt) {
+    var tam = kok.textContent, bas = tam.indexOf(alt);
+    if (bas < 0) return null;
+    var son = bas + alt.length, r = st.d.createRange(), yuru = st.d.createTreeWalker(kok, 4), dugum, say = 0, basKondu = false;
+    while ((dugum = yuru.nextNode())) {
+      var u = dugum.nodeValue.length;
+      if (!basKondu && bas <= say + u) { r.setStart(dugum, bas - say); basKondu = true; }
+      if (son <= say + u) { r.setEnd(dugum, son - say); break; }
+      say += u;
+    }
+    var sec = st.w.getSelection(); sec.removeAllRanges(); sec.addRange(r);
+    return r;
+  }
+  s55.Y.sekmeAc('okuma');
+  s55.bas('#okuma .okuma-oge');
+  var parca55 = s55.Y.okuma().parcalar[0], c55 = [].concat.apply([], parca55.paragraflar);
+  var ce55 = s55.d.querySelectorAll('#okuma .cumle-en');
+  dogrula(ce55.length === c55.length && ce55[0].textContent === c55[0][0], 'her cümle ayrı bir kutuda, metni değişmeden');
+  dogrula(s55.d.querySelectorAll('#okuma button.sozcuk').length === 0 && s55.d.querySelectorAll('#okuma .sozcuk[role="button"][tabindex="0"]').length > 10, 'kelimeler seçilebilir yazı (düğme değil) ama hâlâ dokunulabilir');
+  var panel55 = s55.d.querySelector('#okuma .sozcuk-panel');
+  var r55 = secimYap(s55, ce55[0], c55[0][0]);
+  dogrula(s55.Y.secimGoster(r55) && !panel55.hidden && panel55.querySelector('.secim-cumle').textContent.indexOf(c55[0][1]) >= 0 && /Cümlenin Türkçesi/.test(panel55.textContent), 'bütün cümle seçilince Türkçesi çıkıyor');
+  var ilk55 = c55[0][0].split(' ').slice(-3).join(' '), ikinci55 = c55[1][0].split(' ').slice(0, 2).join(' ');
+  r55 = secimYap(s55, ce55[0].parentNode, ilk55 + ' ' + ikinci55);
+  dogrula(r55 && s55.Y.secimGoster(r55) && /Seçtiğin 2 cümlenin Türkçesi/.test(panel55.textContent) && panel55.textContent.indexOf(c55[1][1]) >= 0, 'iki cümleye taşan seçimde iki cümlenin de Türkçesi çıkıyor');
+  var iki55 = c55[0][0].split(' ').slice(1, 3).join(' ');
+  r55 = secimYap(s55, ce55[0], iki55);
+  dogrula(s55.Y.secimGoster(r55) && (/Kelimeler tek tek/.test(panel55.textContent) || panel55.querySelector('.secim-kalip')) && panel55.textContent.indexOf(c55[0][1]) >= 0, 'iki kelimelik seçimde kelimeler (ya da kalıp) ve cümlenin Türkçesi çıkıyor');
+  // kalıp geçen bir cümle bul ve kalıbı seç
+  var kalipli55 = null;
+  s55.Y.okuma().parcalar.some(function (m) {
+    return [].concat.apply([], m.paragraflar).some(function (c) { var x = /\b(such as|as a result|in order to|due to|according to|because of|as well as)\b/.exec(c[0]); if (x) { kalipli55 = { m: m, c: c, k: x[1] }; return true; } return false; });
+  });
+  dogrula(!!kalipli55, 'okuma parçalarında listedeki bir kalıp geçiyor');
+  if (kalipli55) {
+    s55.bas('#okuma-geri');
+    s55.bas('#okuma .okuma-oge[data-id="' + kalipli55.m.id + '"]');
+    var hedef55 = Array.prototype.filter.call(s55.d.querySelectorAll('#okuma .cumle-en'), function (el) { return el.textContent === kalipli55.c[0]; })[0];
+    r55 = secimYap(s55, hedef55, kalipli55.k);
+    var p55 = s55.d.querySelector('#okuma .sozcuk-panel');
+    dogrula(s55.Y.secimGoster(r55) && p55.querySelector('.secim-kalip') && p55.querySelector('.secim-kalip').textContent.indexOf(kalipli55.k) >= 0 && p55.textContent.indexOf(kalipli55.c[1]) >= 0, 'kalıp seçilince anlamı ve cümlenin Türkçesi çıkıyor: ' + kalipli55.k);
+    p55.querySelector('.secim-kalip button').click();
+    dogrula(!s55.d.querySelector('#modal').hidden, 'kalıbın kelime kartı açılıyor');
+    s55.bas('#modal-kapat');
+    // tek kelime seçimi kelime kutusunu açar
+    var tek55 = hedef55.querySelector('.sozcuk').textContent;
+    r55 = secimYap(s55, hedef55, tek55);
+    dogrula(s55.Y.secimGoster(r55) && p55.querySelector('.sozcuk-cumle-ac') && p55.querySelector('b').textContent === tek55, 'tek kelime seçilince kelimenin kendi kutusu açılıyor');
+    // seçim olayı: telefonda tutamaç bırakılınca kutu kendiliğinden açılır
+    p55.hidden = true;
+    secimYap(s55, hedef55, kalipli55.c[0]);
+    s55.d.dispatchEvent(new s55.w.Event('selectionchange'));
+    await new Promise(function (r) { setTimeout(r, 600); });
+    dogrula(!p55.hidden && p55.textContent.indexOf(kalipli55.c[1]) >= 0, 'seçim değişince (beklemeden sonra) çeviri kutusu kendiliğinden açılıyor');
+    // seçim varken kelimeye dokunmak seçim kutusunu bozmasın, seçim yokken kelime kutusu açılsın
+    hedef55.querySelector('.sozcuk').click();
+    dogrula(!p55.querySelector('.sozcuk-cumle-ac'), 'çok kelimelik seçim dururken kelimeye tık seçim kutusunu değiştirmiyor');
+    s55.w.getSelection().removeAllRanges();
+    hedef55.querySelector('.sozcuk').click();
+    dogrula(!!p55.querySelector('.sozcuk-cumle-ac'), 'seçim yokken kelimeye dokununca anlam kutusu açılıyor');
+    p55.hidden = true;
+    hedef55.querySelector('.sozcuk').dispatchEvent(new s55.w.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    dogrula(!p55.hidden, 'klavyede Enter ile kelime kutusu açılıyor');
+  }
+  // metin dışında seçim kutu açmaz
+  var baslik55 = s55.d.querySelector('#okuma h2');
+  r55 = secimYap(s55, baslik55, baslik55.textContent);
+  dogrula(!s55.Y.secimGoster(r55), 'başlık gibi metin dışı seçim çeviri kutusu açmıyor');
+  // haber ve hikâyede de var
+  s55.w.getSelection().removeAllRanges();
+  s55.Y.sekmeAc('haber'); s55.bas('#haber .okuma-oge');
+  var hce55 = s55.d.querySelector('#haber .cumle-en');
+  r55 = secimYap(s55, hce55, hce55.textContent);
+  dogrula(s55.Y.secimGoster(r55) && !s55.d.querySelector('#haber .sozcuk-panel').hidden && s55.d.querySelector('#haber .secim-cumle').textContent.indexOf(hce55._cumle[1]) >= 0, 'haberde seçilen cümlenin Türkçesi çıkıyor');
+  s55.Y.sekmeAc('hikaye'); s55.bas('.hikaye-kart');
+  var kce55 = s55.d.querySelector('#hikaye .cumle-en');
+  r55 = secimYap(s55, kce55, kce55.textContent);
+  dogrula(s55.Y.secimGoster(r55) && s55.d.querySelector('#hikaye .secim-cumle').textContent.indexOf(kce55._cumle[1]) >= 0, 'hikâyede seçilen cümlenin Türkçesi çıkıyor');
+  dogrula(/yfk-v1-2026-12-30n/.test(fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8')), 'sürüm 30n');
+
   // 15. Çağrı hataları
-  var toplamHata = [s54, s51, s52, s53, s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s12b, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31, s32, s33, s34, s35, s36, s37, s38, s39, s40, s41, s42, s47, s49, s50].reduce(function (a, x) { return a.concat(x.hata); }, []);
+  var toplamHata = [s55, s54, s51, s52, s53, s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s12b, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31, s32, s33, s34, s35, s36, s37, s38, s39, s40, s41, s42, s47, s49, s50].reduce(function (a, x) { return a.concat(x.hata); }, []);
   dogrula(toplamHata.length === 0, 'hiçbir sayfada JavaScript hatası yok: ' + toplamHata.slice(0, 3).join(' | '));
 
   console.log('\n' + gecen + ' kontrol geçti, ' + kalan + ' kontrol kaldı.');
