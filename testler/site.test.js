@@ -1260,8 +1260,24 @@ function yazarakCevapla(s, id, dogru, metin) {
   s53.Y.sekmeAc('bugun');
   dogrula(new RegExp('yarın ' + n52 + ' tekrar').test(s53.metin('#yarin-tekrar')), 'dünden kalan gecikmiş tekrarlar yarına sayılıyor (önce 0 yazıyordu)');
 
+  // 14d. Arayüz 4: yedek penceresi ve denemede kaydırma
+  var s54 = ac(); await bekle();
+  var kart54 = JSON.stringify(s54.Y.durum().cards);
+  s54.bas('#btn-yedek');
+  dogrula(s54.metin('#yedek-yukle') === 'Kodu birleştirerek yükle', 'yükleme düğmesi cümle düzeninde yazılı');
+  s54.bas('#yedek-yukle');
+  dogrula(/Önce yedek kodunu kutuya yapıştır ya da yedek dosyasını seç\./.test(s54.metin('#modal')) && !/Geçersiz yedek kodu/.test(s54.metin('#modal')) && JSON.stringify(s54.Y.durum().cards) === kart54, 'boş kutuyla yüklemede "geçersiz" yerine ne yapılacağı yazıyor, kayıt değişmiyor');
+  var giris54 = s54.d.querySelector('textarea[aria-label="Yüklenecek yedek kodu"]');
+  dogrula(s54.d.activeElement === giris54, 'boş yüklemede imleç kod kutusuna gidiyor');
+  giris54.value = 'YFK1-bozuk'; s54.bas('#yedek-yukle');
+  dogrula(/Geçersiz yedek kodu/.test(s54.metin('#modal')), 'bozuk kodda yine "Geçersiz yedek kodu"');
+  s54.bas('#modal-kapat');
+  var CSS54 = fs.readFileSync(path.join(SITE, 'style.css'), 'utf8');
+  dogrula(/\.modal-ust \{ position: sticky; top: 0;[^}]*background: #fff/.test(CSS54), 'uzun pencerede kapatma düğmesi üstte sabit kalıyor');
+  dogrula(/#deneme \{ scroll-margin-top: 104px; \}/.test(CSS54) && /@media \(max-width: 700px\) \{ #deneme \{ scroll-margin-top: calc\(52px \+ max\(8px, env\(safe-area-inset-top\)\)\); \} \}/.test(CSS54), 'denemede Sonraki’den sonra sorunun başı yapışkan çubukların altında kalmıyor (geniş ve dar ekran)');
+
   // 15. Çağrı hataları
-  var toplamHata = [s51, s52, s53, s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s12b, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31, s32, s33, s34, s35, s36, s37, s38, s39, s40, s41, s42, s47, s49, s50].reduce(function (a, x) { return a.concat(x.hata); }, []);
+  var toplamHata = [s54, s51, s52, s53, s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s12b, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31, s32, s33, s34, s35, s36, s37, s38, s39, s40, s41, s42, s47, s49, s50].reduce(function (a, x) { return a.concat(x.hata); }, []);
   dogrula(toplamHata.length === 0, 'hiçbir sayfada JavaScript hatası yok: ' + toplamHata.slice(0, 3).join(' | '));
 
   console.log('\n' + gecen + ' kontrol geçti, ' + kalan + ' kontrol kaldı.');

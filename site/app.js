@@ -2492,6 +2492,7 @@
       yedekAlindi(); durum.textContent = 'Dosya indirildi: ' + ad;
     }
     function yukle() {
+      if (!giris.value.trim()) { durum.textContent = 'Önce yedek kodunu kutuya yapıştır ya da yedek dosyasını seç.'; durum.className = 'kucuk hata'; giris.focus(); return; }
       var gelen = yedekCoz(giris.value.trim());
       if (!gelen) { durum.textContent = 'Geçersiz yedek kodu.'; durum.className = 'kucuk hata'; return; }
       var r = birlestir(gelen);
@@ -2508,7 +2509,7 @@
       h('div', { class: 'satir' }, h('button', { type: 'button', class: 'btn ana', id: 'yedek-kopyala', onclick: kopyala }, 'Kodu kopyala'),
         h('button', { type: 'button', class: 'btn', id: 'yedek-indir', onclick: indir }, 'Dosya olarak indir')),
       h('h3', { class: 'bosluk-ust' }, 'Yedek yükle'), giris, dosya,
-      h('div', { class: 'satir bosluk-ust' }, h('button', { type: 'button', class: 'btn onay', id: 'yedek-yukle', onclick: yukle }, 'Kodu Birleştirerek Yükle')),
+      h('div', { class: 'satir bosluk-ust' }, h('button', { type: 'button', class: 'btn onay', id: 'yedek-yukle', onclick: yukle }, 'Kodu birleştirerek yükle')),
       durum]);
   }
 
