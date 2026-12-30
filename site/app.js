@@ -83,7 +83,12 @@
     'consist_v', 'component_n', 'vulnerable_adj', 'considerably_adv', 'slightly_adv', 'transmit_v', 'rigid_adj', 'porous_adj',
     'extend_v', 'evolve_v', 'enzyme_term', 'distinguish_v', 'widespread_adj', 'alloy_term', 'renewable_adj', 'permanent_adj',
     'resemble_v', 'presence_n', 'absence_n', 'rapid_adj', 'protein_term', 'immune_adj', 'fertile_adj', 'microscopic_adj',
-    'magnitude_n', 'range_n', 'pattern_n', 'variety_n', 'reveal_v', 'excessive_adj'];
+    'magnitude_n', 'range_n', 'pattern_n', 'variety_n', 'reveal_v', 'excessive_adj',
+    // 30 Ara 11:00: 30 kelime daha (etki, yöntem, kanıt, kaynak)
+    'resistant_adj', 'effective_adj', 'rarely_adv', 'method_n', 'allow_v', 'infer_v', 'originate_v', 'alter_v',
+    'affect_v', 'determine_v', 'conventional_adj', 'consequence_n', 'capable_adj', 'reliable_adj', 'roughly_adv', 'impact_n',
+    'evidence_n', 'device_n', 'contribute_v', 'concentrate_v', 'withstand_v', 'deplete_v', 'pathogen_term', 'improve_v',
+    'factor_n', 'alternative_n', 'tissue_term', 'synthetic_adj', 'drawback_n', 'conserve_v'];
   var RESIMLI_SET = {}; RESIMLI.forEach(function (id) { if (!KONTROL_SET[id] && !PILOT_SET[id]) RESIMLI_SET[id] = 1; });
 
   var TUR_AD = { v: 'fiil', adj: 'sıfat', adv: 'zarf', n: 'isim', conj: 'bağlaç', prep: 'edat kalıbı', phr: 'deyimsel fiil', term: 'bilim terimi' };
