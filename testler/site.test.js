@@ -1063,8 +1063,104 @@ function yazarakCevapla(s, id, dogru, metin) {
   s41.Y.sekmeAc('bugun'); s41.Y.sekmeAc('testler');
   dogrula(s41.var_('#yazili-sonuc') && s41.hata.length === 0, 'sekme değişince soru yerinde kalıyor');
 
+  // 18. Sesli telaffuz, habersiz yoklama, dağarcık tahmini (30 Ara)
+  bolum('Sesli telaffuz, habersiz yoklama, kelime dağarcığı tahmini');
+  dogrula(!s40.var_('[data-tur="soyle"]') && K40.every(function (w) { return !T40.soyle.uygun(w); }), 'konuşma tanıma yoksa Sesli telaffuz görünmüyor, hiçbir kelime uygun değil');
+  dogrula(!s41.var_('[data-tur="yoklama"]'), 'habersiz yoklama test seçicisinde yok');
+  var karma42 = Y40.soruUret('karma', 'hepsi', 40);
+  dogrula(karma42.every(function (q) { return q.ty !== 'soyle' && q.ty !== 'yoklama'; }), 'karışık teste telaffuz ve yoklama girmiyor');
+  // konuşma tanıma taklidi: her start() sıradaki cevabı verir
+  var s42 = ac({ saat: '2026-12-28T09:00', ses: true }); await bekle();
+  var tanimaKuyruk = [], tanimaSayi = 0, tanimaDil = null;
+  s42.w.webkitSpeechRecognition = function () { this.maxAlternatives = 1; };
+  s42.w.webkitSpeechRecognition.prototype.start = function () {
+    var t = this, c = tanimaKuyruk.shift(); tanimaSayi++; tanimaDil = t.lang;
+    if (c && c.hata) { t.onerror({ error: c.hata }); t.onend(); return; }
+    var alt = (c || []).map(function (x) { return { transcript: x }; }); alt.isFinal = true;
+    if (alt.length) t.onresult({ results: [alt] }); t.onend();
+  };
+  s42.w.webkitSpeechRecognition.prototype.abort = function () {};
+  s42.Y.sekmeAc('bugun'); s42.Y.sekmeAc('testler');
+  dogrula(s42.var_('[data-tur="soyle"]') && s42.Y.tanimaVar(), 'konuşma tanıma varsa Sesli telaffuz görünüyor');
+  testSec(s42, 'soyle', 'hepsi'); s42.bas('#test-basla');
+  var w46 = cevapKelime(s42), b46 = w46.w.split(' (')[0].toLowerCase();
+  dogrula(s42.konusulan.length === 1 && s42.konusulan[0].text === b46 && s42.metin('#testler').indexOf(w46.tr) >= 0, 'telaffuzda kelime söyleniyor, kelime ve anlamı görünüyor');
+  tanimaKuyruk.push(['the ' + b46 + ' one', 'zzz']); s42.bas('#soyle-basla');
+  dogrula(s42.var_('#soyle-sonuc.dogru') && s42.Y.test().dogru === 1 && tanimaDil === 'en-GB', 'tanınan cümlede kelime geçince doğru (İngiliz İngilizcesiyle dinliyor)');
+  s42.bas('#sonraki');
+  tanimaKuyruk.push(['qqq']); s42.bas('#soyle-basla');
+  dogrula(/Anlaşılmadı/.test(s42.metin('#soyle-durum')) && s42.Y.test().cevap === null && /2\/3/.test(s42.metin('#soyle-basla')), 'anlaşılmayınca yeniden deneme hakkı');
+  tanimaKuyruk.push({ hata: 'no-speech' }); s42.bas('#soyle-basla');
+  tanimaKuyruk.push(['qqq']); s42.bas('#soyle-basla');
+  dogrula(s42.var_('#soyle-sonuc.yanlis') && s42.Y.test().yanlislar.length === 1 && tanimaSayi === 4, 'üç denemede anlaşılmayınca yanlış');
+  s42.bas('#sonraki');
+  tanimaKuyruk.push({ hata: 'not-allowed' }); s42.bas('#soyle-basla');
+  dogrula(/Mikrofon izni yok/.test(s42.metin('#soyle-durum')) && s42.Y.test().cevap === null, 'mikrofon izni yoksa açık mesaj, soru cevaplanmadı');
+  s42.bas('#soyle-gec');
+  dogrula(/puana girmedi/.test(s42.metin('#soyle-sonuc')), 'Geç: soru puana girmiyor');
+  while (s42.Y.test() && s42.Y.test().i < s42.Y.test().sorular.length) { if (s42.var_('#soyle-gec')) s42.bas('#soyle-gec'); s42.bas('#sonraki'); }
+  var kay42 = s42.Y.durum().tests.filter(function (t) { return t.ty === 'soyle'; });
+  dogrula(kay42.length === 1 && kay42[0].n === 2 && kay42[0].ok === 1 && /Sonuç: 1\/2/.test(s42.metin('#testler')), 'telaffuz kaydı yalnız geçilmeyen sorular: 1/2');
+  dogrula(Y40.durumTemizle({ tests: [{ d: d34, ty: 'soyle', n: 2, ok: 1 }, { d: d34, ty: 'yoklama', n: 5, ok: 3 }, { d: d34, ty: 'dagarcik', n: 100, ok: 41 }] }, true).tests.length === 3, 'yeni kayıt türleri yedekten geri yükleniyor');
+  // Habersiz yoklama: 2–7 gün önce öğrenilen, bugün tekrarı olmayan kelimeler
+  var g47 = Y40.gunNo(2026, 12, 30), kartlar47 = {}, kel47 = K40.filter(function (w) { return Y40.yazilabilir(w); });
+  function kart47(ilk, vade) { return { st: 2, d: 5, s: 4, last: g47 - 1, due: vade, first: ilk, reps: 2, lapses: 0 }; }
+  kel47.slice(0, 4).forEach(function (w) { kartlar47[w.id] = kart47(g47 - 3, g47 + 2); });       // uygun
+  kartlar47[kel47[4].id] = kart47(g47 - 1, g47 + 2);                                          // çok yeni
+  kartlar47[kel47[5].id] = kart47(g47 - 10, g47 + 2);                                         // çok eski
+  kartlar47[kel47[6].id] = kart47(g47 - 3, g47);                                              // bugün zaten tekrarda
+  var bag47 = K40.find(function (w) { return w.cat === 'baglac'; }); kartlar47[bag47.id] = kart47(g47 - 3, g47 + 2); // yazdırılmaz
+  var kay47 = JSON.stringify({ v: 1, cards: kartlar47, settings: {}, log: [], tests: [{ d: g47, ty: 'yazma', n: 3, ok: 3 }], daily: {}, exams: [], qw: [], done: {}, bavul: {} });
+  var s47 = ac({ saat: '2026-12-30T10:00', depo: { 'yfk-v1': kay47 } }); await bekle();
+  var ad47 = s47.Y.yoklamaAdaylari(g47).map(function (w) { return w.id; }).sort();
+  dogrula(JSON.stringify(ad47) === JSON.stringify(kel47.slice(0, 4).map(function (w) { return w.id; }).sort()), 'yoklamaya yalnız 2–7 gün önce öğrenilen, bugün tekrarı olmayan, yazdırılabilen kelimeler giriyor');
+  dogrula(JSON.stringify(s47.Y.yoklamaAdaylari(g47)) === JSON.stringify(s47.Y.yoklamaAdaylari(g47)), 'yoklama seçimi gün içinde sabit');
+  s47.Y.sekmeAc('bugun');
+  dogrula(s47.var_('#adim-yoklama') && /Habersiz yoklama: birkaç gün önce öğrendiğin 4 kelime/.test(s47.metin('#bugun')), 'Bugün’de habersiz yoklama adımı var');
+  dogrula(s47.var_('#adim-test'), 'kart tekrarındaki yazma kaydı kelime testi adımını tamamlamıyor');
+  s47.bas('#adim-yoklama');
+  var w47 = cevapKelime(s47);
+  dogrula(s47.Y.test().ty === 'yoklama' && s47.Y.test().sorular.length === 4 && s47.metin('#testler').indexOf(w47.tr) >= 0 && !s47.var_('#testler .resim'), 'yoklama Türkçe anlamı gösteriyor, resim yok');
+  yaziliGonder(s47, w47.w.split(' (')[0]); s47.bas('#sonraki');
+  while (s47.Y.test() && s47.Y.test().i < s47.Y.test().sorular.length) { if (s47.var_('#yazili-girdi')) s47.bas('#yazili-bilmiyorum'); s47.bas('#sonraki'); }
+  var ky47 = s47.Y.durum().tests.filter(function (t) { return t.ty === 'yoklama'; });
+  dogrula(ky47.length === 1 && ky47[0].n === 4 && ky47[0].ok === 1 && /silinmeye başlamış/.test(s47.metin('#testler')), 'yoklama kaydı 1/4 ve sonuç notu');
+  dogrula(Object.keys(s47.Y.durum().cards).every(function (id) { return s47.Y.durum().cards[id].reps === 2; }), 'yoklama kartların tekrar zamanını değiştirmiyor');
+  s47.bas('#bugune-don');
+  dogrula(!s47.var_('#adim-yoklama') && /Habersiz yoklama/.test(s47.metin('#bugun')) && s47.var_('#adim-test'), 'yoklama adımı tamamlandı, kelime testi adımı hâlâ açık');
+  // Dağarcık tahmini
+  s42.bas('#yeni-test');
+  dogrula(s42.var_('#dagarcik-basla'), 'Testler’de dağarcık tahmini kutusu var');
+  dogrula(Y40.DG_UYDURMA.every(function (x) { return !K40.some(function (w) { return w.w.split(' (')[0].toLowerCase() === x; }); }), 'uydurma kelimeler listede yok');
+  function dgBitir(sx, gercekEvet, sahteEvet, anlamDogru) {
+    sx.bas('#dagarcik-basla');
+    var d = sx.Y.dagarcik();
+    while (d.asama === 'evet') { var o = d.ogeler[d.i]; sx.bas((o.sahte ? sahteEvet : gercekEvet) ? '#dg-evet' : '#dg-hayir'); }
+    while (d.asama === 'sina') { var q = d.sina[d.j].q; sx.bas('#dagarcik .secenek[data-i="' + (anlamDogru ? q.o.d : (q.o.d + 1) % q.o.s.length) + '"]'); }
+    return d;
+  }
+  var d48 = dgBitir(s42, true, false, true);
+  dogrula(d48.ogeler.length === 36 && d48.ogeler.filter(function (o) { return o.sahte; }).length === 6 && d48.sina.length === 6, '30 gerçek + 6 uydurma kelime, 6 anlam sorusu');
+  var N48 = K40.filter(function (w) { return !/\.\.\.|\//.test(w.w); }).length;
+  dogrula(new RegExp('Listedeki ' + N48 + ' kelimeden yaklaşık ' + N48 + '’ini').test(s42.metin('#dagarcik-sonuc')), 'hepsini bilen için tahmin listenin tamamı');
+  var kd48 = s42.Y.durum().tests.filter(function (t) { return t.ty === 'dagarcik'; });
+  dogrula(kd48.length === 1 && kd48[0].n === 100 && kd48[0].ok === 100, 'dağarcık kaydı yüzde olarak (eski sınır bozulmuyor)');
+  dogrula(s42.Y.durum().cards && Object.keys(s42.Y.durum().cards).length === 0, 'dağarcık tahmini kart oluşturmuyor');
+  s42.bas('#dagarcik-kapat');
+  dogrula(/Kelime dağarcığı tahmini, listenin yaklaşık %100/.test(s42.metin('#testler')) && s42.var_('#dagarcik-son'), 'Son testlerde ve kutuda son tahmin görünüyor');
+  dgBitir(s42, true, true, true);
+  dogrula(/yaklaşık 0’ini/.test(s42.metin('#dagarcik-sonuc')) && /6\/6/.test(s42.metin('#dagarcik')), 'uydurmalara da “biliyorum” diyenin tahmini 0');
+  s42.bas('#dagarcik-kapat');
+  dgBitir(s42, true, false, false);
+  dogrula(/yaklaşık 0’ini/.test(s42.metin('#dagarcik-sonuc')) && /0’ini bildin/.test(s42.metin('#dagarcik')), 'anlamları bilemeyenin tahmini düşüyor');
+  var hs = Y40.dagarcikHesap({ ogeler: [].concat(Array(15).fill({ w: 1, evet: true }), Array(15).fill({ w: 1, evet: false }), [{ sahte: 'x', evet: true }], Array(5).fill({ sahte: 'x', evet: false })),
+    sina: [{ cevap: 0, q: { o: { d: 0 } } }, { cevap: 1, q: { o: { d: 0 } } }] }, 600);
+  dogrula(hs.tahmin === Math.round(600 * (0.5 - 1 / 6) / (1 - 1 / 6) * 0.5) && hs.yuzde === 20, 'tahmin formülü: N × (h − f)/(1 − f) × anlam oranı');
+  s42.bas('#dagarcik-kapat'); s42.bas('#dagarcik-basla'); s42.bas('#dagarcik-birak');
+  dogrula(!s42.Y.dagarcik() && s42.var_('#test-basla'), 'dağarcık tahmini yarıda bırakılabiliyor');
+
   // 15. Çağrı hataları
-  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s12b, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31, s32, s33, s34, s35, s36, s37, s38, s39, s40, s41].reduce(function (a, x) { return a.concat(x.hata); }, []);
+  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s12b, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31, s32, s33, s34, s35, s36, s37, s38, s39, s40, s41, s42, s47].reduce(function (a, x) { return a.concat(x.hata); }, []);
   dogrula(toplamHata.length === 0, 'hiçbir sayfada JavaScript hatası yok: ' + toplamHata.slice(0, 3).join(' | '));
 
   console.log('\n' + gecen + ' kontrol geçti, ' + kalan + ' kontrol kaldı.');

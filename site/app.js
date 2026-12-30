@@ -480,6 +480,9 @@
     return yazimNormal(basKelime(w.w)).length >= 2;
   }
   function sesVar() { return 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance === 'function'; }
+  // Konuşma tanıma (Chrome, Edge, Safari): yoksa sesli telaffuz türü hiç görünmez.
+  function tanimaSinifi() { return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
+  function tanimaVar() { return typeof tanimaSinifi() === 'function'; }
   function gizliCumle(w) {
     var p = h('p', { class: 'ornek', lang: 'en' });
     if (w.gap) ekle(p, [w.ex.slice(0, w.gap[0]), h('span', { class: 'bosluk-yer', 'aria-label': 'boşluk' }, '_____'), w.ex.slice(w.gap[1])]);
@@ -1120,9 +1123,24 @@
         return { soru: [h('div', { class: 'resim' }, h('img', { src: 'resimler/kelime/' + w.w + '.svg', alt: 'Kelimesi sorulan çizim', width: 360, height: 180 })),
           h('p', { class: 'soru-cumle', id: 'yazili-soru' }, 'Bu çizim hangi ' + TUR_AD[w.pos] + '? İngilizcesini yaz (' + bas.replace(/ /g, '').length + ' harf).')],
           w: w };
+      } },
+    // Sesli telaffuz: kelimeyi dinle, mikrofona söyle; tarayıcının tanıdığı metin kelimeyle karşılaştırılır.
+    soyle: { ad: 'Sesli telaffuz', ac: 'Kelimeyi dinle, sonra sen söyle. Tarayıcı anlarsa doğru sayılır.', soylemeli: true,
+      uygun: function (w) { return tanimaVar() && yazilabilir(w); },
+      kur: function (w) {
+        return { soru: [h('p', { class: 'soru-kelime', lang: 'en' }, basKelime(w.w), ' ', sesDugmesi(w)),
+          h('p', { class: 'kucuk ikincil' }, TUR_AD[w.pos] + ': ' + w.tr),
+          h('p', { class: 'soru-cumle', id: 'soyle-soru' }, 'Önce dinle, sonra “Söyle”ye basıp kelimeyi yüksek sesle söyle.')], w: w };
+      } },
+    // Habersiz yoklama (Bugün'den açılır, seçicide yok): 2–7 gün önce öğrenilen kelimenin Türkçesini görüp İngilizcesini yaz. Resim yok.
+    yoklama: { ad: 'Habersiz yoklama', ac: 'Birkaç gün önce öğrendiğin kelimeler: Türkçesini gör, İngilizcesini yaz.', yazili: true,
+      uygun: function (w) { return yazilabilir(w); },
+      kur: function (w) {
+        var bas = yazimNormal(basKelime(w.w));
+        return { soru: [h('p', { class: 'soru-kelime' }, w.tr), h('p', { class: 'soru-cumle', id: 'yazili-soru' }, 'Bu ' + TUR_AD[w.pos] + ' İngilizcede ne? (' + bas.replace(/ /g, '').length + ' harf)')], w: w };
       } }
   };
-  var TEST_SIRA = ['karma', 'bosluk', 'anlam', 'kelime', 'es', 'baglac', 'edat', 'karis', 'dinle', 'resim'];
+  var TEST_SIRA = ['karma', 'bosluk', 'anlam', 'kelime', 'es', 'baglac', 'edat', 'karis', 'dinle', 'resim', 'soyle'];
   var testSecim = { ty: 'karma', kaynak: 'calisilan', n: 10 };
   var test = null; // { ty, sorular: [], i, dogru, yanlislar: [], cevaplandi }
   function testHavuzu(ty, kaynak) {
@@ -1150,16 +1168,18 @@
     }
     return sorular;
   }
-  var TEST_AD_EK = { yazma: 'Yazarak hatırlama (kart tekrarı)', kok: 'Kök testi', bolum: 'Bölüm alıştırması', deneme: 'Deneme sınavı', gunkarma: 'Günlük karışık alıştırma' };
+  var TEST_AD_EK = { dagarcik: 'Kelime dağarcığı tahmini', yazma: 'Yazarak hatırlama (kart tekrarı)', kok: 'Kök testi', bolum: 'Bölüm alıştırması', deneme: 'Deneme sınavı', gunkarma: 'Günlük karışık alıştırma' };
   function testlerCiz() {
     var kok = bosalt($('#testler'));
     if (test) { testSoruCiz(kok); return; }
+    if (dagarcik) { dagarcikCiz(kok); return; }
     var kutu = h('div', { class: 'kutu' }, h('h2', null, 'Test çöz'),
       h('p', { class: 'kucuk ikincil' }, 'Çoğu türde 5 seçenek var; Dinle-yaz ve Resimden kelime türlerinde cevabı sen yazarsın. Cevaptan hemen sonra açıklama gelir. Test, aralıklı tekrarın yerine geçmez; onu tamamlar.'));
     var tipKutu = h('div', { class: 'test-secim', role: 'radiogroup', 'aria-label': 'Test türü' });
-    if (testSecim.ty === 'dinle' && !sesVar()) testSecim.ty = 'karma';
+    if ((testSecim.ty === 'dinle' && !sesVar()) || (testSecim.ty === 'soyle' && !tanimaVar())) testSecim.ty = 'karma';
     TEST_SIRA.forEach(function (t) {
       if (t === 'dinle' && !sesVar()) return; // tarayıcıda ses yoksa bu tür hiç görünmez
+      if (t === 'soyle' && !tanimaVar()) return; // konuşma tanıma yoksa sesli telaffuz da görünmez
       var ad = t === 'karma' ? 'Karışık' : TESTLER[t].ad, ac = t === 'karma' ? 'Bütün türlerden karışık sorular.' : TESTLER[t].ac;
       ekle(tipKutu, h('button', { type: 'button', role: 'radio', 'aria-checked': testSecim.ty === t ? 'true' : 'false', class: 'btn' + (testSecim.ty === t ? ' ana' : ''), 'data-tur': t,
         onclick: function () { testSecim.ty = t; testlerCiz(); } }, h('b', null, ad), h('small', null, ac)));
@@ -1186,12 +1206,86 @@
       } }, 'Testi başlat'));
     }
     ekle(kok, kutu);
+    var sonDg = state.tests.filter(function (t) { return t.ty === 'dagarcik'; }).slice(-1)[0];
+    ekle(kok, h('div', { class: 'kutu' }, h('h2', null, 'Kaç kelime biliyorum?'),
+      h('p', { class: 'kucuk ikincil' }, 'Listeden ' + DG_GERCEK + ' kelime ve aralarına karışmış ' + DG_SAHTE + ' uydurma kelime gelir; her birine “Biliyorum” ya da “Bilmiyorum” dersin. Sonra “biliyorum” dediklerinden birkaçının anlamı sorulur. Uydurma kelimeye “biliyorum” demek ve anlamı bilememek tahmini düşürür. 3–4 dakika sürer, kartları değiştirmez.'),
+      sonDg ? h('p', { class: 'kucuk', id: 'dagarcik-son' }, 'Son tahmin (' + tarihYaz(sonDg.d) + '): ' + dagarcikHavuzu().length + ' kelimeden yaklaşık ' + Math.round(dagarcikHavuzu().length * sonDg.ok / 100) + '.') : null,
+      h('button', { type: 'button', class: 'btn bosluk-ust', id: 'dagarcik-basla', onclick: dagarcikBaslat }, 'Tahmini başlat')));
     var son = state.tests.slice(-5).reverse();
     if (son.length) {
       ekle(kok, h('div', { class: 'kutu' }, h('h2', null, 'Son testler'), h('ul', { class: 'notlar' }, son.map(function (t) {
+        if (t.ty === 'dagarcik') return h('li', null, tarihYaz(t.d) + ': Kelime dağarcığı tahmini, listenin yaklaşık %' + t.ok + '’i');
         return h('li', null, tarihYaz(t.d) + ': ' + (t.ty === 'karma' ? 'Karışık' : (TESTLER[t.ty] ? TESTLER[t.ty].ad : (TEST_AD_EK[t.ty] || t.ty))) + ', ' + t.ok + '/' + t.n + ' doğru');
       }))));
     }
+  }
+  /* Kelime dağarcığı tahmini (evet/hayır testi, uydurma kelime düzeltmesi + anlam sınaması).
+     Tahmin = N × (h − f) / (1 − f) × v; h: gerçek kelimelere "biliyorum" oranı, f: uydurmalara, v: anlamı sorulanlarda doğru oranı. */
+  var DG_GERCEK = 30, DG_SAHTE = 6, DG_SINA = 6;
+  var DG_UYDURMA = ['plorbify', 'mantigrate', 'trovulent', 'fendicate', 'glossimate', 'brastical', 'vemorize', 'snolvent', 'cratinous', 'drensify', 'quorbital', 'plimsate'];
+  var dagarcik = null; // { asama: 'evet'|'sina'|'son', ogeler: [{w|sahte, evet}], i, sina: [{q, cevap}], j, kayitli }
+  function dagarcikHavuzu() { return WORDS.filter(function (w) { return !/\.\.\.|\//.test(w.w); }); }
+  function dagarcikBaslat() {
+    var gercek = sec(dagarcikHavuzu(), DG_GERCEK).map(function (w) { return { w: w, evet: null }; });
+    var sahte = sec(DG_UYDURMA.filter(function (x) { return !BY_W[x]; }), DG_SAHTE).map(function (x) { return { sahte: x, evet: null }; });
+    dagarcik = { asama: 'evet', ogeler: karistir(gercek.concat(sahte)), i: 0, sina: [], j: 0 };
+    testlerCiz();
+  }
+  function dagarcikEvet(evet) {
+    var d = dagarcik; if (!d || d.asama !== 'evet') return;
+    d.ogeler[d.i].evet = evet; d.i++;
+    if (d.i >= d.ogeler.length) {
+      var bilinen = karistir(d.ogeler.filter(function (o) { return o.w && o.evet; }));
+      d.sina = [];
+      for (var k = 0; k < bilinen.length && d.sina.length < DG_SINA; k++) { var q = TESTLER.anlam.kur(bilinen[k].w); if (q) d.sina.push({ q: q, cevap: null }); }
+      d.asama = d.sina.length ? 'sina' : 'son';
+    }
+    testlerCiz();
+  }
+  function dagarcikSina(i) {
+    var d = dagarcik; if (!d || d.asama !== 'sina') return;
+    d.sina[d.j].cevap = i; d.j++;
+    if (d.j >= d.sina.length) d.asama = 'son';
+    testlerCiz();
+  }
+  function dagarcikHesap(d, N) {
+    var gercek = d.ogeler.filter(function (o) { return o.w; }), sahte = d.ogeler.filter(function (o) { return o.sahte; });
+    var hO = gercek.filter(function (o) { return o.evet; }).length / gercek.length, fO = sahte.length ? sahte.filter(function (o) { return o.evet; }).length / sahte.length : 0;
+    var p = fO >= 1 ? 0 : Math.max(0, (hO - fO) / (1 - fO));
+    var dogru = d.sina.filter(function (x) { return x.cevap === x.q.o.d; }).length, v = d.sina.length ? dogru / d.sina.length : 1;
+    return { yuzde: Math.round(100 * p * v), tahmin: Math.round(N * p * v), sahteEvet: sahte.filter(function (o) { return o.evet; }).length, sahte: sahte.length, sorulan: d.sina.length, dogru: dogru, ham: Math.round(N * hO) };
+  }
+  function dagarcikCiz(kok) {
+    var d = dagarcik, kutu = h('div', { class: 'kutu', id: 'dagarcik' });
+    ekle(kutu, h('div', { class: 'satir ara' }, h('h2', null, 'Kaç kelime biliyorum?'),
+      d.asama !== 'son' ? h('button', { type: 'button', class: 'btn ince', id: 'dagarcik-birak', onclick: function () { dagarcik = null; testlerCiz(); } }, 'Bırak') : null));
+    if (d.asama === 'evet') {
+      var o = d.ogeler[d.i];
+      ekle(kutu, h('p', { class: 'kucuk ikincil' }, (d.i + 1) + '/' + d.ogeler.length + ' · Anlamını biliyor musun? Emin değilsen “Bilmiyorum” de.'));
+      ekle(kutu, h('p', { class: 'soru-kelime', lang: 'en', id: 'dagarcik-kelime' }, o.w ? basKelime(o.w.w) : o.sahte));
+      ekle(kutu, h('div', { class: 'satir ikili' },
+        h('button', { type: 'button', class: 'btn ana', id: 'dg-evet', onclick: function () { dagarcikEvet(true); } }, 'Biliyorum'),
+        h('button', { type: 'button', class: 'btn', id: 'dg-hayir', onclick: function () { dagarcikEvet(false); } }, 'Bilmiyorum')));
+    } else if (d.asama === 'sina') {
+      var x = d.sina[d.j];
+      ekle(kutu, h('p', { class: 'kucuk ikincil' }, 'Biliyorum dediklerinden: ' + (d.j + 1) + '/' + d.sina.length));
+      ekle(kutu, x.q.soru);
+      var secs = h('div', { class: 'secenekler', role: 'group', 'aria-label': 'Seçenekler' });
+      x.q.o.s.forEach(function (m, i) { ekle(secs, h('button', { type: 'button', class: 'secenek', 'data-i': i, onclick: function () { dagarcikSina(i); } }, h('span', { class: 'harf' }, HARF[i] + ')'), ' ', m)); });
+      ekle(kutu, secs);
+    } else {
+      var N = dagarcikHavuzu().length, r = dagarcikHesap(d, N);
+      if (!d.kayitli) { state.tests.push({ d: bugun(), ty: 'dagarcik', n: 100, ok: r.yuzde }); /* yüzde: eski kayıt sınırı (n ≤ 500) bozulmasın */ if (state.tests.length > 500) state.tests = state.tests.slice(-500); d.kayitli = true; kaydet(); }
+      ekle(kutu, h('p', { class: 'buyuk', id: 'dagarcik-sonuc' }, 'Listedeki ' + N + ' kelimeden yaklaşık ', h('b', null, String(r.tahmin)), '’ini biliyorsun.'));
+      var not = h('ul', { class: 'notlar' }, h('li', null, '“Biliyorum” dediğin gerçek kelime oranı ' + N + ' kelimede yaklaşık ' + r.ham + ' eder.'),
+        h('li', null, 'Uydurma kelimelere “biliyorum” dediğin: ' + r.sahteEvet + '/' + r.sahte + (r.sahteEvet ? '. Bu, tahmini aşağı çekti; emin olmadığında “Bilmiyorum” demek daha doğru sonuç verir.' : '. İyi: tahmin güvenilir.')),
+        r.sorulan ? h('li', null, 'Anlamı sorulan ' + r.sorulan + ' kelimeden ' + r.dogru + '’ini bildin' + (r.dogru < r.sorulan ? '; tahmin bu oranla düzeltildi.' : '.')) : null);
+      ekle(kutu, not);
+      var uy = d.ogeler.filter(function (o) { return o.sahte; }).map(function (o) { return o.sahte; });
+      ekle(kutu, h('p', { class: 'cok-kucuk ikincil' }, 'Uydurma kelimeler: ' + uy.join(', ') + '. Tek seferlik tahmin ±%15 oynayabilir; birkaç hafta arayla tekrarla, gidişe bak.'));
+      ekle(kutu, h('button', { type: 'button', class: 'btn bosluk-ust', id: 'dagarcik-kapat', onclick: function () { dagarcik = null; testlerCiz(); } }, 'Testlere dön'));
+    }
+    ekle(kok, kutu);
   }
   function testSoruCiz(kok) {
     var s = test.sorular[test.i];
@@ -1201,6 +1295,7 @@
       h('button', { type: 'button', class: 'btn ince', onclick: function () { test = null; testlerCiz(); } }, 'Testi bırak')));
     ekle(kutu, s.soru);
     if (TESTLER[s.ty].yazili) { yaziliSoruCiz(kutu, s); ekle(kok, kutu); return; }
+    if (TESTLER[s.ty].soylemeli) { soyleSoruCiz(kutu, s); ekle(kok, kutu); return; }
     var secs = h('div', { class: 'secenekler', role: 'group', 'aria-label': 'Seçenekler' });
     s.o.s.forEach(function (m, i) {
       var b = h('button', { type: 'button', class: 'secenek', 'data-i': i, onclick: function () { cevapla(i); } }, h('span', { class: 'harf' }, HARF[i] + ')'), ' ', h('span', { lang: ingilizceMi(m) ? 'en' : null }, m));
@@ -1278,24 +1373,100 @@
     testlerCiz();
     if (s.ty !== 'dinle') konus(basKelime(s.w.w));
   }
+  /* Sesli telaffuz sorusu. test.ss: { deneme, durum, duyulan, sonuc } durum: bos | dinliyor | anlasilmadi | izin | hata */
+  var tanima = null;
+  function tanimaDurdur() { if (tanima) { try { tanima.abort(); } catch (e) { /* geç */ } tanima = null; } }
+  function soyleSoruCiz(kutu, s) {
+    var w = s.w, ss = test.ss || (test.ss = { deneme: 0, durum: 'bos', duyulan: [], sonuc: null, calindi: false });
+    if (!ss.calindi && !ss.sonuc) { ss.calindi = true; konus(basKelime(w.w)); }
+    if (!ss.sonuc) {
+      var mesaj = { dinliyor: 'Dinliyorum… kelimeyi şimdi söyle.', anlasilmadi: 'Anlaşılmadı' + (ss.duyulan.length ? ' (duyulan: “' + ss.duyulan[0] + '”)' : '') + '. Bir daha dene.',
+        izin: 'Mikrofon izni yok. Tarayıcıdan izin verip yeniden dene ya da soruyu geç.', hata: 'Ses tanınamadı (bağlantı ya da mikrofon). Yeniden dene ya da soruyu geç.' }[ss.durum];
+      if (mesaj) ekle(kutu, h('p', { class: 'kucuk yazma-uyari', id: 'soyle-durum', role: 'status' }, mesaj));
+      ekle(kutu, h('div', { class: 'satir' },
+        h('button', { type: 'button', class: 'btn ana', id: 'soyle-basla', disabled: ss.durum === 'dinliyor' ? true : null, onclick: soyleBaslat }, '🎤 Söyle' + (ss.deneme ? ' (' + (ss.deneme + 1) + '/3)' : '')),
+        h('button', { type: 'button', class: 'btn ince', id: 'soyle-gec', onclick: function () { soyleSonuc(null); } }, 'Geç')));
+      ekle(kutu, h('p', { class: 'cok-kucuk ikincil' }, 'Üç denemede anlaşılmazsa yanlış sayılır. “Geç” dediğin soru puana girmez. Tarayıcın sesi tanımak için internete gönderebilir.'));
+      return;
+    }
+    var r = ss.sonuc;
+    var ac = h('div', { class: 'aciklama yazma-sonuc ' + (r.atla ? '' : r.ok ? 'dogru' : 'yanlis'), role: 'status', id: 'soyle-sonuc' },
+      h('p', null, h('b', null, r.atla ? 'Geçildi, puana girmedi.' : r.ok ? 'Anlaşıldı, doğru.' : 'Üç denemede anlaşılmadı.'),
+        r.duyulan ? [' Duyulan: ', h('span', { lang: 'en', class: 'yazilan' }, r.duyulan), '.'] : null),
+      h('p', null, h('b', { lang: 'en' }, w.w), ' (' + TUR_AD[w.pos] + '): ' + w.tr, ' ', sesDugmesi(w)));
+    ekle(ac, ornekCumle(w)); ekle(ac, h('p', { class: 'ceviri' }, w.extr));
+    ekle(kutu, ac);
+    ekle(kutu, h('button', { type: 'button', class: 'btn ana bosluk-ust', id: 'sonraki', onclick: function () { test.i++; test.cevap = null; test.ss = null; testlerCiz(); } },
+      test.i + 1 < test.sorular.length ? 'Sonraki soru' : 'Sonucu gör'));
+  }
+  function soyleBaslat() {
+    if (!test || !test.ss || test.ss.sonuc || !tanimaVar()) return;
+    var s = test.sorular[test.i], ss = test.ss, R = tanimaSinifi(), bitti = false;
+    tanimaDurdur(); sesiDurdur();
+    try {
+      var t = new R(); tanima = t;
+      t.lang = state.settings.voice || 'en-GB'; t.maxAlternatives = 5; t.interimResults = false; t.continuous = false;
+      t.onresult = function (e) {
+        bitti = true; var alt = [];
+        try { var r0 = e.results[0]; for (var i = 0; i < r0.length; i++) alt.push(String(r0[i].transcript || '').trim()); } catch (x) { /* geç */ }
+        soyleDegerlendir(s, alt);
+      };
+      t.onerror = function (e) {
+        bitti = true; if (test && test.ss === ss && !ss.sonuc) {
+          var k = e && e.error;
+          if (k === 'no-speech' || k === 'nomatch') soyleDegerlendir(s, []);
+          else { ss.durum = (k === 'not-allowed' || k === 'service-not-allowed') ? 'izin' : 'hata'; testlerCiz(); }
+        }
+      };
+      t.onend = function () { tanima = null; if (!bitti && test && test.ss === ss && !ss.sonuc) soyleDegerlendir(s, []); };
+      ss.durum = 'dinliyor'; testlerCiz();
+      t.start();
+    } catch (e) { ss.durum = 'hata'; tanima = null; testlerCiz(); }
+  }
+  /* Tanınan seçeneklerden biri kelimeyle (küçük yazım farkıyla) uyuşuyorsa doğru. */
+  function soyleUyar(w, alt) {
+    return alt.some(function (a) {
+      return a.split(/\s+/).concat([a]).some(function (p) { var r = yazimDegerlendir(w, p.replace(/[.,!?]/g, '')); return r.tip === 'dogru' || r.tip === 'yazim'; });
+    });
+  }
+  function soyleDegerlendir(s, alt) {
+    if (!test || !test.ss || test.ss.sonuc || test.sorular[test.i] !== s) return;
+    var ss = test.ss; ss.deneme++; ss.duyulan = alt.filter(Boolean);
+    if (soyleUyar(s.w, ss.duyulan)) { soyleSonuc({ ok: true, duyulan: ss.duyulan[0] || '' }); return; }
+    if (ss.deneme >= 3) { soyleSonuc({ ok: false, duyulan: ss.duyulan[0] || '' }); return; }
+    ss.durum = 'anlasilmadi'; testlerCiz();
+  }
+  function soyleSonuc(r) {
+    if (!test || !test.ss || test.ss.sonuc) return;
+    tanimaDurdur();
+    var s = test.sorular[test.i];
+    test.ss.sonuc = r || { atla: true };
+    if (!r) { test.atlanan = (test.atlanan || 0) + 1; test.cevap = 0; }
+    else { test.cevap = r.ok ? 1 : 0; if (r.ok) test.dogru++; else if (test.yanlislar.indexOf(s.w.id) < 0) test.yanlislar.push(s.w.id); }
+    testlerCiz();
+  }
   function cevapla(i) {
     if (!test || test.cevap !== null) return;
-    if (TESTLER[test.sorular[test.i].ty].yazili) return;
+    if (TESTLER[test.sorular[test.i].ty].yazili || TESTLER[test.sorular[test.i].ty].soylemeli) return;
     var s = test.sorular[test.i];
     test.cevap = i;
     if (i === s.o.d) test.dogru++; else if (test.yanlislar.indexOf(s.w.id) < 0) test.yanlislar.push(s.w.id);
     testlerCiz();
   }
   function testSonuCiz(kok) {
+    var sayilanN = test.sorular.length - (test.atlanan || 0);
     if (!test.kayitli) {
-      state.tests.push({ d: bugun(), ty: test.ty, n: test.sorular.length, ok: test.dogru });
+      tanimaDurdur();
+      if (sayilanN > 0) state.tests.push({ d: bugun(), ty: test.ty, n: sayilanN, ok: test.dogru });
       if (state.tests.length > 500) state.tests = state.tests.slice(-500);
       test.kayitli = true; kaydet();
     }
     var g = bugun();
     var calisilan = test.yanlislar.filter(function (id) { return state.cards[id] && state.cards[id].due > g; });
-    var kutu = h('div', { class: 'kutu' }, h('h2', null, 'Sonuç: ' + test.dogru + '/' + test.sorular.length),
-      h('p', null, 'Başarı: %' + Math.round(100 * test.dogru / test.sorular.length)));
+    var kutu = h('div', { class: 'kutu' }, h('h2', null, 'Sonuç: ' + test.dogru + '/' + sayilanN),
+      h('p', null, sayilanN ? 'Başarı: %' + Math.round(100 * test.dogru / sayilanN) : 'Bütün soruları geçtin; puan yok.'),
+      test.atlanan ? h('p', { class: 'cok-kucuk ikincil' }, test.atlanan + ' soruyu geçtin, puana girmedi.') : null,
+      test.ty === 'yoklama' ? h('p', { class: 'kucuk' }, test.dogru === sayilanN ? 'Birkaç gün sonra da hatırladın: bu kelimeler oturuyor.' : 'Unuttuğun kelimeler birkaç gün içinde silinmeye başlamış; aşağıdan bugünkü tekrara ekleyebilirsin.') : null);
     if (test.yanlislar.length) {
       ekle(kutu, h('p', { class: 'kucuk' }, 'Yanlış yaptığın kelimeler: ' + test.yanlislar.map(function (id) { return BY_ID[id].w; }).join(', ')));
       if (!calisilan.length) ekle(kutu, h('p', { class: 'cok-kucuk' }, 'Bu kelimeler zaten bugünkü tekrarında.'));
@@ -1606,6 +1777,10 @@
     if (haftaGunu(g) === 0) m.push({ tur: 'test', ad: 'Haftalık karışık kelime testi (20 soru)', n: 20, kaynak: 'calisilan' });
     else if (f.no === 3) m.push({ tur: 'test', ad: 'Unuttuğun kelimelerden test (10 soru)', n: 10, kaynak: 'zor' });
     else m.push({ tur: 'test', ad: 'Kelime testi (10 soru)', n: 10, kaynak: 'calisilan' });
+    if (g === bugun()) {
+      var yk = yoklamaAdaylari(g), yy = state.tests.some(function (t) { return t.d === g && t.ty === 'yoklama'; });
+      if (yy || yk.length >= YOKLAMA_EN_AZ) m.push({ tur: 'yoklama', ad: 'Habersiz yoklama: birkaç gün önce öğrendiğin ' + (yy ? '' : yk.length + ' ') + 'kelime' });
+    }
     if (OKUMA.parcalar.length) {
       var sb = g === bugun() ? siradaki(bolumler()) : null, shk = sb ? hikayeBul(sb.id) : null;
       m.push({ tur: 'parca', ad: shk ? 'Hikâye: ' + shk.ad + ' (' + (shk.bolumler.indexOf(sb) + 1) + '/' + shk.bolumler.length + ')' : 'Bir okuma' });
@@ -1618,7 +1793,29 @@
     return { faz: f, maddeler: m };
   }
   function gunTestleri(g, tip) {
-    return state.tests.filter(function (t) { return t.d === g && (tip === 'bolum' ? t.ty === 'bolum' : tip === 'karma' ? t.ty === 'gunkarma' : t.ty !== 'bolum' && t.ty !== 'deneme' && t.ty !== 'kok' && t.ty !== 'gunkarma'); });
+    return state.tests.filter(function (t) { return t.d === g && (tip === 'bolum' ? t.ty === 'bolum' : tip === 'karma' ? t.ty === 'gunkarma' : !GUN_TEST_DISI[t.ty]); });
+  }
+  // Kelime testi adımını tamamlamayan kayıtlar: kendi adımı olanlar, kart tekrarındaki yazma ve dağarcık tahmini.
+  var GUN_TEST_DISI = { bolum: 1, deneme: 1, kok: 1, gunkarma: 1, yazma: 1, yoklama: 1, dagarcik: 1 };
+  /* Habersiz yoklama: 2–7 gün önce ilk kez görülen, bugün tekrarı olmayan kelimeler (gün tohumuyla karışık, en çok 5). */
+  var YOKLAMA_EN_AZ = 3, YOKLAMA_EN_COK = 5;
+  function gunKaristir(dizi, g) {
+    function hs(x) { var t = g * 31 + 7; for (var i = 0; i < x.length; i++) t = (t * 33 + x.charCodeAt(i)) % 1000003; return t; }
+    return dizi.map(function (w) { return [hs(w.id), w]; }).sort(function (a, b) { return a[0] - b[0]; }).map(function (x) { return x[1]; });
+  }
+  function yoklamaAdaylari(g) {
+    var uy = WORDS.filter(function (w) {
+      var k = state.cards[w.id];
+      return k && typeof k.first === 'number' && g - k.first >= 2 && g - k.first <= 7 && k.due > g && yazilabilir(w);
+    });
+    return gunKaristir(uy, g).slice(0, YOKLAMA_EN_COK);
+  }
+  function yoklamaBaslat() {
+    var g = bugun(), ad = yoklamaAdaylari(g);
+    if (!ad.length) { bildir('Şu an yoklanacak kelime yok.'); return; }
+    var sorular = ad.map(function (w) { var q = TESTLER.yoklama.kur(w); q.ty = 'yoklama'; return q; });
+    test = { ty: 'yoklama', sorular: sorular, i: 0, dogru: 0, yanlislar: [], cevap: null, gunluk: true };
+    sekmeGit('testler');
   }
   /* Bir madde o gün yapıldı mı? Bugün için canlı duruma, geçmiş günler için kayıtlara bakar. */
   function maddeYapildi(md, g, bugunMu) {
@@ -1629,6 +1826,7 @@
       case 'test': return gunTestleri(g, 'test').length > 0;
       case 'bolum': return gunTestleri(g, 'bolum').length > 0;
       case 'karma': return gunTestleri(g, 'karma').length > 0;
+      case 'yoklama': return state.tests.some(function (t) { return t.d === g && t.ty === 'yoklama'; });
       case 'deneme': return state.exams.some(function (e) { return e.d === g; });
       case 'inceleme': return !!(state.daily[g] && state.daily[g].i);
       case 'ders':
@@ -1666,6 +1864,7 @@
           dugme = h('button', { type: 'button', class: vade.length ? 'btn' : 'btn ana', id: 'yeni-basla', onclick: function () { oturumBaslat('yeni'); } }, 'Yeni kelimeleri öğren (' + yeni.length + ')');
           alt = h('p', { class: 'cok-kucuk' }, 'Bugünkü grup: ' + yeni.map(function (w) { return w.w; }).join(', '));
         } else if (md.tur === 'test') dugme = h('button', { type: 'button', class: 'btn', id: 'adim-test', onclick: function () { gunlukTestBaslat(md); } }, 'Testi başlat');
+        else if (md.tur === 'yoklama') dugme = h('button', { type: 'button', class: 'btn', id: 'adim-yoklama', onclick: yoklamaBaslat }, 'Yoklamaya başla');
         else if (md.tur === 'ders') dugme = h('button', { type: 'button', class: 'btn', id: 'adim-ders', onclick: function () { var s = siradaki(DERSLER); if (s) dersAc(s.id); else { acikDers = null; sekmeGit('dersler'); } } }, 'Dersi aç');
         else if (md.tur === 'parca') dugme = h('button', { type: 'button', class: 'btn', id: 'adim-parca', onclick: function () { var b = siradaki(bolumler()), s = siradaki(OKUMA.parcalar); if (b) bolumAc(b.id); else if (s) parcaAc(s.id); else { acikBolum = null; sekmeGit('hikaye'); } } }, 'Oku');
         else if (md.tur === 'bavul') dugme = h('button', { type: 'button', class: 'btn', id: 'adim-bavul', onclick: bavulBaslat }, 'Bana sor (' + bavulVakti().length + ')');
@@ -2192,7 +2391,8 @@
         h('li', null, 'Cevabı görmeden önce anlamını gerçekten aklından söyle. Sadece bakıp geçmek işe yaramaz.'),
         h('li', null, 'Notu dürüst ver: unuttuysan “Tekrar”. Program aralıkları buna göre kurar.'),
         h('li', null, 'Bazı tekrarlarda Türkçe anlamı görüp İngilizcesini yazarsın. Burada doğru mu yanlış mı sen değil site karar verir: yanlışsa yalnız “Tekrar”, küçük yazım hatasında en çok “Zor” seçilebilir. Ayarlardan kapatılabilir.'),
-        h('li', null, 'Testler sekmesinde “Dinle-yaz” (kelimeyi dinleyip yazarsın; tarayıcında ses varsa görünür) ve “Resimden kelime” (çizime bakıp İngilizcesini yazarsın) türleri var. Bunlar kartların tekrar zamanını değiştirmez.')),
+        h('li', null, 'Testler sekmesinde “Dinle-yaz” (kelimeyi dinleyip yazarsın; tarayıcında ses varsa görünür) ve “Resimden kelime” (çizime bakıp İngilizcesini yazarsın) türleri var. Tarayıcın konuşmayı tanıyorsa “Sesli telaffuz” da çıkar: kelimeyi dinler, kendin söylersin. Bunlar kartların tekrar zamanını değiştirmez.'),
+        h('li', null, 'Bugün’de bazen “Habersiz yoklama” adımı çıkar: birkaç gün önce öğrendiğin kelimelerden birkaçının İngilizcesini yazarsın. Testler’deki “Kaç kelime biliyorum?” listenin ne kadarını bildiğini tahmin eder.')),
       h('h3', null, 'Plan ve denemeler'),
       h('ul', null,
         h('li', null, '“Bugün” ekranındaki adımları sırayla yap; Plan sekmesi sınava kadar her günü gösterir.'),
@@ -2861,7 +3061,7 @@
     TESTLER: TESTLER, soruUret: soruUret, kokSorulari: kokSorulari, yeniGrupSec: yeniGrupSec, vadesiGelenler: vadesiGelenler,
     notla: notla, yedekKodu: yedekKodu, yedekCoz: yedekCoz, birlestir: birlestir, okuma: function () { return OKUMA; }, bolumler: bolumler, bavulVakti: bavulVakti, dersler: function () { return DERSLER; }, dersAc: dersAc, durumTemizle: durumTemizle, yakin: yakin, cakisir: cakisir, sonYedek: sonYedek, yedekHatirlatma: yedekHatirlatma, cumleCeldiricileri: cumleCeldiricileri, ekOf: ekOf, tanitimGerekli: tanitimGerekli, yapiTuru: yapiTuru, anaIslev: anaIslev,
     bugun: bugun, gunNo: gunNo, sekmeAc: sekmeAc, gunPlani: gunPlani, gunDurumu: gunDurumu, denemeler: function () { return DENEMELER; },
-    sinav: function () { return sinav; }, alistirma: function () { return alistirma; }, setTemizle: setTemizle, denemeDogru: denemeDogru, zamanlayiciDurdur: zamanlayiciDurdur, oturum: function () { return oturum; }, test: function () { return test; }, baglacSorusu: baglacSorusu, baglacGrubu: baglacGrubu, PILOT: PILOT, KONTROL: KONTROL, RESIMLI: RESIMLI, yazimDegerlendir: yazimDegerlendir, yazarakMi: yazarakMi, harfFarki: harfFarki, yazilabilir: yazilabilir
+    sinav: function () { return sinav; }, alistirma: function () { return alistirma; }, setTemizle: setTemizle, denemeDogru: denemeDogru, zamanlayiciDurdur: zamanlayiciDurdur, oturum: function () { return oturum; }, test: function () { return test; }, baglacSorusu: baglacSorusu, baglacGrubu: baglacGrubu, PILOT: PILOT, KONTROL: KONTROL, RESIMLI: RESIMLI, yazimDegerlendir: yazimDegerlendir, yazarakMi: yazarakMi, harfFarki: harfFarki, yazilabilir: yazilabilir, dagarcik: function () { return dagarcik; }, dagarcikHesap: dagarcikHesap, DG_UYDURMA: DG_UYDURMA, yoklamaAdaylari: yoklamaAdaylari, soyleUyar: soyleUyar, tanimaVar: tanimaVar
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur); else kur();

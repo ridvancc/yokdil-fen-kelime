@@ -367,3 +367,7 @@ img.kapak { object-fit: cover; }
 .not-btn.onerilen { box-shadow: 0 0 0 3px var(--ana-acik); border-width: 2px; }
 .not-btn:disabled { opacity: .35; cursor: not-allowed; }
 @media (max-width: 420px) { .yazma-form { flex-direction: column; } .yazma-form .btn { min-height: 48px; } }
+/* Sesli telaffuz, habersiz yoklama, dağarcık tahmini (30 Ara) */
+.soru-kelime { font-size: 1.6rem; font-weight: 600; margin: 10px 0 6px; overflow-wrap: anywhere; }
+.buyuk { font-size: 1.15rem; }
+.satir.ikili > .btn { flex: 1 1 0; min-height: 48px; }
