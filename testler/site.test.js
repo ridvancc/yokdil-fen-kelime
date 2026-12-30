@@ -352,6 +352,12 @@ function oturumBitir(s, notSec) {
     return kotu;
   }).map(function (ww) { return ww.w; });
   dogrula(kucukYazi.length === 0, 'resimlerdeki yazılar telefonda okunacak boyda (en az 8), gizli yazı yok' + (kucukYazi.length ? ': ' + kucukYazi.join(', ') : ''));
+  var aracSirasi = []; cizim.replace(/\('([a-z]+_[a-z]+)', [a-z_]+\)/g, function (m, id) { aracSirasi.push(id); return m; });
+  var bolumSirasi = (cizim.match(/\] \+ (RESIMLER_30[A-Z](?: \+ RESIMLER_30[A-Z])*)/) || ['', ''])[1].split(' + ');
+  var bolumler = {}; cizim.replace(/^(RESIMLER_30[A-Z]) = \[([\s\S]*?)^\]/gm, function (m, ad, ic) { bolumler[ad] = (ic.match(/'[a-z]+_[a-z]+'/g) || []).map(function (x) { return x.slice(1, -1); }); return m; });
+  var ilk = cizim.slice(cizim.indexOf('RESIMLER = ['), cizim.indexOf('] + RESIMLER_30')).match(/'[a-z]+_[a-z]+'/g).map(function (x) { return x.slice(1, -1); });
+  var aracListe = bolumSirasi.reduce(function (a, ad) { return a.concat(bolumler[ad] || ['?' + ad]); }, ilk);
+  dogrula(aracListe.length === s12.Y.RESIMLI.length && aracListe.every(function (id, i) { return s12.Y.RESIMLI[i] === id; }), 'çizim aracındaki resim sırası uygulamadaki RESIMLI sırasıyla aynı (' + aracListe.length + ')');
   var adlar = {}; resimliler.forEach(function (ww) { adlar[ww.w] = (adlar[ww.w] || 0) + 1; });
   dogrula(Object.keys(adlar).every(function (k) { return adlar[k] === 1; }), 'iki resimli kelime aynı dosya adını paylaşmıyor');
   dogrula(s12.Y.KONTROL.every(function (id) { var ww = s12.Y.kelimeler().find(function (x) { return x.id === id; }); return !fs.existsSync(path.join(SITE, 'resimler', 'kelime', ww.w + '.svg')) && !fs.existsSync(path.join(SITE, 'resimler', ww.w + '.svg')); }), 'denemenin resimsiz 20 kelimesinin hiçbir yerde resmi yok');

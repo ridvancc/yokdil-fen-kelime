@@ -98,7 +98,12 @@
     'accordingly_adv', 'significant_adj', 'relatively_adv', 'role_n', 'analyse_v', 'adopt_v', 'verify_v', 'vary_v',
     'threat_n', 'substantial_adj', 'solvent_term', 'soluble_adj', 'scale_n', 'recover_v', 'readily_adv', 'purpose_n',
     'proportion_n', 'predator_term', 'persist_v', 'nutrient_term', 'merely_adv', 'mechanism_n', 'investigate_v', 'hypothesis_n',
-    'humid_adj', 'extensive_adj', 'enable_v', 'abundant_adj', 'assess_v', 'exploit_v'];
+    'humid_adj', 'extensive_adj', 'enable_v', 'abundant_adj', 'assess_v', 'exploit_v',
+    // 30 Ara 14:00: 30 kelime daha (durum, değişim, güvenlik, canlılar)
+    'apply_v', 'tolerate_v', 'tendency_n', 'temporary_adj', 'symptom_term', 'stable_adj', 'restore_v', 'regulate_v',
+    'property_n', 'prone_adj', 'primary_adj', 'preserve_v', 'variable_n', 'support_v', 'obstacle_n', 'hinder_v',
+    'negligible_adj', 'fragile_adj', 'durable_adj', 'identical_adj', 'distribute_v', 'isolate_v', 'indicate_v', 'mitigate_v',
+    'metabolism_term', 'ecosystem_term', 'hazardous_adj', 'exception_n', 'potential_adj', 'precaution_n'];
   var RESIMLI_SET = {}; RESIMLI.forEach(function (id) { if (!KONTROL_SET[id] && !PILOT_SET[id]) RESIMLI_SET[id] = 1; });
 
   var TUR_AD = { v: 'fiil', adj: 'sıfat', adv: 'zarf', n: 'isim', conj: 'bağlaç', prep: 'edat kalıbı', phr: 'deyimsel fiil', term: 'bilim terimi' };
