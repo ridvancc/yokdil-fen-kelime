@@ -1228,8 +1228,40 @@ function yazarakCevapla(s, id, dogru, metin) {
   dogrula(/@media \(max-width: 430px\) \{\s*\.alt-sekme \{[^}]*\}\s*\.alt-sekme button \{[^}]*min-width: 0[^}]*font-size: 13px/.test(CSS), 'dar ekranda alt sekme düğmeleri küçülebiliyor (Okuma’nın 4 düğmesi 375 px’e sığar)');
   dogrula(/\.sinav-ust \{ top: calc\(52px \+ max\(8px, env\(safe-area-inset-top\)\)\)/.test(CSS), 'deneme süre çubuğu çentikli telefonda başlığın altında kalmıyor');
 
+  bolum('Arayüz 3: Plan’da gelecek günler, kılavuzda resim/ses ve ölçüm bölümleri, yarınki tekrar sayısı');
+  var s51 = ac({ saat: '2026-12-27T20:00' }); await bekle();
+  s51.Y.sekmeAc('plan');
+  var gunler51 = Array.prototype.map.call(s51.d.querySelectorAll('#plan .plan-gun'), function (x) { return x.textContent; });
+  var bugun51 = gunler51.filter(function (x) { return /27 Aralık/.test(x); })[0] || '', yarin51 = gunler51.filter(function (x) { return /28 Aralık/.test(x); })[0] || '';
+  dogrula(/Temel dersler: bugün 2 ders \(0\/2\)/.test(bugun51), 'Plan’da bugünün satırı “bugün 2 ders (0/2)” diyor');
+  dogrula(/Temel dersler: 2 ders/.test(yarin51) && !/bugün 2 ders|0\/2/.test(yarin51), 'Plan’da gelecek gün “bugün” ve 0/2 yazmıyor: ' + yarin51.slice(0, 60));
+  dogrula((s51.metin('#plan').match(/geç başvuru/g) || []).length === 1, 'Plan’da başvuru tarihleri bir kez yazılı');
+  s51.bas('#btn-kilavuz');
+  var h3_51 = Array.prototype.map.call(s51.d.querySelectorAll('#modal-icerik h3'), function (x) { return x.textContent; });
+  dogrula(h3_51.indexOf('Resim ve ses') >= 0 && h3_51.indexOf('Site bildiğini nasıl ölçer?') >= 0 && h3_51[0] === 'Her gün', 'kılavuzda Resim ve ses, Site bildiğini nasıl ölçer? bölümleri');
+  var olc51 = s51.d.querySelectorAll('#modal-icerik h3')[2].nextElementSibling;
+  dogrula(olc51 && /İngilizcesini yazarsın/.test(olc51.textContent) && /Habersiz yoklama/.test(olc51.textContent) && /Kaç kelime biliyorum/.test(olc51.textContent), 'ölçüm maddeleri kendi bölümünde');
+  s51.bas('#modal-kapat');
+  s51.Y.sekmeAc('ilerleme');
+  dogrula(/Sesli telaffuz testlerinin kullandığı/.test(s51.metin('#ilerleme')), 'Telaffuz ayarının açıklaması var');
+  s51.Y.sekmeAc('bugun');
+  dogrula(/Şu ana göre yarın tekrar yok\./.test(s51.metin('#yarin-tekrar')), 'kartsız kullanıcıda yarın tekrar yok');
+  var s52 = ac({ saat: '2026-12-28T20:00' }); await bekle();
+  for (var i52 = 0; i52 < 6 && s52.var_('#tanitim-gec'); i52++) s52.bas('#tanitim-gec');
+  var bas52 = Array.prototype.filter.call(s52.d.querySelectorAll('#bugun button'), function (x) { return /Yeni kelimeleri öğren/.test(x.textContent); })[0];
+  if (bas52) bas52.click();
+  oturumBitir(s52, function () { return 3; });
+  if (s52.var_('#ozet-don')) s52.bas('#ozet-don');
+  s52.Y.sekmeAc('plan'); s52.Y.sekmeAc('bugun');
+  var n52 = Object.keys(s52.Y.durum().cards).length;
+  dogrula(n52 >= 10 && new RegExp('yarın ' + n52 + ' tekrar').test(s52.metin('#yarin-tekrar')), 'öğrenilen kelimeler yarının tekrarında sayılıyor (' + n52 + '): ' + s52.metin('#yarin-tekrar').slice(-40));
+  var depo52 = {}; for (var k52 = 0; k52 < s52.w.localStorage.length; k52++) { var a52 = s52.w.localStorage.key(k52); depo52[a52] = s52.w.localStorage.getItem(a52); }
+  var s53 = ac({ saat: '2026-12-30T20:00', depo: depo52 }); await bekle(); await bekle();
+  s53.Y.sekmeAc('bugun');
+  dogrula(new RegExp('yarın ' + n52 + ' tekrar').test(s53.metin('#yarin-tekrar')), 'dünden kalan gecikmiş tekrarlar yarına sayılıyor (önce 0 yazıyordu)');
+
   // 15. Çağrı hataları
-  var toplamHata = [s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s12b, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31, s32, s33, s34, s35, s36, s37, s38, s39, s40, s41, s42, s47, s49, s50].reduce(function (a, x) { return a.concat(x.hata); }, []);
+  var toplamHata = [s51, s52, s53, s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s12b, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31, s32, s33, s34, s35, s36, s37, s38, s39, s40, s41, s42, s47, s49, s50].reduce(function (a, x) { return a.concat(x.hata); }, []);
   dogrula(toplamHata.length === 0, 'hiçbir sayfada JavaScript hatası yok: ' + toplamHata.slice(0, 3).join(' | '));
 
   console.log('\n' + gecen + ' kontrol geçti, ' + kalan + ' kontrol kaldı.');

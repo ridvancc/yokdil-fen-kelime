@@ -644,8 +644,9 @@
         p.push(' Son iki haftayı yalnız tekrara ayırmak için günde ' + gerek + ' yeni kelime gerekir.');
       }
     }
-    var yarin = Object.keys(state.cards).filter(function (id) { return BY_ID[id] && state.cards[id].due === g + 1; }).length;
-    return h('p', { class: 'kucuk ikincil' }, p.join(''), ' Yarın ' + yarin + ' tekrar var.');
+    // Bugün yapılmayan gecikmiş tekrarlar yarına kalır; onlar da sayılır.
+    var yarin = Object.keys(state.cards).filter(function (id) { return BY_ID[id] && state.cards[id].due <= g + 1; }).length;
+    return h('p', { class: 'kucuk ikincil', id: 'yarin-tekrar' }, p.join(''), yarin ? ' Şu ana göre yarın ' + yarin + ' tekrar var.' : ' Şu ana göre yarın tekrar yok.');
   }
   // İlk açılış tanıtımı: kart yokken ve tanıtım kapatılmamışken Bugün ekranının başında üç adım.
   var TANITIM_ANAHTAR = ANAHTAR + '-tanitim', tanitimAdim = 0;
@@ -1723,7 +1724,7 @@
       ayarSatiri('Son 2 hafta yalnız tekrar', anahtar('reviewOnly'), tarihYaz(YALNIZ_TEKRAR, true) + ' gününden sonra yeni kelime verilmez.'),
       ayarSatiri('Kendi cümleni yaz', anahtar('sentencePrompt'), 'Oturmuş kelimelerde arada bir kendi cümleni yazman istenir.'),
       ayarSatiri('Yazarak hatırlama', anahtar('yazarak'), 'Daha önce görülmüş kelimelerin tekrarlarında, ikide bir, Türkçe anlamı görüp İngilizcesini yazarsın. Doğru mu yanlış mı sen değil site karar verir.'),
-      ayarSatiri('Telaffuz', ses, null), silKap);
+      ayarSatiri('Telaffuz', ses, '🔊 düğmesinin, Dinle-yaz ve Sesli telaffuz testlerinin kullandığı İngilizce söyleyiş.'), silKap);
   }
 
   // ---------- Çalışma planı (28 Şubat 2027'ye kadar gün gün) ----------
@@ -1809,7 +1810,8 @@
       var sd = g === bugun() ? siradaki(DERSLER) : null, dh = gunDersHedefi(g);
       var dy = DERSLER.filter(function (x) { return state.done[x.id] === g; }).length;
       m.push({ tur: 'ders', hedef: dh, ad: dh > 1
-        ? 'Temel dersler: bugün ' + dh + ' ders (' + Math.min(dy, dh) + '/' + dh + ')' + (sd ? ', sıradaki: ' + sd.baslik : '')
+        ? (g > bugun() ? 'Temel dersler: ' + dh + ' ders' // gelecek günde "bugün" ve 0/2 yazmaz
+          : 'Temel dersler: ' + (g === bugun() ? 'bugün ' : '') + dh + ' ders (' + Math.min(dy, dh) + '/' + dh + ')') + (sd ? ', sıradaki: ' + sd.baslik : '')
         : (sd ? 'Temel ders: ' + sd.baslik : 'Bir temel ders') });
     }
     if (g < YALNIZ_TEKRAR) m.push({ tur: 'yeni', ad: state.settings.newPerDay + ' yeni kelime' });
@@ -1950,8 +1952,8 @@
         h('li', null, h('b', null, tarihYaz(DENEME1_GUN) + ' Pazar: '), 'Deneme 1 (80 soru, 180 dakika). Ertesi gün yanlışları incele.'),
         h('li', null, h('b', null, 'Pekiştirme (' + tarihYaz(DENEME1_GUN + 1) + '–' + tarihYaz(YALNIZ_TEKRAR - 1) + '): '), 'yeni kelime sürer, bölüm alıştırması 10 soruya çıkar.'),
         h('li', null, h('b', null, 'Son iki hafta (' + tarihYaz(YALNIZ_TEKRAR) + '–' + tarihYaz(SINAV - 1) + '): '), 'yeni kelime yok; tekrar, unuttuğun kelimeler ve bölüm alıştırması. ' + tarihYaz(DENEME2_GUN) + ' Pazar Deneme 2.'),
-        h('li', null, h('b', null, tarihYaz(SINAV, true) + ' Pazar: '), 'sınav. Sonuçlar ' + tarihYaz(SONUC, true) + '.')),
-      h('p', { class: 'cok-kucuk' }, 'Başvuru ' + tarihYaz(BASVURU1) + '–' + tarihYaz(BASVURU2, true) + ', geç başvuru ' + tarihYaz(GEC_BASVURU) + '. Tarihleri ÖSYM\'den kontrol et.'));
+        h('li', null, h('b', null, tarihYaz(SINAV, true) + ' Pazar: '), 'sınav. Sonuçlar ' + tarihYaz(SONUC, true) + '.')));
+    // Başvuru tarihleri yukarıdaki sınav kutusunda; ikinci kez yazılmaz.
     ekle(kok, bilgi);
     // Haftalar: pazartesiden pazara
     var ilk = Math.min(g, PLAN_BAS), basla = ilk - ((haftaGunu(ilk) + 6) % 7), son = SINAV;
@@ -2428,7 +2430,13 @@
         h('li', null, 'Önce “Bugün” bölümündeki tekrarları bitir. Tekrarlar yeni kelimeden önemlidir.'),
         h('li', null, 'Sonra yeni kelimeleri öğren. Yeni kelime önce bir kez tanıtılır, birkaç kart sonra senden hatırlaman istenir.'),
         h('li', null, 'Cevabı görmeden önce anlamını gerçekten aklından söyle. Sadece bakıp geçmek işe yaramaz.'),
-        h('li', null, 'Notu dürüst ver: unuttuysan “Tekrar”. Program aralıkları buna göre kurar.'),
+        h('li', null, 'Notu dürüst ver: unuttuysan “Tekrar”. Program aralıkları buna göre kurar.')),
+      h('h3', null, 'Resim ve ses'),
+      h('ul', null,
+        h('li', null, 'Resimli kartta önce resme bak ve anlamı resimden çıkarmaya çalış; resim, kelimenin anlattığı olayı veya önce/sonra değişimini gösterir. Resim yalnız yardımcıdır, kelimeyi resimsiz de hatırlamaya çalış.'),
+        h('li', null, '🔊 ile kelimeyi dinle ve yüksek sesle tekrar et. Söylemek ve yazmak, yalnız tanımaktan daha kalıcıdır.')),
+      h('h3', null, 'Site bildiğini nasıl ölçer?'),
+      h('ul', null,
         h('li', null, 'Bazı tekrarlarda Türkçe anlamı görüp İngilizcesini yazarsın. Burada doğru mu yanlış mı sen değil site karar verir: yanlışsa yalnız “Tekrar”, küçük yazım hatasında en çok “Zor” seçilebilir. Ayarlardan kapatılabilir.'),
         h('li', null, 'Testler sekmesinde “Dinle-yaz” (kelimeyi dinleyip yazarsın; tarayıcında ses varsa görünür) ve “Resimden kelime” (çizime bakıp İngilizcesini yazarsın) türleri var. Tarayıcın konuşmayı tanıyorsa “Sesli telaffuz” da çıkar: kelimeyi dinler, kendin söylersin. Bunlar kartların tekrar zamanını değiştirmez.'),
         h('li', null, 'İlerleme’deki “Ölçülen bilgi” kutusu, sitenin doğru/yanlış kararı verdiği yazılı ve sesli ölçümleri kendi puanınla hatırlama oranının yanında gösterir.'),
