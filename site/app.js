@@ -103,8 +103,15 @@
     'apply_v', 'tolerate_v', 'tendency_n', 'temporary_adj', 'symptom_term', 'stable_adj', 'restore_v', 'regulate_v',
     'property_n', 'prone_adj', 'primary_adj', 'preserve_v', 'variable_n', 'support_v', 'obstacle_n', 'hinder_v',
     'negligible_adj', 'fragile_adj', 'durable_adj', 'identical_adj', 'distribute_v', 'isolate_v', 'indicate_v', 'mitigate_v',
-    'metabolism_term', 'ecosystem_term', 'hazardous_adj', 'exception_n', 'potential_adj', 'precaution_n'];
+    'metabolism_term', 'ecosystem_term', 'hazardous_adj', 'exception_n', 'potential_adj', 'precaution_n',
+    // 31 Ara 00:08: bağlaçlar ve sık kelimeler (dosya adı kimlikten: so-that.svg)
+    'as_conj', 'because_conj', 'unless_conj', 'although_conj', 'so-that_conj', 'since_conj', 'such-as_conj', 'despite_conj',
+    'until_conj', 'once_conj', 'while_conj', 'emission_n', 'yet_conj', 'considerable_adj', 'obtain_v', 'whether_conj',
+    'rather-than_conj', 'rapidly_adv', 'as-a-result_conj', 'otherwise_conj', 'moreover_conj', 'provided-that_conj', 'even-though_conj', 'minute_adj',
+    'in-order-to_conj', 'instead_conj', 'because-of_conj', 'according-to_prep', 'largely_adv', 'gradually_adv'];
   var RESIMLI_SET = {}; RESIMLI.forEach(function (id) { if (!KONTROL_SET[id] && !PILOT_SET[id]) RESIMLI_SET[id] = 1; });
+  // Kelime resminin dosya adı kimlikten gelir (so-that_conj → so-that.svg): boşluklu kelimelerde de geçerli bir ad olur.
+  function resimAd(w) { return w.id.replace(/_[a-z]+$/, ''); }
 
   var TUR_AD = { v: 'fiil', adj: 'sıfat', adv: 'zarf', n: 'isim', conj: 'bağlaç', prep: 'edat kalıbı', phr: 'deyimsel fiil', term: 'bilim terimi' };
   var KAT_AD = { fiil: 'Fiiller', sifat: 'Sıfatlar', isim: 'İsimler', zarf: 'Zarflar', baglac: 'Bağlaçlar', edat: 'Edat kalıpları', phrasal: 'Deyimsel fiiller', terim: 'Bilim terimleri' };
@@ -579,7 +586,7 @@
     if (PILOT_SET[w.id] && state.settings.pilot) {
       parcalar.push(h('div', { class: 'resim' }, h('img', { src: 'resimler/' + w.w + '.svg', alt: w.w + ' için açıklayıcı çizim', width: 360, height: 180, loading: 'lazy' })));
     } else if (RESIMLI_SET[w.id] && state.settings.kelimeResim) {
-      parcalar.push(h('div', { class: 'resim' }, h('img', { src: 'resimler/kelime/' + w.w + '.svg', alt: w.w + ' için açıklayıcı çizim', width: 360, height: 180, loading: 'lazy' })));
+      parcalar.push(h('div', { class: 'resim' }, h('img', { src: 'resimler/kelime/' + resimAd(w) + '.svg', alt: w.w + ' için açıklayıcı çizim', width: 360, height: 180, loading: 'lazy' })));
     }
     if (w.syn.length) parcalar.push(alan('Eş anlamlılar', h('span', { lang: 'en' }, w.syn.join(', '))));
     parcalar.push(alan('Örnek', [ornekCumle(w), h('p', { class: 'ceviri' }, w.extr)]));
@@ -1121,7 +1128,7 @@
       uygun: function (w) { return !!RESIMLI_SET[w.id] && yazilabilir(w); },
       kur: function (w) {
         var bas = yazimNormal(basKelime(w.w));
-        return { soru: [h('div', { class: 'resim' }, h('img', { src: 'resimler/kelime/' + w.w + '.svg', alt: 'Kelimesi sorulan çizim', width: 360, height: 180 })),
+        return { soru: [h('div', { class: 'resim' }, h('img', { src: 'resimler/kelime/' + resimAd(w) + '.svg', alt: 'Kelimesi sorulan çizim', width: 360, height: 180 })),
           h('p', { class: 'soru-cumle', id: 'yazili-soru' }, 'Bu çizim hangi ' + TUR_AD[w.pos] + '? İngilizcesini yaz (' + bas.replace(/ /g, '').length + ' harf).')],
           w: w };
       } },
@@ -3232,7 +3239,7 @@
     TESTLER: TESTLER, soruUret: soruUret, kokSorulari: kokSorulari, yeniGrupSec: yeniGrupSec, vadesiGelenler: vadesiGelenler,
     notla: notla, yedekKodu: yedekKodu, yedekCoz: yedekCoz, birlestir: birlestir, okuma: function () { return OKUMA; }, bolumler: bolumler, bavulVakti: bavulVakti, dersler: function () { return DERSLER; }, dersAc: dersAc, durumTemizle: durumTemizle, yakin: yakin, cakisir: cakisir, sonYedek: sonYedek, yedekHatirlatma: yedekHatirlatma, cumleCeldiricileri: cumleCeldiricileri, ekOf: ekOf, tanitimGerekli: tanitimGerekli, yapiTuru: yapiTuru, anaIslev: anaIslev,
     bugun: bugun, gunNo: gunNo, sekmeAc: sekmeAc, gunPlani: gunPlani, gunDurumu: gunDurumu, denemeler: function () { return DENEMELER; },
-    sinav: function () { return sinav; }, alistirma: function () { return alistirma; }, setTemizle: setTemizle, denemeDogru: denemeDogru, zamanlayiciDurdur: zamanlayiciDurdur, oturum: function () { return oturum; }, test: function () { return test; }, baglacSorusu: baglacSorusu, baglacGrubu: baglacGrubu, PILOT: PILOT, KONTROL: KONTROL, RESIMLI: RESIMLI, yazimDegerlendir: yazimDegerlendir, yazarakMi: yazarakMi, harfFarki: harfFarki, yazilabilir: yazilabilir, dagarcik: function () { return dagarcik; }, dagarcikHesap: dagarcikHesap, DG_UYDURMA: DG_UYDURMA, yoklamaAdaylari: yoklamaAdaylari, soyleUyar: soyleUyar, tanimaVar: tanimaVar, kalipBul: kalipBul, secimGoster: secimGoster
+    sinav: function () { return sinav; }, alistirma: function () { return alistirma; }, setTemizle: setTemizle, denemeDogru: denemeDogru, zamanlayiciDurdur: zamanlayiciDurdur, oturum: function () { return oturum; }, test: function () { return test; }, baglacSorusu: baglacSorusu, baglacGrubu: baglacGrubu, PILOT: PILOT, KONTROL: KONTROL, RESIMLI: RESIMLI, resimAd: resimAd, yazimDegerlendir: yazimDegerlendir, yazarakMi: yazarakMi, harfFarki: harfFarki, yazilabilir: yazilabilir, dagarcik: function () { return dagarcik; }, dagarcikHesap: dagarcikHesap, DG_UYDURMA: DG_UYDURMA, yoklamaAdaylari: yoklamaAdaylari, soyleUyar: soyleUyar, tanimaVar: tanimaVar, kalipBul: kalipBul, secimGoster: secimGoster
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur); else kur();

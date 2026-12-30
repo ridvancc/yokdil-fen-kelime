@@ -334,49 +334,49 @@ function yazarakCevapla(s, id, dogru, metin) {
   // sık kelimelerin resimleri: dosyalar yerinde ve önbellekte, deneme gruplarıyla çakışmıyor, kart arkasında görünüyor, ayarla kapanıyor
   var swYazi = fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8');
   var resimliler = s12.Y.RESIMLI.map(function (id) { return s12.Y.kelimeler().find(function (x) { return x.id === id; }); });
-  dogrula(resimliler.length >= 40 && resimliler.every(function (ww) { return ww && fs.existsSync(path.join(SITE, 'resimler', 'kelime', ww.w + '.svg')) && swYazi.indexOf("'" + ww.w + "'") >= 0; }),
+  dogrula(resimliler.length >= 40 && resimliler.every(function (ww) { return ww && fs.existsSync(path.join(SITE, 'resimler', 'kelime', s12.Y.resimAd(ww) + '.svg')) && swYazi.indexOf("'" + s12.Y.resimAd(ww) + "'") >= 0; }),
     s12.Y.RESIMLI.length + ' sık kelimenin hepsi listede, resim dosyası var ve önbelleğe alınıyor');
   dogrula(s12.Y.RESIMLI.every(function (id) { return s12.Y.KONTROL.indexOf(id) < 0 && s12.Y.PILOT.indexOf(id) < 0; }), 'sık kelime resimleri denemenin iki grubuna dokunmuyor');
   var cizim = fs.readFileSync(path.join(__dirname, '..', 'araclar', 'kelime_resim_ciz.py'), 'utf8');
   dogrula(s12.Y.RESIMLI.every(function (id) { return cizim.indexOf("('" + id + "'") >= 0; }), 'çizim aracı ile uygulamadaki liste aynı');
-  dogrula(resimliler.every(function (ww) { var t = fs.readFileSync(path.join(SITE, 'resimler', 'kelime', ww.w + '.svg'), 'utf8'); return /^<svg [^>]*viewBox="0 0 240 120"/.test(t) && /aria-label="[^"]+"/.test(t) && !/<script|href=|<image/i.test(t); }), 'sık kelime resimleri aynı boyda, açıklamalı, dış bağlantısız');
+  dogrula(resimliler.every(function (ww) { var t = fs.readFileSync(path.join(SITE, 'resimler', 'kelime', s12.Y.resimAd(ww) + '.svg'), 'utf8'); return /^<svg [^>]*viewBox="0 0 240 120"/.test(t) && /aria-label="[^"]+"/.test(t) && !/<script|href=|<image/i.test(t); }), 'sık kelime resimleri aynı boyda, açıklamalı, dış bağlantısız');
   var dosyalar = fs.readdirSync(path.join(SITE, 'resimler', 'kelime')).filter(function (f) { return /\.svg$/.test(f); });
-  dogrula(dosyalar.length === resimliler.length && dosyalar.every(function (f) { return resimliler.some(function (ww) { return ww.w + '.svg' === f; }); }), 'resimler/kelime klasöründe listede olmayan resim yok (' + dosyalar.length + ')');
+  dogrula(dosyalar.length === resimliler.length && dosyalar.every(function (f) { return resimliler.some(function (ww) { return s12.Y.resimAd(ww) + '.svg' === f; }); }), 'resimler/kelime klasöründe listede olmayan resim yok (' + dosyalar.length + ')');
   var etiketCakisan = resimliler.filter(function (ww) {
-    var t = fs.readFileSync(path.join(SITE, 'resimler', 'kelime', ww.w + '.svg'), 'utf8');
+    var t = fs.readFileSync(path.join(SITE, 'resimler', 'kelime', s12.Y.resimAd(ww) + '.svg'), 'utf8');
     var ys = []; t.replace(/<text x="[^"]*" y="([\d.]+)"[^>]*>([^<]*)/g, function (m, y, ic) { if (ic.trim()) ys.push(+y); return m; });
     return ys.pop() !== 114 || ys.some(function (y) { return y > 100; });
   }).map(function (ww) { return ww.w; });
   dogrula(etiketCakisan.length === 0, 'resimlerin içindeki yazılar alttaki Türkçe etiketin üstüne binmiyor' + (etiketCakisan.length ? ': ' + etiketCakisan.join(', ') : ''));
   var okEksik = resimliler.filter(function (ww) {
-    var t = fs.readFileSync(path.join(SITE, 'resimler', 'kelime', ww.w + '.svg'), 'utf8');
+    var t = fs.readFileSync(path.join(SITE, 'resimler', 'kelime', s12.Y.resimAd(ww) + '.svg'), 'utf8');
     var eksik = false; t.replace(/url\(#([\w-]+)\)/g, function (m, id) { if (t.indexOf('id="' + id + '"') < 0) eksik = true; return m; });
     return eksik;
   }).map(function (ww) { return ww.w; });
   dogrula(okEksik.length === 0, 'resimlerdeki her ok başının tanımı var (eksik ok başı bazı tarayıcılarda çizimi bozar)' + (okEksik.length ? ': ' + okEksik.join(', ') : ''));
   var govdeler = {}; var ayniResim = []; var yanlisAd = [];
   resimliler.forEach(function (ww) {
-    var t = fs.readFileSync(path.join(SITE, 'resimler', 'kelime', ww.w + '.svg'), 'utf8');
+    var t = fs.readFileSync(path.join(SITE, 'resimler', 'kelime', s12.Y.resimAd(ww) + '.svg'), 'utf8');
     var g = t.replace(/<title>[^<]*<\/title>/, '').replace(/aria-label="[^"]*"/, '');
     if (govdeler[g]) ayniResim.push(govdeler[g] + '=' + ww.w); else govdeler[g] = ww.w;
     if (t.indexOf('aria-label="' + ww.w + ': ') < 0 || t.indexOf('<title>' + ww.w + '</title>') < 0) yanlisAd.push(ww.w);
   });
   dogrula(ayniResim.length === 0 && yanlisAd.length === 0, 'her resim kendine özgü ve açıklaması kendi kelimesiyle başlıyor' + (ayniResim.concat(yanlisAd).length ? ': ' + ayniResim.concat(yanlisAd).join(', ') : ''));
   var kucukYazi = resimliler.filter(function (ww) {
-    var t = fs.readFileSync(path.join(SITE, 'resimler', 'kelime', ww.w + '.svg'), 'utf8'); var kotu = false;
+    var t = fs.readFileSync(path.join(SITE, 'resimler', 'kelime', s12.Y.resimAd(ww) + '.svg'), 'utf8'); var kotu = false;
     t.replace(/<text [^>]*font-size="([\d.]+)"[^>]*>([^<]*)/g, function (m, b, ic) { if (ic.trim() && +b < 8) kotu = true; return m; });
     return kotu;
   }).map(function (ww) { return ww.w; });
   dogrula(kucukYazi.length === 0, 'resimlerdeki yazılar telefonda okunacak boyda (en az 8), gizli yazı yok' + (kucukYazi.length ? ': ' + kucukYazi.join(', ') : ''));
-  var aracSirasi = []; cizim.replace(/\('([a-z]+_[a-z]+)', [a-z_]+\)/g, function (m, id) { aracSirasi.push(id); return m; });
-  var bolumSirasi = (cizim.match(/\] \+ (RESIMLER_30[A-Z](?: \+ RESIMLER_30[A-Z])*)/) || ['', ''])[1].split(' + ');
-  var bolumler = {}; cizim.replace(/^(RESIMLER_30[A-Z]) = \[([\s\S]*?)^\]/gm, function (m, ad, ic) { bolumler[ad] = (ic.match(/'[a-z]+_[a-z]+'/g) || []).map(function (x) { return x.slice(1, -1); }); return m; });
-  var ilk = cizim.slice(cizim.indexOf('RESIMLER = ['), cizim.indexOf('] + RESIMLER_30')).match(/'[a-z]+_[a-z]+'/g).map(function (x) { return x.slice(1, -1); });
+  var aracSirasi = []; cizim.replace(/\('([a-z-]+_[a-z]+)', [a-z_]+\)/g, function (m, id) { aracSirasi.push(id); return m; });
+  var bolumSirasi = (cizim.match(/\] \+ (RESIMLER_3[0-9][A-Z](?: \+ RESIMLER_3[0-9][A-Z])*)/) || ['', ''])[1].split(' + ');
+  var bolumler = {}; cizim.replace(/^(RESIMLER_3[0-9][A-Z]) = \[([\s\S]*?)^\]/gm, function (m, ad, ic) { bolumler[ad] = (ic.match(/'[a-z-]+_[a-z]+'/g) || []).map(function (x) { return x.slice(1, -1); }); return m; });
+  var ilk = cizim.slice(cizim.indexOf('RESIMLER = ['), cizim.indexOf('] + RESIMLER_30')).match(/'[a-z-]+_[a-z]+'/g).map(function (x) { return x.slice(1, -1); });
   var aracListe = bolumSirasi.reduce(function (a, ad) { return a.concat(bolumler[ad] || ['?' + ad]); }, ilk);
   dogrula(aracListe.length === s12.Y.RESIMLI.length && aracListe.every(function (id, i) { return s12.Y.RESIMLI[i] === id; }), 'çizim aracındaki resim sırası uygulamadaki RESIMLI sırasıyla aynı (' + aracListe.length + ')');
-  var adlar = {}; resimliler.forEach(function (ww) { adlar[ww.w] = (adlar[ww.w] || 0) + 1; });
+  var adlar = {}; resimliler.forEach(function (ww) { adlar[s12.Y.resimAd(ww)] = (adlar[s12.Y.resimAd(ww)] || 0) + 1; });
   dogrula(Object.keys(adlar).every(function (k) { return adlar[k] === 1; }), 'iki resimli kelime aynı dosya adını paylaşmıyor');
-  dogrula(s12.Y.KONTROL.every(function (id) { var ww = s12.Y.kelimeler().find(function (x) { return x.id === id; }); return !fs.existsSync(path.join(SITE, 'resimler', 'kelime', ww.w + '.svg')) && !fs.existsSync(path.join(SITE, 'resimler', ww.w + '.svg')); }), 'denemenin resimsiz 20 kelimesinin hiçbir yerde resmi yok');
+  dogrula(s12.Y.KONTROL.every(function (id) { var ww = s12.Y.kelimeler().find(function (x) { return x.id === id; }); return !fs.existsSync(path.join(SITE, 'resimler', 'kelime', s12.Y.resimAd(ww) + '.svg')) && !fs.existsSync(path.join(SITE, 'resimler', ww.w + '.svg')); }), 'denemenin resimsiz 20 kelimesinin hiçbir yerde resmi yok');
   var s12b = ac(); await bekle();
   s12b.Y.sekmeAc('kartlar');
   var suz = s12b.d.querySelectorAll('#kartlar select')[0]; suz.value = 'resimli'; suz.dispatchEvent(new s12b.w.Event('change'));
@@ -386,6 +386,17 @@ function yazarakCevapla(s, id, dogru, metin) {
   var uretImg = s12b.d.querySelector('#modal .resim img');
   dogrula(uretImg && uretImg.getAttribute('src') === 'resimler/kelime/produce.svg', 'sık kelimenin kartında çizim görünüyor');
   s12b.bas('#modal-kapat');
+  // 31 Ara: boşluklu kelimelerin resmi kimlikten gelen adla (so that → so-that.svg)
+  var araKutu = s12b.d.querySelector('#kartlar input'); araKutu.value = 'so that'; araKutu.dispatchEvent(new s12b.w.Event('input'));
+  await new Promise(function (r) { setTimeout(r, 200); });
+  var soThatBtn = Array.prototype.filter.call(s12b.d.querySelectorAll('#kart-liste button'), function (b) { return b.querySelector('.w').textContent === 'so that'; })[0];
+  dogrula(!!soThatBtn, 'boşluklu kelime (so that) Resimli süzgecinde');
+  if (soThatBtn) { soThatBtn.click(); var stImg = s12b.d.querySelector('#modal .resim img');
+    dogrula(stImg && stImg.getAttribute('src') === 'resimler/kelime/so-that.svg' && fs.existsSync(path.join(SITE, 'resimler', 'kelime', 'so-that.svg')), 'boşluklu kelimenin kartında çizim so-that.svg adıyla görünüyor');
+    s12b.bas('#modal-kapat'); }
+  araKutu.value = ''; araKutu.dispatchEvent(new s12b.w.Event('input'));
+  await new Promise(function (r) { setTimeout(r, 200); });
+  dogrula(s12b.Y.RESIMLI.every(function (id) { return /^[a-z-]+$/.test(s12b.Y.resimAd({ id: id })); }), 'resim dosya adlarında boşluk ya da büyük harf yok');
   var sozlesme = Array.prototype.filter.call(s12b.d.querySelectorAll('#kart-liste button'), function (b) { return b.querySelector('.w').textContent === 'release'; });
   dogrula(sozlesme.length === 0, 'denemenin resimsiz kelimesi (release) Resimli süzgecine girmiyor');
   s12b.Y.durum().settings.kelimeResim = false;
@@ -994,7 +1005,7 @@ function yazarakCevapla(s, id, dogru, metin) {
   var resimUygun = K40.filter(function (w) { return T40.resim.uygun(w); });
   dogrula(resimUygun.length >= 150 && resimUygun.every(function (w) { return Y40.RESIMLI.indexOf(w.id) >= 0 && Y40.PILOT.indexOf(w.id) < 0 && Y40.KONTROL.indexOf(w.id) < 0; }),
     'resim testi yalnız sık kelime resimlerinden (denemenin iki grubu yok): ' + resimUygun.length);
-  dogrula(resimUygun.every(function (w) { return fs.existsSync(path.join(SITE, 'resimler', 'kelime', w.w + '.svg')); }), 'resim testindeki her kelimenin çizimi var');
+  dogrula(resimUygun.every(function (w) { return fs.existsSync(path.join(SITE, 'resimler', 'kelime', Y40.resimAd(w) + '.svg')); }), 'resim testindeki her kelimenin çizimi var');
   dogrula(!K40.some(function (w) { return w.cat === 'baglac' && Y40.yazilabilir(w); }), 'bağlaçlar yazdırılmıyor');
   var karma40 = Y40.soruUret('karma', 'hepsi', 40);
   dogrula(karma40.length === 40 && karma40.every(function (q) { return q.ty !== 'dinle' && q.ty !== 'resim' && q.o; }), 'karışık test seçenekli kalıyor, yazılı türler girmiyor');
@@ -1364,7 +1375,7 @@ function yazarakCevapla(s, id, dogru, metin) {
   var kce55 = s55.d.querySelector('#hikaye .cumle-en');
   r55 = secimYap(s55, kce55, kce55.textContent);
   dogrula(s55.Y.secimGoster(r55) && s55.d.querySelector('#hikaye .secim-cumle').textContent.indexOf(kce55._cumle[1]) >= 0, 'hikâyede seçilen cümlenin Türkçesi çıkıyor');
-  dogrula(/yfk-v1-2026-12-30n/.test(fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8')), 'sürüm 30n');
+  dogrula(/yfk-v1-2026-12-31a/.test(fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8')), 'sürüm 31a');
 
   // 15. Çağrı hataları
   var toplamHata = [s55, s54, s51, s52, s53, s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s12b, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31, s32, s33, s34, s35, s36, s37, s38, s39, s40, s41, s42, s47, s49, s50].reduce(function (a, x) { return a.concat(x.hata); }, []);
