@@ -194,6 +194,7 @@ h3 { font-size: 17px; margin: 18px 0 8px; }
 .ornek mark, .soru-cumle mark { background: var(--vurgu); color: inherit; padding: 0 2px; border-radius: 3px; font-style: normal; font-weight: 700; }
 .ceviri { color: var(--ikincil); }
 .yanlis-dost { background: var(--kotu-acik); border: 1px solid var(--kotu-cizgi); color: var(--kotu-metin); border-radius: 8px; padding: 8px 10px; margin: 8px 0; font-size: 15px; }
+.esyazim { background: var(--dikkat-acik); border: 1px solid var(--dikkat-cizgi); color: var(--uyari-metin); border-radius: 8px; padding: 8px 10px; margin: 8px 0; font-size: 15px; }
 .benzer { background: var(--iyi-acik); border: 1px solid #86efac; color: #14532d; border-radius: 8px; padding: 6px 10px; margin: 8px 0; font-size: 15px; }
 .resim { text-align: center; margin: 6px 0 10px; }
 .resim img { width: 100%; max-width: 360px; height: auto; border: 1px solid var(--cizgi); border-radius: 10px; background: #fff; }

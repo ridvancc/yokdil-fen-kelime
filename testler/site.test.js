@@ -1384,7 +1384,7 @@ function yazarakCevapla(s, id, dogru, metin) {
   var kce55 = s55.d.querySelector('#hikaye .cumle-en');
   r55 = secimYap(s55, kce55, kce55.textContent);
   dogrula(s55.Y.secimGoster(r55) && s55.d.querySelector('#hikaye .secim-cumle').textContent.indexOf(kce55._cumle[1]) >= 0, 'hikâyede seçilen cümlenin Türkçesi çıkıyor');
-  dogrula(/yfk-v1-2026-12-31t/.test(fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8')), 'sürüm 31t');
+  dogrula(/yfk-v1-2026-12-31u/.test(fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8')), 'sürüm 31t');
 
   // 18. Resimle öğren modu (31 Ara)
   bolum('Resimle öğren');
@@ -1619,6 +1619,27 @@ function yazarakCevapla(s, id, dogru, metin) {
   s67.bas('#modal-kapat');
   dogrula(s66.hata.length === 0 && s67.hata.length === 0, 'liste/tanıtım resim sayfalarında JavaScript hatası yok: ' + s66.hata.concat(s67.hata).slice(0, 2).join(' | '));
 
+
+  // 68. Eş yazımlı kelimeler: Dikkat notu (31 Ara, madde 6)
+  var s68 = ac(); await bekle();
+  var Y68 = s68.Y, W68 = Y68.kelimeler(), mn68 = W68.filter(function (w) { return w.id === 'minute_adj'; })[0], nv68 = W68.filter(function (w) { return w.id === 'novel_adj'; })[0];
+  dogrula(!!mn68 && !!nv68 && !!Y68.ESYAZIM.minute_adj && !!Y68.ESYAZIM.novel_adj, 'minute_adj ve novel_adj eş yazımlı listesinde');
+  Object.keys(Y68.ESYAZIM).forEach(function (id) { dogrula(W68.some(function (w) { return w.id === id; }), 'eş yazımlı listesindeki ' + id + ' kelimelerde var'); });
+  var ka68 = Y68.kartArka(mn68).filter(Boolean), not68 = ka68.filter(function (e) { return e.classList && e.classList.contains('esyazim'); })[0];
+  dogrula(!!not68 && /dakika/.test(not68.textContent) && /maɪˈnjuːt/.test(not68.textContent), 'minute kartının arkasında dakika uyarısı ve söyleniş var');
+  dogrula(ka68.indexOf(not68) === 1, 'Dikkat notu anlamın hemen altında');
+  var kn68 = Y68.kartArka(nv68).filter(Boolean).filter(function (e) { return e.classList && e.classList.contains('esyazim'); })[0];
+  dogrula(!!kn68 && /roman/.test(kn68.textContent), 'novel kartında roman uyarısı var');
+  var dg68 = W68.filter(function (w) { return w.id === 'produce_v'; })[0];
+  dogrula(!Y68.kartArka(dg68).filter(Boolean).some(function (e) { return e.classList && e.classList.contains('esyazim'); }), 'sıradan kelimede Dikkat notu yok');
+  dogrula(!Y68.sesUygun(mn68) && Y68.sesUygun(nv68) && Y68.sesUygun(dg68), 'söylenişi farklı olan minute ses testlerine girmiyor, novel giriyor');
+  dogrula(!Y68.TESTLER.dinle.uygun(mn68) && !Y68.TESTLER.soyle.uygun(mn68), 'minute Dinle-yaz ve Sesli telaffuzda sorulmuyor');
+  s68.bas('#btn-kilavuz');
+  dogrula(/Dikkat” notu/.test(s68.metin('#modal')), 'Kılavuz Dikkat notunu anlatıyor');
+  s68.bas('#modal-kapat');
+  var css68 = fs.readFileSync(path.join(SITE, 'style.css'), 'utf8');
+  dogrula(/\.esyazim\s*\{[^}]*var\(--dikkat-acik\)/.test(css68), 'Dikkat notu tema değişkenleriyle boyanıyor (koyu temada da okunur)');
+  dogrula(s68.hata.length === 0, 'eş yazımlı not sayfasında JavaScript hatası yok: ' + s68.hata.slice(0, 2).join(' | '));
 
   // 15. Çağrı hataları
   var toplamHata = [s55, s54, s51, s52, s53, s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s12b, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31, s32, s33, s34, s35, s36, s37, s38, s39, s40, s41, s42, s47, s49, s50].reduce(function (a, x) { return a.concat(x.hata); }, []);

@@ -178,6 +178,18 @@
   // Kelime resminin dosya adı kimlikten gelir (so-that_conj → so-that.svg): boşluklu kelimelerde de geçerli bir ad olur.
   // Aynı yazılışın ikinci anlamı ayrı dosya alır (cause_n → cause-n.svg), yoksa fiil hâlinin resminin üstüne yazılırdı.
   var IKINCI_ANLAM = { cause_n: 1, measure_n: 1, estimate_n: 1, range_v: 1 };
+  /* Eş yazımlı kelimeler (31 Ara): listedeki anlamı, aynı yazılan daha bilinen kelimeyle karışır. Kartta, Resimle öğren tanışmasında
+     ve testlerin açıklamasında "Dikkat" notu çıkar. farkliSes: söylenişi de farklı; tarayıcının sesi kelimeyi tek başına öbür
+     anlamın söylenişiyle okuyabildiği için Dinle-yaz, Sesli telaffuz ve Resimle öğren'in dinleme adımına girmez. */
+  var ESYAZIM = {
+    minute_adj: { not: 'Burada “dakika” değil, “çok küçük” anlamında. Söylenişi de farklı: sıfat may-NYUT (/maɪˈnjuːt/), dakika MİN-it (/ˈmɪnɪt/). Tarayıcının sesi tek kelimeyi dakika gibi okuyabilir.', farkliSes: true },
+    novel_adj: { not: 'Burada “roman” değil, sıfat olarak “yeni, özgün” anlamında (a novel method: yeni bir yöntem). Söylenişi aynı.' }
+  };
+  function esyazimNot(w) {
+    var e = w && ESYAZIM[w.id]; if (!e) return null;
+    return h('div', { class: 'esyazim', role: 'note' }, h('b', null, 'Dikkat: '), e.not);
+  }
+  function sesUygun(w) { return !(ESYAZIM[w.id] && ESYAZIM[w.id].farkliSes); }
   function resimAd(w) { var b = w.id.replace(/_[a-z]+$/, ''); return IKINCI_ANLAM[w.id] ? b + '-' + w.id.slice(w.id.lastIndexOf('_') + 1) : b; }
   // RESIM_ETIKET başı (araclar/resim_etiket.py yazar, elle değiştirme)
   var RESIM_ETIKET = {
@@ -1308,6 +1320,7 @@
     secenek = secenek || {};
     var k = state.cards[w.id];
     var parcalar = [h('p', { class: 'anlam' }, w.tr)];
+    if (ESYAZIM[w.id]) parcalar.push(esyazimNot(w));
     if (w.tk) parcalar.push(w.ff ? h('div', { class: 'yanlis-dost' }, h('b', null, 'Yanlış dost: '), w.tk)
                                  : h('div', { class: 'benzer' }, h('b', null, 'Türkçedeki benzeri: '), w.tk));
     if (PILOT_SET[w.id] && state.settings.pilot) {
@@ -1734,7 +1747,7 @@
     var ids = sec_.map(function (w) { return w.id; }), adimlar = [];
     ids.forEach(function (id) { adimlar.push({ t: 'tanis', id: id }); });
     roGruplar(karistir(ids)).forEach(function (gr) { adimlar.push({ t: 'esle', ids: gr, resim: karistir(gr), kelime: karistir(gr) }); });
-    if (sesVar()) karistir(ids).forEach(function (id) { adimlar.push({ t: 'dinle', id: id, secenek: roSecenek(id, ids) }); });
+    if (sesVar()) karistir(ids).filter(function (id) { return sesUygun(BY_ID[id]); }).forEach(function (id) { adimlar.push({ t: 'dinle', id: id, secenek: roSecenek(id, ids) }); });
     karistir(ids).forEach(function (id) { adimlar.push({ t: 'hatirla', id: id, secenek: roSecenek(id, ids) }); });
     ro = { gun: g, bas: Date.now(), ids: ids, adimlar: adimlar, i: 0, tanisilan: {}, hata: {}, sonuc: {}, secili: null, eslesen: {}, yanlis: null,
       cevap: null, girdi: '', uyari: '', ipucu: false, kesildi: false, kayit: null };
@@ -1818,6 +1831,7 @@
     ekle(kutu, roResim(w, resimAlt(w)));
     ekle(kutu, h('div', { class: 'kart-on' }, h('div', { class: 'kelime', id: 'ro-kelime', lang: 'en' }, w.w, sesDugmesi(w)), h('span', { class: 'tur' }, TUR_AD[w.pos])));
     ekle(kutu, h('p', { class: 'anlam', id: 'ro-anlam' }, w.tr));
+    if (ESYAZIM[w.id]) ekle(kutu, esyazimNot(w));
     ekle(kutu, [ornekCumle(w), h('p', { class: 'ceviri' }, w.extr)]);
     ekle(kutu, h('p', { class: 'cok-kucuk' }, 'Resme bak, kelimeyi dinle ve bir kez yüksek sesle söyle.'));
     ekle(kutu, h('button', { type: 'button', class: 'btn ana goster-btn', id: 'ro-devam', onclick: roIlerle }, 'Sonraki'));
@@ -2115,7 +2129,7 @@
       } },
     // Yazarak cevaplı türler (30 Ara): seçenek yok, kelimeyi kullanıcı üretir. Karışık teste girmez; FSRS'e gitmez, yalnız test kaydı.
     dinle: { ad: 'Dinle-yaz', ac: 'Kelimeyi dinle, duyduğunu yaz. Telaffuzu ve yazımı birlikte çalıştırır.', yazili: true,
-      uygun: function (w) { return sesVar() && yazilabilir(w); },
+      uygun: function (w) { return sesVar() && sesUygun(w) && yazilabilir(w); },
       kur: function (w) {
         return { soru: [h('p', { class: 'soru-cumle', id: 'yazili-soru' }, 'Duyduğun kelimeyi yaz (' + TUR_AD[w.pos] + ').'),
           h('div', { class: 'satir' },
@@ -2134,7 +2148,7 @@
       } },
     // Sesli telaffuz: kelimeyi dinle, mikrofona söyle; tarayıcının tanıdığı metin kelimeyle karşılaştırılır.
     soyle: { ad: 'Sesli telaffuz', ac: 'Kelimeyi dinle, sonra sen söyle. Tarayıcı anlarsa doğru sayılır.', soylemeli: true,
-      uygun: function (w) { return tanimaVar() && yazilabilir(w); },
+      uygun: function (w) { return tanimaVar() && sesUygun(w) && yazilabilir(w); },
       kur: function (w) {
         return { soru: [h('p', { class: 'soru-kelime', lang: 'en' }, basKelime(w.w), ' ', sesDugmesi(w)),
           h('p', { class: 'kucuk ikincil' }, TUR_AD[w.pos] + ': ' + w.tr),
@@ -2330,6 +2344,7 @@
       var ac = h('div', { class: 'aciklama', role: 'status' }, h('p', null, h('b', null, dogruMu ? 'Doğru. ' : 'Yanlış. '), 'Cevap: ' + HARF[s.o.d] + ') ' + s.o.s[s.o.d]));
       ekle(ac, h('p', null, h('b', { lang: 'en' }, w.w), ' (' + TUR_AD[w.pos] + '): ' + w.tr));
       if (s.not) ekle(ac, h('p', { class: 'kucuk' }, s.not));
+      if (ESYAZIM[w.id]) ekle(ac, esyazimNot(w));
       if (!dogruMu) {
         var secilen = s.o.s[test.cevap], sw = (BY_W[kucuk(secilen)] || [])[0] || WORDS.filter(function (x) { return x.tr === secilen; })[0];
         if (sw && sw.id !== w.id) ekle(ac, h('p', { class: 'kucuk' }, 'Senin seçtiğin “' + sw.w + '”: ' + sw.tr));
@@ -3453,6 +3468,7 @@
       h('ul', null,
         h('li', null, 'Bazı tekrarlarda Türkçe anlamı görüp İngilizcesini yazarsın. Burada doğru mu yanlış mı sen değil site karar verir: yanlışsa yalnız “Tekrar”, küçük yazım hatasında en çok “Zor” seçilebilir. Ayarlardan kapatılabilir.'),
         h('li', null, 'Testler sekmesinde “Dinle-yaz” (kelimeyi dinleyip yazarsın; tarayıcında ses varsa görünür) ve “Resimden kelime” (çizime bakıp İngilizcesini yazarsın) türleri var. Tarayıcın konuşmayı tanıyorsa “Sesli telaffuz” da çıkar: kelimeyi dinler, kendin söylersin. Bunlar kartların tekrar zamanını değiştirmez.'),
+        h('li', null, 'Aynı yazılıp başka anlama gelen kelimelerde (minute: çok küçük, novel: yeni) kartta sarı bir “Dikkat” notu var. Söylenişi dakika anlamından farklı olan minute, tarayıcının sesi onu yanlış okuyabileceği için Dinle-yaz ve Sesli telaffuza girmez.'),
         h('li', null, 'İlerleme’deki “Ölçülen bilgi” kutusu, sitenin doğru/yanlış kararı verdiği yazılı ve sesli ölçümleri kendi puanınla hatırlama oranının yanında gösterir.'),
         h('li', null, 'Bugün’de bazen “Habersiz yoklama” adımı çıkar: birkaç gün önce öğrendiğin kelimelerden birkaçının İngilizcesini yazarsın. Testler’deki “Kaç kelime biliyorum?” listenin ne kadarını bildiğini tahmin eder.')),
       h('h3', null, 'Plan ve denemeler'),
@@ -4249,7 +4265,7 @@
     notla: notla, yedekKodu: yedekKodu, yedekCoz: yedekCoz, birlestir: birlestir, okuma: function () { return OKUMA; }, bolumler: bolumler, bavulVakti: bavulVakti, dersler: function () { return DERSLER; }, dersAc: dersAc, durumTemizle: durumTemizle, yakin: yakin, cakisir: cakisir, sonYedek: sonYedek, yedekHatirlatma: yedekHatirlatma, cumleCeldiricileri: cumleCeldiricileri, ekOf: ekOf, tanitimGerekli: tanitimGerekli, yapiTuru: yapiTuru, anaIslev: anaIslev,
     bugun: bugun, gunNo: gunNo, sekmeAc: sekmeAc, gunPlani: gunPlani, gunDurumu: gunDurumu, denemeler: function () { return DENEMELER; },
     sinav: function () { return sinav; }, alistirma: function () { return alistirma; }, setTemizle: setTemizle, denemeDogru: denemeDogru, zamanlayiciDurdur: zamanlayiciDurdur, oturum: function () { return oturum; }, test: function () { return test; }, baglacSorusu: baglacSorusu, baglacGrubu: baglacGrubu, PILOT: PILOT, KONTROL: KONTROL, RESIMLI: RESIMLI, resimAd: resimAd, RESIM_ETIKET: RESIM_ETIKET, resimAlt: resimAlt, soruResimAlt: soruResimAlt, yazimDegerlendir: yazimDegerlendir, yazarakMi: yazarakMi, harfFarki: harfFarki, yazilabilir: yazilabilir, dagarcik: function () { return dagarcik; }, dagarcikHesap: dagarcikHesap, DG_UYDURMA: DG_UYDURMA, yoklamaAdaylari: yoklamaAdaylari, soyleUyar: soyleUyar, tanimaVar: tanimaVar, kalipBul: kalipBul, secimGoster: secimGoster,
-    resimleSec: resimleSec, resimleBaslat: resimleBaslat, ro: function () { return ro; }, RO_SURE: RO_SURE, roGruplar: roGruplar
+    resimleSec: resimleSec, resimleBaslat: resimleBaslat, ESYAZIM: ESYAZIM, sesUygun: sesUygun, kartArka: kartArka, ro: function () { return ro; }, RO_SURE: RO_SURE, roGruplar: roGruplar
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kur); else kur();
