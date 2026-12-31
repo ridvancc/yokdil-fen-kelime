@@ -3,7 +3,7 @@
  * Kelime verisi ve sayfa: önce ağ, olmazsa önbellek (liste güncellenince hemen gelsin).
  * Diğer dosyalar: önce önbellek. Yalnız GET, aynı köken ve başarılı yanıtlar önbelleğe girer. */
 'use strict';
-var SURUM = 'yfk-v1-2026-12-31d';
+var SURUM = 'yfk-v1-2026-12-31e';
 var RESIMLER = ['expand', 'shrink', 'accumulate', 'fluctuate', 'decline', 'absorb', 'emit', 'penetrate', 'dissolve', 'evaporate',
   'erosion', 'photosynthesis', 'catalyst', 'wavelength', 'velocity', 'insulate', 'orbit', 'however', 'therefore', 'whereas']
   .map(function (w) { return 'resimler/' + w + '.svg'; })
@@ -23,7 +23,8 @@ var RESIMLER = ['expand', 'shrink', 'accumulate', 'fluctuate', 'decline', 'absor
     'apply', 'tolerate', 'tendency', 'temporary', 'symptom', 'stable', 'restore', 'regulate', 'property', 'prone', 'primary', 'preserve', 'variable', 'support', 'obstacle', 'hinder', 'negligible', 'fragile', 'durable', 'identical', 'distribute', 'isolate', 'indicate', 'mitigate', 'metabolism', 'ecosystem', 'hazardous', 'exception', 'potential', 'precaution',
     'as', 'because', 'unless', 'although', 'so-that', 'since', 'such-as', 'despite', 'until', 'once', 'while', 'emission', 'yet', 'considerable', 'obtain', 'whether', 'rather-than', 'rapidly', 'as-a-result', 'otherwise', 'moreover', 'provided-that', 'even-though', 'minute', 'in-order-to', 'instead', 'because-of', 'according-to', 'largely', 'gradually',
     'for-example', 'as-long-as', 'steadily', 'origin', 'confirm', 'similarly', 'in-addition', 'for-instance', 'previously', 'examine', 'even-if', 'delay', 'abruptly', 'throughout', 'likewise', 'consequently', 'break-down', 'transform', 'as-soon-as', 'approach', 'accuracy', 'scarcely', 'prolong', 'monitor', 'in-spite-of', 'virtually', 'precise', 'on-the-other-hand', 'on-behalf-of', 'due-to',
-    'dramatically', 'by-the-time', 'prediction', 'neither-x-nor', 'limitation', 'in-contrast', 'flexible', 'equipment', 'significantly', 'prior', 'owing-to', 'involve', 'interact', 'hardly', 'explore', 'efficiency', 'dimension', 'depend-on', 'complex', 'collapse', 'artificial', 'susceptible', 'stem', 'scarcity', 'originally', 'opaque', 'in-terms-of', 'in-favour-of', 'greenhouse-gas', 'fossil-fuel'].map(function (w) { return 'resimler/kelime/' + w + '.svg'; }));
+    'dramatically', 'by-the-time', 'prediction', 'neither-x-nor', 'limitation', 'in-contrast', 'flexible', 'equipment', 'significantly', 'prior', 'owing-to', 'involve', 'interact', 'hardly', 'explore', 'efficiency', 'dimension', 'depend-on', 'complex', 'collapse', 'artificial', 'susceptible', 'stem', 'scarcity', 'originally', 'opaque', 'in-terms-of', 'in-favour-of', 'greenhouse-gas', 'fossil-fuel',
+    'drought', 'contribute-to', 'contaminate', 'by-means-of', 'at-the-expense-of', 'arid', 'adverse', 'account-for', 'yield', 'via', 'suppress', 'rely-on', 'regardless-of', 'instrument', 'immune-system', 'ideal', 'function', 'emerge', 'either-x-or', 'dispose', 'discard', 'characterise', 'apart-from', 'advantage', 'synthesise', 'refer-to', 'prior-to', 'partially', 'obvious', 'not-only-x-but-also'].map(function (w) { return 'resimler/kelime/' + w + '.svg'; }));
 var ONCEDEN = ['./', 'index.html', 'style.css', 'app.js', 'fsrs.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
   'data/kelimeler.json', 'data/kokler.json', 'data/okuma.json', 'data/dersler.json', 'data/denemeler.json', 'data/denemeler/a1.json', 'data/denemeler/d1.json',
   'data/denemeler/d2.json', 'data/denemeler/g1.json'].concat(RESIMLER, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return 'resimler/hikaye/h' + (n < 10 ? '0' : '') + n + '.svg'; }));

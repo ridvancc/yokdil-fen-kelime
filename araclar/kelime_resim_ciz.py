@@ -3863,6 +3863,325 @@ RESIMLER_31D = [
 ]
 
 
+def drought():
+    s = _gunes(40, 26, 13)
+    s += dik(10, 70, 220, 30, '#e7c9a0')
+    for d in ('M30 74 L44 86 L40 98', 'M90 72 L80 84 L94 96', 'M150 74 L162 82 L156 98', 'M200 72 L190 86 L204 96'):
+        s += yol(d, cizgi_=KAHVE, k=2)
+    s += bitki(120, 70, solgun=True)
+    s += _termometre(210, 54, 0.95)
+    s += yazi(120, 20, 'aylarca yağmur yok', 9.5, KAHVE, kalin=True)
+    return s, 'kuraklık'
+
+
+def contribute_to():
+    s = _beher(95, 44, 50, 48, 34)
+    for x, r, hx, hy in ((26, KIRMIZI, 92, 40), (62, YESIL, 110, 32), (214, SARI, 148, 40)):
+        s += _cop_adam(x, 94, r, 0.75)
+        dx = 10 if x < 120 else -10
+        s += daire(x + dx, 52, 5, ACIK_MAVI, MAVI, 1.5) + ok(x + dx * 1.6, 48, hx, hy, MAVI, 2)
+    s += yazi(120, 20, 'hepsi biraz ekler', 9.5, MAVI, kalin=True)
+    return s, '-e katkıda bulunmak'
+
+
+def contaminate():
+    s = yol('M10 60 Q60 50 120 60 T230 60 V100 H10 Z', ACIK_MAVI, MAVI, 2)
+    s += dik(14, 22, 30, 38, ACIK_GRI, OK_GRI, 2) + dik(22, 10, 8, 12, OK_GRI)
+    s += yol('M44 46 Q70 44 80 62', cizgi_='#4d7c0f', k=5)
+    s += yol('M70 64 Q120 72 170 66 Q140 84 90 82 Z', '#a3a35c', ek=' opacity="0.85"')
+    s += _balik(196, 80, ACIK_YESIL, YESIL, 0.8) + _balik(120, 74, '#e2e8f0', '#94a3b8', 0.7)
+    s += yazi(150, 28, 'temiz su kirlendi', 9.5, '#4d7c0f', kalin=True)
+    return s, 'kirletmek, bulaştırmak'
+
+
+def by_means_of():
+    s = dik(10, 70, 60, 26, '#fff', OK_GRI, 2) + yazi(40, 87, 'A', 12, GRI, kalin=True)
+    s += dik(170, 70, 60, 26, '#fff', OK_GRI, 2) + yazi(200, 87, 'B', 12, GRI, kalin=True)
+    s += yol('M70 74 Q120 10 170 74', cizgi_=KAHVE, k=3)
+    s += yol('M80 74 H160', cizgi_=KAHVE, k=2, ek=' stroke-dasharray="4 4"')
+    s += _araba(120, 66, MAVI, ACIK_MAVI)
+    s += yazi(120, 20, 'köprü yoluyla', 9.5, KAHVE, kalin=True)
+    return s, 'aracılığıyla, yoluyla'
+
+
+def at_the_expense_of():
+    s = cizgi(120, 28, 120, 96, OK_GRI, 3) + cizgi(40, 50, 200, 30, GRI, 3)
+    s += yol('M110 96 L120 84 L130 96 Z', ACIK_GRI, OK_GRI, 2)
+    s += _ev(60, 46, 0.8) + yazi(60, 64, 'kazanç', 9, YESIL, kalin=True)
+    for x in (180, 196):
+        s += cizgi(x, 30, x, 16, YESIL, 2) + daire(x, 12, 6, ACIK_YESIL, YESIL, 1.5)
+    s += _isaret(212, 44, False, 7)
+    s += yazi(184, 60, 'orman kaybı', 9, KIRMIZI, kalin=True)
+    return s, '-in pahasına'
+
+
+def arid():
+    s = dik(10, 64, 220, 36, '#f5d9a8')
+    s += yol('M10 64 Q50 44 90 64 Q140 40 190 64 Q215 54 230 60', '#f5d9a8', '#b45309', 2)
+    s += cizgi(150, 64, 150, 30, YESIL, 6) + yol('M150 48 H138 V38 M150 42 H162 V30', cizgi_=YESIL, k=5)
+    s += _gunes(50, 26, 11)
+    s += yazi(100, 88, 'neredeyse hiç su yok', 9, '#b45309', kalin=True)
+    s += _yagmur(200, 22, 0.55) + _isaret(222, 40, False, 7)
+    return s, 'kurak, çorak'
+
+
+def adverse():
+    s = dik(20, 40, 34, 40, '#fff', MAVI, 2, 6) + yazi(37, 64, 'ilaç', 9.5, MAVI, kalin=True)
+    s += ok(60, 60, 104, 60, OK_GRI, 2.5)
+    s += _yuz(140, 58, 18, '#fde68a', KAHVE)
+    s += yol('M132 70 Q140 64 148 70', cizgi_=GRI, k=2)
+    s += yol('M162 40 l4 8 l-4 2 l4 8', cizgi_=KIRMIZI, k=2.5)
+    for x, y in ((190, 40), (206, 56), (190, 70)):
+        s += daire(x, y, 5, ACIK_KIRMIZI, KIRMIZI, 1.5)
+    s += yazi(198, 92, 'yan etki', 9.5, KIRMIZI, kalin=True)
+    return s, 'olumsuz, ters, zararlı'
+
+
+def account_for():
+    s = _pasta(60, 54, 36, 0.7, KIRMIZI, ACIK_KIRMIZI)
+    s += yazi(70, 50, '%70', 11, KIRMIZI, kalin=True)
+    s += ok(100, 40, 136, 40, KIRMIZI, 2.5)
+    s += _araba(180, 50, KIRMIZI, ACIK_KIRMIZI)
+    s += yazi(180, 78, 'arabalar', 9.5, KIRMIZI, kalin=True)
+    s += yazi(180, 94, "kirliliğin %70'i", 9, OK_GRI)
+    return s, 'açıklamak; (oranı) oluşturmak'
+
+
+def yield_():
+    s = dik(10, 80, 100, 20, '#d6b88d')
+    for x in (30, 60, 90):
+        s += bitki(x, 80)
+    s += ok(116, 66, 150, 66, OK_GRI, 2.5)
+    for i, (x, y) in enumerate(((172, 82), (196, 82), (220, 82), (184, 64), (208, 64), (196, 46))):
+        s += _elma(x, y, 8)
+    s += yazi(196, 26, 'ürün', 10, KIRMIZI, kalin=True)
+    return s, 'vermek, sağlamak, üretmek'
+
+
+def via():
+    s = daire(30, 56, 16, ACIK_MAVI, MAVI, 2) + yazi(30, 60, 'A', 11, MAVI, kalin=True)
+    s += daire(120, 56, 16, ACIK_SARI, SARI, 2.5) + yazi(120, 60, 'X', 11, SARI, kalin=True)
+    s += daire(210, 56, 16, ACIK_YESIL, YESIL, 2) + yazi(210, 60, 'B', 11, YESIL, kalin=True)
+    s += ok(48, 56, 100, 56, SARI, 2.5) + ok(138, 56, 190, 56, SARI, 2.5)
+    s += yol('M30 38 Q120 0 210 38', cizgi_=ACIK_GRI, k=2, ek=' stroke-dasharray="4 4"') + _isaret(120, 18, False, 7)
+    s += yazi(120, 90, 'X üzerinden', 10, SARI, kalin=True)
+    return s, 'yoluyla, üzerinden'
+
+
+def suppress():
+    s = dik(70, 24, 100, 10, ACIK_GRI, OK_GRI, 2, 3)
+    s += ok(120, 6, 120, 22, OK_GRI, 3)
+    s += yol('M80 86 Q90 52 100 70 Q110 40 120 66 Q130 44 140 70 Q150 52 160 86 Z', ACIK_SARI, SARI, 2)
+    s += yol('M80 34 V40 M160 34 V40', cizgi_=OK_GRI, k=2)
+    s += dik(70, 86, 100, 8, '#d6d3d1', OK_GRI, 2, 2)
+    s += yazi(204, 64, 'büyüyemez', 9.5, KIRMIZI, kalin=True) + yazi(36, 64, 'bastır', 9.5, OK_GRI, kalin=True)
+    return s, 'bastırmak, baskılamak'
+
+
+def rely_on():
+    s = _cop_adam(88, 92, GRI, 1.0)
+    s += yol('M90 60 L110 50', cizgi_=GRI, k=2.5)
+    s += cizgi(116, 30, 116, 96, KAHVE, 5) + yol('M108 30 Q116 22 124 30', cizgi_=KAHVE, k=4)
+    s += yazi(170, 50, 'baston olmadan', 9, OK_GRI) + yazi(170, 64, 'yürüyemez', 9, OK_GRI)
+    s += yazi(170, 84, 'ona dayanır', 10, KAHVE, kalin=True)
+    return s, '-e güvenmek, -e dayanmak'
+
+
+def regardless_of():
+    s = _yagmur(44, 26, 0.7) + _gunes(120, 24, 9) + yazi(196, 20, '−5 °C', 10, MAVI, kalin=True)
+    for x in (44, 120, 196):
+        s += _bisiklet(x, 82)
+        s += _isaret(x + 26, 56, True, 7)
+    return s, '-e bakılmaksızın'
+
+
+def instrument():
+    s = dik(20, 30, 70, 50, '#fff', OK_GRI, 2.5, 6)
+    s += yol('M28 64 L40 50 L52 60 L64 40 L80 56', cizgi_=YESIL, k=2)
+    s += dik(30, 84, 50, 6, OK_GRI, rx=2)
+    s += _beher(110, 40, 30, 46, 24)
+    s += cizgi(170, 90, 196, 30, OK_GRI, 4) + daire(198, 26, 8, ACIK_MAVI, MAVI, 2) + cizgi(160, 92, 210, 92, OK_GRI, 3)
+    s += yazi(120, 20, 'laboratuvar aletleri', 9.5, GRI, kalin=True)
+    return s, 'alet, araç; enstrüman'
+
+
+def immune_system():
+    s = _cop_adam(60, 94, GRI, 1.3)
+    s += yol('M60 40 Q80 44 92 40 V64 Q92 84 60 96 Q28 84 28 64 V40 Q40 44 60 40 Z', 'none', MAVI, 2.5, ' opacity="0.8"')
+    for x, y in ((160, 36), (196, 60), (150, 80)):
+        s += mikrop(x, y, 9)
+    s += ok(140, 40, 100, 50, MAVI, 2.5) + ok(178, 64, 104, 66, MAVI, 2.5)
+    s += _isaret(112, 26, False, 7)
+    s += yazi(190, 96, 'mikroplar', 9, KIRMIZI)
+    return s, 'bağışıklık sistemi'
+
+
+def ideal():
+    s = ''
+    for x, v in ((40, 0.3), (120, 0.6)):
+        s += _termometre(x, 80, v, MAVI if v < 0.5 else SARI)
+    s += _termometre(196, 80, 0.75, YESIL)
+    s += _yildiz(160, 24, 9, ACIK_SARI, SARI)
+    s += bitki(70, 96, solgun=True, boy=0.6) + bitki(150, 96, solgun=True, boy=0.7) + bitki(224, 96, boy=0.8)
+    s += yazi(200, 14, 'tam uygun', 9.5, YESIL, kalin=True)
+    return s, 'ideal, mükemmel'
+
+
+def function():
+    s = yol('M54 40 C54 22 26 22 26 44 C26 62 54 76 54 88 C54 76 82 62 82 44 C82 22 54 22 54 40 Z', ACIK_KIRMIZI, KIRMIZI, 2.5)
+    s += cizgi(60, 32, 66, 14, KIRMIZI, 4)
+    s += ok(80, 56, 120, 56, OK_GRI, 2.5)
+    s += yol('M130 56 H230', cizgi_=KIRMIZI, k=6)
+    for x in (150, 180, 210):
+        s += yol(f'M{x - 4} 51 L{x + 2} 56 L{x - 4} 61', cizgi_='#fff', k=2)
+    s += yazi(180, 36, 'görevi: kan pompalar', 9, KIRMIZI, kalin=True)
+    return s, 'işlev, görev'
+
+
+def emerge():
+    s = yol('M10 70 Q120 60 230 70 V100 H10 Z', ACIK_MAVI, MAVI, 2)
+    s += yol('M100 74 Q120 30 140 74', '#57534e', '#292524', 2)
+    s += ok(172, 92, 172, 46, KAHVE, 2.5)
+    s += _gunes(210, 24, 10)
+    s += yazi(50, 30, 'yeni ada', 10, KAHVE, kalin=True)
+    s += yazi(50, 46, 'görünür oldu', 9, OK_GRI)
+    return s, 'ortaya çıkmak, belirmek'
+
+
+def either_or():
+    s = _cop_adam(120, 96, GRI, 1.0)
+    s += yol('M120 60 L60 30', cizgi_=OK_GRI, k=2.5, ek=f' marker-end="url(#o{OK_GRI[1:]})"')
+    s += yol('M120 60 L180 30', cizgi_=OK_GRI, k=2.5, ek=f' marker-end="url(#o{OK_GRI[1:]})"')
+    s += _elma(40, 32, 11) + _bisiklet(206, 40)
+    s += yazi(120, 20, 'tek biri', 9.5, GRI, kalin=True)
+    s += yazi(40, 70, 'ya bu', 9.5, KIRMIZI, kalin=True) + yazi(206, 72, 'ya şu', 9.5, YESIL, kalin=True)
+    return s, 'ya ... ya da ...'
+
+
+def dispose():
+    s = _kova(180, 92) + dik(160, 50, 40, 6, OK_GRI, rx=2)
+    s += yol('M166 56 L170 92 H190 L194 56 Z', ACIK_GRI, OK_GRI, 2)
+    s += dik(40, 40, 24, 30, ACIK_MAVI, MAVI, 2, 3) + yazi(52, 84, 'pil', 9.5, MAVI, kalin=True)
+    s += yol('M70 50 Q120 10 168 46', cizgi_=OK_GRI, k=2.5, ek=f' stroke-dasharray="5 4" marker-end="url(#o{OK_GRI[1:]})"')
+    s += yazi(180, 30, 'uygun yere at', 9, YESIL, kalin=True)
+    return s, 'elden çıkarmak, atmak'
+
+
+def discard():
+    s = ''
+    for i in range(4):
+        x = 24 + i * 30
+        s += dik(x, 30, 22, 30, ACIK_SARI, SARI, 2, 3)
+    s += dik(144, 30, 22, 30, ACIK_KIRMIZI, KIRMIZI, 2, 3) + yazi(155, 50, '?', 12, KIRMIZI, kalin=True)
+    s += ok(158, 64, 192, 78, KIRMIZI, 2.5)
+    s += yol('M190 70 L194 100 H218 L222 70 Z', ACIK_GRI, OK_GRI, 2) + dik(186, 66, 40, 5, OK_GRI, rx=2)
+    s += yazi(70, 80, 'iyi örnekler kalır', 9, YESIL, kalin=True)
+    s += yazi(70, 94, 'kötüsü atılır', 9, KIRMIZI)
+    return s, 'atmak, ıskartaya çıkarmak'
+
+
+def characterise():
+    s = ''
+    for x in (30, 76, 122):
+        s += _kus(x, 60, OK_GRI)
+    s += daire(196, 56, 30, ACIK_SARI, SARI, 2) + _kus(196, 60, KIRMIZI)
+    s += yol('M206 50 L230 44 L208 58 Z', ACIK_KIRMIZI, KIRMIZI, 1.5)
+    s += yazi(196, 98, 'belirgin özellik', 9.5, KIRMIZI, kalin=True)
+    return s, 'nitelendirmek, belirgin özelliği olmak'
+
+
+def apart_from():
+    s = ''
+    for i in range(5):
+        x = 30 + i * 34
+        if i == 3:
+            s += _elma(x, 56, 12, '#fed7aa', '#c2410c')
+        else:
+            s += _elma(x, 56, 12)
+    s += daire(132, 52, 22, 'none', '#c2410c', 2.5, ' stroke-dasharray="4 3"')
+    s += yazi(70, 92, 'hepsi elma', 9.5, KIRMIZI, kalin=True)
+    s += yazi(180, 92, 'portakal dışında', 9.5, '#c2410c', kalin=True)
+    return s, '-in dışında; -in yanı sıra'
+
+
+def advantage():
+    s = cizgi(10, 92, 230, 92, OK_GRI, 2) + cizgi(210, 92, 210, 20, OK_GRI, 2)
+    s += yol('M210 20 H230 V32 H210', '#fecaca', KIRMIZI, 1.5)
+    s += _cop_adam(150, 92, YESIL, 1.0) + _cop_adam(70, 92, OK_GRI, 1.0)
+    s += yol('M80 30 H140', cizgi_=YESIL, k=2, ek=f' marker-end="url(#o{YESIL[1:]})"')
+    s += yazi(110, 22, 'önde', 10, YESIL, kalin=True)
+    return s, 'avantaj, üstünlük'
+
+
+def synthesise():
+    s = daire(28, 40, 9, ACIK_KIRMIZI, KIRMIZI, 2) + daire(28, 72, 9, ACIK_MAVI, MAVI, 2) + daire(60, 56, 9, ACIK_YESIL, YESIL, 2)
+    s += ok(76, 56, 116, 56, OK_GRI, 2.5)
+    s += _disli(140, 56, 16, ACIK_GRI, OK_GRI)
+    s += ok(162, 56, 186, 56, OK_GRI, 2.5)
+    s += cizgi(200, 56, 220, 40, GRI, 2.5) + cizgi(200, 56, 220, 72, GRI, 2.5)
+    s += daire(200, 56, 9, ACIK_KIRMIZI, KIRMIZI, 2) + daire(220, 40, 7, ACIK_MAVI, MAVI, 2) + daire(220, 72, 7, ACIK_YESIL, YESIL, 2)
+    s += yazi(120, 94, 'parçalardan yeni madde', 9, GRI, kalin=True)
+    return s, 'sentezlemek, birleştirerek oluşturmak'
+
+
+def refer_to():
+    s = _kitap(60, 34)
+    s += yazi(60, 76, 'makale', 9.5, MAVI, kalin=True)
+    s += yol('M96 46 Q140 10 172 40', cizgi_=SARI, k=2.5, ek=f' marker-end="url(#o{SARI[1:]})"')
+    s += dik(170, 34, 50, 56, '#fff', OK_GRI, 2, 3)
+    for y in (46, 56, 66, 76):
+        s += cizgi(178, y, 212, y, ACIK_GRI, 2)
+    s += yazi(195, 30, 'kaynak [1]', 9, SARI, kalin=True)
+    return s, '-e atıfta bulunmak, -i ifade etmek'
+
+
+def prior_to():
+    s = cizgi(14, 70, 226, 70, OK_GRI, 2.5) + ok(200, 70, 228, 70, OK_GRI, 2.5)
+    s += daire(70, 70, 6, MAVI) + daire(170, 70, 6, KIRMIZI)
+    s += yazi(70, 50, 'kontrol', 9.5, MAVI, kalin=True) + yazi(170, 50, 'ameliyat', 9.5, KIRMIZI, kalin=True)
+    s += yol('M78 86 Q120 98 162 86', cizgi_=MAVI, k=2, ek=f' marker-end="url(#o{MAVI[1:]})"')
+    s += yazi(120, 24, 'önce bu, sonra o', 9.5, GRI)
+    return s, '-den önce'
+
+
+def partially():
+    s = daire(60, 54, 30, ACIK_GRI, OK_GRI, 2)
+    s += yol('M60 24 A30 30 0 0 1 90 54 L60 54 Z', ACIK_SARI, SARI, 2)
+    s += _beher(140, 24, 60, 64, 24)
+    s += yazi(60, 100, 'biraz', 9.5, SARI, kalin=True) + yazi(170, 100, 'yarısı bile değil', 9, MAVI, kalin=True)
+    return s, 'kısmen, bir ölçüde'
+
+
+def obvious():
+    s = dik(14, 20, 212, 72, '#f1f5f9', ACIK_GRI, 2, 6)
+    for x, y in ((40, 40), (70, 70), (110, 36), (150, 72), (190, 44), (60, 54), (130, 56), (200, 76)):
+        s += daire(x, y, 4, ACIK_GRI)
+    s += daire(170, 56, 15, ACIK_KIRMIZI, KIRMIZI, 3)
+    s += ok(112, 82, 154, 64, KIRMIZI, 2.5)
+    s += yazi(70, 88, 'hemen görülür', 9.5, KIRMIZI, kalin=True)
+    return s, 'apaçık, belli'
+
+
+def not_only_but_also():
+    s = _gunes(36, 40, 13) + _isaret(36, 76, True, 8)
+    s += yazi(80, 50, '+', 18, GRI, kalin=True)
+    s += yol('M124 18 Q142 42 136 54 Q124 66 112 54 Q106 42 124 18 Z', ACIK_MAVI, MAVI, 2) + _isaret(124, 76, True, 8)
+    s += yazi(168, 50, '+', 18, GRI, kalin=True)
+    s += bitki(206, 60, boy=0.9) + _isaret(206, 76, True, 8)
+    s += yazi(120, 98, 'yalnız ışık değil, su da', 9.5, GRI, kalin=True)
+    return s, 'yalnızca ... değil, aynı zamanda ...'
+
+
+RESIMLER_31E = [
+    ('drought_term', drought), ('contribute-to_prep', contribute_to), ('contaminate_v', contaminate), ('by-means-of_prep', by_means_of), ('at-the-expense-of_prep', at_the_expense_of),
+    ('arid_adj', arid), ('adverse_adj', adverse), ('account-for_prep', account_for), ('yield_v', yield_), ('via_prep', via),
+    ('suppress_v', suppress), ('rely-on_prep', rely_on), ('regardless-of_conj', regardless_of), ('instrument_n', instrument), ('immune-system_term', immune_system),
+    ('ideal_adj', ideal), ('function_n', function), ('emerge_v', emerge), ('either-x-or_conj', either_or), ('dispose_v', dispose),
+    ('discard_v', discard), ('characterise_v', characterise), ('apart-from_prep', apart_from), ('advantage_n', advantage), ('synthesise_v', synthesise),
+    ('refer-to_phr', refer_to), ('prior-to_prep', prior_to), ('partially_adv', partially), ('obvious_adj', obvious), ('not-only-x-but-also_conj', not_only_but_also),
+]
+
+
 # id → (dosya adı, çizen fonksiyon); app.js'teki RESIMLI ile aynı sırada
 RESIMLER = [
     ('produce_v', produce), ('store_v', store), ('reduce_v', reduce), ('atmosphere_term', atmosphere), ('resist_v', resist),
@@ -3874,7 +4193,7 @@ RESIMLER = [
     ('consume_v', consume), ('glacier_term', glacier), ('abrupt_adj', abrupt), ('compound_term', compound), ('habitat_term', habitat),
     ('eliminate_v', eliminate), ('separate_v', separate), ('bacterium_term', bacterium), ('vaccine_term', vaccine), ('combine_v', combine),
     ('fragment_term', fragment), ('extinct_term', extinct), ('exceed_v', exceed),
-] + RESIMLER_30A + RESIMLER_30B + RESIMLER_30C + RESIMLER_30D + RESIMLER_30E + RESIMLER_30F + RESIMLER_31A + RESIMLER_31C + RESIMLER_31D
+] + RESIMLER_30A + RESIMLER_30B + RESIMLER_30C + RESIMLER_30D + RESIMLER_30E + RESIMLER_30F + RESIMLER_31A + RESIMLER_31C + RESIMLER_31D + RESIMLER_31E
 
 OK_RENKLERI = (OK_GRI, KIRMIZI, SARI, MAVI, YESIL, '#0369a1', KAHVE)
 
