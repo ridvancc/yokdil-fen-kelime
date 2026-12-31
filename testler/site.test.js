@@ -1384,7 +1384,7 @@ function yazarakCevapla(s, id, dogru, metin) {
   var kce55 = s55.d.querySelector('#hikaye .cumle-en');
   r55 = secimYap(s55, kce55, kce55.textContent);
   dogrula(s55.Y.secimGoster(r55) && s55.d.querySelector('#hikaye .secim-cumle').textContent.indexOf(kce55._cumle[1]) >= 0, 'hikâyede seçilen cümlenin Türkçesi çıkıyor');
-  dogrula(/yfk-v1-2026-12-31s/.test(fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8')), 'sürüm 31s');
+  dogrula(/yfk-v1-2026-12-31t/.test(fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8')), 'sürüm 31t');
 
   // 18. Resimle öğren modu (31 Ara)
   bolum('Resimle öğren');
@@ -1528,7 +1528,7 @@ function yazarakCevapla(s, id, dogru, metin) {
   dogrula(degiskenler60.length >= 25 && degiskenler60.every(function (v) { return koyu60.indexOf(v + ':') >= 0; }), 'koyu tema bütün renk değişkenlerini veriyor (' + degiskenler60.length + ')');
   dogrula(/@media \(prefers-color-scheme: dark\) \{\n  :root:not\(\[data-tema="acik"\]\):not\(\[data-tema="koyu"\]\)/.test(css60) && /color-scheme: dark/.test(koyu60), 'cihaz koyu moddayken (Cihaza göre) koyu renkler; form öğeleri de koyu');
   var beyazlar60 = css60.split('\n').filter(function (l) { return /background: #fff\b/.test(l); });
-  dogrula(beyazlar60.length === 4 && beyazlar60.every(function (l) { return /\.logo img|\.ust-btn\.calisiyor|\.resim img|background: #fff; padding: 4px; cursor: pointer/.test(l); }), 'sabit beyaz zemin yalnız resimlerde ve logoda kaldı');
+  dogrula(beyazlar60.length === 5 && beyazlar60.every(function (l) { return /\.logo img|\.ust-btn\.calisiyor|\.resim img|\.liste-resim|background: #fff; padding: 4px; cursor: pointer/.test(l); }), 'sabit beyaz zemin yalnız resimlerde ve logoda kaldı');
   dogrula(/\.resim img \{[^}]*background: #fff/.test(css60) && /\.ro-resim \{[^}]*background: #fff/.test(css60), 'kelime resimleri koyu temada da beyaz zeminde');
   dogrula([s60, s61, s62, s63, s64].every(function (x) { return x.hata.length === 0; }), 'koyu tema sayfalarında JavaScript hatası yok: ' + [s60, s61, s62, s63, s64].reduce(function (a, x) { return a.concat(x.hata); }, []).slice(0, 2).join(' | '));
 
@@ -1563,6 +1563,61 @@ function yazarakCevapla(s, id, dogru, metin) {
   dogrula(!/için açıklayıcı çizim/.test(app65.replace(/resimler\/' \+ w\.w \+ '\.svg', alt: w\.w \+ ' için açıklayıcı çizim'/, '')), 'deneme dışındaki resimlerde "açıklayıcı çizim" alt metni kalmadı (deneme resimleri aynı kaldı)');
   dogrula(/resimler\/' \+ w\.w \+ '\.svg', alt: w\.w \+ ' için açıklayıcı çizim'/.test(app65), 'denemenin 20 resminin alt metnine dokunulmadı');
   dogrula(s65.hata.length === 0, 'alt metin sayfasında JavaScript hatası yok');
+
+
+  // 31 Ara 19:08: Kelimeler listesinde ve Bugün'ün yeni kelime tanıtımında resim
+  bolum('Listede ve tanıtımda resim');
+  var s66 = ac(); await bekle();
+  var Y66 = s66.Y, K66 = Y66.kelimeler();
+  function listeAra66(s, q) { s.Y.sekmeAc('kartlar'); var a = s.d.querySelector('#kartlar input'); a.value = q; a.dispatchEvent(new s.w.Event('input')); return new Promise(function (r) { setTimeout(r, 200); }); }
+  function satir66(s, kelime) { return Array.prototype.filter.call(s.d.querySelectorAll('#kart-liste button'), function (b) { return b.querySelector('.w') && b.querySelector('.w').textContent === kelime; })[0]; }
+  await listeAra66(s66, 'produce');
+  var uret66 = satir66(s66, 'produce'), img66 = uret66 && uret66.querySelector('img.liste-resim');
+  var urtW66 = K66.find(function (w) { return w.id === 'produce_v'; });
+  dogrula(img66 && img66.getAttribute('src') === 'resimler/kelime/' + Y66.resimAd(urtW66) + '.svg' && img66.getAttribute('loading') === 'lazy' && uret66.classList.contains('resimli'), 'resimli kelimenin liste satırında küçük resim var (geç yükleniyor)');
+  dogrula(img66 && img66.getAttribute('alt') === '' && /produce/.test(uret66.textContent), 'küçük resim süs: alt boş, satırın adı yine kelime ve Türkçesi');
+  dogrula(uret66 && uret66.firstChild === img66, 'küçük resim satırın başında, kelimenin solunda');
+  var pilotW66 = K66.filter(function (w) { return Y66.PILOT.indexOf(w.id) >= 0 || Y66.KONTROL.indexOf(w.id) >= 0; });
+  var sizan66 = [];
+  for (var i66 = 0; i66 < pilotW66.length; i66++) {
+    await listeAra66(s66, pilotW66[i66].w);
+    var b66 = Array.prototype.filter.call(s66.d.querySelectorAll('#kart-liste button'), function (b) { return b.querySelector('.w').textContent === pilotW66[i66].w; });
+    if (b66.some(function (b) { return b.querySelector('img'); })) sizan66.push(pilotW66[i66].w);
+  }
+  dogrula(pilotW66.length === 40 && sizan66.length === 0, 'denemenin 40 kelimesinin (resimli 20 + resimsiz 20) liste satırında resim yok: ' + sizan66.join(', '));
+  s66.Y.sekmeAc('kartlar'); var a66 = s66.d.querySelector('#kartlar input'); a66.value = ''; a66.dispatchEvent(new s66.w.Event('input'));
+  var durum66 = s66.d.querySelectorAll('#kartlar select')[0]; durum66.value = 'resimli'; durum66.dispatchEvent(new s66.w.Event('change'));
+  var satirlar66 = s66.d.querySelectorAll('#kart-liste button');
+  var resimSay66 = s66.d.querySelectorAll('#kart-liste img.liste-resim').length;
+  dogrula(satirlar66.length === 60 && resimSay66 > 0 && resimSay66 <= 60, 'Resimli süzgecinde ilk 60 satır, ' + resimSay66 + ' küçük resim (deneme kelimeleri hariç)');
+  Y66.durum().settings.kelimeResim = false;
+  await listeAra66(s66, 'produce');
+  dogrula(!satir66(s66, 'produce').querySelector('img') && !satir66(s66, 'produce').classList.contains('resimli'), 'Ayarlar\'da resimler kapalıysa listede de küçük resim yok');
+  Y66.durum().settings.kelimeResim = true;
+  var css66 = fs.readFileSync(path.join(SITE, 'style.css'), 'utf8');
+  dogrula(/\.liste button\.resimli \{[^}]*grid-template-columns: 72px minmax\(0, 1fr\) auto/.test(css66) && /\.liste-resim \{[^}]*width: 72px;[^}]*background: #fff/.test(css66), 'küçük resim 72 piksel sütunda, koyu temada da beyaz zeminde; uzun Türkçe anlam daralan sütunda kesiliyor');
+  // Bugün: yeni kelime tanıtımı resmi anlamla birlikte gösteriyor (tahmin aşamasında değil; resmin altındaki Türkçe etiket cevabı verirdi)
+  var s67 = ac(); await bekle();
+  s67.Y.sekmeAc('bugun'); s67.bas('#yeni-basla');
+  // ilk günün yeni kelimeleri resimsiz olabilir: sıraya resimli bir kelime (produce) ve denemenin resimsiz bir kelimesi konur
+  s67.Y.oturum().kuyruk.unshift({ id: 'produce_v', asama: 'tanis' }, { id: s67.Y.KONTROL[0], asama: 'tanis' }); s67.Y.sekmeAc('bugun');
+  var bulundu67 = null, tahmindeResim67 = false, pilotResim67 = false, adim67 = 0;
+  while (s67.Y.oturum() && s67.Y.oturum().kuyruk.length && adim67++ < 200) {
+    var o67 = s67.Y.oturum().kuyruk[0];
+    if (o67.asama !== 'tanis') break;
+    if (s67.var_('#goster')) { if (s67.d.querySelector('.kart .resim img')) tahmindeResim67 = true; s67.bas('#goster'); }
+    var r67 = s67.d.querySelector('.kart .resim img');
+    if (s67.Y.RESIMLI.indexOf(o67.id) >= 0 && s67.Y.PILOT.indexOf(o67.id) < 0 && s67.Y.KONTROL.indexOf(o67.id) < 0 && r67 && /resimler\/kelime\//.test(r67.getAttribute('src')) && !bulundu67) bulundu67 = o67.id;
+    if (s67.Y.KONTROL.indexOf(o67.id) >= 0 && r67) pilotResim67 = true;
+    s67.bas('#tamam');
+  }
+  dogrula(!!bulundu67, 'Bugün\'de yeni kelime tanıtılırken resimli kelimenin resmi anlamıyla birlikte çıkıyor (' + bulundu67 + ')');
+  dogrula(!tahmindeResim67, 'tahmin aşamasında resim gösterilmiyor (resmin Türkçe etiketi cevabı verirdi)');
+  dogrula(!pilotResim67, 'denemenin resimsiz kelimeleri tanıtımda da resimsiz');
+  s67.bas('#btn-kilavuz');
+  dogrula(/Kelimeler listesinde resimli kelimelerin yanında küçük resmi/.test(s67.metin('#modal')), 'Kılavuz listedeki küçük resmi anlatıyor');
+  s67.bas('#modal-kapat');
+  dogrula(s66.hata.length === 0 && s67.hata.length === 0, 'liste/tanıtım resim sayfalarında JavaScript hatası yok: ' + s66.hata.concat(s67.hata).slice(0, 2).join(' | '));
 
 
   // 15. Çağrı hataları

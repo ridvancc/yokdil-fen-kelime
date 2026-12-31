@@ -1628,6 +1628,13 @@
     if (olgun(k)) return 'olgun';
     return 'tekrar';
   }
+  /* Kelimeler listesinde küçük resim (31 Ara 19:08): kelime, Türkçesi ve çizim yan yana görünsün (ikili kodlama).
+     Denemenin PILOT/KONTROL kelimeleri listede resimsiz kalır (RESIMLI_SET onları içermez), pilot resmi fazladan gösterilmez.
+     Ayarlar > "Sık kelimelerin resimleri" kapalıysa listede de resim yok. Yazı satırda olduğu için resim süs sayılır (alt=""). */
+  function listeResmi(w) {
+    if (!RESIMLI_SET[w.id] || !state.settings.kelimeResim) return null;
+    return h('img', { class: 'liste-resim', src: resimSrc(w), alt: '', width: 72, height: 36, loading: 'lazy', decoding: 'async' });
+  }
   function kartlarCiz() {
     var kok = bosalt($('#kartlar'));
     var ara = h('input', { type: 'search', placeholder: 'İngilizce veya Türkçe ara…', 'aria-label': 'Kelime ara', value: kartFiltre.q });
@@ -1662,7 +1669,9 @@
       bulunan.slice(0, kartFiltre.goster).forEach(function (w) {
         var d = kartDurumu(w);
         var ad = { yeni: 'görülmedi', tekrar: 'öğreniliyor', olgun: 'oturdu', zor: 'zor' }[d];
-        ekle(liste, h('li', null, h('button', { type: 'button', onclick: function () { kartModal(w); } },
+        var kucukResim = listeResmi(w);
+        ekle(liste, h('li', null, h('button', { type: 'button', class: kucukResim ? 'resimli' : null, onclick: function () { kartModal(w); } },
+          kucukResim,
           h('span', null, h('span', { class: 'w' }, w.w), ' ', h('span', { class: 'tur' }, TUR_AD[w.pos]), h('span', { class: 't' }, w.tr)),
           h('span', { class: 'etiket ' + d }, ad))));
       });
@@ -2721,7 +2730,7 @@
       ayarSatiri('İlk tekrar ertesi gün', anahtar('firstNextDay'), 'Yeni kelimenin ilk tekrarı bir gece uykudan sonra gelir.'),
       ayarSatiri('Akşam önerisi', anahtar('eveningHint'), 'Gündüz yeni kelimeye başlarken akşamı hatırlatır.'),
       ayarSatiri('Resim denemesi', anahtar('pilot'), 'Kapatırsan resimler gizlenir ve deneme kelimeleri öne alınmaz.'),
-      ayarSatiri('Sık kelimelerin resimleri', anahtar('kelimeResim'), 'Sınavda sık çıkan ' + Object.keys(RESIMLI_SET).length + ' kelimenin kart arkasında çizim gösterir. Denemenin resimsiz 20 kelimesi resimsiz kalır.'),
+      ayarSatiri('Sık kelimelerin resimleri', anahtar('kelimeResim'), 'Sınavda sık çıkan ' + Object.keys(RESIMLI_SET).length + ' kelimenin kart arkasında, yeni kelime tanıtımında ve Kelimeler listesinde çizim gösterir. Denemenin resimsiz 20 kelimesi resimsiz kalır.'),
       ayarSatiri('Son 2 hafta yalnız tekrar', anahtar('reviewOnly'), tarihYaz(YALNIZ_TEKRAR, true) + ' gününden sonra yeni kelime verilmez.'),
       ayarSatiri('Kendi cümleni yaz', anahtar('sentencePrompt'), 'Oturmuş kelimelerde arada bir kendi cümleni yazman istenir.'),
       ayarSatiri('Yazarak hatırlama', anahtar('yazarak'), 'Daha önce görülmüş kelimelerin tekrarlarında, ikide bir, Türkçe anlamı görüp İngilizcesini yazarsın. Doğru mu yanlış mı sen değil site karar verir.'),
@@ -3436,6 +3445,7 @@
       h('h3', null, 'Resim ve ses'),
       h('ul', null,
         h('li', null, 'Resimli kartta önce resme bak ve anlamı resimden çıkarmaya çalış; resim, kelimenin anlattığı olayı veya önce/sonra değişimini gösterir. Resim yalnız yardımcıdır, kelimeyi resimsiz de hatırlamaya çalış.'),
+        h('li', null, 'Kartlar > Kelimeler listesinde resimli kelimelerin yanında küçük resmi görünür; dokununca kart büyük resimle açılır. Bugün’de yeni kelime tanıtılırken de resim anlamla birlikte çıkar. Denemenin 20 kelimesi listede resimsiz kalır.'),
         h('li', null, '🔊 ile kelimeyi dinle ve yüksek sesle tekrar et. Söylemek ve yazmak, yalnız tanımaktan daha kalıcıdır.'),
         h('li', null, '“Resimle öğren” (Kartlar > 🖼 Resimle, Bugün’de de düğmesi var) kısa bir turdur: kelimeyi resmi, sesi, Türkçesi ve örnek cümlesiyle tanırsın; sonra resimleri kelimelerle eşleştirir, sesi dinleyip doğru resmi seçersin; en sonda yalnız resme bakıp İngilizcesini yazarsın. Bir tur en çok 8 kelime ve 5 dakikadır. Yalnız son adım kartı etkiler: bilemediğin kelime bugünkü tekrara eklenir, bildiğin yeni kelimenin ilk tekrarı ertesi gün gelir.'),
         h('li', null, 'Gece çalışıyorsan Ayarlar > Görünüm’den “Koyu”yu seç (ya da “Cihaza göre” bırak). Kelime resimleri koyu temada da beyaz zeminde kalır, okunur.')),
