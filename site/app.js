@@ -143,7 +143,12 @@
     'feature_n', 'establish_v', 'encounter_v', 'deviation_n', 'derive_v', 'cope-with_phr', 'consistent_adj', 'challenge_n',
     'biodiversity_term', 'associate_v', 'assemble_v', 'approximately_adv', 'apparent_adj', 'along-with_prep', 'adequate_adj', 'with-the-exception-of_prep',
     'voltage_term', 'trend_n', 'take-up_phr', 'take-place_phr', 'run-out-of_phr', 'robust_adj', 'result-in_prep', 'resilient_adj',
-    'profound_adj', 'point-out_phr', 'numerous_adj', 'moderate_adj', 'maintain_v', 'lethal_adj'];
+    'profound_adj', 'point-out_phr', 'numerous_adj', 'moderate_adj', 'maintain_v', 'lethal_adj',
+    // 31 Ara 09:08: sık kelimeler (sıklık sırasıyla)
+    'in-the-vicinity-of_prep', 'immense_adj', 'hence_conj', 'govern_v', 'forecast_v', 'dominant_adj', 'crucial_adj', 'consecutive_adj',
+    'compose_v', 'comparatively_adv', 'be-exposed-to_prep', 'adjust_v', 'wipe-out_phr', 'whereby_conj', 'vital_adj', 'validate_v',
+    'vague_adj', 'utilise_v', 'unprecedented_adj', 'unique_adj', 'uniform_adj', 'undergo_v', 'ultimately_adv', 'ultimate_adj',
+    'turn-into_phr', 'tremendous_adj', 'thrive_v', 'take-into-account_phr', 'sustainable_adj', 'surpass_v'];
   var RESIMLI_SET = {}; RESIMLI.forEach(function (id) { if (!KONTROL_SET[id] && !PILOT_SET[id]) RESIMLI_SET[id] = 1; });
   // Kelime resminin dosya adı kimlikten gelir (so-that_conj → so-that.svg): boşluklu kelimelerde de geçerli bir ad olur.
   function resimAd(w) { return w.id.replace(/_[a-z]+$/, ''); }
