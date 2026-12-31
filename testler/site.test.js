@@ -1384,7 +1384,7 @@ function yazarakCevapla(s, id, dogru, metin) {
   var kce55 = s55.d.querySelector('#hikaye .cumle-en');
   r55 = secimYap(s55, kce55, kce55.textContent);
   dogrula(s55.Y.secimGoster(r55) && s55.d.querySelector('#hikaye .secim-cumle').textContent.indexOf(kce55._cumle[1]) >= 0, 'hikâyede seçilen cümlenin Türkçesi çıkıyor');
-  dogrula(/yfk-v1-2026-12-31r/.test(fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8')), 'sürüm 31r');
+  dogrula(/yfk-v1-2026-12-31s/.test(fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8')), 'sürüm 31s');
 
   // 18. Resimle öğren modu (31 Ara)
   bolum('Resimle öğren');
@@ -1444,7 +1444,7 @@ function yazarakCevapla(s, id, dogru, metin) {
   while (s56.Y.ro().adimlar[s56.Y.ro().i]) {
     var ah56 = s56.Y.ro().adimlar[s56.Y.ro().i];
     var wh56 = s56.Y.kelimeler().find(function (x) { return x.id === ah56.id; });
-    if (sira56 === 0) dogrula(s56.d.querySelector('#resimle .resim img').getAttribute('alt') === 'Kelimesi sorulan çizim' && s56.metin('#resimle').indexOf(wh56.tr) < 0, 'hatırlamada yalnız resim var, Türkçesi gizli');
+    if (sira56 === 0) dogrula(s56.d.querySelector('#resimle .resim img').getAttribute('alt').indexOf('Kelimesi sorulan çizim') === 0 && s56.d.querySelector('#resimle .resim img').getAttribute('alt').toLowerCase().indexOf(wh56.w.split(' (')[0].toLowerCase()) < 0 && s56.metin('#resimle').indexOf(wh56.tr) < 0, 'hatırlamada yalnız resim var, Türkçesi gizli');
     if (s56.var_('#ro-girdi')) {
       var gi56 = s56.d.querySelector('#ro-girdi'); gi56.value = sira56 === 0 ? 'qqqq' : wh56.w.split(' (')[0];
       s56.d.querySelector('#ro-form').dispatchEvent(new s56.w.Event('submit', { cancelable: true, bubbles: true }));
@@ -1531,6 +1531,38 @@ function yazarakCevapla(s, id, dogru, metin) {
   dogrula(beyazlar60.length === 4 && beyazlar60.every(function (l) { return /\.logo img|\.ust-btn\.calisiyor|\.resim img|background: #fff; padding: 4px; cursor: pointer/.test(l); }), 'sabit beyaz zemin yalnız resimlerde ve logoda kaldı');
   dogrula(/\.resim img \{[^}]*background: #fff/.test(css60) && /\.ro-resim \{[^}]*background: #fff/.test(css60), 'kelime resimleri koyu temada da beyaz zeminde');
   dogrula([s60, s61, s62, s63, s64].every(function (x) { return x.hata.length === 0; }), 'koyu tema sayfalarında JavaScript hatası yok: ' + [s60, s61, s62, s63, s64].reduce(function (a, x) { return a.concat(x.hata); }, []).slice(0, 2).join(' | '));
+
+
+  // 31 Ara 18:08: resim alt metni (resmin altında görünen Türkçe etiket)
+  bolum('Resim alt metni');
+  var s65 = ac(); await bekle();
+  var Y65 = s65.Y, E65 = Y65.RESIM_ETIKET, K65 = Y65.kelimeler();
+  var svgler65 = fs.readdirSync(path.join(SITE, 'resimler', 'kelime')).filter(function (f) { return /\.svg$/.test(f); });
+  var uyusmayan65 = svgler65.filter(function (f) {
+    var m = fs.readFileSync(path.join(SITE, 'resimler', 'kelime', f), 'utf8').match(/aria-label="[^"]*?: ([^"]*)"/);
+    var et = m ? m[1].replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&') : null;
+    return E65[f.replace(/\.svg$/, '')] !== et;
+  });
+  dogrula(svgler65.length === Object.keys(E65).length && uyusmayan65.length === 0, 'RESIM_ETIKET her resmin altındaki etiketle aynı (araclar/resim_etiket.py): ' + svgler65.length + ' resim, uyuşmayan ' + uyusmayan65.slice(0, 3).join(', '));
+  var resimli65 = K65.filter(function (w) { return Y65.RESIMLI.indexOf(w.id) >= 0; });
+  dogrula(resimli65.length === Y65.RESIMLI.length && resimli65.every(function (w) { return !!E65[Y65.resimAd(w)]; }), 'her resimli kelimenin etiketi var');
+  var urt65 = K65.find(function (w) { return w.id === 'produce_v'; });
+  dogrula(Y65.resimAlt(urt65) === 'Çizim: ' + E65.produce && !/açıklayıcı/.test(Y65.resimAlt(urt65)), 'kart arkasında alt metin resmin Türkçe etiketi: ' + Y65.resimAlt(urt65));
+  dogrula(resimli65.every(function (w) { var a = Y65.soruResimAlt(w).toLowerCase(), b = w.w.split(' (')[0].toLowerCase(); return a.indexOf('kelimesi sorulan çizim') === 0 && a.indexOf(b) < 0; }), 'sorulan resimde alt metin hiçbir kelimede İngilizcesini vermiyor');
+  var ele65 = Y65.soruResimAlt({ id: 'x_v', w: 'ani', tr: 'ani, birdenbire' });
+  dogrula(ele65 === 'Kelimesi sorulan çizim', 'etiket kelimeyi içerirse genel alt metne dönüyor');
+  s65.Y.sekmeAc('kartlar');
+  var ara65 = s65.d.querySelector('#kartlar input'); ara65.value = 'produce'; ara65.dispatchEvent(new s65.w.Event('input'));
+  await new Promise(function (r) { setTimeout(r, 200); });
+  var btn65 = Array.prototype.filter.call(s65.d.querySelectorAll('#kart-liste button'), function (b) { return b.querySelector('.w') && b.querySelector('.w').textContent === 'produce'; })[0];
+  if (btn65) btn65.click();
+  var img65 = s65.d.querySelector('#modal .resim img');
+  dogrula(img65 && img65.getAttribute('alt') === 'Çizim: ' + E65.produce, 'kart penceresindeki resmin alt metni etiket');
+  if (btn65) s65.bas('#modal-kapat');
+  var app65 = fs.readFileSync(path.join(SITE, 'app.js'), 'utf8');
+  dogrula(!/için açıklayıcı çizim/.test(app65.replace(/resimler\/' \+ w\.w \+ '\.svg', alt: w\.w \+ ' için açıklayıcı çizim'/, '')), 'deneme dışındaki resimlerde "açıklayıcı çizim" alt metni kalmadı (deneme resimleri aynı kaldı)');
+  dogrula(/resimler\/' \+ w\.w \+ '\.svg', alt: w\.w \+ ' için açıklayıcı çizim'/.test(app65), 'denemenin 20 resminin alt metnine dokunulmadı');
+  dogrula(s65.hata.length === 0, 'alt metin sayfasında JavaScript hatası yok');
 
 
   // 15. Çağrı hataları
