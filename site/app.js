@@ -168,7 +168,10 @@
     'crude_adj', 'criterion_n', 'correlate_v', 'controversial_adj', 'contrary_adj', 'contradict_v', 'contamination_n', 'constrain_v',
     'constitute_v', 'constituent_n', 'constantly_adv', 'consist-of_prep', 'conducive_adj', 'comprise_v', 'comprehensive_adj', 'compatible_adj',
     'compared-to_prep', 'come-up-with_phr', 'classify_v', 'chronic_adj', 'cease_v', 'bring-down_phr', 'bring-about_phr', 'benign_adj',
-    'be-susceptible-to_prep', 'be-subject-to_prep', 'be-similar-to_prep', 'be-responsible-for_prep', 'be-related-to_prep', 'be-prone-to_prep'];
+    'be-susceptible-to_prep', 'be-subject-to_prep', 'be-similar-to_prep', 'be-responsible-for_prep', 'be-related-to_prep', 'be-prone-to_prep',
+    // 31 Ara 14:08: son 16 resimsiz kelime (cause_n, measure_n, estimate_n, range_v ayrı iş: dosya adı çakışması)
+    'be-composed-of_prep', 'be-capable-of_prep', 'be-associated-with_prep', 'attain_v', 'assumption_n', 'aspect_n', 'ascribe_v', 'ascertain_v',
+    'apparently_adv', 'apparatus_n', 'anticipate_v', 'analogous_adj', 'acute_adj', 'activate_v', 'accomplish_v', 'abundance_n'];
   var RESIMLI_SET = {}; RESIMLI.forEach(function (id) { if (!KONTROL_SET[id] && !PILOT_SET[id]) RESIMLI_SET[id] = 1; });
   // Kelime resminin dosya adı kimlikten gelir (so-that_conj → so-that.svg): boşluklu kelimelerde de geçerli bir ad olur.
   function resimAd(w) { return w.id.replace(/_[a-z]+$/, ''); }

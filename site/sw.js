@@ -3,7 +3,7 @@
  * Kelime verisi ve sayfa: önce ağ, olmazsa önbellek (liste güncellenince hemen gelsin).
  * Diğer dosyalar: önce önbellek. Yalnız GET, aynı köken ve başarılı yanıtlar önbelleğe girer. */
 'use strict';
-var SURUM = 'yfk-v1-2026-12-31n';
+var SURUM = 'yfk-v1-2026-12-31o';
 var RESIMLER = ['expand', 'shrink', 'accumulate', 'fluctuate', 'decline', 'absorb', 'emit', 'penetrate', 'dissolve', 'evaporate',
   'erosion', 'photosynthesis', 'catalyst', 'wavelength', 'velocity', 'insulate', 'orbit', 'however', 'therefore', 'whereas']
   .map(function (w) { return 'resimler/' + w + '.svg'; })
@@ -33,7 +33,8 @@ var RESIMLER = ['expand', 'shrink', 'accumulate', 'fluctuate', 'decline', 'absor
     'substitute', 'subsequently', 'subsequent', 'stand-for', 'sophisticated', 'set-up', 'seldom', 'scope', 'relevant', 'recession', 'ratio', 'quantify', 'put-forward', 'provoke', 'procedure', 'primitive', 'primarily', 'prevalent', 'presume', 'presumably', 'predominantly', 'predominant', 'potentially', 'plausible', 'permit', 'parameter', 'outcome', 'optimal', 'on-the-contrary', 'objective',
     'novel', 'nonetheless', 'necessitate', 'marginal', 'malignant', 'make-up', 'lead-to', 'lay-out', 'keep-up-with', 'intrinsic', 'insufficient', 'innovative', 'initiate', 'inherent', 'inevitably', 'indispensable', 'indeed', 'incorporate', 'in-fact', 'in-accordance-with', 'implicit', 'implementation', 'implement', 'impede', 'homogeneous', 'heterogeneous', 'hasten', 'harness', 'hamper', 'go-through',
     'given-that', 'fundamental', 'figure-out', 'feasible', 'fatal', 'facilitate', 'explicit', 'exclusively', 'exacerbate', 'evaluate', 'eradicate', 'equivalent', 'entail', 'ensure', 'enhance', 'endure', 'employ', 'dynamic', 'distinctive', 'differentiate', 'differ-from', 'die-out', 'diagnose', 'devise', 'detrimental', 'demonstrate', 'define', 'deduce', 'deal-with', 'cut-down-on',
-    'crude', 'criterion', 'correlate', 'controversial', 'contrary', 'contradict', 'contamination', 'constrain', 'constitute', 'constituent', 'constantly', 'consist-of', 'conducive', 'comprise', 'comprehensive', 'compatible', 'compared-to', 'come-up-with', 'classify', 'chronic', 'cease', 'bring-down', 'bring-about', 'benign', 'be-susceptible-to', 'be-subject-to', 'be-similar-to', 'be-responsible-for', 'be-related-to', 'be-prone-to'].map(function (w) { return 'resimler/kelime/' + w + '.svg'; }));
+    'crude', 'criterion', 'correlate', 'controversial', 'contrary', 'contradict', 'contamination', 'constrain', 'constitute', 'constituent', 'constantly', 'consist-of', 'conducive', 'comprise', 'comprehensive', 'compatible', 'compared-to', 'come-up-with', 'classify', 'chronic', 'cease', 'bring-down', 'bring-about', 'benign', 'be-susceptible-to', 'be-subject-to', 'be-similar-to', 'be-responsible-for', 'be-related-to', 'be-prone-to',
+    'be-composed-of', 'be-capable-of', 'be-associated-with', 'attain', 'assumption', 'aspect', 'ascribe', 'ascertain', 'apparently', 'apparatus', 'anticipate', 'analogous', 'acute', 'activate', 'accomplish', 'abundance'].map(function (w) { return 'resimler/kelime/' + w + '.svg'; }));
 var ONCEDEN = ['./', 'index.html', 'style.css', 'app.js', 'fsrs.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png',
   'data/kelimeler.json', 'data/kokler.json', 'data/okuma.json', 'data/dersler.json', 'data/denemeler.json', 'data/denemeler/a1.json', 'data/denemeler/d1.json',
   'data/denemeler/d2.json', 'data/denemeler/g1.json'].concat(RESIMLER, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (n) { return 'resimler/hikaye/h' + (n < 10 ? '0' : '') + n + '.svg'; }));
