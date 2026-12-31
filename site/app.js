@@ -113,7 +113,12 @@
     'for-example_conj', 'as-long-as_conj', 'steadily_adv', 'origin_n', 'confirm_v', 'similarly_conj', 'in-addition_conj', 'for-instance_conj',
     'previously_adv', 'examine_v', 'even-if_conj', 'delay_v', 'abruptly_adv', 'throughout_prep', 'likewise_conj', 'consequently_conj',
     'break-down_phr', 'transform_v', 'as-soon-as_conj', 'approach_n', 'accuracy_n', 'scarcely_adv', 'prolong_v', 'monitor_v',
-    'in-spite-of_conj', 'virtually_adv', 'precise_adj', 'on-the-other-hand_conj', 'on-behalf-of_prep', 'due-to_conj'];
+    'in-spite-of_conj', 'virtually_adv', 'precise_adj', 'on-the-other-hand_conj', 'on-behalf-of_prep', 'due-to_conj',
+    // 31 Ara 03:08: sık kelimeler (sıklık sırasıyla)
+    'dramatically_adv', 'by-the-time_conj', 'prediction_n', 'neither-x-nor_conj', 'limitation_n', 'in-contrast_conj', 'flexible_adj', 'equipment_n',
+    'significantly_adv', 'prior_adj', 'owing-to_conj', 'involve_v', 'interact_v', 'hardly_adv', 'explore_v', 'efficiency_n',
+    'dimension_n', 'depend-on_prep', 'complex_adj', 'collapse_v', 'artificial_adj', 'susceptible_adj', 'stem_v', 'scarcity_n',
+    'originally_adv', 'opaque_adj', 'in-terms-of_prep', 'in-favour-of_prep', 'greenhouse-gas_term', 'fossil-fuel_term'];
   var RESIMLI_SET = {}; RESIMLI.forEach(function (id) { if (!KONTROL_SET[id] && !PILOT_SET[id]) RESIMLI_SET[id] = 1; });
   // Kelime resminin dosya adı kimlikten gelir (so-that_conj → so-that.svg): boşluklu kelimelerde de geçerli bir ad olur.
   function resimAd(w) { return w.id.replace(/_[a-z]+$/, ''); }
