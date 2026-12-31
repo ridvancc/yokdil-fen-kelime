@@ -171,10 +171,14 @@
     'be-susceptible-to_prep', 'be-subject-to_prep', 'be-similar-to_prep', 'be-responsible-for_prep', 'be-related-to_prep', 'be-prone-to_prep',
     // 31 Ara 14:08: son 16 resimsiz kelime (cause_n, measure_n, estimate_n, range_v ayrı iş: dosya adı çakışması)
     'be-composed-of_prep', 'be-capable-of_prep', 'be-associated-with_prep', 'attain_v', 'assumption_n', 'aspect_n', 'ascribe_v', 'ascertain_v',
-    'apparently_adv', 'apparatus_n', 'anticipate_v', 'analogous_adj', 'acute_adj', 'activate_v', 'accomplish_v', 'abundance_n'];
+    'apparently_adv', 'apparatus_n', 'anticipate_v', 'analogous_adj', 'acute_adj', 'activate_v', 'accomplish_v', 'abundance_n',
+    // 31 Ara 16:08: aynı yazılışın ikinci anlamları (dosya adı cause-n.svg gibi)
+    'cause_n', 'measure_n', 'estimate_n', 'range_v'];
   var RESIMLI_SET = {}; RESIMLI.forEach(function (id) { if (!KONTROL_SET[id] && !PILOT_SET[id]) RESIMLI_SET[id] = 1; });
   // Kelime resminin dosya adı kimlikten gelir (so-that_conj → so-that.svg): boşluklu kelimelerde de geçerli bir ad olur.
-  function resimAd(w) { return w.id.replace(/_[a-z]+$/, ''); }
+  // Aynı yazılışın ikinci anlamı ayrı dosya alır (cause_n → cause-n.svg), yoksa fiil hâlinin resminin üstüne yazılırdı.
+  var IKINCI_ANLAM = { cause_n: 1, measure_n: 1, estimate_n: 1, range_v: 1 };
+  function resimAd(w) { var b = w.id.replace(/_[a-z]+$/, ''); return IKINCI_ANLAM[w.id] ? b + '-' + w.id.slice(w.id.lastIndexOf('_') + 1) : b; }
 
   var TUR_AD = { v: 'fiil', adj: 'sıfat', adv: 'zarf', n: 'isim', conj: 'bağlaç', prep: 'edat kalıbı', phr: 'deyimsel fiil', term: 'bilim terimi' };
   var KAT_AD = { fiil: 'Fiiller', sifat: 'Sıfatlar', isim: 'İsimler', zarf: 'Zarflar', baglac: 'Bağlaçlar', edat: 'Edat kalıpları', phrasal: 'Deyimsel fiiller', terim: 'Bilim terimleri' };

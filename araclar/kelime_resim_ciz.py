@@ -7313,6 +7313,77 @@ RESIMLER_31O = [
 ]
 
 
+# 31 Ara 16:08: aynı yazılışın ikinci anlamları; dosya adı cause-n.svg gibi (app.js IKINCI_ANLAM ile aynı)
+IKINCI_ANLAM = {'cause_n', 'measure_n', 'estimate_n', 'range_v'}
+
+
+def cause_n():
+    # fiil hâlinde (cause_v) domino devrilir; ad hâlinde: hastalığın arkasındaki şey bulunur
+    s = cizgi(150, 92, 226, 92, KAHVE, 2)
+    s += _cop_adam(176, 92, GRI, 1.15)
+    s += _termometre(212, 78, 0.85)
+    s += yazi(170, 28, 'hasta', 9.5, KIRMIZI, kalin=True)
+    # büyüteç altında bakteri
+    s += daire(62, 50, 30, '#fff', OK_GRI, 3) + cizgi(84, 72, 100, 90, OK_GRI, 5)
+    s += yol('M48 50 Q36 40 30 46 M48 50 Q38 58 32 62', cizgi_=YESIL, k=1.5)
+    s += dik(46, 42, 34, 16, ACIK_YESIL, YESIL, 2, 8)
+    s += daire(56, 50, 2, YESIL) + daire(70, 48, 2, YESIL)
+    s += ok(146, 50, 102, 50, KIRMIZI, 3)
+    s += yazi(124, 40, 'sebebi', 9.5, KIRMIZI, kalin=True)
+    return s, 'neden, sebep (bir sonucun kaynağı)'
+
+
+def measure_n():
+    # ölçmek (measure_v) cetvel; ad hâlinde: sorunu azaltmak için alınan önlem
+    s = dik(18, 44, 28, 40, ACIK_GRI, OK_GRI, 2) + dik(26, 30, 12, 16, ACIK_GRI, OK_GRI, 2)
+    for x, y in ((34, 22), (46, 15), (60, 12)):
+        s += daire(x, y, 6, '#64748b')
+    s += yazi(32, 97, 'önce', 9.5, OK_GRI)
+    s += ok(70, 60, 108, 60, MAVI, 3)
+    s += yazi(89, 50, 'önlem', 10, MAVI, kalin=True)
+    s += dik(132, 44, 28, 40, ACIK_GRI, OK_GRI, 2) + dik(140, 30, 12, 16, ACIK_GRI, OK_GRI, 2)
+    s += dik(136, 22, 20, 10, ACIK_MAVI, MAVI, 2, 2)
+    for i in range(3):
+        s += cizgi(140 + i * 6, 23, 140 + i * 6, 31, MAVI, 1.2)
+    s += yazi(146, 18, 'filtre', 8.5, MAVI, kalin=True)
+    s += _isaret(206, 40, True, 11)
+    s += yazi(146, 97, 'sonra', 9.5, MAVI)
+    s += yazi(206, 66, 'temiz', 9.5, YESIL, kalin=True)
+    return s, 'önlem, tedbir (çoğu kez: measures)'
+
+
+def estimate_n():
+    # fiil (estimate_v) kavanozdaki tanelerin kestirilmesi; ad hâlinde: elde edilen yaklaşık sayı
+    s = eksen(30, 88, 220, 14)
+    s += dik(62, 74, 40, 14, ACIK_YESIL, YESIL, 2)
+    s += yazi(82, 68, '1,2 mn', 9.5, YESIL, kalin=True)
+    s += yazi(82, 100, 'bilinen', 9.5, YESIL)
+    s += dik(140, 22, 40, 66, ACIK_MAVI, MAVI, 2, ek=' stroke-dasharray="5 3"')
+    s += yazi(160, 16, '≈ 8 mn?', 10, MAVI, kalin=True)
+    s += yazi(160, 100, 'tahmin', 9.5, MAVI, kalin=True)
+    return s, 'tahmin (yaklaşık sayı)'
+
+
+def range_v():
+    # ad (range_n) sayı doğrusundaki aralık; fiil: değer iki uç arasında değişir
+    s = _termometre(40, 74, 0.12, MAVI)
+    for i in range(3):
+        a = i * math.pi / 3
+        s += cizgi(68 - 8 * math.cos(a), 34 - 8 * math.sin(a), 68 + 8 * math.cos(a), 34 + 8 * math.sin(a), MAVI, 2)
+    s += yazi(40, 98, '−5 °C', 10, MAVI, kalin=True)
+    s += _termometre(200, 74, 0.92, KIRMIZI)
+    s += _gunes(170, 26, 8)
+    s += yazi(200, 98, '40 °C', 10, KIRMIZI, kalin=True)
+    s += yol('M76 62 Q120 40 164 62', cizgi_=OK_GRI, k=2.5, ek=f' marker-end="url(#o{OK_GRI[1:]})" marker-start="url(#o{OK_GRI[1:]})"')
+    s += yazi(120, 76, 'arasında', 10, GRI, kalin=True)
+    s += yazi(120, 90, 'değişir', 10, GRI, kalin=True)
+    return s, 'değişmek, arasında olmak'
+
+
+RESIMLER_31Q = [
+    ('cause_n', cause_n), ('measure_n', measure_n), ('estimate_n', estimate_n), ('range_v', range_v),
+]
+
 # id → (dosya adı, çizen fonksiyon); app.js'teki RESIMLI ile aynı sırada
 RESIMLER = [
     ('produce_v', produce), ('store_v', store), ('reduce_v', reduce), ('atmosphere_term', atmosphere), ('resist_v', resist),
@@ -7324,7 +7395,7 @@ RESIMLER = [
     ('consume_v', consume), ('glacier_term', glacier), ('abrupt_adj', abrupt), ('compound_term', compound), ('habitat_term', habitat),
     ('eliminate_v', eliminate), ('separate_v', separate), ('bacterium_term', bacterium), ('vaccine_term', vaccine), ('combine_v', combine),
     ('fragment_term', fragment), ('extinct_term', extinct), ('exceed_v', exceed),
-] + RESIMLER_30A + RESIMLER_30B + RESIMLER_30C + RESIMLER_30D + RESIMLER_30E + RESIMLER_30F + RESIMLER_31A + RESIMLER_31C + RESIMLER_31D + RESIMLER_31E + RESIMLER_31F + RESIMLER_31G + RESIMLER_31H + RESIMLER_31I + RESIMLER_31J + RESIMLER_31K + RESIMLER_31L + RESIMLER_31M + RESIMLER_31N + RESIMLER_31O
+] + RESIMLER_30A + RESIMLER_30B + RESIMLER_30C + RESIMLER_30D + RESIMLER_30E + RESIMLER_30F + RESIMLER_31A + RESIMLER_31C + RESIMLER_31D + RESIMLER_31E + RESIMLER_31F + RESIMLER_31G + RESIMLER_31H + RESIMLER_31I + RESIMLER_31J + RESIMLER_31K + RESIMLER_31L + RESIMLER_31M + RESIMLER_31N + RESIMLER_31O + RESIMLER_31Q
 
 OK_RENKLERI = (OK_GRI, KIRMIZI, SARI, MAVI, YESIL, '#0369a1', KAHVE)
 
@@ -7354,6 +7425,8 @@ def main():
         sonuc = f()
         govde, etiket = sonuc[0], sonuc[-1]
         dosya = kimlik.rsplit('_', 1)[0]  # so-that_conj → so-that.svg (app.js resimAd ile aynı)
+        if kimlik in IKINCI_ANLAM:
+            dosya += '-' + kimlik.rsplit('_', 1)[1]  # cause_n → cause-n.svg
         (HEDEF / f'{dosya}.svg').write_text(svg(yazilis.get(kimlik, dosya), govde, etiket), encoding='utf-8')
     print(len(RESIMLER), 'resim yazıldı:', HEDEF)
 

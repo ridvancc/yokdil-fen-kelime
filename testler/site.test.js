@@ -397,6 +397,14 @@ function yazarakCevapla(s, id, dogru, metin) {
   araKutu.value = ''; araKutu.dispatchEvent(new s12b.w.Event('input'));
   await new Promise(function (r) { setTimeout(r, 200); });
   dogrula(s12b.Y.RESIMLI.every(function (id) { return /^[a-z-]+$/.test(s12b.Y.resimAd({ id: id })); }), 'resim dosya adlarında boşluk ya da büyük harf yok');
+  (function () {
+    var ciftler = [['cause_v', 'cause_n'], ['measure_v', 'measure_n'], ['estimate_v', 'estimate_n'], ['range_n', 'range_v']];
+    var ayri = ciftler.every(function (c) { var a1 = s12b.Y.resimAd({ id: c[0] }), a2 = s12b.Y.resimAd({ id: c[1] }); return a1 !== a2 && a1 === c[0].split('_')[0] && a2 === c[1].replace('_', '-') && fs.existsSync(path.join(SITE, 'resimler', 'kelime', a1 + '.svg')) && fs.existsSync(path.join(SITE, 'resimler', 'kelime', a2 + '.svg')); });
+    dogrula(ayri, 'aynı yazılışın iki anlamı ayrı resim dosyası kullanıyor (cause.svg / cause-n.svg …), ikisi de var');
+    var icerik = ciftler.every(function (c) { return fs.readFileSync(path.join(SITE, 'resimler', 'kelime', s12b.Y.resimAd({ id: c[0] }) + '.svg'), 'utf8') !== fs.readFileSync(path.join(SITE, 'resimler', 'kelime', s12b.Y.resimAd({ id: c[1] }) + '.svg'), 'utf8'); });
+    dogrula(icerik, 'iki anlamın resimleri birbirinden farklı');
+    dogrula(ciftler.every(function (c) { return s12b.Y.RESIMLI.indexOf(c[0]) >= 0 && s12b.Y.RESIMLI.indexOf(c[1]) >= 0; }), 'iki anlam da RESIMLI listesinde (Resimle öğren ikisini de kullanabilir)');
+  })();
   var sozlesme = Array.prototype.filter.call(s12b.d.querySelectorAll('#kart-liste button'), function (b) { return b.querySelector('.w').textContent === 'release'; });
   dogrula(sozlesme.length === 0, 'denemenin resimsiz kelimesi (release) Resimli süzgecine girmiyor');
   s12b.Y.durum().settings.kelimeResim = false;
@@ -1375,7 +1383,7 @@ function yazarakCevapla(s, id, dogru, metin) {
   var kce55 = s55.d.querySelector('#hikaye .cumle-en');
   r55 = secimYap(s55, kce55, kce55.textContent);
   dogrula(s55.Y.secimGoster(r55) && s55.d.querySelector('#hikaye .secim-cumle').textContent.indexOf(kce55._cumle[1]) >= 0, 'hikâyede seçilen cümlenin Türkçesi çıkıyor');
-  dogrula(/yfk-v1-2026-12-31p/.test(fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8')), 'sürüm 31o');
+  dogrula(/yfk-v1-2026-12-31q/.test(fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8')), 'sürüm 31q');
 
   // 18. Resimle öğren modu (31 Ara)
   bolum('Resimle öğren');
