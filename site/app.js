@@ -163,7 +163,12 @@
     'given-that_conj', 'fundamental_adj', 'figure-out_phr', 'feasible_adj', 'fatal_adj', 'facilitate_v', 'explicit_adj', 'exclusively_adv',
     'exacerbate_v', 'evaluate_v', 'eradicate_v', 'equivalent_adj', 'entail_v', 'ensure_v', 'enhance_v', 'endure_v',
     'employ_v', 'dynamic_adj', 'distinctive_adj', 'differentiate_v', 'differ-from_prep', 'die-out_phr', 'diagnose_term', 'devise_v',
-    'detrimental_adj', 'demonstrate_v', 'define_v', 'deduce_v', 'deal-with_phr', 'cut-down-on_phr'];
+    'detrimental_adj', 'demonstrate_v', 'define_v', 'deduce_v', 'deal-with_phr', 'cut-down-on_phr',
+    // 31 Ara 13:08: kalan resimsizler (soru bankasında sıklık 0)
+    'crude_adj', 'criterion_n', 'correlate_v', 'controversial_adj', 'contrary_adj', 'contradict_v', 'contamination_n', 'constrain_v',
+    'constitute_v', 'constituent_n', 'constantly_adv', 'consist-of_prep', 'conducive_adj', 'comprise_v', 'comprehensive_adj', 'compatible_adj',
+    'compared-to_prep', 'come-up-with_phr', 'classify_v', 'chronic_adj', 'cease_v', 'bring-down_phr', 'bring-about_phr', 'benign_adj',
+    'be-susceptible-to_prep', 'be-subject-to_prep', 'be-similar-to_prep', 'be-responsible-for_prep', 'be-related-to_prep', 'be-prone-to_prep'];
   var RESIMLI_SET = {}; RESIMLI.forEach(function (id) { if (!KONTROL_SET[id] && !PILOT_SET[id]) RESIMLI_SET[id] = 1; });
   // Kelime resminin dosya adı kimlikten gelir (so-that_conj → so-that.svg): boşluklu kelimelerde de geçerli bir ad olur.
   function resimAd(w) { return w.id.replace(/_[a-z]+$/, ''); }
