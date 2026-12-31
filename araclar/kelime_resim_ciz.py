@@ -3847,14 +3847,19 @@ def greenhouse_gas():
 
 
 def fossil_fuel():
-    s = cizgi(10, 46, 230, 46, KAHVE, 2)
-    s += dik(10, 46, 220, 54, '#d6d3d1')
-    s += yol('M30 80 Q50 66 70 80 Q50 92 30 80 Z', '#1c1917') + yol('M80 86 Q100 72 120 86 Q100 96 80 86 Z', '#292524')
-    s += daire(160, 82, 10, '#1c1917')
-    s += yol('M170 46 V24 M162 24 H178', cizgi_=OK_GRI, k=3)
-    s += yol('M176 18 Q190 4 204 14 Q214 8 222 18', cizgi_='#94a3b8', k=4)
-    s += yazi(60, 34, 'eski bitkiler → kömür, petrol', 8.5, GRI, kalin=True)
+    s = dik(10, 40, 220, 60, '#e7e5e4') + dik(10, 70, 220, 30, '#d6d3d1') + cizgi(10, 40, 230, 40, KAHVE, 2)
+    for i in range(5):
+        s += cizgi(34 + i * 6, 62, 30 + i * 6, 54, '#78716c', 1.5)
+    s += yol('M28 64 Q46 52 66 58', cizgi_='#78716c', k=2)
+    s += yazi(46, 50, 'eski bitki', 8.5, '#57534e')
+    s += ok(74, 64, 100, 80, OK_GRI, 2)
+    s += dik(108, 76, 26, 16, '#1c1917', rx=2) + yazi(121, 70, 'kömür', 8.5, GRI, kalin=True)
+    s += yol('M160 74 Q152 86 160 92 Q168 86 160 74 Z', '#1c1917') + yazi(176, 70, 'petrol', 8.5, GRI, kalin=True)
+    s += cizgi(192, 88, 192, 40, OK_GRI, 3)
+    s += yol('M192 34 Q182 22 188 12 Q192 20 196 14 Q204 24 192 34 Z', '#fdba74', '#c2410c', 2)
+    s += yazi(160, 26, 'yakıt', 10, '#c2410c', kalin=True)
     return s, 'fosil yakıt'
+
 
 
 RESIMLER_31D = [
@@ -5345,11 +5350,14 @@ def take_up():
 
 
 def take_place():
-    s = _takvim(30, 24, 2)
-    s += ok(110, 56, 140, 56, OK_GRI, 2.5)
-    s += yol('M160 90 L170 40 L180 90 Z', ACIK_GRI, OK_GRI, 2) + yol('M164 90 L170 98 L176 90', ACIK_SARI, SARI, 2)
-    s += yazi(200, 50, 'oldu!', 10, KIRMIZI, kalin=True)
+    s = _takvim(14, 26, 7) + yazi(49, 96, 'yarış günü', 9.5, OK_GRI)
+    s += ok(92, 54, 118, 54, OK_GRI, 2.5)
+    s += cizgi(132, 92, 230, 92, KAHVE, 2)
+    s += yol('M210 92 V40', cizgi_=GRI, k=2) + yol('M210 40 H228 V50 H210 Z', '#fff', GRI, 1.5)
+    s += _cop_adam(150, 92, MAVI) + _cop_adam(176, 92, KIRMIZI) + _cop_adam(196, 92, YESIL)
+    s += _yildiz(150, 26, 10, ACIK_SARI, SARI) + yazi(188, 28, 'oldu!', 11, KIRMIZI, kalin=True)
     return s, 'gerçekleşmek, meydana gelmek'
+
 
 
 def run_out_of():
@@ -5960,13 +5968,16 @@ def primarily():
 
 
 def prevalent():
-    s = dik(14, 14, 212, 80, ACIK_MAVI, MAVI, 2, 6)
-    s += dik(14, 40, 212, 28, ACIK_SARI, 'none')
-    s += cizgi(14, 54, 226, 54, SARI, 1.5, ' stroke-dasharray="5 4"')
-    for i in range(18):
-        s += daire(24 + i * 11.5, 46 + (i % 3) * 7, 3.2, KIRMIZI)
-    s += daire(60, 26, 3.2, KIRMIZI) + daire(170, 82, 3.2, KIRMIZI)
-    return s, 'yaygın'
+    s = cizgi(10, 96, 230, 96, KAHVE, 2)
+    renk = (KIRMIZI, KIRMIZI, GRI, KIRMIZI, KIRMIZI, KIRMIZI, GRI, KIRMIZI, KIRMIZI, GRI)
+    for i, r in enumerate(renk):
+        x = 22 + i * 20
+        s += _cop_adam(x, 94, r, 0.8)
+        if r == KIRMIZI:
+            s += daire(x, 62, 3.2, ACIK_KIRMIZI, KIRMIZI, 1.2)
+    s += yazi(120, 18, '10 kişiden 7\'sinde var', 10.5, KIRMIZI, kalin=True)
+    return s, 'yaygın (çoğunda görülen)'
+
 
 
 def presume():
@@ -6601,14 +6612,17 @@ def enhance():
 
 
 def endure():
-    s = cizgi(10, 92, 230, 92, KAHVE, 2)
-    for x in (28, 50, 72):
-        s += cizgi(x - 4, 22, x - 14, 40, ACIK_GRI, 2) + cizgi(x + 6, 30, x - 4, 48, ACIK_GRI, 2)
-    s += _cop_adam(120, 92, MAVI)
-    for x, y in ((150, 30), (176, 50), (200, 30), (156, 70), (210, 66)):
-        s += yol(f'M{x} {y - 6} L{x + 4} {y} L{x} {y + 6} L{x - 4} {y} Z', '#e0f2fe', '#0369a1', 1.5)
-    s += _isaret(120, 30, True, 9)
+    s = cizgi(10, 96, 230, 96, KAHVE, 2)
+    s += _yagmur(92, 20, 1.0)
+    for y in (40, 56, 72):
+        s += cizgi(14, y, 54, y + 4, ACIK_GRI, 2.5)
+    s += cizgi(88, 46, 85, 54, MAVI, 2) + cizgi(102, 50, 99, 58, MAVI, 2) + cizgi(76, 60, 73, 68, MAVI, 2)
+    s += _cop_adam(92, 96, MAVI)
+    s += _isaret(122, 54, True, 8)
+    s += _saat(188, 50, 20)
+    s += yazi(188, 88, 'saatlerce', 10, OK_GRI, kalin=True)
     return s, 'dayanmak, katlanmak; sürmek'
+
 
 
 def employ():

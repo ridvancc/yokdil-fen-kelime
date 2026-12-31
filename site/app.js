@@ -636,7 +636,7 @@
     "pressure": "basınç (bir yüzeye bastıran kuvvet)",
     "presumably": "muhtemelen, tahminen",
     "presume": "varsaymak, tahmin etmek",
-    "prevalent": "yaygın",
+    "prevalent": "yaygın (çoğunda görülen)",
     "prevent": "önlemek (olmadan önce durdurmak)",
     "previous": "önceki (bundan önce gelen)",
     "previously": "daha önce, önceden",

@@ -1384,7 +1384,7 @@ function yazarakCevapla(s, id, dogru, metin) {
   var kce55 = s55.d.querySelector('#hikaye .cumle-en');
   r55 = secimYap(s55, kce55, kce55.textContent);
   dogrula(s55.Y.secimGoster(r55) && s55.d.querySelector('#hikaye .secim-cumle').textContent.indexOf(kce55._cumle[1]) >= 0, 'hikâyede seçilen cümlenin Türkçesi çıkıyor');
-  dogrula(/yfk-v1-2026-12-31u/.test(fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8')), 'sürüm 31t');
+  dogrula(/yfk-v1-2026-12-31v/.test(fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8')), 'sürüm 31v');
 
   // 18. Resimle öğren modu (31 Ara)
   bolum('Resimle öğren');
@@ -1640,6 +1640,20 @@ function yazarakCevapla(s, id, dogru, metin) {
   var css68 = fs.readFileSync(path.join(SITE, 'style.css'), 'utf8');
   dogrula(/\.esyazim\s*\{[^}]*var\(--dikkat-acik\)/.test(css68), 'Dikkat notu tema değişkenleriyle boyanıyor (koyu temada da okunur)');
   dogrula(s68.hata.length === 0, 'eş yazımlı not sayfasında JavaScript hatası yok: ' + s68.hata.slice(0, 2).join(' | '));
+
+  // 69. Yeniden çizilen belirsiz resimler (31 Ara 21:08)
+  var Y69 = s68.Y, RD69 = path.join(SITE, 'resimler', 'kelime');
+  var svg69 = function (ad) { return fs.readFileSync(path.join(RD69, ad + '.svg'), 'utf8'); };
+  var tp69 = svg69('take-place');
+  dogrula(tp69.indexOf('M150.0 16.0') >= 0 && /r="6" fill="none" stroke="#b91c1c"/.test(tp69) && (tp69.match(/r="6\.0" fill="#fff"/g) || []).length === 3 && tp69.indexOf('M160 90 L170 40') < 0 && /oldu!/.test(tp69), 'take place: işaretli gün ve o gün yarışan insanlar (eski belirsiz koni yok)');
+  var pv69 = svg69('prevalent');
+  dogrula((pv69.match(/stroke="#b91c1c"[^>]*stroke-width="2\.5"/g) || []).length >= 7 * 5 && /10 kişiden 7/.test(pv69) && Y69.RESIM_ETIKET.prevalent === 'yaygın (çoğunda görülen)', 'prevalent: on kişiden yedisinde görülüyor; etiket widespread\'ten (geniş alana yayılmış) ayrı');
+  dogrula(Y69.RESIM_ETIKET.widespread !== Y69.RESIM_ETIKET.prevalent, 'prevalent ve widespread resim etiketleri farklı');
+  var en69 = svg69('endure');
+  dogrula(/saatlerce/.test(en69) && /#bbf7d0/.test(en69), 'endure: yağmur ve rüzgârda saatlerce ayakta, onay işareti');
+  var ff69 = svg69('fossil-fuel');
+  dogrula(/eski bitki/.test(ff69) && /kömür/.test(ff69) && /petrol/.test(ff69) && /yakıt/.test(ff69), 'fossil fuel: eski bitki toprak altında kömür ve petrole, yukarıda yakıt olarak yanıyor');
+  ['take-place', 'prevalent', 'endure', 'fossil-fuel'].forEach(function (ad) { dogrula(/^<svg[^>]*viewBox="0 0 240 120"/.test(svg69(ad)), ad + ' resmi 240x120 düzeninde'); });
 
   // 15. Çağrı hataları
   var toplamHata = [s55, s54, s51, s52, s53, s, s2, s3, s4, s5, s7, s8, s9, s10, s11, s12, s12b, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, y24, y25, y26, s27, s28, s29, s30, s31, s32, s33, s34, s35, s36, s37, s38, s39, s40, s41, s42, s47, s49, s50].reduce(function (a, x) { return a.concat(x.hata); }, []);
