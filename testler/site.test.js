@@ -31,6 +31,7 @@ function ac(opt) {
   w.scrollTo = function () {};
   w.TextEncoder = TextEncoder; w.TextDecoder = TextDecoder; // tarayıcılarda var, jsdom'da yok
   Object.keys(opt.depo || {}).forEach(function (k) { w.localStorage.setItem(k, opt.depo[k]); });
+  if (opt.koyu !== undefined) w.matchMedia = function (q) { return { matches: /dark/.test(q) && !!opt.koyu, addEventListener: function () {} }; };
   var konusulan = [];
   if (opt.ses) { // tarayıcı sesi taklidi: söylenenler kaydedilir
     w.SpeechSynthesisUtterance = function (t) { this.text = t; };
@@ -1292,7 +1293,7 @@ function yazarakCevapla(s, id, dogru, metin) {
   dogrula(/Geçersiz yedek kodu/.test(s54.metin('#modal')), 'bozuk kodda yine "Geçersiz yedek kodu"');
   s54.bas('#modal-kapat');
   var CSS54 = fs.readFileSync(path.join(SITE, 'style.css'), 'utf8');
-  dogrula(/\.modal-ust \{ position: sticky; top: 0;[^}]*background: #fff/.test(CSS54), 'uzun pencerede kapatma düğmesi üstte sabit kalıyor');
+  dogrula(/\.modal-ust \{ position: sticky; top: 0;[^}]*background: (#fff|var\(--kart\))/.test(CSS54), 'uzun pencerede kapatma düğmesi üstte sabit kalıyor');
   dogrula(/#deneme \{ scroll-margin-top: 104px; \}/.test(CSS54) && /@media \(max-width: 700px\) \{ #deneme \{ scroll-margin-top: calc\(52px \+ max\(8px, env\(safe-area-inset-top\)\)\); \} \}/.test(CSS54), 'denemede Sonraki’den sonra sorunun başı yapışkan çubukların altında kalmıyor (geniş ve dar ekran)');
 
   // 14e. Seçince çeviri: okuma metninde seçilen cümle ya da kalıp (30 Ara)
@@ -1383,7 +1384,7 @@ function yazarakCevapla(s, id, dogru, metin) {
   var kce55 = s55.d.querySelector('#hikaye .cumle-en');
   r55 = secimYap(s55, kce55, kce55.textContent);
   dogrula(s55.Y.secimGoster(r55) && s55.d.querySelector('#hikaye .secim-cumle').textContent.indexOf(kce55._cumle[1]) >= 0, 'hikâyede seçilen cümlenin Türkçesi çıkıyor');
-  dogrula(/yfk-v1-2026-12-31q/.test(fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8')), 'sürüm 31q');
+  dogrula(/yfk-v1-2026-12-31r/.test(fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8')), 'sürüm 31r');
 
   // 18. Resimle öğren modu (31 Ara)
   bolum('Resimle öğren');
@@ -1496,6 +1497,40 @@ function yazarakCevapla(s, id, dogru, metin) {
   dogrula(erkenIds57.length === 6 && erkenIds57.every(function (id) { var k = s57.Y.durum().cards[id]; return k.due === gun57 + 10 && k.reps === 3; }), 'vadesi gelmemiş kartın aralığı doğru cevapla uzatılmıyor');
   dogrula(/.ro-esle/.test(fs.readFileSync(path.join(SITE, 'style.css'), 'utf8')) && /max-width: 560px\) \{\n  \.ro-esle \{ grid-template-columns: 1fr; \}/.test(fs.readFileSync(path.join(SITE, 'style.css'), 'utf8')), 'dar ekranda eşleştirme tek sütun');
   dogrula(s56.hata.length === 0 && s57.hata.length === 0, 'Resimle öğren sayfalarında JavaScript hatası yok: ' + s56.hata.concat(s57.hata).slice(0, 2).join(' | '));
+
+
+  // 14c. Koyu tema (31 Ara): Ayarlar > Görünüm; seçim kaydediliyor, yedek biçimi değişmiyor
+  bolum('Koyu tema');
+  var s60 = ac(); await bekle();
+  dogrula(s60.d.documentElement.getAttribute('data-tema') === 'sistem' && s60.Y.durum().settings.tema === 'sistem', 'varsayılan görünüm cihaza göre (data-tema="sistem")');
+  s60.Y.sekmeAc('ilerleme');
+  var temaSec = Array.prototype.find.call(s60.d.querySelectorAll('#ilerleme select'), function (x) { return x.querySelector('option[value="koyu"]'); });
+  dogrula(!!temaSec && temaSec.options.length === 3 && /Görünüm/.test(s60.metin('#ilerleme')), 'Ayarlar\'da Görünüm seçimi var (Cihaza göre / Açık / Koyu)');
+  temaSec.value = 'koyu'; temaSec.dispatchEvent(new s60.w.Event('change'));
+  dogrula(s60.d.documentElement.getAttribute('data-tema') === 'koyu' && JSON.parse(s60.w.localStorage.getItem('yfk-v1')).settings.tema === 'koyu', 'Koyu seçilince sayfa koyu oluyor ve seçim kaydediliyor');
+  dogrula(s60.d.querySelector('meta[name="theme-color"]').getAttribute('content') === '#2563eb', 'koyu temada tarayıcı çubuğu rengi de değişiyor');
+  var kod60 = s60.Y.yedekKodu();
+  dogrula(!/tema/.test(Buffer.from(kod60.split('-').slice(2).join('-'), 'base64').toString('utf8')) && s60.Y.yedekCoz(kod60) !== null, 'görünüm yedeğe girmiyor, yedek biçimi aynı');
+  var s61 = ac({ depo: { 'yfk-v1': s60.w.localStorage.getItem('yfk-v1') } }); await bekle();
+  dogrula(s61.d.documentElement.getAttribute('data-tema') === 'koyu', 'sayfa yeniden açılınca koyu tema kalıyor');
+  var s62 = ac({ depo: { 'yfk-v1': JSON.stringify({ v: 1, cards: {}, settings: { newPerDay: 12, tema: 'mor' } }) } }); await bekle();
+  dogrula(s62.Y.durum().settings.tema === 'sistem' && s62.Y.durum().settings.newPerDay === 12, 'bozuk görünüm değeri atılıyor, öteki ayarlar kalıyor');
+  var s63 = ac({ koyu: true }); await bekle();
+  dogrula(s63.d.documentElement.getAttribute('data-tema') === 'sistem' && s63.d.querySelector('meta[name="theme-color"]').getAttribute('content') === '#2563eb', 'cihaz koyu moddaysa "Cihaza göre" koyu renkleri kullanıyor');
+  var s64 = ac({ koyu: true, depo: { 'yfk-v1': JSON.stringify({ v: 1, cards: {}, settings: { tema: 'acik' } }) } }); await bekle();
+  dogrula(s64.d.documentElement.getAttribute('data-tema') === 'acik' && s64.d.querySelector('meta[name="theme-color"]').getAttribute('content') === '#1D4ED8', 'cihaz koyu olsa da "Açık" seçimi açık kalıyor');
+  s60.bas('#btn-kilavuz');
+  dogrula(/Görünüm/.test(s60.metin('#modal')) && /Koyu/.test(s60.metin('#modal')), 'Kılavuz koyu temayı anlatıyor');
+  s60.bas('#modal-kapat');
+  var css60 = fs.readFileSync(path.join(SITE, 'style.css'), 'utf8');
+  var kok60 = (css60.match(/:root \{([\s\S]*?)\n\}/) || [])[1] || '', koyu60 = (css60.match(/:root\[data-tema="koyu"\] \{([\s\S]*?)\n\}/) || [])[1] || '';
+  var degiskenler60 = (kok60.match(/--[a-z-]+(?=:)/g) || []).filter(function (v) { return v !== '--r'; });
+  dogrula(degiskenler60.length >= 25 && degiskenler60.every(function (v) { return koyu60.indexOf(v + ':') >= 0; }), 'koyu tema bütün renk değişkenlerini veriyor (' + degiskenler60.length + ')');
+  dogrula(/@media \(prefers-color-scheme: dark\) \{\n  :root:not\(\[data-tema="acik"\]\):not\(\[data-tema="koyu"\]\)/.test(css60) && /color-scheme: dark/.test(koyu60), 'cihaz koyu moddayken (Cihaza göre) koyu renkler; form öğeleri de koyu');
+  var beyazlar60 = css60.split('\n').filter(function (l) { return /background: #fff\b/.test(l); });
+  dogrula(beyazlar60.length === 4 && beyazlar60.every(function (l) { return /\.logo img|\.ust-btn\.calisiyor|\.resim img|background: #fff; padding: 4px; cursor: pointer/.test(l); }), 'sabit beyaz zemin yalnız resimlerde ve logoda kaldı');
+  dogrula(/\.resim img \{[^}]*background: #fff/.test(css60) && /\.ro-resim \{[^}]*background: #fff/.test(css60), 'kelime resimleri koyu temada da beyaz zeminde');
+  dogrula([s60, s61, s62, s63, s64].every(function (x) { return x.hata.length === 0; }), 'koyu tema sayfalarında JavaScript hatası yok: ' + [s60, s61, s62, s63, s64].reduce(function (a, x) { return a.concat(x.hata); }, []).slice(0, 2).join(' | '));
 
 
   // 15. Çağrı hataları

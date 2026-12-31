@@ -245,7 +245,21 @@
   // ---------- Kayıt durumu ----------
   var ANAHTAR = 'yfk-v1';
   var VARSAYILAN = { newPerDay: 15, retention: 0.9, firstNextDay: true, eveningHint: true, pilot: true, kelimeResim: true,
-    reviewOnly: true, sentencePrompt: true, yazarak: true, voice: 'en-GB' };
+    reviewOnly: true, sentencePrompt: true, yazarak: true, voice: 'en-GB', tema: 'sistem' };
+  /* Görünüm (31 Ara): 'sistem' cihazın açık/koyu ayarını izler. Seçim yalnız bu tarayıcıda (ayarlar yedeğe girmez). */
+  var TEMALAR = ['sistem', 'acik', 'koyu'];
+  function koyuMu() {
+    var t = state && state.settings && state.settings.tema;
+    if (t === 'koyu') return true;
+    if (t === 'acik') return false;
+    try { return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch (e) { return false; }
+  }
+  function temaUygula() {
+    var t = (state && state.settings && TEMALAR.indexOf(state.settings.tema) >= 0) ? state.settings.tema : 'sistem';
+    document.documentElement.setAttribute('data-tema', t);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute('content', koyuMu() ? '#2563eb' : '#1D4ED8');
+  }
   var GMIN = 15000, GMAX = 80000; // makul gün numarası aralığı (2011–2189)
   var state, F, depoYok = false, yuklemeRaporu = { atlanan: 0, bozuk: false };
 
@@ -291,6 +305,7 @@
     if ([0.85, 0.9, 0.95].indexOf(s.retention) >= 0) o.retention = s.retention;
     ['firstNextDay', 'eveningHint', 'pilot', 'kelimeResim', 'reviewOnly', 'sentencePrompt', 'yazarak'].forEach(function (k) { if (typeof s[k] === 'boolean') o[k] = s[k]; });
     if (s.voice === 'en-GB' || s.voice === 'en-US') o.voice = s.voice;
+    if (TEMALAR.indexOf(s.tema) >= 0) o.tema = s.tema;
     return o;
   }
   /* katı = true: tek bir bozuk parça bile varsa null döner (yedek yükleme).
@@ -2042,6 +2057,9 @@
     var ses = h('select', { class: 'secim' }, h('option', { value: 'en-GB' }, 'İngiliz'), h('option', { value: 'en-US' }, 'Amerikan'));
     ses.value = s.voice;
     ses.addEventListener('change', function () { ayarDegis('voice', ses.value); konus('example'); });
+    var tema = h('select', { class: 'secim' }, h('option', { value: 'sistem' }, 'Cihaza göre'), h('option', { value: 'acik' }, 'Açık'), h('option', { value: 'koyu' }, 'Koyu'));
+    tema.value = s.tema || 'sistem';
+    tema.addEventListener('change', function () { ayarDegis('tema', tema.value); temaUygula(); });
     var silKap = h('div', { class: 'bosluk-ust' });
     function silCiz(adim) {
       bosalt(silKap);
@@ -2062,6 +2080,7 @@
       ayarSatiri('Son 2 hafta yalnız tekrar', anahtar('reviewOnly'), tarihYaz(YALNIZ_TEKRAR, true) + ' gününden sonra yeni kelime verilmez.'),
       ayarSatiri('Kendi cümleni yaz', anahtar('sentencePrompt'), 'Oturmuş kelimelerde arada bir kendi cümleni yazman istenir.'),
       ayarSatiri('Yazarak hatırlama', anahtar('yazarak'), 'Daha önce görülmüş kelimelerin tekrarlarında, ikide bir, Türkçe anlamı görüp İngilizcesini yazarsın. Doğru mu yanlış mı sen değil site karar verir.'),
+      ayarSatiri('Görünüm', tema, 'Koyu tema gece göz yormaz. “Cihaza göre” telefonun açık/koyu ayarını izler. Kelime resimleri koyu temada da beyaz zeminde kalır.'),
       ayarSatiri('Telaffuz', ses, '🔊 düğmesinin, Dinle-yaz ve Sesli telaffuz testlerinin kullandığı İngilizce söyleyiş.'), silKap);
   }
 
@@ -2773,7 +2792,8 @@
       h('ul', null,
         h('li', null, 'Resimli kartta önce resme bak ve anlamı resimden çıkarmaya çalış; resim, kelimenin anlattığı olayı veya önce/sonra değişimini gösterir. Resim yalnız yardımcıdır, kelimeyi resimsiz de hatırlamaya çalış.'),
         h('li', null, '🔊 ile kelimeyi dinle ve yüksek sesle tekrar et. Söylemek ve yazmak, yalnız tanımaktan daha kalıcıdır.'),
-        h('li', null, '“Resimle öğren” (Kartlar > 🖼 Resimle, Bugün’de de düğmesi var) kısa bir turdur: kelimeyi resmi, sesi, Türkçesi ve örnek cümlesiyle tanırsın; sonra resimleri kelimelerle eşleştirir, sesi dinleyip doğru resmi seçersin; en sonda yalnız resme bakıp İngilizcesini yazarsın. Bir tur en çok 8 kelime ve 5 dakikadır. Yalnız son adım kartı etkiler: bilemediğin kelime bugünkü tekrara eklenir, bildiğin yeni kelimenin ilk tekrarı ertesi gün gelir.')),
+        h('li', null, '“Resimle öğren” (Kartlar > 🖼 Resimle, Bugün’de de düğmesi var) kısa bir turdur: kelimeyi resmi, sesi, Türkçesi ve örnek cümlesiyle tanırsın; sonra resimleri kelimelerle eşleştirir, sesi dinleyip doğru resmi seçersin; en sonda yalnız resme bakıp İngilizcesini yazarsın. Bir tur en çok 8 kelime ve 5 dakikadır. Yalnız son adım kartı etkiler: bilemediğin kelime bugünkü tekrara eklenir, bildiğin yeni kelimenin ilk tekrarı ertesi gün gelir.'),
+        h('li', null, 'Gece çalışıyorsan Ayarlar > Görünüm’den “Koyu”yu seç (ya da “Cihaza göre” bırak). Kelime resimleri koyu temada da beyaz zeminde kalır, okunur.')),
       h('h3', null, 'Site bildiğini nasıl ölçer?'),
       h('ul', null,
         h('li', null, 'Bazı tekrarlarda Türkçe anlamı görüp İngilizcesini yazarsın. Burada doğru mu yanlış mı sen değil site karar verir: yanlışsa yalnız “Tekrar”, küçük yazım hatasında en çok “Zor” seçilebilir. Ayarlardan kapatılabilir.'),
@@ -3538,6 +3558,8 @@
   }
   function kur() {
     state = kayitOku();
+    temaUygula();
+    try { var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)'); if (mq && mq.addEventListener) mq.addEventListener('change', temaUygula); } catch (e) { /* geç */ }
     kaliciDepoIste();
     sinavOku();
     fsrsKur();
@@ -3552,7 +3574,7 @@
     window.addEventListener('hashchange', function () { sekmeAc(hashSekme()); });
     document.addEventListener('keydown', klavye);
     window.addEventListener('storage', function (e) { // başka sekmede değişirse
-      if (e.key === ANAHTAR && !oturum && !test && !alistirma && !sinav) { state = kayitOku(); fsrsKur(); hepsiniCiz(); }
+      if (e.key === ANAHTAR && !oturum && !test && !alistirma && !sinav) { state = kayitOku(); temaUygula(); fsrsKur(); hepsiniCiz(); }
     });
     sureGoster();
     var hazir = window.YFK_VERI ? Promise.resolve([window.YFK_VERI.kelimeler, window.YFK_VERI.kokler]) : veriYukle();
