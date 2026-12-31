@@ -128,7 +128,12 @@
     'mutation_term', 'mild_adj', 'membrane_term', 'intense_adj', 'inevitable_adj', 'induce_v', 'in-the-absence-of_prep', 'in-response-to_prep',
     'in-other-words_conj', 'in-case_conj', 'hazard_n', 'give-off_phr', 'diversity_n', 'diverse_adj', 'circuit_term', 'carry-out_phr',
     'arise_v', 'appropriate_adj', 'adapt_v', 'acquire_v', 'achieve_v', 'with-regard-to_prep', 'volatile_adj', 'transient_adj',
-    'sufficient_adj', 'stimulate_v', 'so-x-that_conj', 'shortage_n', 'reluctant_adj', 'purify_v'];
+    'sufficient_adj', 'stimulate_v', 'so-x-that_conj', 'shortage_n', 'reluctant_adj', 'purify_v',
+    // 31 Ara 06:08: sık kelimeler (sıklık sırasıyla)
+    'principal_adj', 'preliminary_adj', 'occasionally_adv', 'namely_conj', 'minuscule_adj', 'markedly_adv', 'initially_adv', 'initial_adj',
+    'inhibit_v', 'inherit_term', 'influence_v', 'inadvertently_adv', 'illustrate_v', 'give-rise-to_phr', 'furthermore_conj', 'flourish_v',
+    'extent_n', 'erode_v', 'distinct_adj', 'deficiency_n', 'continuously_adv', 'build-up_phr', 'besides_conj', 'beneficial_adj',
+    'assume_v', 'as-well-as_conj', 'ambiguous_adj', 'alleviate_v', 'aggravate_v', 'viable_adj'];
   var RESIMLI_SET = {}; RESIMLI.forEach(function (id) { if (!KONTROL_SET[id] && !PILOT_SET[id]) RESIMLI_SET[id] = 1; });
   // Kelime resminin dosya adı kimlikten gelir (so-that_conj → so-that.svg): boşluklu kelimelerde de geçerli bir ad olur.
   function resimAd(w) { return w.id.replace(/_[a-z]+$/, ''); }
