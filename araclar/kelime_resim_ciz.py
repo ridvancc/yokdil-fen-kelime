@@ -1449,18 +1449,17 @@ def allow():
 
 
 def infer():
-    s = ''
-    for x, y in ((22, 84), (42, 74), (62, 84)):
-        s += f'<ellipse cx="{x}" cy="{y}" rx="4" ry="3.5" fill="{KAHVE}"/>'
-        for dx in (-4, 0, 4):
-            s += daire(x + dx, y - 6, 1.7, KAHVE)
-    s += yazi(42, 98, 'ayak izleri', 9.5, KAHVE)
-    s += yol('M30 44 Q30 22 50 22 Q70 22 70 40 Q70 48 62 52 V58 H40 V52 Q30 48 30 44 Z', ACIK_SARI, SARI, 2)
-    s += yazi(50, 44, '?', 14, SARI, kalin=True)
-    s += ok(90, 56, 132, 56, OK_GRI, 3)
-    s += yol('M152 72 Q150 46 170 42 L176 32 L182 42 L196 42 L202 32 L206 46 Q218 60 206 74 Z', ACIK_GRI, OK_GRI, 2)
-    s += daire(176, 54, 2, GRI) + daire(196, 54, 2, GRI)
-    s += yazi(180, 92, 'kedi geçmiş', 10, GRI, kalin=True)
+    # tepenin ardından duman yükselir; adam görmediği ateşi düşünür
+    s = cizgi(10, 92, 230, 92, KAHVE, 2)
+    s += yol('M62 72 Q54 62 62 54 Q70 46 62 38', cizgi_='#94a3b8', k=5)
+    s += _bulut(64, 34, 0.55, '#e2e8f0', '#94a3b8') + _bulut(84, 18, 0.7, '#e2e8f0', '#94a3b8')
+    s += yol('M14 92 Q60 40 106 92 Z', ACIK_YESIL, YESIL, 2)
+    s += yazi(128, 18, 'duman', 9.5, OK_GRI, kalin=True)
+    s += _cop_adam(140, 92, GRI, 1.0)
+    s += daire(150, 44, 2.5, '#fff', OK_GRI, 1.5) + daire(158, 36, 3.5, '#fff', OK_GRI, 1.5)
+    s += '<ellipse cx="192" cy="28" rx="26" ry="18" fill="#fff" stroke="#475569" stroke-width="2"/>'
+    s += yol('M192 42 Q178 32 187 16 Q189 26 194 24 Q204 32 192 42 Z', '#fdba74', KIRMIZI, 2)
+    s += yazi(194, 76, 'öyleyse ateş var', 9, KIRMIZI, kalin=True)
     return s, 'sonuç çıkarmak (ipucundan anlamak)'
 
 
@@ -1526,16 +1525,15 @@ def _ampul_kor(x, y, yanik=True):
 
 
 def consequence():
-    s = cizgi(10, 72, 230, 72, KAHVE, 2)
-    s += dik(26, 50, 8, 22, KAHVE) + daire(30, 40, 14, ACIK_YESIL, YESIL, 2)
-    s += yol('M16 26 L44 60 M44 26 L16 60', cizgi_=KIRMIZI, k=3)
-    s += yazi(30, 88, 'ağaç kesildi', 9, OK_GRI)
-    s += ok(52, 52, 84, 52, OK_GRI, 2.5)
-    s += yol('M94 72 Q122 50 150 72', ACIK_GRI, OK_GRI, 2)
-    s += ok(158, 52, 184, 52, OK_GRI, 2.5)
-    s += yol('M190 72 Q200 46 212 58 Q220 64 226 72 Z', '#d6d3d1', KAHVE, 2)
-    s += ok(200, 40, 224, 62, KIRMIZI, 2)
-    s += yazi(160, 92, 'toprak kayar: kötü sonuç', 9.5, KIRMIZI, kalin=True)
+    # çalışmadan sınava girmek → düşük not
+    s = _kitap(46, 40) + yol('M18 30 L74 72 M74 30 L18 72', cizgi_=KIRMIZI, k=3)
+    s += yazi(46, 92, 'çalışmadı', 10, OK_GRI)
+    s += ok(90, 54, 128, 54, OK_GRI, 3)
+    s += dik(146, 18, 56, 66, '#fff', OK_GRI, 2, 3)
+    s += cizgi(154, 30, 194, 30, ACIK_GRI, 2) + cizgi(154, 38, 184, 38, ACIK_GRI, 2)
+    s += yazi(174, 70, '30', 22, KIRMIZI, kalin=True)
+    s += '<ellipse cx="174" cy="62" rx="20" ry="15" fill="none" stroke="#b91c1c" stroke-width="2"/>'
+    s += yazi(174, 98, 'kötü sonuç', 10, KIRMIZI, kalin=True)
     return s, 'sonuç (çoğu kez olumsuz netice)'
 
 
@@ -1804,13 +1802,15 @@ def suitable():
 
 
 def evident():
-    s = dik(20, 70, 200, 22, '#fef3c7', rx=4)
-    for i in range(5):
-        x = 34 + i * 38
-        y = 82 if i % 2 else 76
-        s += f'<ellipse cx="{x}" cy="{y}" rx="7" ry="4" fill="{KAHVE}"/>'
-    s += ok(30, 50, 200, 50, KAHVE, 2.5)
-    s += yazi(120, 30, 'izler apaçık ortada', 10, KAHVE, kalin=True)
+    # kırık cam ve yerde top: ne olduğu apaçık
+    s = cizgi(10, 92, 230, 92, KAHVE, 2)
+    s += dik(40, 14, 80, 62, ACIK_MAVI, MAVI, 3) + cizgi(80, 14, 80, 76, MAVI, 3)
+    s += yol('M52 30 L60 24 L66 34 L74 26 L72 40 L66 48 L58 44 L54 52 L48 40 Z', '#fff', GRI, 1.5)
+    s += cizgi(60, 24, 54, 18, GRI, 1.5) + cizgi(74, 40, 78, 46, GRI, 1.5) + cizgi(54, 52, 50, 60, GRI, 1.5)
+    for x, y in ((132, 88), (142, 90), (126, 90)):
+        s += yol(f'M{x} {y} L{x + 4} {y - 5} L{x + 8} {y} Z', ACIK_MAVI, MAVI, 1.2)
+    s += daire(176, 78, 13, '#fff', GRI, 2) + yol('M176 72 L182 76 L180 83 L172 83 L170 76 Z', GRI)
+    s += yazi(180, 34, 'kim kırdı?', 9.5, OK_GRI) + yazi(180, 50, 'belli!', 11, KIRMIZI, kalin=True)
     return s, 'açık, belli, apaçık'
 
 
@@ -2729,14 +2729,16 @@ def metabolism():
 
 
 def ecosystem():
-    s = daire(34, 26, 12, ACIK_SARI, SARI, 2)
-    s += cizgi(14, 88, 226, 88, KAHVE, 2)
-    s += bitki(80, 88, YESIL, boy=1.2)
-    s += yol('M126 86 Q120 70 134 68 Q146 66 148 78 Q150 86 140 86 Z', ACIK_GRI, OK_GRI, 2) + yol('M134 68 L132 56 M140 68 L142 56', cizgi_=OK_GRI, k=2)
-    s += yol('M184 86 Q178 64 198 62 Q216 62 218 76 Q220 86 208 86 Z', '#fed7aa', SARI, 2) + yol('M212 64 L222 56 L218 70', '#fed7aa', SARI, 2)
-    s += ok(50, 34, 70, 56, SARI, 2) + ok(96, 70, 116, 74, YESIL, 2) + ok(152, 74, 174, 74, KAHVE, 2)
-    s += yazi(150, 30, 'canlılar ve çevre birlikte', 9.5, YESIL, kalin=True)
-    return s, 'ekosistem'
+    # göl: güneş, su, bitki, balık, kuş; hepsi tek bir sistem (kesikli çerçeve)
+    s = '<rect x="8" y="6" width="224" height="94" rx="12" fill="none" stroke="#15803d" stroke-width="2" stroke-dasharray="6 4"/>'
+    s += _gunes(30, 26, 9)
+    s += yol('M86 92 Q140 58 220 92 Z', ACIK_MAVI, MAVI, 2)
+    s += cizgi(16, 92, 224, 92, KAHVE, 2)
+    s += bitki(52, 92, YESIL, boy=1.1)
+    s += _balik(156, 82, '#fed7aa', SARI, 0.7)
+    s += _kus(196, 30)
+    s += yazi(112, 24, 'hepsi bir arada', 9.5, YESIL, kalin=True)
+    return s, 'ekosistem (canlılar ve çevreleri)'
 
 
 def hazardous():
@@ -2949,11 +2951,13 @@ def _caydanlik(x, y):
 
 
 def while_():
-    s = _cop_adam(34, 92, GRI, 1.2) + _kitap(82, 60)
-    s += _caydanlik(166, 90)
-    s += yol('M30 22 Q30 12 40 12 H200 Q210 12 210 22', cizgi_=MAVI, k=2.5)
-    s += _saat(104, 36, 14)
-    s += yazi(160, 40, 'aynı anda', 9.5, MAVI, kalin=True)
+    # aynı anda: biri okurken öteki uyuyor
+    s = _saat(120, 26, 14)
+    s += _cop_adam(30, 92, GRI, 1.1) + _kitap(72, 58)
+    s += dik(150, 70, 80, 12, ACIK_MAVI, MAVI, 2, 3) + dik(150, 60, 8, 32, KAHVE) + dik(222, 64, 8, 28, KAHVE)
+    s += daire(170, 62, 7, '#fff', GRI, 2) + yol('M177 64 Q200 58 222 64', cizgi_=GRI, k=2)
+    s += yazi(176, 50, 'z z z', 11, MAVI, kalin=True)
+    s += yazi(50, 22, 'biri okurken', 9.5, MAVI, kalin=True) + yazi(196, 22, 'öteki uyuyor', 9.5, MAVI, kalin=True)
     return s, '-iken; oysa'
 
 
