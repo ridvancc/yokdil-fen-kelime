@@ -1375,7 +1375,7 @@ function yazarakCevapla(s, id, dogru, metin) {
   var kce55 = s55.d.querySelector('#hikaye .cumle-en');
   r55 = secimYap(s55, kce55, kce55.textContent);
   dogrula(s55.Y.secimGoster(r55) && s55.d.querySelector('#hikaye .secim-cumle').textContent.indexOf(kce55._cumle[1]) >= 0, 'hikâyede seçilen cümlenin Türkçesi çıkıyor');
-  dogrula(/yfk-v1-2026-12-31l/.test(fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8')), 'sürüm 31l');
+  dogrula(/yfk-v1-2026-12-31m/.test(fs.readFileSync(path.join(SITE, 'sw.js'), 'utf8')), 'sürüm 31m');
 
   // 18. Resimle öğren modu (31 Ara)
   bolum('Resimle öğren');
